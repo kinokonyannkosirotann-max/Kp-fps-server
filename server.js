@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.34：スプレー＋剣ゲー /sword を追加。ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
+//  KP銃ゲー オンライン対戦サーバー（ver.35：剣ゲーのチャット・街の建物でBotが止まる。ver.34：スプレー＋剣ゲー /sword を追加。ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
 //   ★ver.30 の追加：/tpa（Owner専用）。Owner が /tpa 名前 と打つと、その人が Owner のところへテレポートします。イベント：fxTpa{pid}／fxTpaRes{to,ok,msg} ⇔ fxTpaGo{from,name,x,y,z}／fxTpaReply{ok,msg}。Admin は使えません（Owner だけ・GASで毎回確認）。
 //   ★ver.29 の追加：線路は『地面かブロックの上』にだけ置ける（下のブロックが壊れたら線路も外れる）・坂（1段上の線路）対応・線路／トロッコの回収はサーバーが確かめてから渡す（fxrGive・複製の防止）・トロッコの位置は『線路の上で、ありえる速さ』だけ受け取る・降りた時に線路の外ならトロッコを回収・線路の升目に2台目は置けない。fxrList に v:2。
 //   ★ver.28 の追加：地面を「1ブロックずつ」掘る方式に作り直し（横穴・トンネルもOK／下の段を掘っても、上は残る）。掘った所は、升目ごとのビット(lo/hi)で覚えて、20分で元に戻す。穴の中・トンネルの中に線路を置ける。戻る時に、中の線路・トロッコも片づける。fxServerInfo に digV:2。イベント：fxDigSync／fxDigHit{x,z,l}／fxDigBlast ⇔ fxDigList・fxDigSet{a:[ix,iz,lo,hi,…]}・fxDigGot{x,z,l,k}・fxDigDenied
@@ -684,7 +684,54 @@ setInterval(() => {   // 5秒ごとに、20分たった所を元に戻す（中�
   digBroadcast(quads);
   for (let i = 0; i < keys.length; i += 300) io.emit('fxBlockRemove', { keys: keys.slice(i, i + 300), fx: false });
 }, 5000);
+// ---------- ★ver.35：街（fx72）の建物の箱 → Bot が建物をすり抜けない・壁ごしに撃たない ----------
+let fxCity = null;                 // { boxes: [[x0,x1,y0,y1,z0,z1], ...], grid: Map('gx,gz' → [番号...]), stamp, mark }
+const FX_CITY_CELL = 16, FX_CITY_INNER = 110;
+function fxCitySet(list, strict) {
+  const boxes = [], grid = new Map();
+  for (const b of list) {
+    if (!Array.isArray(b) || b.length !== 6) continue;
+    const q = b.map(Number);
+    if (!q.every(Number.isFinite) || !(q[1] > q[0] && q[3] > q[2] && q[5] > q[4])) continue;
+    if (Math.abs(q[0]) > 2000 || Math.abs(q[1]) > 2000 || Math.abs(q[4]) > 2000 || Math.abs(q[5]) > 2000 || q[2] < -60 || q[3] > 500) continue;
+    if (q[1] - q[0] > 300 || q[5] - q[4] > 300) continue;   // 大きすぎる箱は使わない
+    if (strict && q[1] > -FX_CITY_INNER && q[0] < FX_CITY_INNER && q[5] > -FX_CITY_INNER && q[4] < FX_CITY_INNER) return -1;   // Owner 以外：真ん中の戦場をふさぐ箱があったら、全部使わない
+    const n = boxes.length; boxes.push(q);
+    for (let gx = Math.floor(q[0] / FX_CITY_CELL); gx <= Math.floor(q[1] / FX_CITY_CELL); gx++) for (let gz = Math.floor(q[4] / FX_CITY_CELL); gz <= Math.floor(q[5] / FX_CITY_CELL); gz++) { const k = gx + ',' + gz; let a = grid.get(k); if (!a) grid.set(k, a = []); a.push(n); }
+  }
+  fxCity = boxes.length ? { boxes: boxes, grid: grid, stamp: new Int32Array(boxes.length), mark: 0 } : null;
+  return boxes.length;
+}
+function fxCityAt(x, z, botY) {   // Bot の体（足 = botY−1.3、高さ1.8、半径0.45）が、建物の箱に重なっているか
+  if (!fxCity) return false;
+  const a = fxCity.grid.get(Math.floor(x / FX_CITY_CELL) + ',' + Math.floor(z / FX_CITY_CELL)); if (!a) return false;
+  const feet = (typeof botY === 'number' ? botY : 1.3) - 1.3, r = 0.45;
+  for (let i = 0; i < a.length; i++) { const q = fxCity.boxes[a[i]]; if (x > q[0] - r && x < q[1] + r && z > q[4] - r && z < q[5] + r && q[3] > feet + 0.4 && q[2] < feet + 1.8) return true; }
+  return false;
+}
+function fxCityLine(ax, ay, az, bx, by, bz) {   // 2点の間に、建物の箱があるか
+  if (!fxCity) return false;
+  const dx = bx - ax, dy = by - ay, dz = bz - az, C = FX_CITY_CELL;
+  const gx0 = Math.floor(Math.min(ax, bx) / C), gx1 = Math.floor(Math.max(ax, bx) / C), gz0 = Math.floor(Math.min(az, bz) / C), gz1 = Math.floor(Math.max(az, bz) / C);
+  if ((gx1 - gx0 + 1) * (gz1 - gz0 + 1) > 400) return false;
+  const mk = ++fxCity.mark;
+  for (let gx = gx0; gx <= gx1; gx++) for (let gz = gz0; gz <= gz1; gz++) {
+    const a = fxCity.grid.get(gx + ',' + gz); if (!a) continue;
+    for (let i = 0; i < a.length; i++) {
+      const n = a[i]; if (fxCity.stamp[n] === mk) continue; fxCity.stamp[n] = mk;
+      const q = fxCity.boxes[n]; let t0 = 0, t1 = 1, ok = true;
+      for (let ax3 = 0; ax3 < 3 && ok; ax3++) {
+        const o = ax3 === 0 ? ax : ax3 === 1 ? ay : az, d = ax3 === 0 ? dx : ax3 === 1 ? dy : dz, lo = q[ax3 * 2] + 0.05, hi = q[ax3 * 2 + 1] - 0.05;
+        if (Math.abs(d) < 1e-9) { if (o <= lo || o >= hi) ok = false; }
+        else { let u = (lo - o) / d, v = (hi - o) / d; if (u > v) { const w = u; u = v; v = w; } if (u > t0) t0 = u; if (v < t1) t1 = v; if (t0 >= t1) ok = false; }
+      }
+      if (ok) return true;
+    }
+  }
+  return false;
+}
 function fxBotBlocked(x, z, y) {   // その場所（Botの体の大きさ）に、ブロックが重なっているか
+  if (fxCityAt(x, z, y)) return true;   // ★ver.35：街の建物
   if (!fxBlocks.size) return false;
   const y0 = Math.floor(y - 1.0), y1 = Math.floor(y + 1.1), r = 0.45;
   const xs = [Math.floor(x - r), Math.floor(x + r)], zs = [Math.floor(z - r), Math.floor(z + r)];
@@ -692,6 +739,7 @@ function fxBotBlocked(x, z, y) {   // その場所（Botの体の大きさ）に
   return false;
 }
 function fxLineBlocked(ax, ay, az, bx, by, bz) {   // 2点の間（弾の通り道）に、ブロックがあるか
+  if (fxCityLine(ax, ay, az, bx, by, bz)) return true;   // ★ver.35：街の建物ごしには撃たない
   if (!fxBlocks.size) return false;
   const dx = bx - ax, dy = by - ay, dz = bz - az, len = Math.sqrt(dx * dx + dy * dy + dz * dz);
   const n = Math.min(200, Math.ceil(len / 0.4));
@@ -988,6 +1036,17 @@ io.on('connection', (socket) => {
     if (set.size !== before) console.log('[武器台帳] ' + me.name + ' から受け取りました：' + set.size + ' 種類（+' + (set.size - before) + '）');
   });
   on('fxOwnerAsk', () => { fxOwnerRefresh(false).catch(() => {}); });
+  // ★ver.35：街（fx72）の建物の箱を受け取る。Owner はいつでも。ほかの人は「まだ無い時」だけ（真ん中をふさぐ箱は受け取らない）
+  let fxCitySent = 0;
+  on('fxCityAsk', () => { socket.emit('fxCityNeed', { need: !fxCity }); });
+  on('fxCityReg', async (d) => {
+    const me = players[socket.id];
+    if (!d || !Array.isArray(d.b) || d.b.length < 1 || d.b.length > 4000 || ++fxCitySent > 4) return;
+    const owner = await fxOwnerFast(false).catch(() => false);
+    if (!owner && fxCity) return;
+    const n = fxCitySet(d.b, !owner);
+    console.log('[街] ' + ((me && me.name) || socket.id) + (owner ? '（Owner）' : '') + ' から建物の箱：' + (n < 0 ? '受け取りませんでした（真ん中をふさぐ箱あり）' : n + ' 個'));
+  });
 
   let joining = false, joinTries = 0;
   on('join', (d) => {
@@ -2608,6 +2667,7 @@ const SW_SPAWNS = [[0, 0, -17], [0, 0, 17], [17, 0, 0], [-17, 0, 0], [27, 5, 27]
 // 剣ゲー用の小さな道具（guard・num・fxRate はワールドの中にあるので、ここ専用に用意）
 function swGuard(name, fn) { return function () { try { return fn.apply(this, arguments); } catch (e) { console.error('[剣ゲー エラー] ' + name + ':', e && e.message); } }; }
 function swNum(v, lo, hi, d) { v = Number(v); if (!Number.isFinite(v)) return d; return Math.max(lo, Math.min(hi, v)); }
+function swClean(t) { return String(t == null ? '' : t).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80); }   // ★ver.35：チャットの文字をきれいに
 function swRate(p, name, perSec, burst) { const now = Date.now(); if (!p.rate) p.rate = {}; const r = p.rate[name] || (p.rate[name] = { t: burst, at: now }); r.t = Math.min(burst, r.t + (now - r.at) / 1000 * perSec); r.at = now; if (r.t < 1) return false; r.t -= 1; return true; }
 
 const SWN = io.of('/sword');
@@ -2690,7 +2750,9 @@ function swEndMatch() {
 }
 function swLeave(sid) {
   if (!swP[sid]) return;
+  const leftName = swP[sid].name;
   delete swP[sid];
+  SWN.emit('swChat', { sys: true, t: '👋 ' + leftName + ' が出ました' });   // ★ver.35
   SWN.emit('swLeave', { s: sid });
   SWN.emit('swRoster', { list: swRoster() });
   if (!Object.keys(swP).length) swM.phase = 'wait';
@@ -2750,6 +2812,7 @@ SWN.on('connection', (socket) => {
       socket.emit('swJoined', { s: socket.id, name: name, match: swMatchPub() });
       swSpawn(socket.id);
       SWN.emit('swRoster', { list: swRoster() });
+      SWN.emit('swChat', { sys: true, t: '⚔️ ' + name + ' が入りました' });   // ★ver.35
     })().catch((e) => { console.error('[剣ゲー join]', e && e.message); deny('本人確認でエラーが出ました'); });
   });
   on('swSt', (d) => {
@@ -2803,9 +2866,14 @@ SWN.on('connection', (socket) => {
     swSpawn(socket.id);
     SWN.emit('swRoster', { list: swRoster() });
   });
+  on('swChat', (d) => {   // ★ver.35：チャット（1秒に0.7回まで・まとめて3回まで・80文字まで）
+    const p = swP[socket.id]; if (!p || !d || typeof d.t !== 'string' || !swRate(p, 'chat', 0.7, 3)) return;
+    const t = swClean(d.t); if (!t) return;
+    SWN.emit('swChat', { s: socket.id, n: p.name, c: p.c, t: t });
+  });
   socket.on('disconnect', () => { try { swLeave(socket.id); } catch (e) {} });
 });
-console.log('★ver.34：スプレー と 剣ゲー（/sword）を読み込みました');
+console.log('★ver.35：剣ゲーのチャット・街の建物（Bot）を読み込みました');
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => console.log('KP銃ゲー オンラインサーバー（ver.24・ヘリ／/hp／ボス／/tell／/duel／トレード／Bot BAN／飛行機つき）起動しました。ポート: ' + PORT));
