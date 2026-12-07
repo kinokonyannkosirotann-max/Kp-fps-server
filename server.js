@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
+//  KP銃ゲー オンライン対戦サーバー（ver.34：スプレー＋剣ゲー /sword を追加。ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
 //   ★ver.30 の追加：/tpa（Owner専用）。Owner が /tpa 名前 と打つと、その人が Owner のところへテレポートします。イベント：fxTpa{pid}／fxTpaRes{to,ok,msg} ⇔ fxTpaGo{from,name,x,y,z}／fxTpaReply{ok,msg}。Admin は使えません（Owner だけ・GASで毎回確認）。
 //   ★ver.29 の追加：線路は『地面かブロックの上』にだけ置ける（下のブロックが壊れたら線路も外れる）・坂（1段上の線路）対応・線路／トロッコの回収はサーバーが確かめてから渡す（fxrGive・複製の防止）・トロッコの位置は『線路の上で、ありえる速さ』だけ受け取る・降りた時に線路の外ならトロッコを回収・線路の升目に2台目は置けない。fxrList に v:2。
 //   ★ver.28 の追加：地面を「1ブロックずつ」掘る方式に作り直し（横穴・トンネルもOK／下の段を掘っても、上は残る）。掘った所は、升目ごとのビット(lo/hi)で覚えて、20分で元に戻す。穴の中・トンネルの中に線路を置ける。戻る時に、中の線路・トロッコも片づける。fxServerInfo に digV:2。イベント：fxDigSync／fxDigHit{x,z,l}／fxDigBlast ⇔ fxDigList・fxDigSet{a:[ix,iz,lo,hi,…]}・fxDigGot{x,z,l,k}・fxDigDenied
@@ -2522,6 +2522,286 @@ setInterval(() => { ipBansLoad().catch(() => {}); }, 5 * 60 * 1000);
 // どこかで想定外のエラーが起きても、サーバー全体は止めない（Render のログに出るだけ）
 process.on('uncaughtException', (e) => { console.error('[想定外のエラー]', e && e.message); });
 process.on('unhandledRejection', (e) => { console.error('[想定外のエラー]', e && e.message ? e.message : e); });
+
+// ==========================================
+//  ★ver.34 の追加①：🎨 スプレー（銃ゲー）
+//   ・fxSprayAdd（描く）→ 全員に fxSprayAdd。15分で消える（fxSprayDel）
+//   ・1人6個まで（古いものから消える）・全部で250個まで・3秒に1回くらいまで・自分の近く（10m）だけ
+// ==========================================
+const FX_SPRAY_LIFE_MS = 15 * 60 * 1000, FX_SPRAY_MAX = 250, FX_SPRAY_PER = 6;
+const fxSprays = new Map();
+let fxSprayN = 0;
+function fxSprayPub(s) { return { id: s.id, x: s.x, y: s.y, z: s.z, nx: s.nx, ny: s.ny, nz: s.nz, ux: s.ux, uy: s.uy, uz: s.uz, sz: s.sz, d: s.d, n: s.n, cn: s.cn, left: Math.max(0, FX_SPRAY_LIFE_MS - (Date.now() - s.at)) }; }
+function fxSprayDel(sid) { if (fxSprays.delete(sid)) io.to(GAME_ROOM).emit('fxSprayDel', { id: sid }); }
+setInterval(() => { const now = Date.now(); fxSprays.forEach((s, k) => { if (now - s.at >= FX_SPRAY_LIFE_MS) fxSprayDel(k); }); }, 20000);
+function fxUnit3(x, y, z) { x = Number(x); y = Number(y); z = Number(z); if (![x, y, z].every(Number.isFinite)) return null; const l = Math.hypot(x, y, z); if (l < 0.5 || l > 1.5) return null; return [Math.round(x / l * 1000) / 1000, Math.round(y / l * 1000) / 1000, Math.round(z / l * 1000) / 1000]; }
+io.on('connection', (socket) => {
+  socket.on('fxSprayReq', guard('fxSprayReq', () => {
+    socket.fxSprReqN = (socket.fxSprReqN || 0) + 1; if (socket.fxSprReqN > 30) return;
+    socket.emit('fxSprayList', { list: Array.from(fxSprays.values()).map(fxSprayPub) });
+  }));
+  socket.on('fxSprayAdd', guard('fxSprayAdd', (d) => {
+    const p = players[socket.id];
+    if (!p || !d || typeof d !== 'object') return;
+    const cn = String(d.cn || '').slice(0, 24);
+    const deny = (msg) => socket.emit('fxSprayDenied', { cn: cn, msg: msg });
+    if (!fxRate(p, 'spray', 0.3, 2)) { deny('スプレーは少し待ってから使ってください'); return; }
+    const x = Number(d.x), y = Number(d.y), z = Number(d.z);
+    if (![x, y, z].every(Number.isFinite)) return;
+    if (!fxNear(p, x, y, z, 10)) { deny('遠すぎて描けません'); return; }
+    const n = fxUnit3(d.nx, d.ny, d.nz), u = fxUnit3(d.ux, d.uy, d.uz);
+    if (!n || !u) return;
+    const dd = (d.d && typeof d.d === 'object') ? d.d : {};
+    let des;
+    if (dd.k === 'p') { const ps = String(dd.p || ''); if (!/^[0-9a-f]{256}$/.test(ps) || /^0+$/.test(ps)) { deny('ドット絵が空です'); return; } des = { k: 'p', p: ps }; }
+    else des = { k: 's', s: Math.round(num(dd.s, 0, 12, 0)), c: Math.round(num(dd.c, 0, 9, 0)) };
+    const r3 = (v) => Math.round(v * 1000) / 1000;
+    const s = { id: 'sp' + Date.now().toString(36) + (++fxSprayN).toString(36), x: r3(x), y: r3(y), z: r3(z), nx: n[0], ny: n[1], nz: n[2], ux: u[0], uy: u[1], uz: u[2], sz: Math.round(num(d.sz, 0, 2, 1)), d: des, n: String(p.name || '').slice(0, 16), cn: cn, at: Date.now(), owner: String(p.id) };
+    const mine = Array.from(fxSprays.values()).filter((q) => q.owner === s.owner);
+    while (mine.length >= FX_SPRAY_PER) fxSprayDel(mine.shift().id);
+    while (fxSprays.size >= FX_SPRAY_MAX) fxSprayDel(fxSprays.keys().next().value);
+    fxSprays.set(s.id, s);
+    io.to(GAME_ROOM).emit('fxSprayAdd', fxSprayPub(s));
+  }));
+});
+
+// ==========================================
+//  ★ver.34 の追加②：⚔️ 剣ゲー「白刃」（名前空間 /sword）
+//   ・当たり判定・体力・スタミナ・パリィ・撃破は、ぜんぶサーバーが決める（クライアントは「振った」と言うだけ）
+//   ・4分の試合 → 12秒の結果発表 → 次の試合、をくり返す
+//   ・試合の終わりに、2人以上いれば GAS（swdResult）へ成績を送り、KP を配る
+// ==========================================
+// ---- 剣ゲーの武器の数字（クライアントとサーバーで同じものを使う）----
+//  d=ダメージ r=届く距離(m) a=当たる角度(度) rad=まわり全部に当たる半径 kb=ふっとばし up=打ち上げ
+//  g=次の攻撃までの最短(ms) t=全体の長さ(ms) hit=当たる瞬間(ms) sw=ふり方 lg=前へ踏みこむ速さ ch=ため時間(ms)
+const SW_W = {
+  katana: { n: '刀', mv: 1.0, l: [
+    { d: 11, r: 2.7, a: 110, kb: 4, up: 1.5, g: 230, t: 340, hit: 120, sw: 'r', lg: 3 },
+    { d: 11, r: 2.7, a: 110, kb: 4, up: 1.5, g: 230, t: 340, hit: 115, sw: 'l', lg: 3 },
+    { d: 17, r: 3.1, a: 50, kb: 9, up: 3, g: 300, t: 500, hit: 170, sw: 't', lg: 7 }],
+    h: { d: 28, r: 3.4, a: 120, kb: 11, up: 4, g: 700, t: 520, hit: 170, sw: 'iai', lg: 17, ch: 450, nm: '居合い斬り' } },
+  odachi: { n: '大剣', mv: 0.9, l: [
+    { d: 19, r: 3.2, a: 150, kb: 7, up: 2, g: 420, t: 640, hit: 290, sw: 'r', lg: 2.5 },
+    { d: 24, r: 3.3, a: 70, kb: 10, up: 5, g: 480, t: 740, hit: 330, sw: 'v', lg: 3 }],
+    h: { d: 34, r: 3.7, a: 360, kb: 13, up: 5, g: 900, t: 820, hit: 340, sw: 'spin', lg: 0, ch: 650, nm: '大回転斬り' } },
+  sousou: { n: '双剣', mv: 1.1, l: [
+    { d: 7, r: 2.3, a: 110, kb: 2, up: 1, g: 140, t: 220, hit: 70, sw: 'r', lg: 2.5 },
+    { d: 7, r: 2.3, a: 110, kb: 2, up: 1, g: 140, t: 220, hit: 70, sw: 'l', lg: 2.5 },
+    { d: 8, r: 2.3, a: 110, kb: 2, up: 1, g: 140, t: 230, hit: 75, sw: 'r', lg: 2.5 },
+    { d: 8, r: 2.3, a: 110, kb: 2, up: 1, g: 140, t: 230, hit: 75, sw: 'l', lg: 2.5 },
+    { d: 12, r: 2.6, a: 90, kb: 7, up: 7, g: 200, t: 400, hit: 120, sw: 'up', lg: 3 }],
+    h: { d: 22, r: 2.9, a: 110, kb: 7, up: 3, g: 650, t: 430, hit: 150, sw: 'x', lg: 22, ch: 350, nm: '疾風斬り' } },
+  yari: { n: '槍', mv: 0.97, l: [
+    { d: 12, r: 3.9, a: 36, kb: 5, up: 1, g: 260, t: 390, hit: 150, sw: 't', lg: 3 },
+    { d: 12, r: 3.9, a: 36, kb: 5, up: 1, g: 260, t: 390, hit: 150, sw: 't', lg: 3 },
+    { d: 16, r: 3.5, a: 160, kb: 9, up: 3, g: 340, t: 580, hit: 230, sw: 'r', lg: 1 }],
+    h: { d: 27, r: 4.5, a: 34, kb: 14, up: 3, g: 800, t: 620, hit: 210, sw: 't', lg: 24, ch: 500, nm: '突進突き' } },
+  tsuchi: { n: '大槌', mv: 0.88, l: [
+    { d: 18, r: 2.9, a: 130, kb: 8, up: 4, g: 450, t: 660, hit: 300, sw: 'r', lg: 2 },
+    { d: 25, r: 3.0, a: 70, kb: 6, up: 10, g: 500, t: 780, hit: 340, sw: 'v', lg: 2 }],
+    h: { d: 32, r: 0, rad: 4.3, a: 360, kb: 12, up: 11, g: 1000, t: 900, hit: 520, sw: 'slam', lg: 7, jump: 9, ch: 550, nm: '地割り' } }
+};
+const SW_AIR = { d: 13, r: 2.8, a: 130, kb: 5, up: -3, g: 300, t: 380, hit: 120, sw: 'v', lg: 0 };
+const SW_DIVE = { d: 20, r: 0, rad: 3.5, a: 360, kb: 9, up: 7, g: 400, t: 420, hit: 0, sw: 'dive', lg: 0 };
+const SW_SPAWNS = [[0, 0, -17], [0, 0, 17], [17, 0, 0], [-17, 0, 0], [27, 5, 27], [-27, 5, -27], [27, 5, -27], [-27, 5, 27]];
+
+const SWN = io.of('/sword');
+const swP = {};
+const SW_MAX = 12, SW_MATCH_MS = 4 * 60 * 1000, SW_RESULT_MS = 12000, SW_RESPAWN_MS = 2600, SW_SPAWN_GOD_MS = 1500, SW_FALL_Y = -22;
+const swM = { phase: 'wait', endAt: 0, resultUntil: 0, no: 0 };
+const SW_FX_OK = new Set(['l0', 'l1', 'l2', 'l3', 'l4', 'h', 'air', 'dive', 'ch', 'chx']);
+function swR2(v) { return Math.round(v * 100) / 100; }
+function swRoster() { return Object.keys(swP).map((s) => { const p = swP[s]; return { s: s, n: p.name, w: p.w, c: p.c, k: p.kills, d: p.deaths }; }); }
+function swMatchPub() { return { ph: swM.phase, left: Math.max(0, (swM.phase === 'play' ? swM.endAt : swM.resultUntil) - Date.now()), no: swM.no }; }
+function swMove(w, k) { const W = SW_W[w] || SW_W.katana; if (k === 'h') return W.h; if (k === 'air') return SW_AIR; if (k === 'dive') return SW_DIVE; const m = /^l([0-4])$/.exec(k); return m ? (W.l[+m[1]] || null) : null; }
+function swPickSpawn() {
+  let best = SW_SPAWNS[0], bd = -1;
+  for (const sp of SW_SPAWNS) { let md = 1e9; for (const s in swP) { const q = swP[s]; if (!q.alive) continue; md = Math.min(md, Math.hypot(q.x - sp[0], q.y - sp[1], q.z - sp[2])); } md += Math.random() * 6; if (md > bd) { bd = md; best = sp; } }
+  return best;
+}
+function swSpawn(sid) {
+  const p = swP[sid]; if (!p) return;
+  const sp = swPickSpawn(), now = Date.now();
+  p.x = sp[0]; p.y = sp[1] + 0.02; p.z = sp[2]; p.hp = 100; p.st = 100; p.alive = true; p.godUntil = now + SW_SPAWN_GOD_MS; p.stunUntil = 0; p.g = 0; p.lastBy = ''; p.lastT = 0; p.moveFreeUntil = now + 1500; p.stAt = now;
+  SWN.emit('swSpawn', { s: sid, x: p.x, y: p.y, z: p.z, hp: 100 });
+}
+function swKill(tid, kid, how) {
+  const t = swP[tid]; if (!t || !t.alive) return;
+  t.alive = false; t.hp = 0; t.deadAt = Date.now(); t.deaths++; t.streak = 0; t.g = 0;
+  const k = kid && kid !== tid ? swP[kid] : null;
+  if (k) {
+    k.kills++; k.streak = (k.streak || 0) + 1; k.best = Math.max(k.best || 0, k.streak);
+    const vk = String(t.id); k.vic = k.vic || {}; k.vic[vk] = (k.vic[vk] || 0) + 1; if (k.vic[vk] <= 3) k.kk = (k.kk || 0) + 1;   // 同じ相手からのKPは1試合3回まで
+    if (k.alive) k.hp = Math.min(100, k.hp + 25);
+  }
+  SWN.emit('swKill', { k: k ? kid : '', v: tid, kn: k ? k.name : '', vn: t.name, how: how, ks: k ? k.streak : 0 });
+  SWN.emit('swRoster', { list: swRoster() });
+}
+function swFell(sid) { const p = swP[sid]; if (!p || !p.alive) return; const now = Date.now(); const by = (p.lastBy && swP[p.lastBy] && now - p.lastT < 8000) ? p.lastBy : ''; swKill(sid, by, 'リングアウト'); }
+function swApplyHit(aid, tid, mv, k, dx, dz, dist, now, yaw) {
+  const a = swP[aid], t = swP[tid];
+  if (now < (t.ifrUntil || 0) || now < (t.godUntil || 0)) { SWN.emit('swHit', { a: aid, t: tid, d: 0, hp: Math.round(t.hp), gd: 4, k: k }); return; }
+  const heavy = k === 'h' || k === 'dive';
+  let gd = 0, dmg = mv.d, kb = mv.kb, up = mv.up;
+  if (t.g && now >= (t.gBrokenUntil || 0) && now >= (t.stunUntil || 0)) {
+    const tfx = -Math.sin(t.yaw), tfz = -Math.cos(t.yaw), front = dist < 0.05 || ((-dx) * tfx + (-dz) * tfz) / dist > -0.17;
+    if (front) {
+      if (now - (t.gAt || 0) <= 230) { gd = 2; dmg = 0; kb = 0; up = 0; a.stunUntil = now + 900; }
+      else {
+        gd = 1; t.st -= mv.d * (heavy ? 3 : 2); t.stUseAt = now; dmg = Math.round(mv.d * (heavy ? 0.55 : 0.25)); kb *= 0.35; up = 0;
+        if (t.st <= 0) { t.st = 0; gd = 3; t.gBrokenUntil = now + 1500; t.stunUntil = now + 1000; t.g = 0; dmg = Math.round(mv.d * 0.8); kb = mv.kb * 0.6; }
+      }
+    }
+  }
+  let kx, kz; if (dist > 0.05) { kx = dx / dist * kb; kz = dz / dist * kb; } else { kx = -Math.sin(yaw) * kb; kz = -Math.cos(yaw) * kb; }
+  if (gd === 0) t.stunUntil = Math.max(t.stunUntil || 0, now + (mv.d >= 20 ? 420 : 240));
+  if (dmg > 0 || kb > 0) { t.lastBy = aid; t.lastT = now; }
+  t.hp = Math.max(0, t.hp - dmg);
+  t.moveFreeUntil = now + 1600;   // ふっとばされている間は、速く動いても止めない
+  if (dmg > 0) a.dmgDone = (a.dmgDone || 0) + dmg;
+  SWN.emit('swHit', { a: aid, t: tid, d: dmg, hp: Math.round(t.hp), kx: swR2(kx), ky: swR2(up), kz: swR2(kz), gd: gd, k: k });
+  if (t.hp <= 0) swKill(tid, aid, k === 'h' ? '必殺' : '斬');
+}
+function swStartMatch(reset) {
+  const now = Date.now();
+  swM.phase = 'play'; swM.no++; swM.endAt = now + SW_MATCH_MS;
+  if (reset) for (const s in swP) { const p = swP[s]; p.kills = 0; p.deaths = 0; p.kk = 0; p.streak = 0; p.best = 0; p.vic = {}; p.dmgDone = 0; swSpawn(s); }
+  SWN.emit('swMatch', swMatchPub());
+  SWN.emit('swRoster', { list: swRoster() });
+}
+function swEndMatch() {
+  swM.phase = 'result'; swM.resultUntil = Date.now() + SW_RESULT_MS;
+  const list = Object.keys(swP).map((s) => ({ s: s, p: swP[s] })).sort((A, B) => (B.p.kills - A.p.kills) || (A.p.deaths - B.p.deaths) || ((B.p.dmgDone || 0) - (A.p.dmgDone || 0)));
+  const real = list.length;
+  SWN.emit('swMatchEnd', { real: real, list: list.map((e, i) => ({ s: e.s, n: e.p.name, k: e.p.kills, d: e.p.deaths, best: e.p.best || 0, dmg: e.p.dmgDone || 0, place: i + 1 })) });
+  SWN.emit('swMatch', swMatchPub());
+  for (const s in swP) swP[s].g = 0;
+  if (real < 2 || !GAS_URL || !TRADE_SECRET) return;
+  const res = list.map((e, i) => ({ id: e.p.id, name: e.p.name, k: e.p.kills, kk: e.p.kk || 0, d: e.p.deaths, best: e.p.best || 0, place: i + 1 }));
+  fxGasPost({ action: 'swdResult', secret: TRADE_SECRET, real: real, list: res }).then((j) => {
+    if (!j || j.status !== 'success' || !j.kp) { console.warn('[剣ゲー] KP を配れませんでした', j && j.msg); return; }
+    list.forEach((e) => { const key = String(e.p.id).trim().toLowerCase(), kp = j.kp[key]; if (kp == null) return; const sk = SWN.sockets.get(e.s); if (sk) sk.emit('swReward', { kp: kp, left: j.left ? j.left[key] : null }); });
+  }).catch((e) => console.error('[剣ゲー GAS]', e && e.message));
+}
+function swLeave(sid) {
+  if (!swP[sid]) return;
+  delete swP[sid];
+  SWN.emit('swLeave', { s: sid });
+  SWN.emit('swRoster', { list: swRoster() });
+  if (!Object.keys(swP).length) swM.phase = 'wait';
+}
+setInterval(guard('swMatchTick', () => {
+  const n = Object.keys(swP).length, now = Date.now();
+  if (!n) { swM.phase = 'wait'; return; }
+  if (swM.phase === 'wait') swStartMatch(true);
+  else if (swM.phase === 'play' && now >= swM.endAt) swEndMatch();
+  else if (swM.phase === 'result' && now >= swM.resultUntil) swStartMatch(true);
+  const t = Date.now();
+  for (const s in swP) { const p = swP[s]; if (p.alive && t - (p.stAt || t) > 30000) { const sk = SWN.sockets.get(s); if (sk) sk.disconnect(true); swLeave(s); } }
+}), 1000);
+let swLastSnap = Date.now();
+setInterval(guard('swSnap', () => {
+  const ids = Object.keys(swP); const now = Date.now(), dt = Math.min(0.5, (now - swLastSnap) / 1000); swLastSnap = now;
+  if (!ids.length) return;
+  const arr = [];
+  for (const s of ids) {
+    const p = swP[s];
+    if (!p.g && now - (p.stUseAt || 0) > 500) p.st = Math.min(100, p.st + 26 * dt);
+    if (p.st < 0) p.st = 0;
+    arr.push([s, swR2(p.x), swR2(p.y), swR2(p.z), Math.round(p.yaw * 1000) / 1000, p.alive ? (p.g ? 3 : p.an) : 7, Math.round(p.hp), Math.round(p.st)]);
+  }
+  SWN.volatile.emit('swSnap', { p: arr });
+}), 66);
+
+SWN.on('connection', (socket) => {
+  const on = (ev, fn) => socket.on(ev, guard('sw:' + ev, fn));
+  let joining = false, tries = 0;
+  on('swJoin', (d) => {
+    if (swP[socket.id] || joining || ++tries > 6) return;
+    const rawId = String((d && d.deviceId) || '').trim(), rawName = String((d && d.name) || '').trim();
+    const deny = (msg) => { joining = false; socket.emit('swDenied', { msg: msg }); };
+    if (rawId.length < 8 || rawId.length > 80) { deny('アカウント情報の読み込みが終わっていません。少し待ってから、もう一度入ってください'); return; }
+    try { if (ipBanned(ipKey(ipOf(socket.request)))) { deny('このネットワークからは入れません'); return; } } catch (e) {}
+    try { const tb = fxTempBan.get(rawId); if (tb && tb > Date.now()) { deny('不正の疑いで、しばらく入れません'); return; } } catch (e) {}
+    if (Object.keys(swP).length >= SW_MAX) { deny('満員です（' + SW_MAX + '人）。少し待ってから入ってください'); return; }
+    joining = true;
+    (async () => {
+      let name = rawName.slice(0, 24) || 'ななし';
+      if (GAS_URL) {
+        const info = await fxIdentity(rawId, false);
+        if (!socket.connected) { joining = false; return; }
+        if (!info) { deny('本人確認のサーバーにつながりません'); return; }
+        if (info.verified) {
+          if (!info.exists) { deny('このアカウントは登録されていません。トップ画面で登録してから入ってください'); return; }
+          if (info.banned) { deny('このアカウントは利用が制限されています'); return; }
+          if (info.name) name = info.name.slice(0, 24);
+        }
+      }
+      joining = false;
+      if (swP[socket.id] || !socket.connected) return;
+      Object.keys(swP).forEach((s) => { if (swP[s].id === rawId) { const old = SWN.sockets.get(s); swLeave(s); if (old) old.disconnect(true); } });
+      swP[socket.id] = { id: rawId, name: name, w: SW_W[d.w] ? d.w : 'katana', c: Math.round(num(d.c, 0, 7, 0)), x: 0, y: 0, z: 0, yaw: 0, an: 0, hp: 100, st: 100, g: 0, gAt: 0, alive: false, kills: 0, deaths: 0, kk: 0, streak: 0, best: 0, vic: {}, dmgDone: 0, deadAt: 0, stAt: Date.now() };
+      console.log('[剣ゲー] 参加:', name);
+      if (swM.phase === 'wait') swStartMatch(false);
+      socket.emit('swJoined', { s: socket.id, name: name, match: swMatchPub() });
+      swSpawn(socket.id);
+      SWN.emit('swRoster', { list: swRoster() });
+    })().catch((e) => { console.error('[剣ゲー join]', e && e.message); deny('本人確認でエラーが出ました'); });
+  });
+  on('swSt', (d) => {
+    const p = swP[socket.id]; if (!p || !d || !p.alive || !fxRate(p, 'st', 30, 40)) return;
+    const x = Number(d.x), y = Number(d.y), z = Number(d.z), yaw = Number(d.yaw);
+    if (![x, y, z, yaw].every(Number.isFinite)) return;
+    const now = Date.now(), dt = Math.min(1, Math.max(0.016, (now - (p.stAt || now)) / 1000)); p.stAt = now;
+    if (Math.hypot(x - p.x, z - p.z) > 4 + 34 * dt && now > (p.moveFreeUntil || 0)) { socket.emit('swFix', { x: p.x, y: p.y, z: p.z }); return; }
+    p.x = num(x, -90, 90, 0); p.y = num(y, -80, 60, 0); p.z = num(z, -90, 90, 0); p.yaw = num(yaw, -100, 100, 0); p.an = Math.round(num(d.an, 0, 6, 0));
+    if (p.y < SW_FALL_Y) swFell(socket.id);
+  });
+  on('swG', (d) => { const p = swP[socket.id]; if (!p || !fxRate(p, 'g', 12, 12)) return; const v = !!(d && d.on) && p.alive && Date.now() >= (p.gBrokenUntil || 0); if (v && !p.g) p.gAt = Date.now(); p.g = v ? 1 : 0; });
+  on('swDodge', () => {
+    const p = swP[socket.id]; if (!p || !p.alive || !fxRate(p, 'dg', 4, 3)) return;
+    const now = Date.now(); if (now < (p.stunUntil || 0) || now - (p.dgAt || 0) < 330 || p.st < 15) return;
+    p.dgAt = now; p.st -= 22; p.stUseAt = now; p.ifrUntil = now + 320; p.g = 0; p.moveFreeUntil = Math.max(p.moveFreeUntil || 0, now + 600);
+    socket.broadcast.emit('swFx', { s: socket.id, k: 'dodge', y: p.yaw });
+  });
+  on('swFx', (d) => { const p = swP[socket.id]; if (!p || !p.alive || !d || !SW_FX_OK.has(d.k) || !fxRate(p, 'fx', 10, 10)) return; socket.broadcast.emit('swFx', { s: socket.id, k: d.k, y: num(d.y, -100, 100, p.yaw) }); });
+  on('swAtk', (d) => {
+    const p = swP[socket.id]; if (!p || !p.alive || !d || swM.phase !== 'play' || !fxRate(p, 'atk', 8, 6)) return;
+    const k = String(d.k || ''), mv = swMove(p.w, k); if (!mv) return;
+    const now = Date.now();
+    if (now < (p.stunUntil || 0) - 80) return;
+    if (now - (p.atkAt || 0) < (mv.g || 200) * 0.55) return;   // 通信のゆれを考えて、少しゆるめ
+    if (k === 'h') { if (p.st < 15) return; p.st -= 20; p.stUseAt = now; }
+    p.atkAt = now; p.g = 0;
+    if (k === 'h' || mv.lg > 10) p.moveFreeUntil = Math.max(p.moveFreeUntil || 0, now + 900);
+    let ax = Number(d.x), ay = Number(d.y), az = Number(d.z);
+    if (![ax, ay, az].every(Number.isFinite) || Math.hypot(ax - p.x, az - p.z) > 4 || Math.abs(ay - p.y) > 4) { ax = p.x; ay = p.y; az = p.z; }
+    const yaw = Number.isFinite(Number(d.yaw)) ? Number(d.yaw) : p.yaw;
+    const fx = -Math.sin(yaw), fz = -Math.cos(yaw);
+    for (const sid of Object.keys(swP)) {
+      if (sid === socket.id) continue;
+      const t = swP[sid]; if (!t || !t.alive) continue;
+      const dx = t.x - ax, dz = t.z - az, dy = t.y - ay, dist = Math.hypot(dx, dz);
+      if (mv.rad) { if (dist > mv.rad + 0.5 || dy < -1.4 || dy > 2.6) continue; }
+      else {
+        if (dist > mv.r + 0.6 || Math.abs(dy) > 2.0) continue;
+        if (mv.a < 360 && dist > 0.4) { const c = (dx * fx + dz * fz) / dist, ang = Math.acos(Math.max(-1, Math.min(1, c))) * 57.2958; if (ang > mv.a / 2 + Math.atan2(0.5, dist) * 57.2958 + 8) continue; }
+      }
+      swApplyHit(socket.id, sid, mv, k, dx, dz, dist, now, yaw);
+      if (!swP[socket.id] || !p.alive) break;
+    }
+  });
+  on('swFell', () => swFell(socket.id));
+  on('swRespawn', (d) => {
+    const p = swP[socket.id]; if (!p || p.alive || !fxRate(p, 'rsp', 2, 3)) return;
+    if (Date.now() - (p.deadAt || 0) < SW_RESPAWN_MS) return;
+    if (d && SW_W[d.w]) p.w = d.w;
+    swSpawn(socket.id);
+    SWN.emit('swRoster', { list: swRoster() });
+  });
+  socket.on('disconnect', () => { try { swLeave(socket.id); } catch (e) {} });
+});
+console.log('★ver.34：スプレー と 剣ゲー（/sword）を読み込みました');
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => console.log('KP銃ゲー オンラインサーバー（ver.24・ヘリ／/hp／ボス／/tell／/duel／トレード／Bot BAN／飛行機つき）起動しました。ポート: ' + PORT));
