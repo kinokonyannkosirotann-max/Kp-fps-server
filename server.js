@@ -685,7 +685,7 @@ setInterval(() => {   // 5秒ごとに、20分たった所を元に戻す（中�
   for (let i = 0; i < keys.length; i += 300) io.emit('fxBlockRemove', { keys: keys.slice(i, i + 300), fx: false });
 }, 5000);
 // ---------- ★ver.35：街（fx72）の建物の箱 → Bot が建物をすり抜けない・壁ごしに撃たない ----------
-const fxCarLast = new Map();     // ★ver.36：車の最後の状態（socket.id → 配った内容）
+const fxCarLast = new Map(); const fxCarSeat = new Map();   // ★ver.37：助手席     // ★ver.36：車の最後の状態（socket.id → 配った内容）
 let fxCity = null;                 // { boxes: [[x0,x1,y0,y1,z0,z1], ...], grid: Map('gx,gz' → [番号...]), stamp, mark }
 const FX_CITY_CELL = 16, FX_CITY_INNER = 110;
 function fxCitySet(list, strict) {
@@ -1336,11 +1336,22 @@ const dmgIn = num(d.damage, 0, 550, 0), hpBefore = bot.health;
   on('carState', (d) => {   // ★ver.36：車（見た目と位置だけ。ダメージはない）
     if (!d || typeof d !== 'object' || !players[socket.id]) return;
     const now = Date.now(); if (now - carLastAt < 50) return; carLastAt = now;
-    const pay = { sid: socket.id, x: fxNum(d.x, 1000), y: fxNum(d.y, 1000), z: fxNum(d.z, 1000), yaw: fxNum(d.yaw, 7), pitch: fxNum(d.pitch, 1), sp: Math.max(-60, Math.min(60, Number(d.sp) || 0)), k: Math.max(0, Math.min(2, Math.floor(Number(d.k) || 0))), rd: d.rd ? 1 : 0 };
+    const pay = { sid: socket.id, x: fxNum(d.x, 1000), y: fxNum(d.y, 1000), z: fxNum(d.z, 1000), yaw: fxNum(d.yaw, 7), pitch: fxNum(d.pitch, 1), sp: Math.max(-60, Math.min(60, Number(d.sp) || 0)), k: Math.max(0, Math.min(2, Math.floor(Number(d.k) || 0))), rd: d.rd ? 1 : 0, lt: d.lt ? 1 : 0, hn: d.hn ? 1 : 0, ps: fxCarSeat.get(socket.id) || '' };
     fxCarLast.set(socket.id, pay);
     socket.to(GAME_ROOM).emit('carRemote', pay);
   });
-  on('carGone', () => { if (fxCarLast.delete(socket.id)) socket.to(GAME_ROOM).emit('carGone', { sid: socket.id }); });
+    on('carGone', () => { const ps = fxCarSeat.get(socket.id); if (ps) { fxCarSeat.delete(socket.id); io.to(ps).emit('carKick', {}); } if (fxCarLast.delete(socket.id)) socket.to(GAME_ROOM).emit('carGone', { sid: socket.id }); });
+  // ★ver.37：助手席に乗る・降りる
+  const carSeatOff = () => { for (const [o, ps] of fxCarSeat) if (ps === socket.id) { fxCarSeat.delete(o); io.to(o).emit('carPs', { ps: '' }); const car = fxCarLast.get(o); if (car) { car.ps = ''; io.to(GAME_ROOM).emit('carRemote', car); } } };
+  on('carBoard', (d) => {
+    const o = d && typeof d.o === 'string' ? d.o : '', me = players[socket.id], car = fxCarLast.get(o);
+    if (!me || !car || o === socket.id) return socket.emit('carBoardRes', { ok: 0, o: o, msg: '乗れませんでした' });
+    if (fxCarSeat.has(o) && fxCarSeat.get(o) !== socket.id) return socket.emit('carBoardRes', { ok: 0, o: o, msg: '助手席にはもう人が乗っています' });
+    if (Number.isFinite(me.x) && Number.isFinite(me.z) && Math.hypot(me.x - car.x, me.z - car.z) > 9) return socket.emit('carBoardRes', { ok: 0, o: o, msg: '車から遠すぎます' });
+    carSeatOff(); fxCarSeat.set(o, socket.id); car.ps = socket.id;
+    socket.emit('carBoardRes', { ok: 1, o: o }); io.to(o).emit('carPs', { ps: socket.id }); io.to(GAME_ROOM).emit('carRemote', car);
+  });
+  on('carLeave', () => carSeatOff());
   on('plGone', (d) => {
     fxPlaneLast.delete(socket.id);
     if (!fxPlaneSids.delete(socket.id)) return;
@@ -2205,6 +2216,7 @@ on('fxInvis', async (d) => {
         fxrFreeRider(socket.id);   // ★乗っていたトロッコを空きにする
     if (fxPlaneSids.delete(socket.id)) io.to(GAME_ROOM).emit('plGone', { sid: socket.id, boom: 0 });
     if (fxCarLast.delete(socket.id)) io.to(GAME_ROOM).emit('carGone', { sid: socket.id });   // ★ver.36
+    { const ps = fxCarSeat.get(socket.id); if (ps) { fxCarSeat.delete(socket.id); io.to(ps).emit('carKick', {}); } for (const [o, p2] of fxCarSeat) if (p2 === socket.id) { fxCarSeat.delete(o); io.to(o).emit('carPs', { ps: '' }); } }
     try { duelLeft(socket.id); } catch (e) { console.error('[duel]', e); }
     delete players[socket.id];
     io.emit('playerLeft', { id: socket.id });
