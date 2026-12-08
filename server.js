@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.36：車（carState）・飛行機とヘリの亜種（v）。ver.35：剣ゲーのチャット・街の建物でBotが止まる。ver.34：スプレー＋剣ゲー /sword を追加。ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
+//  KP銃ゲー オンライン対戦サーバー（ver.38：ペット（petState）。ver.37：車の助手席・ライト・クラクション。ver.36：車（carState）・飛行機とヘリの亜種（v）。ver.35：剣ゲーのチャット・街の建物でBotが止まる。ver.34：スプレー＋剣ゲー /sword を追加。ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
 //   ★ver.30 の追加：/tpa（Owner専用）。Owner が /tpa 名前 と打つと、その人が Owner のところへテレポートします。イベント：fxTpa{pid}／fxTpaRes{to,ok,msg} ⇔ fxTpaGo{from,name,x,y,z}／fxTpaReply{ok,msg}。Admin は使えません（Owner だけ・GASで毎回確認）。
 //   ★ver.29 の追加：線路は『地面かブロックの上』にだけ置ける（下のブロックが壊れたら線路も外れる）・坂（1段上の線路）対応・線路／トロッコの回収はサーバーが確かめてから渡す（fxrGive・複製の防止）・トロッコの位置は『線路の上で、ありえる速さ』だけ受け取る・降りた時に線路の外ならトロッコを回収・線路の升目に2台目は置けない。fxrList に v:2。
 //   ★ver.28 の追加：地面を「1ブロックずつ」掘る方式に作り直し（横穴・トンネルもOK／下の段を掘っても、上は残る）。掘った所は、升目ごとのビット(lo/hi)で覚えて、20分で元に戻す。穴の中・トンネルの中に線路を置ける。戻る時に、中の線路・トロッコも片づける。fxServerInfo に digV:2。イベント：fxDigSync／fxDigHit{x,z,l}／fxDigBlast ⇔ fxDigList・fxDigSet{a:[ix,iz,lo,hi,…]}・fxDigGot{x,z,l,k}・fxDigDenied
@@ -87,7 +87,7 @@ app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼
 const SERVER_VERSION = 21;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbx5eCncJi4ut2ALJlch916D-j-0a8AGsKfEUTyqFJc8Rh6cKNFntxpEgNHIruYWfYA/exec';   // ★★ここに、GAS 空のままだと、/kick も BAN杖も、だれも使えません（安全側）
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbxzTCtlraE5De0rk34gq-EiTva3_NK5X4sOm9Ww0SU6tHesM9Ir2Qevl1u4lkJGOvg/exec';   // ★★ここに、GAS 空のままだと、/kick も BAN杖も、だれも使えません（安全側）
 const FX_BAN_SHOW_MS = 3500;          // BANの演出：相手の上にテレポートしてから、落ちてくるまで待つ時間(ms)
 const fxOwnerCache = new Map();   // 'ID' → { owner, at }（同じ人を何度もGASに聞かないための記憶。30秒）
 const fxPlaneSids = new Set();         // 飛行機を出している人（ほかの人に、飛行機の形を見せるため）
@@ -146,7 +146,7 @@ const TRADE_SECRET = 'Kinoko2013D';   // ★★GAS の「FX38_SECRET」と同じ
 //   （ブックマークレットなどで、勝手に作った武器を使う人への対策）。Owner が一度つながるまでは、台帳がないので何も止めない。false にすると、チェックを全部やめる
 const FX_WEAPON_GUARD = true;
 let fxWeaponIds = null;
-const FX_WEAPON_EXTRA = new Set(['pistol', 'bow', 'plane_gun', 'plane_bomb', 'heli_missile', 'kb_stick', 'banrod', 'turret', 'mine', 'fist', 'punch', 'melee']);   // 台帳に入っていなくても、いつも通す名前（飛行機・ヘリ・BAN杖など、決まった名前）
+const FX_WEAPON_EXTRA = new Set(['pistol', 'bow', 'plane_gun', 'plane_bomb', 'heli_missile', 'kb_stick', 'banrod', 'turret', 'mine', 'fist', 'punch', 'melee', 'pet_peck', 'pet_shot', 'pet_skill', 'pet_arms']);   // ★ver.38：ペットの攻撃の名前も通す   // 台帳に入っていなくても、いつも通す名前（飛行機・ヘリ・BAN杖など、決まった名前）
 const FX_ITEMFLAG_WEAPONS = new Set(['plane_gun', 'plane_bomb', 'heli_missile']);   // ★ver.33：不正アイテムの疑いがある人が、ダメージを出せなくなる武器
 const FX_ITEMFLAG_MS = 30 * 60 * 1000;                                              // その「疑い」が続く時間（つなぎ直すと、消えます。でも、またズルをすればすぐ付きます）
 // 🗒️ ★ver.33：不正ログ。ログに出すのと同時に、GAS を通して、スプレッドシートの「不正ログ」タブに保存します（GAS を入れていなくても、ゲームは普通に動きます）
@@ -310,7 +310,7 @@ function fxHitReachOk(attacker, t, wid) {   // サーバーが知っている位
   return Math.sqrt(dx * dx + dy * dy + dz * dz) <= (FX_MELEE_RE.test(wid) ? FX_MELEE_REACH : FX_RANGED_REACH);
 }
 function fxMultiHit(attacker, tsid, now, wid) {   // いま何人に当てているか（爆発系は1人として数える）
-  if (FX_AREA_RE.test(wid)) return 1;
+  if (FX_AREA_RE.test(wid) || /^pet_/.test(wid)) return 1;   // ★ver.38：ペットの攻撃は、1人として数える（飼い主の攻撃と合わせて killaura あつかいにしない）
   const w = attacker.hits || (attacker.hits = []);
   w.push({ t: now, s: tsid });
   while (w.length && now - w[0].t > FX_MULTI_WINDOW_MS) w.shift();
@@ -685,7 +685,8 @@ setInterval(() => {   // 5秒ごとに、20分たった所を元に戻す（中�
   for (let i = 0; i < keys.length; i += 300) io.emit('fxBlockRemove', { keys: keys.slice(i, i + 300), fx: false });
 }, 5000);
 // ---------- ★ver.35：街（fx72）の建物の箱 → Bot が建物をすり抜けない・壁ごしに撃たない ----------
-const fxCarLast = new Map(); const fxCarSeat = new Map();   // ★ver.37：助手席     // ★ver.36：車の最後の状態（socket.id → 配った内容）
+const fxPetLast = new Map();   // ★ver.38：ペットの最後の状態（socket.id → 配った内容）
+const fxCarLast = new Map(); const fxCarSeat = new Map();   // ★ver.37：助手席（運転する人のid → 助手席の人のid）     // ★ver.36：車の最後の状態（socket.id → 配った内容）
 let fxCity = null;                 // { boxes: [[x0,x1,y0,y1,z0,z1], ...], grid: Map('gx,gz' → [番号...]), stamp, mark }
 const FX_CITY_CELL = 16, FX_CITY_INNER = 110;
 function fxCitySet(list, strict) {
@@ -1104,6 +1105,7 @@ io.on('connection', (socket) => {
       socket.emit('botsUpdate', publicBots());
       if (fxDrops.size) socket.emit('fxDropList', { list: Array.from(fxDrops.values()).map(fxDropPublic) });
       fxPlaneLast.forEach((pay, psid) => { if (psid !== socket.id && players[psid]) socket.emit('plRemote', pay); });
+      fxPetLast.forEach((pay, psid) => { if (psid !== socket.id && players[psid]) socket.emit('petRemote', pay); });   // ★ver.38：ペットも
       fxCarLast.forEach((pay, psid) => { if (psid !== socket.id && players[psid]) socket.emit('carRemote', pay); });   // ★ver.36：車も   // ★いま出ている飛行機（止まっているものも）を、入ってきた人に教える
       fxHeli.forEach((h, osid) => { if (osid !== socket.id && players[osid]) { const pl = hlPayload(osid, h); if (pl) socket.emit('hlRemote', pl); } });   // ★いま出ているヘリ（席のようすつき）を、入ってきた人に教える
     })().catch((e) => { console.error('[join]', e && e.message); deny('busy', '本人確認でエラーが出ました'); });
@@ -1163,7 +1165,7 @@ io.on('connection', (socket) => {
     const viaT = !!d.viaTurret && fxHasArmedTurret(socket.id);   // ★本当に「銃つきの台座」を持っている人の、台座の弾だけ
     if (!viaT && FX_ACTION_WINDOW_MS > 0 && now - (attacker.lastAct || 0) > FX_ACTION_WINDOW_MS) { fxViolation(socket, attacker, '撃っても振ってもいないのにダメージ'); return; }
     const orbital = FX_HIT_ORBITAL_RE.test(String(d.weaponId || '').slice(0, 30));
-    const dmg = num(d.damage, 0, 550, 0);
+    const dmg = num(d.damage, 0, /^pet_/.test(String(d.weaponId || '')) ? 90 : 550, 0);   // ★ver.38：ペットの攻撃は 90 まで
     if (!fxBucket(attacker, 'hitN', 60, 40, 1)) { fxViolation(socket, attacker, 'ヒットの数が多すぎる'); return; }
     if (dmg > 0 && !(orbital ? fxBucket(attacker, 'dmgO', 4000, 150, dmg) : fxBucket(attacker, 'dmgN', 900, 500, dmg))) { fxViolation(socket, attacker, 'ダメージの合計が多すぎる'); return; }
     const payload = { damage: dmg, attackerName: attacker.name + (viaT ? 'のタレット' : ''), attackerId: socket.id };
@@ -1340,7 +1342,7 @@ const dmgIn = num(d.damage, 0, 550, 0), hpBefore = bot.health;
     fxCarLast.set(socket.id, pay);
     socket.to(GAME_ROOM).emit('carRemote', pay);
   });
-    on('carGone', () => { const ps = fxCarSeat.get(socket.id); if (ps) { fxCarSeat.delete(socket.id); io.to(ps).emit('carKick', {}); } if (fxCarLast.delete(socket.id)) socket.to(GAME_ROOM).emit('carGone', { sid: socket.id }); });
+  on('carGone', () => { const ps = fxCarSeat.get(socket.id); if (ps) { fxCarSeat.delete(socket.id); io.to(ps).emit('carKick', {}); } if (fxCarLast.delete(socket.id)) socket.to(GAME_ROOM).emit('carGone', { sid: socket.id }); });
   // ★ver.37：助手席に乗る・降りる
   const carSeatOff = () => { for (const [o, ps] of fxCarSeat) if (ps === socket.id) { fxCarSeat.delete(o); io.to(o).emit('carPs', { ps: '' }); const car = fxCarLast.get(o); if (car) { car.ps = ''; io.to(GAME_ROOM).emit('carRemote', car); } } };
   on('carBoard', (d) => {
@@ -1352,6 +1354,22 @@ const dmgIn = num(d.damage, 0, 550, 0), hpBefore = bot.health;
     socket.emit('carBoardRes', { ok: 1, o: o }); io.to(o).emit('carPs', { ps: socket.id }); io.to(GAME_ROOM).emit('carRemote', car);
   });
   on('carLeave', () => carSeatOff());
+  // ★ver.38：ペット（見た目と位置だけを配る。ダメージは飼い主の hitPlayer / hitBot で、いつものチェックを通る）
+  let petLastAt = 0;
+  on('petState', (d) => {
+    if (!d || typeof d !== 'object' || !players[socket.id]) return;
+    const now = Date.now(); if (now - petLastAt < 80) return; petLastAt = now;
+    const k = typeof d.k === 'string' && /^[a-z]{0,10}$/.test(d.k) ? d.k : '';
+    const ps = Math.max(0, Math.min(3, Math.floor(Number(d.ps) || 0)));
+    if (!k && !ps) { if (fxPetLast.delete(socket.id)) socket.to(GAME_ROOM).emit('petGone', { sid: socket.id }); return; }
+    const pay = { sid: socket.id, k: k, x: fxNum(d.x, 1000), y: fxNum(d.y, 3000), z: fxNum(d.z, 1000), yaw: fxNum(d.yaw, 7),
+      an: Math.max(0, Math.min(9, Math.floor(Number(d.an) || 0))), lv: Math.max(1, Math.min(100, Math.floor(Number(d.lv) || 1))), ev: d.ev ? 1 : 0,
+      sz: Math.max(50, Math.min(200, Math.floor(Number(d.sz) || 100))), nm: String(d.nm == null ? '' : d.nm).replace(/[<>&"'\\\/\u0000-\u001f]/g, '').slice(0, 12),
+      tg: d.tg ? 1 : 0, w: typeof d.w === 'string' && /^[a-z0-9_]{0,30}$/.test(d.w) ? d.w : '', ps: ps, rd: d.rd ? 1 : 0 };
+    fxPetLast.set(socket.id, pay);
+    socket.to(GAME_ROOM).emit('petRemote', pay);
+  });
+  on('petGone', () => { if (fxPetLast.delete(socket.id)) socket.to(GAME_ROOM).emit('petGone', { sid: socket.id }); });
   on('plGone', (d) => {
     fxPlaneLast.delete(socket.id);
     if (!fxPlaneSids.delete(socket.id)) return;
@@ -2215,8 +2233,9 @@ on('fxInvis', async (d) => {
     try { hlLeft(socket.id); } catch (e) { console.error('[heli]', e); }   // ★ヘリに乗っていた／持っていたなら、後始末
         fxrFreeRider(socket.id);   // ★乗っていたトロッコを空きにする
     if (fxPlaneSids.delete(socket.id)) io.to(GAME_ROOM).emit('plGone', { sid: socket.id, boom: 0 });
+    if (fxPetLast.delete(socket.id)) io.to(GAME_ROOM).emit('petGone', { sid: socket.id });   // ★ver.38：ペットも消す
     if (fxCarLast.delete(socket.id)) io.to(GAME_ROOM).emit('carGone', { sid: socket.id });   // ★ver.36
-    { const ps = fxCarSeat.get(socket.id); if (ps) { fxCarSeat.delete(socket.id); io.to(ps).emit('carKick', {}); } for (const [o, p2] of fxCarSeat) if (p2 === socket.id) { fxCarSeat.delete(o); io.to(o).emit('carPs', { ps: '' }); } }
+    { const ps = fxCarSeat.get(socket.id); if (ps) { fxCarSeat.delete(socket.id); io.to(ps).emit('carKick', {}); } for (const [o, p2] of fxCarSeat) if (p2 === socket.id) { fxCarSeat.delete(o); io.to(o).emit('carPs', { ps: '' }); } }   // ★ver.37：助手席の後片付け
     try { duelLeft(socket.id); } catch (e) { console.error('[duel]', e); }
     delete players[socket.id];
     io.emit('playerLeft', { id: socket.id });
