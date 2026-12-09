@@ -1369,7 +1369,19 @@ const dmgIn = num(d.damage, 0, 550, 0), hpBefore = bot.health;
     fxPetLast.set(socket.id, pay);
     socket.to(GAME_ROOM).emit('petRemote', pay);
   });
-  on('petGone', () => { if (fxPetLast.delete(socket.id)) socket.to(GAME_ROOM).emit('petGone', { sid: socket.id }); });
+on('petGone', () => { if (fxPetLast.delete(socket.id)) socket.to(GAME_ROOM).emit('petGone', { sid: socket.id }); });
+  // ★ver.39：ペットが、飼い主がたおれた時に落とした武器を拾う（ペットのそばにある、自分が落とした武器だけ。届けるのは飼い主の画面）
+  on('petDropPick', (d) => {
+    const p = players[socket.id], pet = fxPetLast.get(socket.id), did = d && d.did;
+    if (!p || !pet || !pet.k || !Number.isInteger(did) || !fxRate(p, 'dropPick', 10, 14)) return;
+    const r = fxDrops.get(did);
+    if (!r || r.k !== 'w' || r.src !== 'death' || r.s !== socket.id) return;
+    if (Math.hypot(pet.x - r.x, pet.z - r.z) > FX_DROP_PICK_REACH || Math.abs(pet.y - r.y) > FX_DROP_PICK_REACH + 4) return;   // ペットから遠すぎる
+    fxDrops.delete(did);
+    io.to(GAME_ROOM).emit('fxDropGone', { ids: [did] });
+    socket.emit('petDropGot', { did: did, k: r.k, id: r.id, n: r.n, am: r.am, at: r.at });
+  });
+
   on('plGone', (d) => {
     fxPlaneLast.delete(socket.id);
     if (!fxPlaneSids.delete(socket.id)) return;
