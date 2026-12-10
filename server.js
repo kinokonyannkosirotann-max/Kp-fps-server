@@ -2932,5 +2932,153 @@ SWN.on('connection', (socket) => {
 });
 console.log('★ver.36：車・飛行機とヘリの亜種・剣ゲーのチャット・街の建物（Bot）を読み込みました');
 
+
+
+// ==========================================
+// 🫥 ver.41：擬態かくれんぼ（/hide）。本人確認は 剣ゲーと同じ（GAS の fpsOwnerCheck）
+//   ・名前登録がすんでいない人・BAN された人は入れない。名前は GAS の登録名を使う（DeviceID はだれにも送らない）
+//   ・ラウンド：待つ → 2人そろう → 8秒 → かくれる 30秒（鬼は目かくし。かくれる側の位置を鬼に送らない）→ さがす 3分 → 結果
+// ==========================================
+const KKN = io.of('/hide');
+const KK = { P: new Map(), ph: 'wait', until: 0, round: 0, stage: 'house', hints: [], res: null };
+const KK_T = { count: 8, hide: 30, seek: 180, end: 8 }, KK_DMG = 25, KK_MISS = 5, KK_MAX = 16;
+const kkRnd = (a, b) => a + Math.random() * (b - a), kkClamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const KK_STAGES = {   // ステージ（あと3つは、ここに足していく）
+  house: {
+    hider: () => ({ x: kkRnd(-2.5, 2.5), y: 0.05, z: kkRnd(7.5, 11.5), r: 0 }),   // 玄関
+    seeker: (i) => ({ x: -3 + (i % 4) * 2, y: 0.05, z: 24, r: 0 }),               // 庭（家の前）
+    free: () => ({ x: kkRnd(-4, 4), y: 0.05, z: kkRnd(20, 26), r: 0 }),
+  },
+};
+const kkSt = () => KK_STAGES[KK.stage];
+function kkCounts() { let h = 0, s = 0; for (const p of KK.P.values()) { if (p.role === 'h' && p.alive) h++; if (p.role === 's' && p.alive) s++; } return { h, s }; }
+function kkPh() { const roles = {}; for (const p of KK.P.values()) roles[p.sid] = p.role; return { ph: KK.ph, left: KK.until ? Math.max(0, KK.until - Date.now()) : 0, round: KK.round, stage: KK.stage, roles, cnt: kkCounts(), res: KK.ph === 'end' ? KK.res : null }; }
+function kkSet(ph, sec) { KK.ph = ph; KK.until = sec ? Date.now() + sec * 1000 : 0; KKN.emit('ph', kkPh()); }
+function kkRoster() { KKN.emit('roster', [...KK.P.values()].map((p) => [p.sid, p.n])); }
+function kkSpawn(p, sp) { Object.assign(p, sp); KKN.to(p.sid).emit('spawn', sp); }
+function kkStartRound() {
+  const list = [...KK.P.values()]; if (list.length < 2) return kkSet('wait');
+  KK.round++; KK.res = null;
+  const ns = list.length <= 4 ? 1 : list.length <= 8 ? 2 : 3;
+  list.sort((a, b) => (a.sc - b.sc) || (Math.random() - 0.5));   // 鬼をやった回数が少ない人から鬼になる
+  list.forEach((p, i) => {
+    p.role = i < ns ? 's' : 'h'; p.alive = true; p.hp = 100; p.pr = ''; p.sz = [0.6, 0.6, 0.6];
+    if (p.role === 's') p.sc++;
+    kkSpawn(p, p.role === 's' ? kkSt().seeker(i) : kkSt().hider());
+  });
+  kkSet('hide', KK_T.hide);
+}
+function kkEndRound(win, why) { KK.res = { win, why, surv: [...KK.P.values()].filter((p) => p.role === 'h' && p.alive).map((p) => [p.n, p.pr]) }; kkSet('end', KK_T.end); }
+function kkCheckEnd() {
+  if (KK.ph !== 'hide' && KK.ph !== 'seek') return false;
+  const c = kkCounts();
+  if (c.h === 0) { kkEndRound('s', KK.ph === 'hide' ? 'gone' : 'found'); return true; }
+  if (c.s === 0) { kkEndRound('h', 'seekers'); return true; }
+  return false;
+}
+setInterval(() => {
+  const now = Date.now(), n = KK.P.size;
+  if (KK.ph === 'wait') { if (n >= 2) kkSet('count', KK_T.count); }
+  else if (KK.ph === 'count') { if (n < 2) kkSet('wait'); else if (now >= KK.until) kkStartRound(); }
+  else if (KK.ph === 'hide') { if (!kkCheckEnd() && now >= KK.until) { KK.hints = [60, 30]; kkSet('seek', KK_T.seek); } }
+  else if (KK.ph === 'seek') {
+    if (!kkCheckEnd()) {
+      const left = (KK.until - now) / 1000;
+      if (KK.hints.length && left <= KK.hints[0]) { KK.hints.shift(); KKN.emit('hint', { ids: [...KK.P.values()].filter((p) => p.role === 'h' && p.alive).map((p) => p.sid) }); }
+      if (now >= KK.until) kkEndRound('h', 'time');
+    }
+  }
+  else if (KK.ph === 'end' && now >= KK.until) {
+    for (const p of KK.P.values()) { p.role = 'f'; p.alive = true; p.hp = 100; p.pr = ''; }
+    if (n >= 2) kkSet('count', KK_T.count); else kkSet('wait');
+  }
+}, 250);
+setInterval(() => {   // 位置を配る（1秒に10回）。目かくし中の鬼には、かくれる側を送らない
+  if (!KK.P.size) return;
+  const list = [...KK.P.values()];
+  for (const rcv of list) {
+    const out = [];
+    for (const p of list) {
+      if (p.sid === rcv.sid || p.role === 'x' || !p.alive) continue;
+      if (p.role === 'h' && KK.ph === 'hide' && rcv.role === 's') continue;
+      out.push([p.sid, +p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), +p.r.toFixed(2), p.role === 'h' ? p.pr : '']);
+    }
+    KKN.to(rcv.sid).emit('snap', out);
+  }
+}, 100);
+const kkArr3 = (a) => Array.isArray(a) && a.length === 3 && a.every((v) => Number.isFinite(+v)) ? a.map(Number) : null;
+KKN.on('connection', (socket) => {
+  let joining = false, tries = 0;
+  const p = { sid: socket.id, did: '', n: 'ななし', x: 0, y: 0.05, z: 24, r: 0, pr: '', sz: [0.6, 0.6, 0.6], role: 'f', alive: true, hp: 100, sc: 0, shotAt: 0, joined: false };
+  socket.on('hj', (d) => {
+    if (p.joined || joining || ++tries > 6) return;
+    const rawId = String((d && d.deviceId) || '').trim();
+    const deny = (msg) => { joining = false; socket.emit('denied', { msg }); };
+    if (rawId.length < 8 || rawId.length > 80) { deny('アカウント情報の読み込みが終わっていません。少し待ってから、もう一度入ってください'); return; }
+    try { if (ipBanned(ipKey(ipOf(socket.request)))) { deny('このネットワークからは入れません'); return; } } catch (e) {}
+    if (KK.P.size >= KK_MAX) { deny('満員です（' + KK_MAX + '人）。少し待ってから入ってください'); return; }
+    joining = true;
+    (async () => {
+      let name = String((d && d.name) || '').trim().slice(0, 24) || 'ななし';
+      if (GAS_URL) {
+        const info = await fxIdentity(rawId, false);
+        if (!socket.connected) { joining = false; return; }
+        if (!info) { deny('本人確認のサーバーにつながりません'); return; }
+        if (info.verified) {
+          if (!info.exists) { deny('このアカウントは登録されていません。トップ画面で名前登録してから入ってください'); return; }
+          if (info.banned) { deny('このアカウントは利用が制限されています'); return; }
+          if (info.name) name = info.name.slice(0, 24);
+        }
+      }
+      joining = false;
+      if (p.joined || !socket.connected) return;
+      for (const q of [...KK.P.values()]) if (q.did === rawId) { const old = KKN.sockets.get(q.sid); KK.P.delete(q.sid); if (old) old.disconnect(true); }   // 同じアカウントの古い接続は出す
+      p.did = rawId; p.n = name; p.joined = true; KK.P.set(socket.id, p);
+      if (KK.ph === 'hide') { p.role = 'h'; kkSpawn(p, kkSt().hider()); }        // かくれる時間なら、かくれる側で参加
+      else if (KK.ph === 'seek') { p.role = 'x'; kkSpawn(p, kkSt().free()); }    // さがす時間なら、次のラウンドまで観戦
+      else kkSpawn(p, kkSt().free());
+      socket.emit('welcome', Object.assign({ id: socket.id, name }, kkPh()));
+      kkRoster(); KKN.emit('ph', kkPh());
+    })();
+  });
+  socket.on('st', (d) => {
+    if (!p.joined || !d) return;
+    if (p.role === 'x' || (!p.alive && (KK.ph === 'hide' || KK.ph === 'seek'))) return;
+    if (p.role === 's' && KK.ph === 'hide') return;   // 目かくし中は動けない
+    const q = kkArr3(d.p); if (!q) return;
+    p.x = kkClamp(q[0], -31, 31); p.y = kkClamp(q[1], -2, 16); p.z = kkClamp(q[2], -23, 31); p.r = Number.isFinite(+d.r) ? +d.r : 0;
+    if (p.role === 'h' && typeof d.pr === 'string' && /^[a-z0-9]{1,14}$/.test(d.pr) && (KK.ph === 'hide' || !p.pr)) {   // 化ける物は、かくれる時間だけ変えられる
+      p.pr = d.pr; const z = kkArr3(d.sz); if (z) p.sz = z.map((v) => kkClamp(v, 0.05, 2.6));
+    }
+  });
+  socket.on('shot', (d) => {
+    const now = Date.now();
+    if (!p.joined || !d || KK.ph !== 'seek' || p.role !== 's' || !p.alive || now - p.shotAt < 250) return; p.shotAt = now;
+    const o = kkArr3(d.o), v = kkArr3(d.d); if (!o || !v) return;
+    const L = Math.hypot(v[0], v[1], v[2]); if (L < 0.5) return; const dir = v.map((a) => a / L);
+    if (Math.hypot(o[0] - p.x, o[1] - (p.y + 1.55), o[2] - p.z) > 3) return;
+    let t = kkClamp(+d.t || 80, 0, 80), victim = null;
+    const h = typeof d.hit === 'string' ? KK.P.get(d.hit) : null;
+    if (h && h.role === 'h' && h.alive) {   // 当たったか、サーバーでも確かめる
+      const c = [h.x, h.y + h.sz[1] / 2, h.z], tol = Math.max(h.sz[0], h.sz[1], h.sz[2]) / 2 + 0.6;
+      const w = [c[0] - o[0], c[1] - o[1], c[2] - o[2]], tc = w[0] * dir[0] + w[1] * dir[1] + w[2] * dir[2];
+      if (tc > 0 && tc < 82 && Math.hypot(w[0] - dir[0] * tc, w[1] - dir[1] * tc, w[2] - dir[2] * tc) <= tol) { victim = h; t = tc; }
+    }
+    KKN.emit('fx', { id: p.sid, o, e: [o[0] + dir[0] * t, o[1] + dir[1] * t, o[2] + dir[2] * t] });
+    if (victim) {
+      victim.hp -= KK_DMG; KKN.emit('hit', { to: victim.sid, hp: victim.hp, by: p.sid });
+      if (victim.hp <= 0) { victim.alive = false; KKN.emit('dead', { id: victim.sid, by: p.sid, pr: victim.pr, cnt: kkCounts() }); kkCheckEnd(); }
+    } else if (d.f) {   // 家具を撃った → 鬼にダメージ
+      p.hp -= KK_MISS; KKN.emit('hit', { to: p.sid, hp: p.hp, self: 1 });
+      if (p.hp <= 0) { p.alive = false; KKN.emit('dead', { id: p.sid, self: 1, cnt: kkCounts() }); kkCheckEnd(); }
+    }
+  });
+  socket.on('chat', (t) => { if (!p.joined) return; t = String(t || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 60); if (t) KKN.emit('chat', { n: p.n, t }); });
+  socket.on('disconnect', () => { if (KK.P.get(socket.id) !== p) return; KK.P.delete(socket.id); kkRoster(); KKN.emit('ph', kkPh()); kkCheckEnd(); });
+});
+// 🫥 かくれんぼ（/hide）ここまで
+// ↑↑↑ ここまで ↑↑↑
+
+
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => console.log('KP銃ゲー オンラインサーバー（ver.24・ヘリ／/hp／ボス／/tell／/duel／トレード／Bot BAN／飛行機つき）起動しました。ポート: ' + PORT));
