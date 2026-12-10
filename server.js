@@ -1365,7 +1365,8 @@ const dmgIn = num(d.damage, 0, 550, 0), hpBefore = bot.health;
     const pay = { sid: socket.id, k: k, x: fxNum(d.x, 1000), y: fxNum(d.y, 3000), z: fxNum(d.z, 1000), yaw: fxNum(d.yaw, 7),
       an: Math.max(0, Math.min(9, Math.floor(Number(d.an) || 0))), lv: Math.max(1, Math.min(100, Math.floor(Number(d.lv) || 1))), ev: d.ev ? 1 : 0,
       sz: Math.max(50, Math.min(200, Math.floor(Number(d.sz) || 100))), nm: String(d.nm == null ? '' : d.nm).replace(/[<>&"'\\\/\u0000-\u001f]/g, '').slice(0, 12),
-      tg: d.tg ? 1 : 0, w: typeof d.w === 'string' && /^[a-z0-9_]{0,30}$/.test(d.w) ? d.w : '', ps: ps, rd: d.rd ? 1 : 0 };
+      tg: d.tg ? 1 : 0, w: typeof d.w === 'string' && /^[a-z0-9_]{0,30}$/.test(d.w) ? d.w : '', ps: ps, rd: d.rd ? 1 : 0,
+      a2: Math.max(0, Math.min(7, Math.floor(Number(d.a2) || 0))), em: Math.max(0, Math.min(63, Math.floor(Number(d.em) || 0))), es: Math.max(0, Math.min(255, Math.floor(Number(d.es) || 0))) };   // ★ver.40
     fxPetLast.set(socket.id, pay);
     socket.to(GAME_ROOM).emit('petRemote', pay);
   });
