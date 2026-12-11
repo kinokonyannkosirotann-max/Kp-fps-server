@@ -3079,6 +3079,21 @@ KKN.on('connection', (socket) => {
 // 🫥 かくれんぼ（/hide）ここまで
 // ↑↑↑ ここまで ↑↑↑
 
+io.on('connection', (socket) => {
+  let fkOwner = false;
+  socket.on('fakeAuth', async (d) => { try { fkOwner = await fxIsOwnerId(String((d && d.did) || ''), false); } catch (e) { fkOwner = false; } });
+  socket.on('fakeState', (d) => {
+    if (!fkOwner || !Array.isArray(d)) return;
+    const l = d.slice(0, 30).filter((a) => Array.isArray(a) && a.length >= 8).map((a) => [String(a[0]).slice(0, 16), String(a[1]).slice(0, 20), fxNum(a[2], 400), fxNum(a[3], 400), fxNum(a[4], 400), fxNum(a[5], 10), String(a[6] || '').slice(0, 30), fxNum(a[7], 1000), fxNum(a[8], 300), Array.isArray(a[9]) ? a[9].slice(0, 3).map((v) => fxNum(v, 400)) : 0]);
+    socket.broadcast.emit('fakeState', { s: socket.id, l });
+  });
+  socket.on('fakeHit', (d) => {
+    if (!fkOwner || !d || typeof d.to !== 'string') return;
+    io.to(d.to).emit('youWereHit', { damage: Math.max(0, Math.min(150, Number(d.dmg) || 0)), attackerName: String(d.name || '偽物').slice(0, 20), attackerId: String(d.id || 'fake').slice(0, 20) });
+  });
+  socket.on('disconnect', () => { if (fkOwner) socket.broadcast.emit('fakeState', { s: socket.id, l: [] }); });
+});
+
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => console.log('KP銃ゲー オンラインサーバー（ver.24・ヘリ／/hp／ボス／/tell／/duel／トレード／Bot BAN／飛行機つき）起動しました。ポート: ' + PORT));
