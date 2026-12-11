@@ -3091,6 +3091,10 @@ io.on('connection', (socket) => {
     if (!fkOwner || !d || typeof d.to !== 'string') return;
     io.to(d.to).emit('youWereHit', { damage: Math.max(0, Math.min(150, Number(d.dmg) || 0)), attackerName: String(d.name || '偽物').slice(0, 20), attackerId: String(d.id || 'fake').slice(0, 20) });
   });
+  socket.on('fakeDmg', (d) => {   // だれでも、偽物にダメージを入れられる（出した Owner へ知らせる）
+    if (!d || typeof d.s !== 'string' || typeof d.id !== 'string') return;
+    io.to(d.s).emit('fakeDmg', { id: d.id.slice(0, 30), dmg: Math.max(0, Math.min(200, Number(d.dmg) || 0)) });
+  });
   socket.on('disconnect', () => { if (fkOwner) socket.broadcast.emit('fakeState', { s: socket.id, l: [] }); });
 });
 
