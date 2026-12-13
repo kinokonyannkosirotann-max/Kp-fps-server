@@ -3079,23 +3079,47 @@ KKN.on('connection', (socket) => {
 // 🫥 かくれんぼ（/hide）ここまで
 // ↑↑↑ ここまで ↑↑↑
 
+// ★ver.42：/fakeplayer（Owner の偽物プレイヤーを、みんなに見せる・当てる）。server.listen のすぐ上に貼る
+//   ・出した Owner が抜けても、/fakeplayer clear・倒される・1時間たつ・サーバーが止まる まで残る（抜けたあとは、その場に立つ）
+//   ・偽物もオンライン人数（/worlds の players）に数える。倒されたら、ふつうのキルログ（killFeed）を出す
+const FK_ROOM = 'fpsGame';   // メインワールドで、ゲームに入っている人の部屋
+const FK = new Map();   // Owner の socket.id → { did, l: 偽物のリスト, left: 抜けた時刻 }
+const fkSend = (sid, to) => { const e = FK.get(sid); (to || io.to(FK_ROOM)).emit('fakeState', { s: sid, l: e ? e.l : [] }); };
+function fkTotal() { let n = 0; for (const e of FK.values()) n += e.l.length; return n; }   // オンライン人数に足す
+const fkKill = (a, by, n, w) => io.to(FK_ROOM).emit('killFeed', { victimId: 'fk_' + String(a[0]).slice(0, 12), victimName: String(a[1]), killerId: typeof by === 'string' ? by.slice(0, 40) : null, killerName: String(n || '').slice(0, 30) || null, weaponId: String(w || '').slice(0, 30) });
+setInterval(() => { const now = Date.now(); for (const [sid, e] of FK) { if (!e.left) continue; if (!e.l.length || now - e.left > 3600000) { FK.delete(sid); io.to(FK_ROOM).emit('fakeState', { s: sid, l: [] }); } else fkSend(sid); } }, 1000);
 io.on('connection', (socket) => {
-  let fkOwner = false;
-  socket.on('fakeAuth', async (d) => { try { fkOwner = await fxIsOwnerId(String((d && d.did) || ''), false); } catch (e) { fkOwner = false; } });
+  let fkOwner = false, fkDid = '';
+  for (const sid of FK.keys()) fkSend(sid, socket);   // あとから入った人にも見せる
+  socket.on('fakeAuth', async (d) => { fkDid = String((d && d.did) || ''); try { fkOwner = await fxIsOwnerId(fkDid, false); } catch (e) { fkOwner = false; } });
   socket.on('fakeState', (d) => {
     if (!fkOwner || !Array.isArray(d)) return;
-    const l = d.slice(0, 30).filter((a) => Array.isArray(a) && a.length >= 8).map((a) => [String(a[0]).slice(0, 16), String(a[1]).slice(0, 20), fxNum(a[2], 400), fxNum(a[3], 400), fxNum(a[4], 400), fxNum(a[5], 10), String(a[6] || '').slice(0, 30), fxNum(a[7], 1000), fxNum(a[8], 300), Array.isArray(a[9]) ? a[9].slice(0, 3).map((v) => fxNum(v, 400)) : 0]);
-    socket.broadcast.emit('fakeState', { s: socket.id, l });
+    const l = d.slice(0, 30).filter((a) => Array.isArray(a) && a.length >= 8).map((a) => [String(a[0]).slice(0, 24), String(a[1]).slice(0, 20), fxNum(a[2], 400), fxNum(a[3], 400), fxNum(a[4], 400), fxNum(a[5], 10), String(a[6] || '').slice(0, 30), fxNum(a[7], 1000), fxNum(a[8], 300), Array.isArray(a[9]) ? a[9].slice(0, 3).map((v) => fxNum(v, 400)) : 0]);
+    if (!l.length) { for (const [sid, e] of FK) if (e.did === fkDid && sid !== socket.id) { FK.delete(sid); io.to(FK_ROOM).emit('fakeState', { s: sid, l: [] }); } }   // clear：前に出した分も消す
+    FK.set(socket.id, { did: fkDid, l, left: 0 });
+    socket.to(FK_ROOM).emit('fakeState', { s: socket.id, l });
   });
   socket.on('fakeHit', (d) => {
     if (!fkOwner || !d || typeof d.to !== 'string') return;
-    io.to(d.to).emit('youWereHit', { damage: Math.max(0, Math.min(150, Number(d.dmg) || 0)), attackerName: String(d.name || '偽物').slice(0, 20), attackerId: String(d.id || 'fake').slice(0, 20) });
+    io.to(d.to).emit('youWereHit', { damage: Math.max(0, Math.min(150, Number(d.dmg) || 0)), attackerName: String(d.name || 'プレイヤー').slice(0, 20), attackerId: String(d.id || '').slice(0, 24) });
   });
-  socket.on('fakeDmg', (d) => {   // だれでも、偽物にダメージを入れられる（出した Owner へ知らせる）
+  socket.on('fakeDmg', (d) => {   // だれでも、偽物にダメージを入れられる
     if (!d || typeof d.s !== 'string' || typeof d.id !== 'string') return;
-    io.to(d.s).emit('fakeDmg', { id: d.id.slice(0, 30), dmg: Math.max(0, Math.min(200, Number(d.dmg) || 0)) });
+    const e = FK.get(d.s), dmg = Math.max(0, Math.min(200, Number(d.dmg) || 0)), kx = Math.max(-2, Math.min(2, Number(d.kx) || 0)), kz = Math.max(-2, Math.min(2, Number(d.kz) || 0));
+    const n = String(d.n || '').slice(0, 30), w = String(d.w || '').slice(0, 30);
+    if (e && !e.left) { io.to(d.s).emit('fakeDmg', { id: d.id.slice(0, 30), dmg, kx, kz, by: socket.id, n, w }); return; }   // Owner がいる → Owner の画面で減らす
+    if (!e) return;
+    const a = e.l.find((x) => x[0] === d.id); if (!a) return;   // Owner がいない → サーバーで減らす
+    const lv = +(String(a[6]).split('|')[1] || 0); a[7] -= dmg * (1 - [0, 0.2, 0.35, 0.5, 0.65, 0.91][lv] || 0);
+    if (a[7] <= 0) { e.l = e.l.filter((x) => x !== a); fkKill(a, socket.id, n, w); }
+    fkSend(d.s);
   });
-  socket.on('disconnect', () => { if (fkOwner) socket.broadcast.emit('fakeState', { s: socket.id, l: [] }); });
+  socket.on('fakeDead', (d) => {   // Owner の画面で倒された → みんなのキルログへ
+    if (!fkOwner || !d || typeof d.id !== 'string') return;
+    const e = FK.get(socket.id); if (e) e.l = e.l.filter((x) => x[0] !== d.id);
+    fkKill([d.id, String(d.name || 'プレイヤー').slice(0, 20)], d.by, d.n, d.w);
+  });
+  socket.on('disconnect', () => { const e = FK.get(socket.id); if (e) e.left = Date.now(); });
 });
 
 
