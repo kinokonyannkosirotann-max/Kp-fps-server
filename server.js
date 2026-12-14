@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.46b：ウィングスーツの着地でぐるぐる回らない・パラシュートは地面すれすれで開く。ver.46：偽物プレイヤーが、大ケガしそうな落ち方でパラシュートを開く・ウィングスーツでなめらかに着地する・新ウィングスーツ(fx39)と同じ飛び方・手持ちを開いても落ち続ける。ver.45：偽物プレイヤーが神器の技を使う・掘った穴を歩く・/tell・トレード・決闘で偽物とばれない・遠くまで届く神器（槍・杖・鎖・剣）の当たりを通す。ver.44：偽物プレイヤーの頭脳をサーバーへ（Owner が抜けても動く）・Bot と戦う・倒すと GG。ver.43：偽物プレイヤー（/fakeplayer）を本物のプレイヤーと同じあつかいに。ver.41：擬態かくれんぼ（/hide）。ver.38：ペット（petState）。ver.37：車の助手席・ライト・クラクション。ver.36：車（carState）・飛行機とヘリの亜種（v）。ver.35：剣ゲーのチャット・街の建物でBotが止まる。ver.34：スプレー＋剣ゲー /sword を追加。ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
+//  KP銃ゲー オンライン対戦サーバー（ver.47：本人確認を速く（入場パス・GAS の待ち方と記録）・マイクラのスキンをみんなに配る・Owner と分かる印をみんなに送らない・偽物のパラシュートは上へ飛ばされたらたたむ。ver.46b：ウィングスーツの着地でぐるぐる回らない・パラシュートは地面すれすれで開く。ver.46：偽物プレイヤーが、大ケガしそうな落ち方でパラシュートを開く・ウィングスーツでなめらかに着地する・新ウィングスーツ(fx39)と同じ飛び方・手持ちを開いても落ち続ける。ver.45：偽物プレイヤーが神器の技を使う・掘った穴を歩く・/tell・トレード・決闘で偽物とばれない・遠くまで届く神器（槍・杖・鎖・剣）の当たりを通す。ver.44：偽物プレイヤーの頭脳をサーバーへ（Owner が抜けても動く）・Bot と戦う・倒すと GG。ver.43：偽物プレイヤー（/fakeplayer）を本物のプレイヤーと同じあつかいに。ver.41：擬態かくれんぼ（/hide）。ver.38：ペット（petState）。ver.37：車の助手席・ライト・クラクション。ver.36：車（carState）・飛行機とヘリの亜種（v）。ver.35：剣ゲーのチャット・街の建物でBotが止まる。ver.34：スプレー＋剣ゲー /sword を追加。ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
 //   ★ver.30 の追加：/tpa（Owner専用）。Owner が /tpa 名前 と打つと、その人が Owner のところへテレポートします。イベント：fxTpa{pid}／fxTpaRes{to,ok,msg} ⇔ fxTpaGo{from,name,x,y,z}／fxTpaReply{ok,msg}。Admin は使えません（Owner だけ・GASで毎回確認）。
 //   ★ver.29 の追加：線路は『地面かブロックの上』にだけ置ける（下のブロックが壊れたら線路も外れる）・坂（1段上の線路）対応・線路／トロッコの回収はサーバーが確かめてから渡す（fxrGive・複製の防止）・トロッコの位置は『線路の上で、ありえる速さ』だけ受け取る・降りた時に線路の外ならトロッコを回収・線路の升目に2台目は置けない。fxrList に v:2。
 //   ★ver.28 の追加：地面を「1ブロックずつ」掘る方式に作り直し（横穴・トンネルもOK／下の段を掘っても、上は残る）。掘った所は、升目ごとのビット(lo/hi)で覚えて、20分で元に戻す。穴の中・トンネルの中に線路を置ける。戻る時に、中の線路・トロッコも片づける。fxServerInfo に digV:2。イベント：fxDigSync／fxDigHit{x,z,l}／fxDigBlast ⇔ fxDigList・fxDigSet{a:[ix,iz,lo,hi,…]}・fxDigGot{x,z,l,k}・fxDigDenied
@@ -94,18 +94,32 @@ const fxPlaneSids = new Set();         // 飛行機を出している人（ほ�
 const fxPlaneLast = new Map();         // ★飛行機の最後の状態：socket.id → 配った内容（あとから入った人に、止まっている飛行機も見せるため）
 function fxNum(v, lim) { v = Number(v); return Number.isFinite(v) ? Math.max(-lim, Math.min(lim, v)) : 0; }
 let fxBanBusyUntil = 0;               // BANの演出は、同時に1つだけ
-async function fxGasPost(obj) {
+const fxGasLog = [];   // ★ver.47：GAS の返事の記録（かかった時間・失敗の理由）。Owner はゲームの中で /gas で見られる
+async function fxGasPost(obj, ms) {
   if (!GAS_URL || typeof fetch !== 'function') return null;
+  const lim = ms || 12000, act = String((obj && obj.action) || '?').slice(0, 30), t0 = Date.now();
   const ac = (typeof AbortController === 'function') ? new AbortController() : null;
-  const tm = ac ? setTimeout(() => { try { ac.abort(); } catch (e) {} }, 12000) : null;
+  const tm = ac ? setTimeout(() => { try { ac.abort(); } catch (e) {} }, lim) : null;
+  let why = '';
   try {
     const r = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(obj), redirect: 'follow', signal: ac ? ac.signal : undefined });
-    return await r.json();
-  } catch (e) { console.error('[GAS]', e && e.message); return null; }
-  finally { if (tm) clearTimeout(tm); }
+    const txt = await r.text();
+    let j = null;
+    try { j = JSON.parse(txt); } catch (e) { why = 'JSON ではない返事（HTTP ' + r.status + '）：' + txt.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140); return null; }   // Google のエラー画面（同時に動かせる数を超えた など）
+    if (j && j.status && j.status !== 'success') why = 'GAS が失敗を返した：' + String(j.message || j.msg || j.status).slice(0, 100);
+    return j;
+  } catch (e) { why = (e && e.name === 'AbortError') ? (lim / 1000) + '秒で時間切れ' : ('つながらない：' + String((e && e.message) || e).slice(0, 80)); return null; }
+  finally {
+    if (tm) clearTimeout(tm);
+    const dt = Date.now() - t0;
+    fxGasLog.push({ a: act, ms: dt, ok: !why, why: why, at: t0 }); if (fxGasLog.length > 80) fxGasLog.shift();
+    if (why) console.warn('[GAS] ' + act + '：' + why + '（' + dt + 'ms）'); else if (dt > 3000) console.warn('[GAS] ' + act + '：遅い（' + dt + 'ms）');
+  }
 }
 // ★ver.17：本人確認（GAS に「そのIDは登録済みか・BANされていないか・正しい名前は何か」を聞く）
 const FX_BAD_NAMES = ['プレイヤー', 'ユーザー', 'ゲスト', 'player', 'user', 'guest', '???'];   // GAS が古くて確認できない時だけ使う
+const fxIdInflight = new Map();   // ★ver.47：同じ人の確認を、同時に何回も GAS に聞かない（GAS がさらに混むのを防ぐ）
+const fxIdGood = new Map();       // ★ver.47：最後に確認できた結果（12時間）。GAS が返事しない時の予備。Owner・Admin の権限は付けない
 async function fxIdentity(deviceId, fresh) {
   const id = String(deviceId || '').trim();
   if (!id || !GAS_URL) return null;
@@ -118,8 +132,22 @@ async function fxIdentity(deviceId, fresh) {
     !(fresh && (c.info.owner || c.info.admin))
   ) return c.info;
 
-  const j = await fxGasPost({ action: 'fpsOwnerCheck', id: id });
-  if (!j || j.status !== 'success') return null;   // 聞けなかった時は記憶しない
+  if (fxIdInflight.has(id)) return fxIdInflight.get(id);
+  const job = fxIdentityAsk(id, fresh);
+  fxIdInflight.set(id, job);
+  try { return await job; } finally { fxIdInflight.delete(id); }
+}
+async function fxIdentityAsk(id, fresh) {
+  const now = Date.now();
+  const j = await fxGasPost({ action: 'fpsOwnerCheck', id: id }, 15000);
+  if (!j || j.status !== 'success') {   // 聞けなかった時は記憶しない
+    const g = fxIdGood.get(id);
+    if (g && !fresh && Date.now() - g.at < 12 * 3600 * 1000) {
+      console.warn('[本人確認] GAS が返事しないので、' + Math.round((Date.now() - g.at) / 60000) + '分前の確認で通します');
+      return Object.assign({}, g.info, { owner: false, admin: false, stale: true });
+    }
+    return null;
+  }
 
   const info = {
     verified: typeof j.exists === 'boolean',
@@ -132,7 +160,33 @@ async function fxIdentity(deviceId, fresh) {
   };
 
   fxOwnerCache.set(id, { info: info, at: now });
+  if (info.verified) { fxIdGood.delete(id); fxIdGood.set(id, { info: info, at: now }); if (fxIdGood.size > 5000) fxIdGood.delete(fxIdGood.keys().next().value); }
   return info;
+}
+// ★ver.47：入場パス（この端末で本人確認ができた印。3日間）。次から GAS を待たずに入れて、確認は入ったあとに裏でする
+//   パスには DeviceID そのものは入れない（ハッシュだけ）。署名はサーバーだけが知っている鍵（TRADE_SECRET から作る）
+const FX_TOK_MS = 3 * 24 * 3600 * 1000;
+const fxTokRevoked = new Set();   // 裏の確認で BAN・未登録と分かった人（パスを使えなくする）
+let fxTokKey0 = null;
+const fxTokKey = () => fxTokKey0 || (fxTokKey0 = crypto.createHash('sha256').update(String(TRADE_SECRET || '') + '|fxIdTok|v1').digest());   // 鍵（TRADE_SECRET から作る。最初に使う時に1回だけ）
+const fxB64u = (buf) => buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const fxIdHash = (id) => fxB64u(crypto.createHash('sha256').update('fxid|' + String(id)).digest()).slice(0, 22);
+const fxTokSig = (body) => fxB64u(crypto.createHmac('sha256', fxTokKey()).update(body).digest()).slice(0, 32);
+function fxTokMake(id, name) {
+  if (!TRADE_SECRET) return '';
+  const body = fxB64u(Buffer.from(JSON.stringify({ h: fxIdHash(id), n: String(name || '').slice(0, 24), e: Date.now() + FX_TOK_MS }), 'utf8'));
+  return body + '.' + fxTokSig(body);
+}
+function fxTokCheck(tok, id) {
+  try {
+    if (!TRADE_SECRET || typeof tok !== 'string' || tok.length > 400 || fxTokRevoked.has(String(id))) return null;
+    const i = tok.indexOf('.'); if (i < 1) return null;
+    const body = tok.slice(0, i), sig = tok.slice(i + 1), want = fxTokSig(body);
+    if (sig.length !== want.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(want))) return null;
+    const o = JSON.parse(Buffer.from(body.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8'));
+    if (!o || o.h !== fxIdHash(id) || !(o.e > Date.now()) || typeof o.n !== 'string' || !o.n.trim()) return null;
+    return o;
+  } catch (e) { return null; }
 }
 async function fxIsOwnerId(deviceId, fresh) { const i = await fxIdentity(deviceId, fresh); return !!(i && i.owner); }
 
@@ -185,7 +239,7 @@ const players = {};
 // ---------- ★ver.14：通信量を減らす道具 ----------
 const GAME_ROOM = 'fpsGame';            // ゲームに入っている人だけの「部屋」。位置の知らせは、この部屋の人にだけ送る（チャット用の接続には送らない）
 const BCAST_KEEPALIVE_MS = 3500;        // 前回と同じ内容の時は、この間隔(ms)に1回だけ送る（動いている間は、0.1秒ごとのまま）
-const HIDE_KEYS = { velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, };  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
+const HIDE_KEYS = { velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
 const round2 = (v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v);      // 1cm 単位
 const round3 = (v) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 : v);    // 向きは 0.001 単位
 function publicPlayers() {   // みんなに送る形（中身は players と同じで、内部用の項目を外し、数字を丸めたもの）
@@ -627,6 +681,16 @@ const FKM = IS_MAIN ? (function () {
   }
   function fallGuard(f, t) {
     const A = f.ai;
+    if (f.isParachuting && f.pro) {   // パラシュート中に、爆風・メイスなどで上へ飛ばされた → たたんで落ちる（地面すれすれで、また開く）
+      if (f.vy > 4 && !A.cu) A.cu = t + rnd(130, 220);   // 気づいて、キーを押すまで
+      if (A.cu && t >= A.cu) {
+        A.cu = 0;
+        const h = (f.y - 1.7) - groundAt(f.x, f.y + 0.5, f.z), vy = Math.max(0, f.vy), T = (vy + Math.sqrt(vy * vy + 2 * K.grav * Math.max(0, h))) / K.grav;
+        if (T >= 0.6 && (f.items.parachute || 0) > 0) toggleChute(f);   // 地面に近すぎて、開き直す時間がない時は、たたまない
+      }
+      A.fg = null; return;
+    }
+    A.cu = 0;
     if (!f.pro || f.onGround || f.isGliding || f.isParachuting || f.air) { A.fg = null; return; }
     const r = fallRisk(f);
     if (!r || (r.dmg < 15 && r.dmg < f.health + f.shield - 12)) { if (A.fg && !A.fg.kind) A.fg = null; return; }   // 小さいケガなら、そのまま着地
@@ -2497,6 +2561,21 @@ io.on('connection', (socket) => {
     console.log('[街] ' + ((me && me.name) || socket.id) + (owner ? '（Owner）' : '') + ' から建物の箱：' + (n < 0 ? '受け取りませんでした（真ん中をふさぐ箱あり）' : n + ' 個'));
   });
 
+  on('fxSkin', (d) => {   // ★ver.47：マイクラのスキン（64×64 の PNG）。みんなに配る（空なら、外した）
+    const me = players[socket.id];
+    if (!me || !d || !fxRate(me, 'skin', 0.2, 3)) return;
+    const png = typeof d.png === 'string' ? d.png : '';
+    if (png && (png.length > 60000 || !/^data:image\/png;base64,[A-Za-z0-9+/]+=*$/.test(png))) return;
+    me.skin = png; me.skinSlim = !!d.slim;
+    socket.to(GAME_ROOM).emit('fxSkinOf', { id: socket.id, png: png, slim: me.skinSlim });
+  });
+  on('fxGasStat', () => {   // ★ver.47：Owner だけ：GAS の返事の記録（/gas）
+    const me = players[socket.id];
+    if (!me || !me.owner || !fxRate(me, 'gasStat', 0.5, 2)) return;
+    const now = Date.now();
+    socket.emit('fxGasStatR', { list: fxGasLog.slice(-14).map((e) => ({ a: e.a, ms: e.ms, ok: e.ok, why: e.why, ago: Math.round((now - e.at) / 1000) })), n: fxGasLog.length, bad: fxGasLog.filter((e) => !e.ok).length, slow: fxGasLog.filter((e) => e.ms > 3000).length });
+  });
+
   let joining = false, joinTries = 0;
   on('join', (d) => {
     if (players[socket.id] || joining) return;
@@ -2521,8 +2600,11 @@ io.on('connection', (socket) => {
     (async () => {
       let name = rawName.slice(0, 24);
       let info = null;
-      if (GAS_URL) {
-        info = await fxIdentity(rawId, false);
+      const tk = GAS_URL ? fxTokCheck(d && d.tok, rawId) : null;   // ★ver.47：入場パスがあれば、GAS を待たずに入る（確認は、入ったあとに裏で）
+      if (tk) name = tk.n.slice(0, 24);
+      else if (GAS_URL) {
+        const slow = setTimeout(() => { try { socket.emit('fxJoinWait', { msg: '本人確認に時間がかかっています（Google の返事待ち）…' }); } catch (e) {} }, 4000);
+        try { info = await fxIdentity(rawId, false); } finally { clearTimeout(slow); }
         if (!socket.connected) { joining = false; return; }
         if (!info) { deny('busy', '本人確認のサーバーにつながりません'); return; }
       }
@@ -2546,6 +2628,21 @@ io.on('connection', (socket) => {
       console.log('参加:', name);
             dups.forEach((s) => { io.to(s).emit('youWereKicked', {}); const old = io.sockets.sockets.get(s); if (old) old.disconnect(true); });   // ★前にいた人を、新しい人を入れたあとで切る
       socket.join(GAME_ROOM);
+      if (tk) {   // ★ver.47：パスで入った人は、裏で GAS に確かめる（登録が消えた・BAN なら、ここで切る）
+        fxIdentity(rawId, false).then((inf) => {
+          const q = players[socket.id];
+          if (!q || q.id !== rawId || !inf || !inf.verified || inf.stale) return;
+          if (!inf.exists || inf.banned) {
+            fxTokRevoked.add(rawId);
+            socket.emit('fxJoinDenied', { why: inf.banned ? 'banned' : 'unregistered', msg: inf.banned ? 'このアカウントは利用が制限されています' + (inf.banReason ? '（' + inf.banReason + '）' : '') : 'このアカウントは登録されていません。トップ画面で登録してから入ってください' });
+            setTimeout(() => { try { socket.disconnect(true); } catch (e) {} }, 400);
+            return;
+          }
+          if (inf.name && inf.name.slice(0, 24) !== q.name) q.name = inf.name.slice(0, 24);
+          const nt = fxTokMake(rawId, q.name); if (nt) socket.emit('fxIdTok', { tok: nt });   // パスを新しくする（3日）
+        }).catch(() => {});
+      } else if (info && info.verified && info.exists && !info.banned && !info.stale) { const nt = fxTokMake(rawId, name); if (nt) socket.emit('fxIdTok', { tok: nt }); }
+      for (const s2 in players) { const o2 = players[s2]; if (s2 !== socket.id && o2 && o2.skin) socket.emit('fxSkinOf', { id: s2, png: o2.skin, slim: !!o2.skinSlim }); }   // ★ver.47：入っている人のスキン
       fxOwnerRefresh(false).catch(() => {});   // さっきの確認の記憶を使うので、GASにはもう聞かない
       socket.emit('crateUpdate', onlineCrates);
       socket.emit('playersUpdate', publicPlayers());
