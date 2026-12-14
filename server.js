@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.46：偽物プレイヤーが、大ケガしそうな落ち方でパラシュートを開く・ウィングスーツでなめらかに着地する・新ウィングスーツ(fx39)と同じ飛び方・手持ちを開いても落ち続ける。ver.45：偽物プレイヤーが神器の技を使う・掘った穴を歩く・/tell・トレード・決闘で偽物とばれない・遠くまで届く神器（槍・杖・鎖・剣）の当たりを通す。ver.44：偽物プレイヤーの頭脳をサーバーへ（Owner が抜けても動く）・Bot と戦う・倒すと GG。ver.43：偽物プレイヤー（/fakeplayer）を本物のプレイヤーと同じあつかいに。ver.41：擬態かくれんぼ（/hide）。ver.38：ペット（petState）。ver.37：車の助手席・ライト・クラクション。ver.36：車（carState）・飛行機とヘリの亜種（v）。ver.35：剣ゲーのチャット・街の建物でBotが止まる。ver.34：スプレー＋剣ゲー /sword を追加。ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
+//  KP銃ゲー オンライン対戦サーバー（ver.46b：ウィングスーツの着地でぐるぐる回らない・パラシュートは地面すれすれで開く。ver.46：偽物プレイヤーが、大ケガしそうな落ち方でパラシュートを開く・ウィングスーツでなめらかに着地する・新ウィングスーツ(fx39)と同じ飛び方・手持ちを開いても落ち続ける。ver.45：偽物プレイヤーが神器の技を使う・掘った穴を歩く・/tell・トレード・決闘で偽物とばれない・遠くまで届く神器（槍・杖・鎖・剣）の当たりを通す。ver.44：偽物プレイヤーの頭脳をサーバーへ（Owner が抜けても動く）・Bot と戦う・倒すと GG。ver.43：偽物プレイヤー（/fakeplayer）を本物のプレイヤーと同じあつかいに。ver.41：擬態かくれんぼ（/hide）。ver.38：ペット（petState）。ver.37：車の助手席・ライト・クラクション。ver.36：車（carState）・飛行機とヘリの亜種（v）。ver.35：剣ゲーのチャット・街の建物でBotが止まる。ver.34：スプレー＋剣ゲー /sword を追加。ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
 //   ★ver.30 の追加：/tpa（Owner専用）。Owner が /tpa 名前 と打つと、その人が Owner のところへテレポートします。イベント：fxTpa{pid}／fxTpaRes{to,ok,msg} ⇔ fxTpaGo{from,name,x,y,z}／fxTpaReply{ok,msg}。Admin は使えません（Owner だけ・GASで毎回確認）。
 //   ★ver.29 の追加：線路は『地面かブロックの上』にだけ置ける（下のブロックが壊れたら線路も外れる）・坂（1段上の線路）対応・線路／トロッコの回収はサーバーが確かめてから渡す（fxrGive・複製の防止）・トロッコの位置は『線路の上で、ありえる速さ』だけ受け取る・降りた時に線路の外ならトロッコを回収・線路の升目に2台目は置けない。fxrList に v:2。
 //   ★ver.28 の追加：地面を「1ブロックずつ」掘る方式に作り直し（横穴・トンネルもOK／下の段を掘っても、上は残る）。掘った所は、升目ごとのビット(lo/hi)で覚えて、20分で元に戻す。穴の中・トンネルの中に線路を置ける。戻る時に、中の線路・トロッコも片づける。fxServerInfo に digV:2。イベント：fxDigSync／fxDigHit{x,z,l}／fxDigBlast ⇔ fxDigList・fxDigSet{a:[ix,iz,lo,hi,…]}・fxDigGot{x,z,l,k}・fxDigDenied
@@ -614,17 +614,23 @@ const FKM = IS_MAIN ? (function () {
   }
   // ---------- 落ちる時：大ケガしそうなら、パラシュート → 間に合わなければウィングスーツでなめらかに着地 → どちらも無理なら、そのまま落ちる ----------
   function fallRisk(f) {   // このまま落ちた時のケガ（ゲームと同じ計算）と、地面に着くまでの時間
-    const eyeH = f.crouching ? 1.1 : 1.7, g = groundAt(f.x, f.y + 0.5, f.z), h = (f.y - eyeH) - g;
+    const eyeH = f.crouching ? 1.1 : 1.7, vy = f.vy, tOf = (h) => (vy + Math.sqrt(vy * vy + 2 * K.grav * Math.max(0, h))) / K.grav;
+    let g = groundAt(f.x, f.y + 0.5, f.z), h = (f.y - eyeH) - g;
     if (h < 0.4 || f.peakTower || overTower(f.x, f.z)) return null;   // 出現の塔からは、けがをしない
-    const vy = f.vy, peak = Math.max(f.peak, vy > 0 ? f.y + vy * vy / (2 * K.grav) : f.y), fall = peak - (g + eyeH);
-    return { dmg: fall > K.fs ? Math.round((fall - K.fs) * K.fp) : 0, T: (vy + Math.sqrt(vy * vy + 2 * K.grav * h)) / K.grav, h: h };
+    const vx = f.vx + f.mx2, vz = f.vz + f.mz2;
+    if (Math.hypot(vx, vz) > 1) {   // 横に動いている：着く所の床が高ければ、そっちで計算（地面すれすれで開くので、ここを正確に）
+      const T1 = tOf(h), g2 = groundAt(f.x + vx * T1, f.y + 0.5, f.z + vz * T1);
+      if (g2 > g) { g = g2; h = (f.y - eyeH) - g; if (h < 0.4) return null; }
+    }
+    const peak = Math.max(f.peak, vy > 0 ? f.y + vy * vy / (2 * K.grav) : f.y), fall = peak - (g + eyeH);
+    return { dmg: fall > K.fs ? Math.round((fall - K.fs) * K.fp) : 0, T: tOf(h), h: h };
   }
   function fallGuard(f, t) {
     const A = f.ai;
     if (!f.pro || f.onGround || f.isGliding || f.isParachuting || f.air) { A.fg = null; return; }
     const r = fallRisk(f);
     if (!r || (r.dmg < 15 && r.dmg < f.health + f.shield - 12)) { if (A.fg && !A.fg.kind) A.fg = null; return; }   // 小さいケガなら、そのまま着地
-    const G = A.fg || (A.fg = { kind: '', at: 0, late: rnd(650, 1100), react: rnd(130, 240) });
+    const G = A.fg || (A.fg = { kind: '', at: 0, late: rnd(90, 200), react: rnd(130, 220) });
     if (G.kind) {   // 気づいてから、キーを押すまで（人の反応の速さ）
       if (t < G.at) return;
       if (G.kind === 'chute') {   // パラシュート（クイックアイテムのキー）。手持ちを開いていたら、閉じてから
@@ -638,8 +644,9 @@ const FKM = IS_MAIN ? (function () {
     }
     const Tms = r.T * 1000;
     if ((f.items.parachute || 0) > 0 && f.quick === 'parachute') {
-      if (Tms > G.late) return;   // まだ高い：プロは、ぎりぎりまで落ちてから開く（ゆっくり降りる時間を短く）
-      if (Tms > G.react + 90) { G.kind = 'chute'; G.at = t + G.react; return; }
+      const extra = t < f.invUntil ? 170 : 0;   // 手持ちを開いていたら、閉じる分だけ早めに
+      if (Tms > G.react + G.late + extra + 60) return;   // プロ：地面すれすれ（着く 0.1〜0.25秒前）まで待ってから開く。ふわふわ浮いている時間が短い
+      if (Tms > G.react + extra + 40) { G.kind = 'chute'; G.at = t + G.react; return; }
     }
     if ((f.items.elytra || 0) > 0 && f.bi) {   // パラシュートが無い・間に合わない → ウィングスーツを開いて、なめらかに着地
       const sw = f.cur === 'item_elytra' ? 0 : f.bar.indexOf('item_elytra') >= 0 ? 170 : 760, need = G.react + sw + Math.max(0, f.itemAt + 450 - t) + 160;
@@ -647,10 +654,11 @@ const FKM = IS_MAIN ? (function () {
     }
     G.kind = 'none'; G.at = 1e15;   // どちらも間に合わない：そのまま落ちる
   }
-  function glideHome(f, t, dt, tg) {   // ウィングスーツで飛んでいる（急降下のあと・空中戦をやめた時）：相手の方へ、なめらかな角度で降りて着地
-    const low = (f.y - 1.7) - groundAt(f.x, f.y + 0.5, f.z), vy = f.gv ? f.gv.vy : f.vy, T = low / Math.max(1, -vy);
-    const yawT = tg ? Math.atan2(-(tg.x - f.x), -(tg.z - f.z)) : f.yaw;
-    turn(f, yawT, (low < 7 || T < 0.9) ? -0.22 : -0.5, dt);   // 地面が近い → 浅い角度で（ゲームでは、急な角度で速い時だけ着地でケガ）
+  function glideHome(f, t, dt, tg) {   // ウィングスーツで飛んでいる（急降下のあと・空中戦をやめた時）：まっすぐ降りて着地（相手を追いかけて、ぐるぐる回らない）
+    const g = f.gl, low = (f.y - 1.7) - groundAt(f.x, f.y + 0.5, f.z);
+    let yawT = g ? g.fy : f.yaw;   // 今進んでいる向きのまま
+    if (tg && g) { const off = wrapA(Math.atan2(-(tg.x - f.x), -(tg.z - f.z)) - g.fy); if (Math.abs(off) < 1.0) yawT = g.fy + clamp(off, -0.3, 0.3); }   // 相手が前の方にいる時だけ、少し寄せる（後ろなら、そのまま）
+    turn(f, yawT, low < 6 ? -0.35 : -0.65, dt);   // まっすぐ降りて、地面の近くで浅く（ゲームでは「急な角度（0.9より下）で速い」時だけ着地でケガ）
   }
 
 
@@ -1455,6 +1463,8 @@ const FKM = IS_MAIN ? (function () {
       if (bz) return;
       if (!f.isGliding) { end(false); return; }
       if (high && f.gl && Math.abs(wrapA(f.gl.fy - yawT)) < 0.45) { R.st = 'aim'; R.ts = t; return; }   // 体（進む向き）が相手を向いた
+      if (f.gl) { R.spin = (R.spin || 0) + Math.abs(wrapA(f.gl.fy - (R.lfy == null ? f.gl.fy : R.lfy))); R.lfy = f.gl.fy; }
+      if (R.spin > 4.2) { if (above >= 12 && d <= 50) { R.st = 'aim'; R.ts = t; } else end(false); return; }   // 回りすぎ（3/4周）：その高さから行く／やめて降りる
       if (boostLeft <= 0 && above < 19) {
         if (R.fw < 3 && (f.items.firework || 0) > 1) { useIt(f, 'firework'); R.fw++; }
         else if (above >= 10 && d <= 48) { R.st = 'aim'; R.ts = t; } else end(false);
