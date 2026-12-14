@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.38：ペット（petState）。ver.37：車の助手席・ライト・クラクション。ver.36：車（carState）・飛行機とヘリの亜種（v）。ver.35：剣ゲーのチャット・街の建物でBotが止まる。ver.34：スプレー＋剣ゲー /sword を追加。ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
+//  KP銃ゲー オンライン対戦サーバー（ver.43：偽物プレイヤー（/fakeplayer）を本物のプレイヤーと同じあつかいに。ver.41：擬態かくれんぼ（/hide）。ver.38：ペット（petState）。ver.37：車の助手席・ライト・クラクション。ver.36：車（carState）・飛行機とヘリの亜種（v）。ver.35：剣ゲーのチャット・街の建物でBotが止まる。ver.34：スプレー＋剣ゲー /sword を追加。ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
 //   ★ver.30 の追加：/tpa（Owner専用）。Owner が /tpa 名前 と打つと、その人が Owner のところへテレポートします。イベント：fxTpa{pid}／fxTpaRes{to,ok,msg} ⇔ fxTpaGo{from,name,x,y,z}／fxTpaReply{ok,msg}。Admin は使えません（Owner だけ・GASで毎回確認）。
 //   ★ver.29 の追加：線路は『地面かブロックの上』にだけ置ける（下のブロックが壊れたら線路も外れる）・坂（1段上の線路）対応・線路／トロッコの回収はサーバーが確かめてから渡す（fxrGive・複製の防止）・トロッコの位置は『線路の上で、ありえる速さ』だけ受け取る・降りた時に線路の外ならトロッコを回収・線路の升目に2台目は置けない。fxrList に v:2。
 //   ★ver.28 の追加：地面を「1ブロックずつ」掘る方式に作り直し（横穴・トンネルもOK／下の段を掘っても、上は残る）。掘った所は、升目ごとのビット(lo/hi)で覚えて、20分で元に戻す。穴の中・トンネルの中に線路を置ける。戻る時に、中の線路・トロッコも片づける。fxServerInfo に digV:2。イベント：fxDigSync／fxDigHit{x,z,l}／fxDigBlast ⇔ fxDigList・fxDigSet{a:[ix,iz,lo,hi,…]}・fxDigGot{x,z,l,k}・fxDigDenied
@@ -197,8 +197,133 @@ function publicPlayers() {   // みんなに送る形（中身は players と同
     o.x = round2(p.x); o.y = round2(p.y); o.z = round2(p.z); o.yaw = round3(p.yaw); o.pitch = round3(p.pitch); o.health = round2(p.health);
     out[sid] = o;
   }
+  if (FKM) FKM.pub(out);   // ★ver.43：偽物プレイヤーも、本物と同じ形で入れる
   return out;
 }
+// ==========================================
+// 🧍 ★ver.43：偽物プレイヤー（Owner の /fakeplayer）。メインワールドだけ
+//   ・ふつうのプレイヤーと同じ形で playersUpdate に入る → みんなの画面で、本物と同じ見た目・名前・防具・武器・しゃがみ・ウィングスーツ
+//   ・当たり判定は hitPlayer のまま（届く距離・killaura・ダメージ量などの不正チェックも、本物と同じようにかかる）。体力はサーバーが持つ
+//   ・動き（頭脳）は、出した Owner の画面で計算して送ってくる。Owner が抜けても、1時間・倒される・clear・サーバーが止まる まで残る
+// ==========================================
+const FKM = IS_MAIN ? (function () {
+  const F = new Map();     // pid → 偽物
+  const LH = new Map();    // 偽物に撃たれた人の socket.id → { pid, name, w, at }（キルログ用）
+  const RED = [0, 0.29, 0.51, 0.8, 0.8, 0.91];   // 防具 Lv.0〜5 をフルで着た時のダメージカット（Lv.5＝プリズム）
+  const ITEM = { bandage: [25, 0], medkit: [60, 0], energy_drink: [20, 0], onigiri: [15, 0], canned_food: [35, 0], armor_plate: [0, 50] };   // [回復, シールド]
+  const NOSTEAL = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|cool_[a-z0-9_]*|nuke[0-9]*|stab|railgun|lapaix|fakelapaix)$/;   // 倒した人に渡してはいけない武器
+  const wid = (v) => { const s = String(v == null ? '' : v).slice(0, 30); return /^[A-Za-z0-9_]+$/.test(s) ? s : 'pistol'; };
+  const ownerOf = (sid) => { const p = players[sid]; return p && p.owner ? String(p.id || '') : ''; };
+  const online = (sid) => { try { return !!(sid && io.sockets.sockets.get(sid)); } catch (e) { return false; } };
+  const free = (f, sid) => !f.osid || f.osid === sid || !online(f.osid);   // ほかの画面（タブ）が動かしている間は、その画面だけが動かせる
+  const mine = (sid, pid) => {
+    const did = ownerOf(sid), f = F.get(String(pid || ''));
+    if (!did || !f || f.did !== did || !free(f, sid)) return null;
+    f.osid = sid; f.left = 0;
+    return f;
+  };
+  const toOwner = (f, ev) => { if (f.osid && !f.left) io.to(f.osid).emit('fkEv', ev); };
+  function pub(out) {   // 本物のプレイヤーと同じ項目・同じ順番
+    for (const f of F.values()) out[f.pid] = { name: f.name, x: round2(f.x), y: round2(f.y), z: round2(f.z), yaw: round3(f.yaw), pitch: round3(f.pitch), weaponId: f.weaponId, health: round2(Math.max(0, f.health)), armor: f.armor, costume: '', crouching: f.crouching, isGliding: f.isGliding, isParachuting: f.isParachuting, roll: f.isGliding ? round3(f.roll) : 0, hs: 0 };
+  }
+  function drop(f) { if (!F.delete(f.pid)) return; io.emit('playerLeft', { id: f.pid }); }
+  function die(f) {
+    f.health = 0; f.deadAt = Date.now(); f.isGliding = false; f.isParachuting = false;
+    const lh = f.lastHitBy && Date.now() - f.lastHitBy.at < 15000 ? f.lastHitBy : null;   // 落ちて死んでも、15秒以内に攻撃した人が倒したことになる
+    io.emit('killFeed', { victimId: NOSTEAL.test(f.weaponId) ? f.pid + '_' : f.pid, victimName: f.name, killerId: lh ? lh.sid : null, killerName: lh ? lh.name : null, weaponId: lh ? lh.w : '' });
+    toOwner(f, { t: 'dead', pid: f.pid });
+  }
+  function hurt(f, dmg, o) {
+    if (!(f.health > 0)) return;
+    let d = Math.max(0, Number(dmg) || 0);
+    if (!o.fall) { if (o.pierce) { if (f.lv >= 5) d *= 0.5; } else d *= 1 - RED[f.lv]; }   // ゴッドライフルは防具無視（プリズムは半分）。落下は防具で減らない
+    if (f.shield > 0) { const a = Math.min(f.shield, d); f.shield -= a; d -= a; }
+    f.health -= d;
+    if (o.by) f.lastHitBy = { sid: o.by, name: o.byName || '', w: o.w || '', at: Date.now() };
+    toOwner(f, { t: 'hit', pid: f.pid, hp: Math.max(0, f.health), sh: f.shield, by: o.by || '', kx: o.kbX || 0, kz: o.kbZ || 0, kf: o.kbForce || 0, kv: o.kbVertical ? 1 : 0, st: o.stunMs || 0, sl: o.slowMs || 0, fall: o.fall ? 1 : 0 });
+    if (f.health <= 0) die(f);
+  }
+  setInterval(() => {   // 倒されてから 3.5秒で退出（本物が抜けた時と同じ playerLeft）。Owner が抜けて1時間たったものも
+    const now = Date.now();
+    for (const f of [...F.values()]) { if ((f.deadAt && now - f.deadAt > 3500) || (f.left && now - f.left > 3600000)) drop(f); }
+    for (const [k, v] of LH) if (now - v.at > 20000) LH.delete(k);
+  }, 1000);
+  return {
+    pub,
+    count: () => F.size,
+    has: (pid) => F.has(String(pid || '')),
+    target: (pid) => F.get(String(pid || '')) || null,
+    hitBy: (pid, payload, bySid, byName, w) => { const f = F.get(pid); if (f) hurt(f, payload.damage, { by: bySid, byName, w, pierce: !!payload.pierce, kbX: payload.kbX, kbZ: payload.kbZ, kbForce: payload.kbForce, kbVertical: payload.kbVertical, stunMs: payload.stunMs, slowMs: payload.slowMs }); },
+    killer: (vsid, claimed) => { const v = LH.get(vsid); if (!v || !claimed || String(claimed) !== v.pid || Date.now() - v.at > 15000) return null; LH.delete(vsid); return v; },
+    bind: (socket, on) => {
+      on('fkAdd', (d) => {
+        const did = ownerOf(socket.id); if (!did || !d) return;
+        const pid = String(d.pid || '');
+        if (!/^[A-Za-z0-9_-]{20}$/.test(pid) || F.has(pid) || players[pid] || F.size >= 40) return;
+        const lv = Math.max(0, Math.min(5, Math.floor(Number(d.lv) || 0))), a = Math.min(4, lv);
+        const name = String(d.name || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20) || 'Player';
+        F.set(pid, { pid, did, osid: socket.id, left: 0, cfg: String(d.cfg || '').slice(0, 400), name, x: num(d.x, -3000, 3000, 0), y: num(d.y, -200, 800, 1), z: num(d.z, -3000, 3000, 0), yaw: num(d.yaw, -1000, 1000, 0), pitch: 0, weaponId: wid(d.w), health: 100, shield: 0, lv, armor: [a, a, a, a].join(','), crouching: false, isGliding: false, isParachuting: false, roll: 0, deadAt: 0, gy: null, lastHitBy: null, itemAt: 0, shotAt: 0, shotN: 0, lastGodHitAt: 0 });
+      });
+      on('fkSt', (list) => {   // 偽物の位置・向き・持っている物（本物の updateState と同じ中身）
+        if (!ownerOf(socket.id) || !Array.isArray(list)) return;
+        for (const a of list.slice(0, 40)) {
+          if (!Array.isArray(a)) continue;
+          const f = mine(socket.id, a[0]); if (!f || !(f.health > 0)) continue;
+          f.x = num(a[1], -3000, 3000, f.x); f.y = num(a[2], -200, 800, f.y); f.z = num(a[3], -3000, 3000, f.z);
+          f.yaw = num(a[4], -1000, 1000, f.yaw); f.pitch = num(a[5], -1.6, 1.6, 0); f.weaponId = wid(a[6]);
+          f.crouching = !!a[7]; f.isGliding = !!a[8]; f.isParachuting = !!a[9]; f.roll = f.isGliding ? num(a[10], -1.6, 1.6, 0) : 0;
+          f.gy = num(a[11], -200, 800, f.y);   // 足もとの地面（Owner が抜けた時に、空中に浮いたまま止まらないように）
+        }
+      });
+      on('fkHit', (d) => {   // 偽物の攻撃が当たった → 本物の hitPlayer と同じ知らせを、当たった人へ
+        if (!d) return;
+        const f = mine(socket.id, d.pid); if (!f || !(f.health > 0)) return;
+        const tsid = String(d.to || ''), fk = F.get(tsid), t = players[tsid] || fk;
+        if (!t || tsid === f.pid || t.invis || !(t.health > 0)) return;
+        if (fxInSafeTower(f) || fxInSafeTower(t) || duelActive(tsid)) return;
+        const w = wid(d.w);
+        if (!fxHitReachOk(f, t, w)) return;
+        const payload = { damage: num(d.dmg, 0, 550, 0), attackerName: f.name, attackerId: f.pid };
+        if (typeof d.kbX === 'number' && typeof d.kbZ === 'number') { payload.kbX = num(d.kbX, -1.5, 1.5, 0); payload.kbZ = num(d.kbZ, -1.5, 1.5, 0); payload.kbForce = num(d.kbForce, 0, 30, 6); payload.kbVertical = !!d.kbVertical; }
+        if (d.stunMs) payload.stunMs = num(d.stunMs, 0, 6000, 0);
+        if (w === 'godrifle') { const now = Date.now(); if (now - (f.lastGodHitAt || 0) >= FX_GOD_MIN_GAP_MS) { f.lastGodHitAt = now; if (d.pierce === true) payload.pierce = true; const slow = num(d.slowMs, 0, FX_SLOW_MAX_MS, 0); if (slow > 0) payload.slowMs = slow; } }
+        if (fk) { hurt(fk, payload.damage, { by: f.pid, byName: f.name, w, pierce: !!payload.pierce, kbX: payload.kbX, kbZ: payload.kbZ, kbForce: payload.kbForce, kbVertical: payload.kbVertical, stunMs: payload.stunMs, slowMs: payload.slowMs }); io.to(GAME_ROOM).emit('playerHitFlash', { targetId: tsid }); return; }
+        t.lastHitBy = { sid: f.pid, at: Date.now(), w };
+        LH.set(tsid, { pid: f.pid, name: f.name, w, at: Date.now() });
+        io.to(tsid).emit('youWereHit', payload);
+        io.to(GAME_ROOM).emit('playerHitFlash', { targetId: tsid });
+      });
+      on('fkShot', (d) => {   // 偽物が撃った → 本物と同じ remoteShotFired をみんなへ（出した Owner の画面にも出す）
+        if (!d || typeof d !== 'object') return;
+        const f = mine(socket.id, d.pid); if (!f || !(f.health > 0)) return;
+        const now = Date.now(); if (now - f.shotAt >= 1000) { f.shotAt = now; f.shotN = 0; } if (++f.shotN > FX_SHOT_MAX_PER_SEC) return;
+        const s = d.s; if (!s || typeof s !== 'object' || Array.isArray(s)) return;
+        const keys = Object.keys(s); if (keys.length > 40) return;
+        const o = {};
+        for (const k of keys) { if (k === 'id' || k.length > 24) continue; const v = s[k]; if (typeof v === 'number') { if (Number.isFinite(v)) o[k] = v; } else if (typeof v === 'string') o[k] = v.slice(0, 60); else if (typeof v === 'boolean') o[k] = v; }
+        o.weaponId = wid(s.weaponId); o.id = f.pid;
+        io.to(GAME_ROOM).emit('remoteShotFired', o);
+      });
+      on('fkSwing', (d) => { if (!d) return; const f = mine(socket.id, d.pid); if (!f || !(f.health > 0)) return; io.to(GAME_ROOM).emit('remoteMeleeSwing', { id: f.pid, weaponId: wid(d.w) }); });
+      on('fkItem', (d) => {   // 回復・防弾ベスト（0.4秒に1回まで）
+        if (!d) return; const f = mine(socket.id, d.pid); if (!f || !(f.health > 0)) return;
+        const now = Date.now(), it = ITEM[String(d.i || '')]; if (!it || now - f.itemAt < 400) return; f.itemAt = now;
+        f.health = Math.min(100, f.health + it[0]); f.shield = (f.shield || 0) + it[1];
+        toOwner(f, { t: 'hp', pid: f.pid, hp: f.health, sh: f.shield });
+      });
+      on('fkSelf', (d) => { if (!d) return; const f = mine(socket.id, d.pid); if (f) hurt(f, num(d.dmg, 0, 500, 0), { fall: true }); });   // 落下ダメージ
+      on('fkDel', (d) => { const did = ownerOf(socket.id); if (!did) return; const ids = d && Array.isArray(d.ids) ? d.ids.map(String) : null; for (const f of [...F.values()]) if (f.did === did && (!ids || ids.indexOf(f.pid) >= 0)) drop(f); });
+      on('fkMine', () => {   // 前に出した偽物の操作を引きつぐ（ページを読みこみ直した時など）
+        const did = ownerOf(socket.id); if (!did) return;
+        const list = [];
+        for (const f of F.values()) if (f.did === did && f.health > 0 && free(f, socket.id)) { f.osid = socket.id; f.left = 0; list.push({ pid: f.pid, name: f.name, lv: f.lv, cfg: f.cfg, x: f.x, y: f.y, z: f.z, yaw: f.yaw, w: f.weaponId, hp: f.health, sh: f.shield }); }
+        socket.emit('fkEv', { t: 'mine', list });
+      });
+      socket.on('disconnect', () => { for (const f of F.values()) if (f.osid === socket.id) { f.left = Date.now(); f.osid = ''; f.isGliding = false; f.isParachuting = false; f.crouching = false; f.roll = 0; if (typeof f.gy === 'number') f.y = f.gy; } });   // その場の地面に立って止まる
+    },
+  };
+})() : null;
+if (FKM) globalThis.__FKM = FKM;
 function publicBots() { return bots.filter(b => b.health > 0).map(b => { const o = { id: b.id, x: round2(b.x), y: round2(b.y), z: round2(b.z), weaponId: b.weaponId }; if (b.boss) { o.boss = 1; o.hp = Math.round(b.health); o.maxHp = b.maxHp; o.name = BOSS_NAME; } return o; }); }
 const BOT_COUNT = IS_MAIN ? 4 : WCFG.botCount;              //オンラインのbotの数
 const BOT_BULLET_MUL = 1.7;      // ★クライアントの FX18_SPEED_ALL（全体の弾の速さの倍率）と同じ数字にしてください（見た目と当たる速さがそろいます）
@@ -1155,7 +1280,7 @@ io.on('connection', (socket) => {
     if (!attacker || !d || typeof d !== 'object') return;
     if (fxWeaponBlock(attacker, d.weaponId, 'hitPlayer')) return;   // ★ver.32
     const tsid = String(d.targetId || '');
-    const target = players[tsid];
+    const target = players[tsid] || (FKM ? FKM.target(tsid) : null);   // ★ver.43：偽物プレイヤーにも当たる
     if (!target || tsid === socket.id) { fxViolation(socket, attacker, 'ゲームにいない相手・自分への hitPlayer'); return; }
     if (duelActive(socket.id) !== duelActive(tsid)) return;   // 決闘場の中と外では、ダメージを出せない
     if (!fxHitReachOk(attacker, target, String(d.weaponId || ''))) { fxViolation(socket, attacker, '届かない距離へのヒット'); return; }
@@ -1183,10 +1308,12 @@ io.on('connection', (socket) => {
         if (slow > 0) payload.slowMs = slow;
       }
     }
+    if (FKM && FKM.has(tsid)) { FKM.hitBy(tsid, payload, socket.id, attacker.name, String(d.weaponId || '').slice(0, 30)); socket.to(GAME_ROOM).emit('playerHitFlash', { targetId: tsid }); return; }   // ★ver.43：偽物プレイヤー（体力はサーバーが持つ）
     target.lastHitBy = { sid: socket.id, at: now, w: String(d.weaponId || '').slice(0, 30) };   // 「だれに倒されたか」の確認に使う（★どの武器かも覚える：キログ用）
     io.to(tsid).emit('youWereHit', payload);
     socket.to(GAME_ROOM).emit('playerHitFlash', { targetId: tsid });
   });
+  if (FKM) FKM.bind(socket, on);   // ★ver.43：/fakeplayer の知らせ（Owner だけ）
 
   on('playerDied', (d) => {
     const victim = players[socket.id];
@@ -1194,11 +1321,12 @@ io.on('connection', (socket) => {
     let killerId = (d && d.killerId) ? String(d.killerId) : null;
     const lh = victim.lastHitBy;
     if (killerId && (killerId === socket.id || !players[killerId] || !lh || lh.sid !== killerId || Date.now() - lh.at > 15000)) killerId = null;   // ★自分で自分を「倒した」ことにしてKPを増やす不正を防ぐ
-    const killerName = killerId ? players[killerId].name : ((d && d.killerName) ? String(d.killerName).slice(0, 30) : null);
-    const killWeapon = (killerId && lh && lh.sid === killerId) ? String(lh.w || '') : '';   // ★倒した武器（キログ用）
+    const fkK = (!killerId && FKM) ? FKM.killer(socket.id, d && d.killerId) : null;   // ★ver.43：偽物プレイヤーに倒された
+    const killerName = killerId ? players[killerId].name : fkK ? fkK.name : ((d && d.killerName) ? String(d.killerName).slice(0, 30) : null);
+    const killWeapon = (killerId && lh && lh.sid === killerId) ? String(lh.w || '') : (fkK ? fkK.w : '');   // ★倒した武器（キログ用）
     victim.lastDeath = { at: Date.now(), killerId: killerId, weaponId: String(victim.weaponId || ''), used: false };
     victim.lastHitBy = null;
-    io.emit('killFeed', { victimId: socket.id, victimName: victim.name, killerId: killerId, killerName: killerName, weaponId: killWeapon });
+    io.emit('killFeed', { victimId: socket.id, victimName: victim.name, killerId: killerId || (fkK ? fkK.pid : null), killerName: killerName, weaponId: killWeapon });
     duelOnDeath(socket.id);
   });
 
@@ -2606,7 +2734,7 @@ app.use(function (req, res, next) {   // このサイトからの呼び出しだ
 });
 app.use(express.json({ limit: '4kb' }));
 app.get('/worlds', function (req, res) {
-  const list = [{ id: 'main', name: 'メインワールド', main: 1, players: mainWorld.count(), max: 0 }];
+  const list = [{ id: 'main', name: 'メインワールド', main: 1, players: mainWorld.count() + fkTotal(), max: 0 }];
   const others = [];
   worlds.forEach(function (w) { const c = w.cfg; others.push({ id: c.id, name: c.name, owner: c.ownerName, players: w.inst.count(), max: c.maxPlayers, lock: c.pass ? 1 : 0, half: c.half, spawn: c.spawnMode, spawnY: c.spawnY, pvp: c.pvp ? 1 : 0, blocks: c.blocks ? 1 : 0, drop: c.dropOnDeath ? 1 : 0, bots: c.botCount }); });
   others.sort(function (a, b) { return b.players - a.players; });
@@ -3079,48 +3207,8 @@ KKN.on('connection', (socket) => {
 // 🫥 かくれんぼ（/hide）ここまで
 // ↑↑↑ ここまで ↑↑↑
 
-// ★ver.42：/fakeplayer（Owner の偽物プレイヤーを、みんなに見せる・当てる）。server.listen のすぐ上に貼る
-//   ・出した Owner が抜けても、/fakeplayer clear・倒される・1時間たつ・サーバーが止まる まで残る（抜けたあとは、その場に立つ）
-//   ・偽物もオンライン人数（/worlds の players）に数える。倒されたら、ふつうのキルログ（killFeed）を出す
-const FK_ROOM = 'fpsGame';   // メインワールドで、ゲームに入っている人の部屋
-const FK = new Map();   // Owner の socket.id → { did, l: 偽物のリスト, left: 抜けた時刻 }
-const fkSend = (sid, to) => { const e = FK.get(sid); (to || io.to(FK_ROOM)).emit('fakeState', { s: sid, l: e ? e.l : [] }); };
-function fkTotal() { let n = 0; for (const e of FK.values()) n += e.l.length; return n; }   // オンライン人数に足す
-const fkKill = (a, by, n, w) => io.to(FK_ROOM).emit('killFeed', { victimId: 'fk_' + String(a[0]).slice(0, 12), victimName: String(a[1]), killerId: typeof by === 'string' ? by.slice(0, 40) : null, killerName: String(n || '').slice(0, 30) || null, weaponId: String(w || '').slice(0, 30) });
-setInterval(() => { const now = Date.now(); for (const [sid, e] of FK) { if (!e.left) continue; if (!e.l.length || now - e.left > 3600000) { FK.delete(sid); io.to(FK_ROOM).emit('fakeState', { s: sid, l: [] }); } else fkSend(sid); } }, 1000);
-io.on('connection', (socket) => {
-  let fkOwner = false, fkDid = '';
-  for (const sid of FK.keys()) fkSend(sid, socket);   // あとから入った人にも見せる
-  socket.on('fakeAuth', async (d) => { fkDid = String((d && d.did) || ''); try { fkOwner = await fxIsOwnerId(fkDid, false); } catch (e) { fkOwner = false; } });
-  socket.on('fakeState', (d) => {
-    if (!fkOwner || !Array.isArray(d)) return;
-    const l = d.slice(0, 30).filter((a) => Array.isArray(a) && a.length >= 8).map((a) => [String(a[0]).slice(0, 24), String(a[1]).slice(0, 20), fxNum(a[2], 400), fxNum(a[3], 400), fxNum(a[4], 400), fxNum(a[5], 10), String(a[6] || '').slice(0, 30), fxNum(a[7], 1000), fxNum(a[8], 300), Array.isArray(a[9]) ? a[9].slice(0, 3).map((v) => fxNum(v, 400)) : 0]);
-    if (!l.length) { for (const [sid, e] of FK) if (e.did === fkDid && sid !== socket.id) { FK.delete(sid); io.to(FK_ROOM).emit('fakeState', { s: sid, l: [] }); } }   // clear：前に出した分も消す
-    FK.set(socket.id, { did: fkDid, l, left: 0 });
-    socket.to(FK_ROOM).emit('fakeState', { s: socket.id, l });
-  });
-  socket.on('fakeHit', (d) => {
-    if (!fkOwner || !d || typeof d.to !== 'string') return;
-    io.to(d.to).emit('youWereHit', { damage: Math.max(0, Math.min(150, Number(d.dmg) || 0)), attackerName: String(d.name || 'プレイヤー').slice(0, 20), attackerId: String(d.id || '').slice(0, 24) });
-  });
-  socket.on('fakeDmg', (d) => {   // だれでも、偽物にダメージを入れられる
-    if (!d || typeof d.s !== 'string' || typeof d.id !== 'string') return;
-    const e = FK.get(d.s), dmg = Math.max(0, Math.min(200, Number(d.dmg) || 0)), kx = Math.max(-2, Math.min(2, Number(d.kx) || 0)), kz = Math.max(-2, Math.min(2, Number(d.kz) || 0));
-    const n = String(d.n || '').slice(0, 30), w = String(d.w || '').slice(0, 30);
-    if (e && !e.left) { io.to(d.s).emit('fakeDmg', { id: d.id.slice(0, 30), dmg, kx, kz, by: socket.id, n, w }); return; }   // Owner がいる → Owner の画面で減らす
-    if (!e) return;
-    const a = e.l.find((x) => x[0] === d.id); if (!a) return;   // Owner がいない → サーバーで減らす
-    const lv = +(String(a[6]).split('|')[1] || 0); a[7] -= dmg * (1 - [0, 0.2, 0.35, 0.5, 0.65, 0.91][lv] || 0);
-    if (a[7] <= 0) { e.l = e.l.filter((x) => x !== a); fkKill(a, socket.id, n, w); }
-    fkSend(d.s);
-  });
-  socket.on('fakeDead', (d) => {   // Owner の画面で倒された → みんなのキルログへ
-    if (!fkOwner || !d || typeof d.id !== 'string') return;
-    const e = FK.get(socket.id); if (e) e.l = e.l.filter((x) => x[0] !== d.id);
-    fkKill([d.id, String(d.name || 'プレイヤー').slice(0, 20)], d.by, d.n, d.w);
-  });
-  socket.on('disconnect', () => { const e = FK.get(socket.id); if (e) e.left = Date.now(); });
-});
+// ★ver.43：偽物プレイヤーの人数（/worlds で使う）。偽物の本体は createWorld の中（メインワールドだけ）
+function fkTotal() { try { return globalThis.__FKM ? globalThis.__FKM.count() : 0; } catch (e) { return 0; } }
 
 
 const PORT = process.env.PORT || 3000;
