@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.44：偽物プレイヤーの頭脳をサーバーへ（Owner が抜けても動く）・Bot と戦う・倒すと GG。ver.43：偽物プレイヤー（/fakeplayer）を本物のプレイヤーと同じあつかいに。ver.41：擬態かくれんぼ（/hide）。ver.38：ペット（petState）。ver.37：車の助手席・ライト・クラクション。ver.36：車（carState）・飛行機とヘリの亜種（v）。ver.35：剣ゲーのチャット・街の建物でBotが止まる。ver.34：スプレー＋剣ゲー /sword を追加。ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
+//  KP銃ゲー オンライン対戦サーバー（ver.46：偽物プレイヤーが、大ケガしそうな落ち方でパラシュートを開く・ウィングスーツでなめらかに着地する・新ウィングスーツ(fx39)と同じ飛び方・手持ちを開いても落ち続ける。ver.45：偽物プレイヤーが神器の技を使う・掘った穴を歩く・/tell・トレード・決闘で偽物とばれない・遠くまで届く神器（槍・杖・鎖・剣）の当たりを通す。ver.44：偽物プレイヤーの頭脳をサーバーへ（Owner が抜けても動く）・Bot と戦う・倒すと GG。ver.43：偽物プレイヤー（/fakeplayer）を本物のプレイヤーと同じあつかいに。ver.41：擬態かくれんぼ（/hide）。ver.38：ペット（petState）。ver.37：車の助手席・ライト・クラクション。ver.36：車（carState）・飛行機とヘリの亜種（v）。ver.35：剣ゲーのチャット・街の建物でBotが止まる。ver.34：スプレー＋剣ゲー /sword を追加。ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
 //   ★ver.30 の追加：/tpa（Owner専用）。Owner が /tpa 名前 と打つと、その人が Owner のところへテレポートします。イベント：fxTpa{pid}／fxTpaRes{to,ok,msg} ⇔ fxTpaGo{from,name,x,y,z}／fxTpaReply{ok,msg}。Admin は使えません（Owner だけ・GASで毎回確認）。
 //   ★ver.29 の追加：線路は『地面かブロックの上』にだけ置ける（下のブロックが壊れたら線路も外れる）・坂（1段上の線路）対応・線路／トロッコの回収はサーバーが確かめてから渡す（fxrGive・複製の防止）・トロッコの位置は『線路の上で、ありえる速さ』だけ受け取る・降りた時に線路の外ならトロッコを回収・線路の升目に2台目は置けない。fxrList に v:2。
 //   ★ver.28 の追加：地面を「1ブロックずつ」掘る方式に作り直し（横穴・トンネルもOK／下の段を掘っても、上は残る）。掘った所は、升目ごとのビット(lo/hi)で覚えて、20分で元に戻す。穴の中・トンネルの中に線路を置ける。戻る時に、中の線路・トロッコも片づける。fxServerInfo に digV:2。イベント：fxDigSync／fxDigHit{x,z,l}／fxDigBlast ⇔ fxDigList・fxDigSet{a:[ix,iz,lo,hi,…]}・fxDigGot{x,z,l,k}・fxDigDenied
@@ -201,12 +201,17 @@ function publicPlayers() {   // みんなに送る形（中身は players と同
   return out;
 }
 // ==========================================
-// 🧍 ★ver.44：偽物プレイヤー（Owner の /fakeplayer）。メインワールドだけ
+// 🧍 ★ver.46：偽物プレイヤー（Owner の /fakeplayer）。メインワールドだけ（ver.44：頭脳をサーバーへ／ver.45：神器の技・掘った穴・/tell・トレード・決闘／ver.46：パラシュート・ウィングスーツの着地・新ウィングスーツ fx39 の飛び方）
 //   ・本物のプレイヤーと同じ形で playersUpdate に入る → みんなの画面で、本物と同じ見た目・名前・防具・武器・しゃがみ・ウィングスーツ
 //   ・頭脳（動く・ねらう・撃つ・アイテム）も、当たり判定も、体力も、ぜんぶサーバーで動かす → 出した Owner が抜けても動き続ける
 //   ・地面と壁の形は、Owner の画面から1回だけもらう（fkMap）。置かれたブロック・壊れた建物・宝箱は、サーバーが知っている分を使う
 //   ・プレイヤーが遠い時は、弱い Bot をねらう（Bot も偽物をねらってくる）
 //   ・ときどき、倒した時にチャットで GG・ez などと言う
+//   ・神器は、ゲームと同じ技（雷・斬撃波・流星・必中の槍・満月の矢・引き寄せの鎖 など）。見た目も、みんなの画面に本物と同じように出る
+//   ・掘った穴に落ちる・穴の壁に当たる（深い穴・崖には自分から入らない。下にいる相手を追う時は、人と同じように少し迷ってから飛び降りる）
+//   ・高い所から落ちて大ケガしそうな時は、パラシュートを開く（プロは地面の近くまで待ってから）。ウィングスーツで飛んでいる時（空中戦）は、なめらかな角度で着地する。
+//     どちらも間に合わない時は、そのまま落ちる（人と同じ反応の速さ・持ちかえの時間がかかる）。手持ちを開いている間も、ゲーム（fx39）と同じで体は落ち続ける
+//   ・偽物への /tell は「届いた」ことにして、出した Owner にだけ見せる。トレード・決闘の申し込みは、返事をしない人と同じに時間切れになる
 //   ・出した Owner が抜けて1時間・倒される・/fakeplayer clear・サーバーが止まる まで残る
 // ==========================================
 const FKM = IS_MAIN ? (function () {
@@ -266,7 +271,9 @@ const FKM = IS_MAIN ? (function () {
       const ce = [q[0], q[1], q[2]], h = [Math.abs(q[3]), Math.abs(q[4]), Math.abs(q[5])], ax = [[q[6], q[7], q[8]], [q[9], q[10], q[11]], [q[12], q[13], q[14]]];
       if (Math.abs(ce[0]) > 3000 || Math.abs(ce[2]) > 3000 || h[0] > 2000 || h[1] > 500 || h[2] > 2000) continue;
       const ex = [0, 1, 2].map((k) => Math.abs(ax[0][k]) * h[0] + Math.abs(ax[1][k]) * h[1] + Math.abs(ax[2][k]) * h[2]);
-      g.push({ c: ce, h: h, ax: ax, lo: [ce[0] - ex[0], ce[1] - ex[1], ce[2] - ex[2]], hi: [ce[0] + ex[0], ce[1] + ex[1], ce[2] + ex[2]], key: typeof a[15] === 'string' ? a[15].slice(0, 44) : '' });
+      const lo = [ce[0] - ex[0], ce[1] - ex[1], ce[2] - ex[2]], hi = [ce[0] + ex[0], ce[1] + ex[1], ce[2] + ex[2]];
+      const flat = Math.abs(ax[1][1]) > 0.999;   // 回っていない（上が上）
+      g.push({ c: ce, h: h, ax: ax, lo: lo, hi: hi, key: typeof a[15] === 'string' ? a[15].slice(0, 44) : '', base: flat && Math.abs(hi[1]) < 0.06 && lo[1] <= -0.45 && (hi[0] - lo[0]) >= 20 && (hi[2] - lo[2]) >= 20 });   // base＝地面の高さ0の板（掘れる地面）
     }
     for (const a of wl) {   // 壁：箱 [x0,y0,z0, x1,y1,z1, 壊れる部品の名前]
       if (!Array.isArray(a) || a.length < 6) continue;
@@ -320,6 +327,9 @@ const FKM = IS_MAIN ? (function () {
     }
     return (t0 >= 0 && t0 <= max) ? t0 : -1;
   }
+  function digSolid(ix, iz, L) { if (L < 0) return false; if (L >= DIG_MAXD || !digInGrid(ix, iz)) return true; return !digBitOf(digCols.get(digIdx(ix, iz)), L); }   // 地面の層 L（上から。0＝草）が、まだあるか
+  const digDug = (ix, iz) => DIG_ON && digCols.size > 0 && digInGrid(ix, iz) && !!digCols.get(digIdx(ix, iz));
+  function digSurf(ix, iz, yTop) { for (let L = Math.max(0, Math.ceil(-yTop - 1e-6)); L < DIG_MAXD; L++) if (digSolid(ix, iz, L)) return -L; return -DIG_MAXD; }   // その升目の、yTop より下で一番上の地面
   function crateBox(c) { const y0 = hillH(c.x, c.z); return { lo: [c.x - 0.85, y0, c.z - 0.85], hi: [c.x + 0.85, y0 + 1.7, c.z + 0.85] }; }
   function cellsOnRay(ox, oz, dx, dz, max, fn) {   // 線が通る升目（8m）を、順に
     let cx = Math.floor(ox / CELL), cz = Math.floor(oz / CELL);
@@ -333,17 +343,23 @@ const FKM = IS_MAIN ? (function () {
       if (tmx < tmz) { if (tmx > max) break; cx += sx; tmx += tdx; } else { if (tmz > max) break; cz += sz; tmz += tdz; }
     }
   }
-  function rayDist(o, d, max) {   // 壁・床・丘・ブロック・宝箱に当たるまでの距離
+  function rayDist(o, d, max, wallsOnly) {   // 壁・床・丘・ブロック・宝箱に当たるまでの距離（wallsOnly＝壁だけ）
     if (!MAP.ready) return max;
     let best = max;
+    const dug = DIG_ON && digCols.size > 0;   // 掘った穴がある時は、地面の板の代わりに、層を調べる
     if (++MAP.mk >= 4e9) { MAP.mk = 1; MAP.gMk.fill(0); MAP.wMk.fill(0); }
     const mk = MAP.mk;
-    const tg = (i) => { if (MAP.gMk[i] === mk) return; MAP.gMk[i] = mk; const b = MAP.g[i]; if (b.key && fxMapBroken.has(b.key)) return; const t = rayObb(o.x, o.y, o.z, d.x, d.y, d.z, b, best); if (t >= 0 && t < best) best = t; };
+    const tg = (i) => { if (wallsOnly || MAP.gMk[i] === mk) return; MAP.gMk[i] = mk; const b = MAP.g[i]; if ((b.key && fxMapBroken.has(b.key)) || (dug && b.base)) return; const t = rayObb(o.x, o.y, o.z, d.x, d.y, d.z, b, best); if (t >= 0 && t < best) best = t; };
     const tw = (i) => { if (MAP.wMk[i] === mk) return; MAP.wMk[i] = mk; const b = MAP.w[i]; if (b.key && fxMapBroken.has(b.key)) return; const t = rayAabb(o.x, o.y, o.z, d.x, d.y, d.z, b.lo, b.hi, best); if (t >= 0 && t < best) best = t; };
     cellsOnRay(o.x, o.z, d.x, d.z, max, (k) => { const a = MAP.gGrid.get(k); if (a) for (const i of a) tg(i); const b = MAP.wGrid.get(k); if (b) for (const i of b) tw(i); });
     for (const i of MAP.gBig) tg(i);
     for (const i of MAP.wBig) tw(i);
     for (const c of onlineCrates) { if (!c.alive || Math.abs(c.x - o.x) > max + 2 || Math.abs(c.z - o.z) > max + 2) continue; const b = crateBox(c), t = rayAabb(o.x, o.y, o.z, d.x, d.y, d.z, b.lo, b.hi, best); if (t >= 0 && t < best) best = t; }
+    if (wallsOnly) return best;
+    if (dug && (o.y < 0 || o.y + d.y * best < 0)) {   // 地面の中（高さ0より下）：掘っていない層に当たる
+      const s0 = o.y < 0 ? 0 : (d.y < 0 ? o.y / -d.y : best);
+      for (let s2 = s0; s2 < best; s2 += 0.3) { const y = o.y + d.y * s2; if (y >= 0) { if (d.y > 0) break; continue; } if (digSolid(Math.floor(o.x + d.x * s2), Math.floor(o.z + d.z * s2), Math.floor(-y))) { best = s2; break; } }
+    }
     if (MAP.hills.length && Math.min(o.y, o.y + d.y * best) < MAP.hillTop) {
       for (let s = 0.5; s < best; s += 1) { const y = o.y + d.y * s; if (y >= MAP.hillTop) { if (d.y >= 0) break; continue; } const hh = hillH(o.x + d.x * s, o.z + d.z * s); if (hh > 0 && y < hh) { best = s; break; } }
     }
@@ -355,10 +371,12 @@ const FKM = IS_MAIN ? (function () {
     let best = -0.5, hit = false;
     const put = (y) => { if (!hit || y > best) { best = y; hit = true; } };
     if (MAP.ready) {
-      const chk = (i) => { const b = MAP.g[i]; if (x < b.lo[0] || x > b.hi[0] || z < b.lo[2] || z > b.hi[2] || b.lo[1] >= yTop) return; if (b.key && fxMapBroken.has(b.key)) return; const t = rayObb(x, yTop, z, 0, -1, 0, b, 1e4); if (t >= 0) put(yTop - t); };
+      const dug = digDug(Math.floor(x), Math.floor(z));
+      const chk = (i) => { const b = MAP.g[i]; if (x < b.lo[0] || x > b.hi[0] || z < b.lo[2] || z > b.hi[2] || b.lo[1] >= yTop) return; if ((b.key && fxMapBroken.has(b.key)) || (dug && b.base)) return; const t = rayObb(x, yTop, z, 0, -1, 0, b, 1e4); if (t >= 0) put(yTop - t); };
       const a = MAP.gGrid.get(ck(Math.floor(x / CELL), Math.floor(z / CELL))); if (a) for (const i of a) chk(i);
       for (const i of MAP.gBig) chk(i);
       if (MAP.hills.length) { const hh = hillH(x, z); if (hh > 0 && hh < yTop) put(hh); }
+      if (dug) put(digSurf(Math.floor(x), Math.floor(z), yTop));   // 掘った穴：その升目の一番上の層
     }
     for (const c of onlineCrates) { if (!c.alive || Math.abs(c.x - x) > 0.85 || Math.abs(c.z - z) > 0.85) continue; const b = crateBox(c); if (b.hi[1] < yTop) put(b.hi[1]); }
     if (fxBlocks.size) { const ix = Math.floor(x), iz = Math.floor(z); for (let cy = Math.ceil(yTop) - 1; cy >= Math.floor(yTop) - 10; cy--) { if (cy + 1 > yTop) continue; if (fxBlocks.has(fxKeyOf(ix, cy, iz))) { put(cy + 1); break; } } }
@@ -373,6 +391,10 @@ const FKM = IS_MAIN ? (function () {
       for (const i of MAP.wBig) if (chk(i)) return true;
     }
     for (const c of onlineCrates) { if (!c.alive || Math.abs(c.x - x) > 2 || Math.abs(c.z - z) > 2) continue; const b = crateBox(c); if (inBox(b.lo, b.hi)) return true; }
+    if (DIG_ON && digCols.size && feet + 0.4 < 0) {   // 穴の中：まわりの土は壁
+      const y0 = feet + 0.4, y1 = Math.min(head, 0);
+      for (let cx = Math.floor(x - pad); cx <= Math.floor(x + pad); cx++) for (let cz = Math.floor(z - pad); cz <= Math.floor(z + pad); cz++) for (let L = Math.max(0, Math.floor(-y1)); L <= Math.floor(-y0); L++) { if (-L > y0 && -L - 1 < y1 && digSolid(cx, cz, L)) return true; }
+    }
     if (fxBlocks.size) {
       for (let cx = Math.floor(x - pad); cx <= Math.floor(x + pad); cx++) for (let cz = Math.floor(z - pad); cz <= Math.floor(z + pad); cz++) for (let cy = Math.floor(feet + 0.4) - 1; cy <= Math.floor(head); cy++) {
         if (fxBlocks.has(fxKeyOf(cx, cy, cz)) && inBox([cx, cy, cz], [cx + 1, cy + 1, cz + 1])) return true;
@@ -417,8 +439,8 @@ const FKM = IS_MAIN ? (function () {
     const t = Date.now();
     const f = {
       pid: o.pid, did: o.did, name: o.name, lv: o.lv, armor: o.armor, move: o.move, pro: o.pro, W: o.W, IT: o.IT, bi: o.bi, ws: o.ws.slice(), pin: o.pin.slice(), born: t,
-      x: o.x, y: o.eye, z: o.z, yaw: o.yaw, pitch: 0, roll: 0, vx: 0, vy: 0, vz: 0, mx2: 0, mz2: 0, onGround: false, blocked: false, gy: o.eye - 1.7,
-      crouching: false, isGliding: false, glideSpeed: 12, glideBoostUntil: 0, peak: o.eye, peakTower: false, hoverUntil: 0,
+      x: o.x + rnd(-0.004, 0.004), y: o.eye, z: o.z + rnd(-0.004, 0.004), yaw: o.yaw, pitch: 0, roll: 0, vx: 0, vy: 0, vz: 0, mx2: 0, mz2: 0, onGround: false, blocked: false, gy: o.eye - 1.7,
+      crouching: false, isGliding: false, glideSpeed: 12, glideBoostUntil: 0, gl: null, gv: null, isParachuting: false, quick: '', peak: o.eye, peakTower: false, hoverUntil: 0,
       stunUntil: 0, slowUntil: 0, boostUntil: 0, boostMul: 1, health: 100, shield: 0, hurtAt: 0, lastBy: '', lastHitBy: null, deadAt: 0, left: 0, lastGodHitAt: 0, chatCd: 0, err: 0,
       bar: [], cur: '', ammo: {}, reload: null, lastShot: 0, recoil: 0, q: [], invUntil: 0, itemAt: 0, items: {},
       mv: { x: 0, z: 0, dash: false }, air: null, lastYaw: o.yaw,
@@ -444,8 +466,9 @@ const FKM = IS_MAIN ? (function () {
   function loadout(f) {
     f.ws = f.ws.filter((w) => usable(WW(f, w)));
     if (f.pro) {
-      f.items = { medkit: 3, bandage: 4, armor_plate: 2, energy_drink: 2, firework: 10, elytra: 1 };
+      f.items = { medkit: 3, bandage: 4, armor_plate: 2, energy_drink: 2, firework: 10, elytra: 1, parachute: 1 };
       Object.keys(f.items).forEach((k) => { if (!II(f, k)) delete f.items[k]; });
+      f.quick = (f.items.parachute || 0) > 0 ? 'parachute' : '';   // クイックアイテム（持ちかえずにキー1つで使う）はパラシュート
       f.ai.style = Math.random() * STYLES.length | 0;
       f.bar = f.bi ? prefBar(f) : f.ws.slice(0, 9);
     } else f.bar = f.ws.slice(0, 9);
@@ -519,6 +542,7 @@ const FKM = IS_MAIN ? (function () {
     const d = II(f, iid) || {};
     f.itemAt = t;
     if (d.special === 'elytra') { toggleGlide(f); return; }
+    if (d.special === 'parachute') { toggleChute(f); return; }
     if (d.special === 'firework') { f.items.firework--; if (f.isGliding) f.glideBoostUntil = t + 3000; syncBar(f); return; }
     if (d.special) return;
     f.items[iid]--;
@@ -527,35 +551,129 @@ const FKM = IS_MAIN ? (function () {
     if (d.shield) f.shield += d.shield;
     syncBar(f);
   }
-  function toggleGlide(f) {   // ゲームと同じ：地面では開けない。閉じると、前への勢いが残る
-    if (f.isGliding) { f.mx2 = -Math.sin(f.yaw) * f.glideSpeed; f.mz2 = -Math.cos(f.yaw) * f.glideSpeed; f.isGliding = false; return; }
+  function toggleGlide(f) {   // ゲームと同じ：地面では開けない。空中でしまうと、その時の勢いが残る（fx39）
+    if (f.isGliding) { glExit(f); f.isGliding = false; return; }
     if (f.onGround) return;
-    f.isGliding = true; f.glideSpeed = 12;
+    f.isGliding = true; f.glideSpeed = 12; glOpen(f);
   }
   function jump(f, dash) { if (f.onGround && !f.isGliding && !f.crouching) { f.vy = dash ? 10.5 : 8.5; f.onGround = false; } }
 
+  // ---------- ウィングスーツ（ゲームの fx39 と同じ：速さと高さの交換・ゆっくり曲がる・失速・花火で加速・しまうと勢いが残る）----------
+  const G39 = { G: 20, DRAG: 0.0035, VMIN: 5, VMAX: 46, VSOFT: 36, ST0: 6, ST1: 16, NOSE: 0.35, TK: 2.2, TMAX: 1.7, PK: 4.5, PR: 2.6, BG: 0.5, BMAX: 0.9, BODY: 1.9, BOOST: 35, EXIT: 26 };
+  function glOpen(f) {   // 開いた瞬間：落ちている勢いのまま、滑空に入る
+    const mx = f.vx + f.mx2, mz = f.vz + f.mz2, h = Math.hypot(mx, mz), vy = f.vy, b = f.gl ? f.gl.bank : 0;
+    f.gl = { v: clamp(Math.hypot(h, vy) * 0.95, 11, 30), fy: h > 6 ? Math.atan2(-mx, -mz) : f.yaw, fp: clamp(Math.atan2(vy, Math.max(h, 4)), -1.0, 0.2), the: 0, bank: b, kbx: 0, kbz: 0, evy: 0, boostUntil: 0, snap: false };
+    f.gl.the = f.gl.fp;
+  }
+  function glStep(f, dt, t) {   // → 進む速さ {Vx, Vz, vy}
+    const g = f.gl;
+    if (f.glideBoostUntil > t) g.boostUntil = Math.max(g.boostUntil, f.glideBoostUntil);
+    f.glideBoostUntil = 0;
+    const boosting = t < g.boostUntil, kd = Math.exp(-1.6 * dt);
+    g.kbx *= kd; g.kbz *= kd; g.evy *= Math.exp(-2.5 * dt);
+    const kl = Math.hypot(g.kbx, g.kbz); if (kl > 30) { g.kbx *= 30 / kl; g.kbz *= 30 / kl; }
+    const dy = wrapA(f.yaw - g.fy);
+    if (Math.abs(dy) > 1.2) g.snap = true; else if (Math.abs(dy) < 0.2) g.snap = false;
+    const sn = g.snap ? clamp((Math.abs(dy) - 0.15) / 0.35, 0, 1) : 0, tm = G39.TMAX * (1.15 - 0.45 * clamp((g.v - 10) / 30, 0, 1)) + 7 * sn;
+    let yr = clamp(dy * G39.TK * (1 + 2 * sn), -tm, tm); if (Math.abs(yr * dt) > Math.abs(dy)) yr = dy / dt;
+    g.fy = wrapA(g.fy + yr * dt);
+    const pm = boosting ? 1.6 : 1, dp = clamp(f.pitch, -1.45, 1.45) - g.fp;
+    let pr = clamp(dp * G39.PK * pm, -G39.PR * pm, G39.PR * pm); if (Math.abs(pr * dt) > Math.abs(dp)) pr = dp / dt;
+    g.fp += pr * dt;
+    g.bank += (clamp(yr * G39.BG, -G39.BMAX, G39.BMAX) - g.bank) * (1 - Math.exp(-dt * 6));
+    const s = clamp((g.v - G39.ST0) / (G39.ST1 - G39.ST0), 0, 1);
+    let the = g.fp > 0 ? g.fp * Math.max(s, 0.25) : g.fp; if (g.fp <= 0.05) the -= (1 - s) * G39.NOSE;   // 遅すぎると機首が下がる（失速）
+    g.the = the;
+    let dv = -G39.G * Math.sin(the) - G39.DRAG * g.v * g.v;
+    if (g.v > G39.VSOFT) dv -= (g.v - G39.VSOFT) * 1.2;
+    if (boosting) dv += G39.BOOST * (1 - clamp((g.v - 24) / 16, 0, 1));
+    g.v = clamp(g.v + dv * dt, G39.VMIN, G39.VMAX);
+    const hv = g.v * Math.cos(the);
+    return { Vx: -Math.sin(g.fy) * hv + g.kbx, Vz: -Math.cos(g.fy) * hv + g.kbz, vy: clamp(g.v * Math.sin(the) + g.evy, -45, 30) };
+  }
+  function glExit(f) {   // 空中でしまう：その時の勢い（横は最大 26）を持ちこして、自然に落ちる
+    const g = f.gl; if (!g) return;
+    const hv = g.v * Math.cos(g.the), hs = Math.min(hv, G39.EXIT);
+    f.vx = 0; f.vz = 0; f.mx2 = -Math.sin(g.fy) * hs + g.kbx; f.mz2 = -Math.cos(g.fy) * hs + g.kbz;
+    f.vy = clamp(g.v * Math.sin(g.the) + g.evy, -30, 14); f.hoverUntil = 0;
+  }
+  function kick(f, x, z, vyMin) {   // ノックバックなど：ウィングスーツ中は、ゲームと同じで滑空の勢いに足される
+    if (f.isGliding && f.gl) {
+      f.gl.kbx += x; f.gl.kbz += z;
+      if (typeof vyMin === 'number' && vyMin - f.vy > 4) f.gl.evy += vyMin - f.vy;
+      return;
+    }
+    f.mx2 += x; f.mz2 += z;
+    if (typeof vyMin === 'number') { f.vy = Math.max(f.vy, vyMin); f.onGround = false; }
+  }
+  function toggleChute(f) {   // ゲームと同じ：ウィングスーツ中・地面では開けない。開くと、ゆっくり（3.5m/s）落ちる
+    if (f.isGliding) return;
+    if (f.isParachuting) { f.isParachuting = false; return; }
+    if (f.onGround) return;
+    f.isParachuting = true;
+  }
+  // ---------- 落ちる時：大ケガしそうなら、パラシュート → 間に合わなければウィングスーツでなめらかに着地 → どちらも無理なら、そのまま落ちる ----------
+  function fallRisk(f) {   // このまま落ちた時のケガ（ゲームと同じ計算）と、地面に着くまでの時間
+    const eyeH = f.crouching ? 1.1 : 1.7, g = groundAt(f.x, f.y + 0.5, f.z), h = (f.y - eyeH) - g;
+    if (h < 0.4 || f.peakTower || overTower(f.x, f.z)) return null;   // 出現の塔からは、けがをしない
+    const vy = f.vy, peak = Math.max(f.peak, vy > 0 ? f.y + vy * vy / (2 * K.grav) : f.y), fall = peak - (g + eyeH);
+    return { dmg: fall > K.fs ? Math.round((fall - K.fs) * K.fp) : 0, T: (vy + Math.sqrt(vy * vy + 2 * K.grav * h)) / K.grav, h: h };
+  }
+  function fallGuard(f, t) {
+    const A = f.ai;
+    if (!f.pro || f.onGround || f.isGliding || f.isParachuting || f.air) { A.fg = null; return; }
+    const r = fallRisk(f);
+    if (!r || (r.dmg < 15 && r.dmg < f.health + f.shield - 12)) { if (A.fg && !A.fg.kind) A.fg = null; return; }   // 小さいケガなら、そのまま着地
+    const G = A.fg || (A.fg = { kind: '', at: 0, late: rnd(650, 1100), react: rnd(130, 240) });
+    if (G.kind) {   // 気づいてから、キーを押すまで（人の反応の速さ）
+      if (t < G.at) return;
+      if (G.kind === 'chute') {   // パラシュート（クイックアイテムのキー）。手持ちを開いていたら、閉じてから
+        if (t < f.invUntil) { if (f.q[0] && f.q[0].k === 'inv') f.q.shift(); f.invUntil = 0; G.at = t + rnd(90, 150); return; }
+        if ((f.items.parachute || 0) > 0 && !f.onGround) toggleChute(f);
+        A.fg = null;
+      }
+      else if (G.kind === 'ely') { f.q.length = 0; f.invUntil = 0; useIt(f, 'elytra'); G.kind = 'wait'; G.at = t + 1500; }   // ウィングスーツ（持ちかえて開く）
+      else if (G.kind === 'wait') A.fg = null;
+      return;
+    }
+    const Tms = r.T * 1000;
+    if ((f.items.parachute || 0) > 0 && f.quick === 'parachute') {
+      if (Tms > G.late) return;   // まだ高い：プロは、ぎりぎりまで落ちてから開く（ゆっくり降りる時間を短く）
+      if (Tms > G.react + 90) { G.kind = 'chute'; G.at = t + G.react; return; }
+    }
+    if ((f.items.elytra || 0) > 0 && f.bi) {   // パラシュートが無い・間に合わない → ウィングスーツを開いて、なめらかに着地
+      const sw = f.cur === 'item_elytra' ? 0 : f.bar.indexOf('item_elytra') >= 0 ? 170 : 760, need = G.react + sw + Math.max(0, f.itemAt + 450 - t) + 160;
+      if (Tms > need) { G.kind = 'ely'; G.at = t + G.react; return; }
+    }
+    G.kind = 'none'; G.at = 1e15;   // どちらも間に合わない：そのまま落ちる
+  }
+  function glideHome(f, t, dt, tg) {   // ウィングスーツで飛んでいる（急降下のあと・空中戦をやめた時）：相手の方へ、なめらかな角度で降りて着地
+    const low = (f.y - 1.7) - groundAt(f.x, f.y + 0.5, f.z), vy = f.gv ? f.gv.vy : f.vy, T = low / Math.max(1, -vy);
+    const yawT = tg ? Math.atan2(-(tg.x - f.x), -(tg.z - f.z)) : f.yaw;
+    turn(f, yawT, (low < 7 || T < 0.9) ? -0.22 : -0.5, dt);   // 地面が近い → 浅い角度で（ゲームでは、急な角度で速い時だけ着地でケガ）
+  }
+
+
   // ---------- 体の動き（ゲームの fpsUpdatePlayer と同じ計算）----------
-  function body(f, dt, t) {
-    if (t < f.invUntil) return;   // 手持ちを開いている間は、ゲームと同じで何も動かない（落ちもしない）
-    const stunned = t < f.stunUntil, wasGround = f.onGround, wasGlide = f.isGliding;
+  function body(f, dt, t) {   // 手持ちを開いている間も、ゲーム（fx39）と同じで体は動き続ける（キー操作・向きだけ止まる）
+    const stunned = t < f.stunUntil, wasGround = f.onGround, wasGlide = f.isGliding, wasPara = f.isParachuting, x0 = f.x, z0 = f.z;
     let mx = stunned ? 0 : f.mv.x, mz = stunned ? 0 : f.mv.z;
-    if (f.isGliding) { mx = -Math.sin(f.yaw); mz = -Math.cos(f.yaw); }
     const len = Math.hypot(mx, mz); if (len > 1) { mx /= len; mz /= len; }
     let speed = f.crouching ? 3.5 : 7;
     const cw = WW(f, f.cur); if (cw && cw.slowWhileFiring && t - f.lastShot < 300) speed *= 0.55;
     if (t < f.boostUntil) speed *= f.boostMul;
     if (f.mv.dash && !stunned && !f.crouching) speed *= 2.6;
-    const boosted = f.isGliding && t < f.glideBoostUntil;
-    let by = 0;
-    if (f.isGliding) {
-      if (boosted) { by = Math.sin(f.pitch); speed = 30 * Math.abs(Math.cos(f.pitch)); }
-      else { f.glideSpeed = clamp(f.glideSpeed - f.pitch * 16 * dt - 0.8 * dt, 5, 42); speed = f.glideSpeed; }
-    }
-    const air = !wasGround && !f.isGliding, tvx = mx * speed, tvz = mz * speed;
-    if (air) {
+    let gv = null;
+    const air = !wasGround && !f.isGliding && !f.isParachuting, tvx = mx * speed, tvz = mz * speed;   // パラシュート中は、地面と同じように横へ動ける（ゲームと同じ）
+    if (f.isGliding) {   // ウィングスーツ（fx39）：進む向き・速さは、滑空の計算で決まる
+      if (!f.gl) glOpen(f);
+      gv = glStep(f, dt, t); f.gv = gv; f.glideSpeed = clamp(f.gl.v, 5, 42);
+      f.vx = gv.Vx; f.vz = gv.Vz; f.mx2 = 0; f.mz2 = 0;
+    } else if (air) {
+      f.gv = null;
       if (Math.hypot(mx, mz) > 0.001) { const dvx = tvx - f.vx, dvz = tvz - f.vz, dl = Math.hypot(dvx, dvz), m = K.aa * dt; if (dl <= m) { f.vx = tvx; f.vz = tvz; } else { f.vx += dvx / dl * m; f.vz += dvz / dl * m; } }
       else { const k = Math.exp(-K.ad * dt); f.vx *= k; f.vz *= k; }
-    } else { f.vx = tvx; f.vz = tvz; }
+    } else { f.gv = null; f.vx = tvx; f.vz = tvz; }
     let nx = f.x + (f.vx + f.mx2) * dt, nz = f.z + (f.vz + f.mz2) * dt;
     if (t < f.slowUntil) { nx = f.x + (nx - f.x) * 0.4; nz = f.z + (nz - f.z) * 0.4; }   // ゴッドライフルの鈍足（0.4倍）
     if (f.mx2 || f.mz2) { const k = Math.max(0, 1 - dt * 1.2); f.mx2 *= k; f.mz2 *= k; if (Math.hypot(f.mx2, f.mz2) < 0.3) { f.mx2 = 0; f.mz2 = 0; } }
@@ -565,11 +683,15 @@ const FKM = IS_MAIN ? (function () {
     if (air) { if (Math.abs(r.x - nx) > 0.001) f.vx = 0; if (Math.abs(r.z - nz) > 0.001) f.vz = 0; }
     f.x = clamp(r.x, -lim, lim); f.z = clamp(r.z, -lim, lim);
     if (f.isGliding) {
-      if (boosted) f.vy = by * 26;
-      else { const ca = Math.min(6, f.glideSpeed * 0.12), tvy = f.pitch > 0 ? Math.min(ca, f.pitch * 8) : f.pitch * 9 - 1.0; f.vy += (tvy - f.vy) * Math.min(1, dt * 3); }
-      f.y += f.vy * dt; f.onGround = false;
+      const want = Math.hypot(gv.Vx, gv.Vz) * dt;
+      if (want > 0.03 && Math.hypot(f.x - x0, f.z - z0) < want * 0.5) f.gl.v = Math.max(G39.VMIN, f.gl.v * Math.exp(-6 * dt));   // 壁にぶつかると失速
+      f.vy = gv.vy; f.y += f.vy * dt; f.onGround = false;
       const g = groundAt(f.x, f.y + 2, f.z); f.gy = g;
-      if (f.y - 1.7 <= g + 0.35 && f.vy <= 0) { f.y = g + 1.7; f.vy = 0; f.onGround = true; f.isGliding = false; f.mx2 = 0; f.mz2 = 0; }
+      if (f.y - 1.7 <= g + 0.35 && f.vy <= 0) { f.y = g + 1.7; f.vy = 0; f.onGround = true; f.isGliding = false; f.mx2 = 0; f.mz2 = 0; f.vx = 0; f.vz = 0; }
+    } else if (f.isParachuting) {   // パラシュート：ゆっくり（3.5m/s）落ちる。着地でたたむ
+      f.vy = Math.max(f.vy - 30 * dt, -3.5); f.y += f.vy * dt; f.onGround = false;
+      const g = groundAt(f.x, f.y + 2, f.z); f.gy = g;
+      if (f.y - 1.7 <= g + 0.35 && f.vy <= 0) { f.y = g + 1.7; f.vy = 0; f.onGround = true; f.isParachuting = false; }
     } else {
       const g = groundAt(f.x, f.y + 2, f.z); f.gy = g;
       if (f.y - eyeH <= g + 0.35 && f.vy <= 0) { f.y = g + eyeH; f.vy = 0; f.onGround = true; }
@@ -583,7 +705,7 @@ const FKM = IS_MAIN ? (function () {
     if (f.y < -60) { f.y = groundAt(f.x, 200, f.z) + 1.7; f.vy = 0; }   // 万が一、地面の下に落ちた時
     if (!wasGround && f.onGround) {   // 着地：ゲームと同じ落下ダメージ
       const fall = Math.max(0, f.peak - f.y);
-      if (fall > K.fs && !f.peakTower && !overTower(f.x, f.z)) {
+      if (fall > K.fs && !f.peakTower && !overTower(f.x, f.z) && !wasPara) {   // パラシュートで着地した時は、ケガをしない
         let dmg = Math.round((fall - K.fs) * K.fp);
         if (wasGlide) { const steep = Math.abs(f.pitch) > 0.9 && f.glideSpeed > 20; dmg = steep ? Math.round(dmg / 2) : 0; }
         if (dmg > 0) hurt(f, dmg, { fall: true });
@@ -594,6 +716,7 @@ const FKM = IS_MAIN ? (function () {
 
   // ---------- 撃つ・振る・当てる ----------
   function band(w, id) {   // [近すぎ, ちょうどいい, 遠すぎ]（m）
+    const kk = kindOf(w, id); if (kk) return KS[kk].band;
     if (w.isMelee) { const r = meleeR(w); return [0, r - 0.6, r]; }
     if (w.pelletCount) return [2, 7, 15];
     if (w.isRocket || w.isThrowable) return [10, 22, 40];
@@ -619,10 +742,12 @@ const FKM = IS_MAIN ? (function () {
     if (!w.infiniteAmmo) f.ammo[id] = (f.ammo[id] || 0) - 1;
     f.lastShot = t;
     if (w.stunMs) f.ai.stunCd = t + rnd(5000, 8000);
-    const base = f.pitch + f.recoil, d = aimDir(base, f.yaw);   // ゲームと同じ：反動の分だけ上にずれる
-    io.to(GAME_ROOM).emit('remoteShotFired', { originX: +f.x.toFixed(3), originY: +f.y.toFixed(3), originZ: +f.z.toFixed(3), dirX: +d.x.toFixed(4), dirY: +d.y.toFixed(4), dirZ: +d.z.toFixed(4), weaponId: id, id: f.pid });   // みんなの画面に、本物と同じ弾
+    const base = f.pitch + f.recoil, sd = aimDir(f.pitch, f.yaw);   // ゲームと同じ：知らせる向きは反動なし。弾は反動の分だけ上にずれる
+    io.to(GAME_ROOM).emit('remoteShotFired', { originX: f.x, originY: f.y, originZ: f.z, dirX: sd.x, dirY: sd.y, dirZ: sd.z, weaponId: id, id: f.pid });   // みんなの画面に、本物と同じ弾（本物と同じ形・同じ細かさの数字）
     heardAt(f.x, f.y, f.z);
     if (w.recoil) f.recoil += w.recoil;
+    const kk = kindOf(w, id);
+    if (kk && kFire(f, kk, w, id, aimDir(base, f.yaw), t)) return;   // 神器：ふつうの弾の代わりに、ゲームと同じ技
     if (w.pelletCount) { const sp = w.spreadAngle || 0.1; for (let i = 0; i < w.pelletCount; i++) spawn(f, id, w, base + rnd(-sp, sp), f.yaw + rnd(-sp, sp)); }
     else spawn(f, id, w, base, f.yaw);
   }
@@ -649,7 +774,7 @@ const FKM = IS_MAIN ? (function () {
   }
   function splash(b, at, skip) { for (const p of TG) { if (p.safe || p.id === skip || !okT(b.f, p)) continue; const d = at.distanceTo(new V3(p.x, p.oy + 0.5, p.z)); if (d < 4) hitOut(b.f, p, Math.round(b.dmg * Math.max(0.25, 1 - d / 4)), b.id, b.w, {}); } }
   function hitOut(f, e, dmg, wid, w, ex) {   // 偽物の攻撃が当たった（本物の hitPlayer / hitBot と同じ知らせ）
-    const now = Date.now(), st = w && w.stunMs ? Math.min(6000, w.stunMs) : 0;
+    const now = Date.now(), st = Math.min(6000, (ex && ex.stunMs > 0) ? ex.stunMs : (w && w.stunMs) || 0);   // しびれ（神器は技ごとの長さ）
     if (!(dmg > 0) && !st) return;
     const fo = { x: f.x, y: originOf(f), z: f.z };
     if (fxInSafeTower(fo) || e.safe) return;
@@ -692,6 +817,7 @@ const FKM = IS_MAIN ? (function () {
   function swing(f, t, w) {   // ゲームの fpsDoMeleeAttack と同じ計算（メイスは落ちた高さでスマッシュ）
     const id = f.cur; f.lastShot = t;
     io.to(GAME_ROOM).emit('remoteMeleeSwing', { id: f.pid, weaponId: id });
+    const kk = kindOf(w, id); if (kk) { kMelee(f, kk, w, id, t); return; }   // 神器：ゲームと同じ技
     const range = meleeR(w);
     let dmg = w.damage || 0, smash = false;
     if (w.isMace) {
@@ -708,8 +834,252 @@ const FKM = IS_MAIN ? (function () {
     const dir = aimDir(f.pitch, f.yaw);
     hitOut(f, hit, dmg, id, w, { kbX: dir.x, kbZ: dir.z, kbForce: K.kb });
     if (w.isMace) f.peak = f.y;
-    if (smash && w.hasWindBurst) { f.vy = 14; f.onGround = false; f.hoverUntil = 0; }   // 旋風：はね上がる
-    else if (w.isMace && !f.onGround) { f.vy = 0; f.hoverUntil = t + K.hv; }   // メイス・コンボスティック：空中で当てると少し浮く
+    if (smash && w.hasWindBurst) { if (f.isGliding) kick(f, 0, 0, 14); else { f.vy = 14; f.onGround = false; f.hoverUntil = 0; } }   // 旋風：はね上がる
+    else if (w.isMace && !f.onGround && !f.isGliding) { f.vy = 0; f.hoverUntil = t + K.hv; }   // メイス・コンボスティック：空中で当てると少し浮く
+  }
+
+  // ---------- 神器（ゲームの ㉔・㉛・㊶ と同じ技・同じ数字）。みんなの画面には、本物の人が使った時と同じ知らせで見せる ----------
+  const KAMI_ID = { kami_axe: 'axe', kami_sword: 'sword', kami_dagger: 'dagger', kami_staff: 'staff', kami_gun: 'gun', kami_spear: 'spear', kami_scythe: 'scythe', kami_hammer: 'hammer', kami_bow: 'bow', kami_chain: 'chain', kami_nulpo: 'nulpo', kami_warota: 'warota' };
+  const KINDS = Object.values(KAMI_ID);
+  // band：[近すぎ, ちょうどいい, 遠すぎ]（m）。far：近接でも、この距離から使える技（剣の斬撃波・短剣の疾風突き）。max：撃つのは、この距離まで。sp：飛ぶ物の速さ（動く相手の先をねらう）
+  const KS = {
+    axe: { band: [0, 3.6, 4.2] }, sword: { band: [0, 3.4, 22], far: 22, sp: 44 }, dagger: { band: [0, 2.2, 9.5], far: 9.2 }, scythe: { band: [0, 3.8, 4.4] }, hammer: { band: [0, 3.6, 4.2] }, nulpo: { band: [0, 3.4, 4.0] },
+    gun: { band: [5, 30, 75], max: 74 }, spear: { band: [6, 30, 75], max: 74, sp: 62 }, staff: { band: [12, 35, 55], max: 54 }, bow: { band: [8, 35, 80], max: 78, sp: 85 }, chain: { band: [4, 14, 26], max: 25.5 }, warota: { band: [5, 25, 70], max: 68, sp: 95 },
+  };
+  const kindOf = (w, id) => (w && w.kk) || KAMI_ID[id] || '';
+  const kst = (f) => f.ks || (f.ks = { combo: 0, comboAt: 0, punches: 0, bowN: 0, wN: 0, ramp: 0, wLast: 0 });
+  const KP = [], KM = [];   // 神器の飛ぶ物（斬撃波・槍・矢・w）／流星の予約
+  const camR = (f) => new V3(Math.cos(f.yaw), 0, -Math.sin(f.yaw));
+  const camU = (f) => { const sp = Math.sin(f.pitch); return new V3(sp * Math.sin(f.yaw), Math.cos(f.pitch), sp * Math.cos(f.yaw)); };
+  const ctr = (e) => new V3(e.x, e.oy + 0.5, e.z);
+  function rng(seed) { let s = (seed >>> 0) || 1; return function () { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }   // ゲームと同じ数列（流星の場所）
+  function kEmit(f, id, o) { io.to(GAME_ROOM).emit('remoteShotFired', Object.assign({ weaponId: id }, o, { id: f.pid })); }   // 本物の人の emitShot をサーバーが中継した時と同じ形
+  function kCands(f, o, dir, range, aim, max) {   // 近接：前にいる相手（近い順）。壁の向こうは叩けない
+    const out = [];
+    for (const e of TG) {
+      if (e.safe || !okT(f, e)) continue;
+      const c = ctr(e), v = c.clone().sub(o), d = v.length();
+      if (d < 0.01 || d > range + 0.5 || v.divideScalar(d).dot(dir) < aim) continue;
+      if (d > 1.3 && losBlocked(o, c)) continue;
+      out.push({ e: e, c: c, d: d });
+    }
+    out.sort((a, b) => a.d - b.d);
+    return max ? out.slice(0, max) : out;
+  }
+  function kHurt(f, e, dmg, id, w, kb, stun) {   // ゲームの神器の hurt と同じ（Bot へのノックバックは 1/4）
+    dmg = Math.round(dmg); if (!(dmg > 0)) return;
+    const ex = { stunMs: stun || 0 };
+    if (kb) { ex.kbX = kb.x; ex.kbZ = kb.z; ex.kbForce = e.k === 'b' ? kb.force * 0.25 : kb.force; ex.kbVertical = !!kb.vertical; }
+    hitOut(f, e, dmg, id, w, ex);
+  }
+  function kRing(f, pt, R, dy, fall, dmg, id, w, force, vert, stun, main) {   // まわりの全員に（中心ほど強く）。main（叩かれた本人）は満額
+    for (const e of TG) {
+      if (e.safe || !okT(f, e)) continue;
+      const c = ctr(e), d = Math.hypot(c.x - pt.x, c.z - pt.z), isMain = !!main && e.id === main.id;
+      if (!isMain && (d > R || Math.abs(c.y - pt.y) > dy)) continue;
+      const k = isMain ? 1 : 1 - fall * Math.min(1, d / R), L = d || 1;
+      kHurt(f, e, dmg * k, id, w, { x: (c.x - pt.x) / L, z: (c.z - pt.z) / L, force: force, vertical: vert }, stun);
+    }
+  }
+  function kFloorPt(f, o, dir, range, c, miss) {   // 斧・槌：叩いた相手の足もと／地面・壁を叩いた所（槌は、空振りでも すぐ前の地面）
+    if (c) return new V3(c.e.x, groundAt(c.e.x, c.e.oy + 0.5, c.e.z), c.e.z);
+    const reach = range + 2.2, hd = rayDist(o, dir, reach);
+    if (hd < reach) return o.clone().addScaledVector(dir, hd);
+    if (!miss) return null;
+    const q = o.clone().addScaledVector(dir, range * 0.8);
+    return new V3(q.x, groundAt(q.x, q.y, q.z), q.z);
+  }
+  // ---- 近接（振った時）----
+  function kMelee(f, kk, w, id, t) {
+    const o = new V3(f.x, f.y, f.z), dir = aimDir(f.pitch + f.recoil, f.yaw), range = w.meleeRange || 4, aim = w.meleeAim || 0.3;
+    if (kk === 'axe') {   // 雷神斧：叩いた相手 48 ＋ 足もとに雷（まわり 4.2m に 36・しびれ）
+      const c = kCands(f, o, dir, range, aim)[0];
+      if (c) kHurt(f, c.e, w.damage || 48, id, w, { x: dir.x, z: dir.z, force: 7 }, 0);
+      const pt = kFloorPt(f, o, dir, range, c, false); if (!pt) return;
+      kRing(f, pt, 5.0, 3.4, 0.45, 36, id, w, 7, false, 650, c ? c.e : null);
+      kEmit(f, id, { fx: 'strike', seed: (Math.random() * 1e9) | 0, originX: pt.x, originY: pt.y, originZ: pt.z, dirX: 0, dirY: -1, dirZ: 0 });
+    } else if (kk === 'hammer') {   // 大地槌：本体 55 ＋ 地割れ（まわり 6.5m に 34・打ち上げ・しびれ）
+      const c = kCands(f, o, dir, range, aim)[0];
+      if (c) kHurt(f, c.e, w.damage || 55, id, w, { x: dir.x, z: dir.z, force: 8 }, 0);
+      const pt = kFloorPt(f, o, dir, range, c, true);
+      kRing(f, pt, 6.5, 3.4, 0.4, 34, id, w, 9, true, 900, c ? c.e : null);
+      kEmit(f, id, { fx: 'slam', seed: (Math.random() * 1e9) | 0, originX: pt.x, originY: pt.y, originZ: pt.z, dirX: 0, dirY: -1, dirZ: 0 });
+    } else if (kk === 'sword') {   // 聖剣：斬って、光の斬撃波を飛ばす（3回目は大きい）
+      const S = kst(f); if (t - S.comboAt > 1300) S.combo = 0; S.combo++; S.comboAt = t;
+      const big = S.combo % 3 === 0, c = kCands(f, o, dir, range, aim)[0];
+      if (c) kHurt(f, c.e, (w.damage || 50) * (big ? 1.5 : 1), id, w, { x: dir.x, z: dir.z, force: big ? 10 : 6 }, 0);
+      const roll = (S.combo % 2 ? 1 : -1) * 0.6, p = o.clone().addScaledVector(dir, 1.4).addScaledVector(camU(f), -0.15);
+      KP.push({ k: 'wave', f: f, id: id, w: w, p: p, d: dir.clone(), sp: big ? 38 : 44, left: big ? 30 : 24, big: big, hit: new Set(), dmg: 28 * (big ? 1.5 : 1), born: t });
+      kEmit(f, id, { fx: 'wave', roll: roll, big: big ? 1 : 0, originX: p.x, originY: p.y, originZ: p.z, dirX: dir.x, dirY: dir.y, dirZ: dir.z });
+    } else if (kk === 'dagger') {   // 疾風短剣：近くにいなければ、正面 9.5m までの相手の手前へ一瞬で飛んで突く
+      let c = kCands(f, o, dir, range, aim)[0], dashed = false;
+      if (!c) {
+        let best = null;
+        for (const e of TG) {
+          if (e.safe || !okT(f, e)) continue;
+          const cc = ctr(e), v = cc.clone().sub(o), d = v.length();
+          if (d < range + 0.3 || d > 9.5 || v.divideScalar(d).dot(dir) < 0.94 || losBlocked(o, cc)) continue;
+          if (!best || d < best.d) best = { e: e, c: cc, d: d };
+        }
+        if (best && kBlink(f, best.c, o, id)) { c = best; dashed = true; }
+      }
+      if (!c) return;
+      const crit = Math.random() < 0.15;
+      kHurt(f, c.e, (w.damage || 16) * (dashed ? 1.5 : 1) * (crit ? 2 : 1), id, w, { x: dir.x, z: dir.z, force: 5 }, dashed ? 350 : 0);
+    } else if (kk === 'scythe') {   // 黄金鎌：前の8人まで 40。当てた分の 1/4 回復
+      const hits = kCands(f, o, dir, range, w.meleeAim || 0.05, 8);
+      kEmit(f, id, { fx: 'sweep', originX: o.x, originY: o.y, originZ: o.z, dirX: dir.x, dirY: dir.y, dirZ: dir.z });
+      let total = 0;
+      for (const h of hits) { kHurt(f, h.e, w.damage || 40, id, w, { x: dir.x, z: dir.z, force: 6 }, 0); total += Math.round(w.damage || 40); }
+      const heal = Math.round(total * 0.25); if (heal > 0 && f.health > 0) f.health = Math.min(100, f.health + heal);
+    } else if (kk === 'nulpo') {   // 神拳：3発目ごとに会心（40・しびれ）
+      const S = kst(f); S.punches++;
+      const crit = S.punches % 3 === 0, c = kCands(f, o, dir, range, aim)[0], tip = o.clone().addScaledVector(dir, 1.6); tip.y -= 0.2;
+      if (c) kHurt(f, c.e, crit ? 40 : (w.damage || 22), id, w, { x: dir.x, z: dir.z, force: crit ? 10 : 5 }, crit ? 500 : 0);
+      const P = c ? c.c : tip;
+      kEmit(f, id, { fx41: 'punch', crit: crit ? 1 : 0, hit: c ? 1 : 0, originX: P.x, originY: P.y, originZ: P.z, dirX: dir.x, dirY: dir.y, dirZ: dir.z });
+    }
+  }
+  function kBlink(f, c, o, id) {   // 短剣：相手の手前 1.5m まで（壁・めり込みは避ける）
+    const to = c.clone().sub(o); to.y = 0;
+    const L = to.length(); if (L < 1.5) return false;
+    const n = to.divideScalar(L), stopD = L - 1.5, wd = rayDist(o, n, stopD, true), D = wd < stopD - 1e-6 ? Math.max(0, wd - 0.7) : stopD;
+    if (D < 1.2) return false;
+    const nx = o.x + n.x * D, nz = o.z + n.z * D, feet = f.y - (f.crouching ? 1.1 : 1.7);
+    if (wallHit(nx, nz, feet, f.y + 0.2)) return false;
+    kEmit(f, id, { fx: 'dash', dist: D, originX: o.x, originY: o.y, originZ: o.z, dirX: n.x, dirY: 0, dirZ: n.z });
+    f.x = nx; f.z = nz;
+    return true;
+  }
+  // ---- 撃つ神器（ふつうの弾の代わり）。ふつうの「撃った」知らせは fire() が先に出している（本物と同じ）----
+  function kFire(f, kk, w, id, d, t) {
+    const o = new V3(f.x, f.y, f.z);
+    if (kk === 'gun') {   // 陽光砲：光線。手前から2人まで（2人目は 0.7倍）。頭なら 1.5倍
+      const D = rayDist(o, d, 75), hits = [];
+      for (const e of TG) {
+        if (e.safe || !okT(f, e)) continue;
+        const c = ctr(e), v = c.clone().sub(o), s = v.dot(d);
+        if (s < 0.4 || s > D + 0.5 || v.addScaledVector(d, -s).length() > 0.9) continue;
+        hits.push({ e: e, c: c, s: s });
+      }
+      hits.sort((a, b) => a.s - b.s);
+      let n = 0;
+      for (const h of hits) {
+        if (n >= 2) break;
+        if (h.s > 2 && losBlocked(o, h.c)) continue;
+        const a = o.clone().addScaledVector(d, Math.max(0, h.s - 1.5)), b = o.clone().addScaledVector(d, h.s + 1.5), head = segDist(a, b, new V3(h.e.x, h.e.oy + 0.95, h.e.z)).d < 0.4;
+        kHurt(f, h.e, (w.damage || 9) * (n ? 0.7 : 1) * (head ? 1.5 : 1), id, w, { x: d.x, z: d.z, force: 1.2 }, 0);
+        n++;
+      }
+    } else if (kk === 'spear') {   // 神槍：画面の真ん中に近い相手を、飛びながら追いかける
+      const start = o.clone().addScaledVector(d, 1.0).addScaledVector(camR(f), 0.25).addScaledVector(camU(f), -0.18);
+      let lock = null, best = 0.965;
+      for (const e of TG) { if (e.safe || !okT(f, e)) continue; const c = ctr(e), v = c.clone().sub(o), L = v.length(); if (L < 1.5 || L > 75) continue; const dt2 = v.divideScalar(L).dot(d); if (dt2 > best && !losBlocked(o, c)) { best = dt2; lock = e.id; } }
+      if (KP.length < 300) KP.push({ k: 'spear', f: f, id: id, w: w, p: start, d: d.clone(), sp: 62, left: 95, lock: lock, born: t });
+    } else if (kk === 'staff') {   // 流星杖：ねらった地面に、流星が7つ（少しずつ遅れて落ちる）
+      const hd = rayDist(o, d, 55);
+      let c;
+      if (hd < 55) { const p = o.clone().addScaledVector(d, hd); c = new V3(p.x, groundAt(p.x, p.y + 0.5, p.z), p.z); }
+      else { const q = o.clone().addScaledVector(d, 28); c = new V3(q.x, groundAt(q.x, q.y, q.z), q.z); }   // 空を向いている時は 28m 先の地面
+      const seed = (Math.random() * 1e9) | 0, r = rng(seed);
+      for (let i = 0; i < 7; i++) { const a = r() * Math.PI * 2, dd = Math.sqrt(r()) * 4.4; KM.push({ f: f, id: id, w: w, at: t + 520 + i * 150 + r() * 60 + 620, x: c.x + Math.cos(a) * dd, z: c.z + Math.sin(a) * dd, cy: c.y }); }
+      kEmit(f, id, { fx: 'meteor', seed: seed, originX: c.x, originY: c.y, originZ: c.z, dirX: 0, dirY: -1, dirZ: 0 });
+    } else if (kk === 'bow') {   // 神弓：3本を扇形に（貫通）。4回目は満月の矢（当たると爆発）
+      const S = kst(f); S.bowN++;
+      const big = S.bowN % 4 === 0, start = o.clone().addScaledVector(d, 1.0).addScaledVector(camR(f), 0.2).addScaledVector(camU(f), -0.15);
+      const arrow = (dir) => { if (KP.length < 300) KP.push({ k: 'arrow', f: f, id: id, w: w, p: start.clone(), d: dir, sp: big ? 70 : 85, left: 80, big: big, hit: new Set(), dmg: big ? 78 : (w.damage || 26), born: t }); };
+      if (big) arrow(d.clone());
+      else for (let i = 0; i < 3; i++) { const a = (i - 1) * 0.075, ca = Math.cos(a), sa = Math.sin(a); arrow(new V3(d.x * ca + d.z * sa, d.y, -d.x * sa + d.z * ca)); }
+      kEmit(f, id, { fx: 'arrows', big: big ? 1 : 0, originX: start.x, originY: start.y, originZ: start.z, dirX: d.x, dirY: d.y, dirZ: d.z });
+    } else if (kk === 'chain') {   // 神鎖：相手を引き寄せて、しびれさせる。壁・地面にかけると、自分が飛んでいく
+      const start = o.clone().addScaledVector(d, 1.0).addScaledVector(camR(f), 0.25).addScaledVector(camU(f), -0.18);
+      let lock = null, bc = null, best = 0.965;
+      for (const e of TG) { if (e.safe || !okT(f, e)) continue; const c = ctr(e), v = c.clone().sub(o), L = v.length(); if (L < 1.2 || L > 26) continue; const dt2 = v.divideScalar(L).dot(d); if (dt2 > best && !losBlocked(o, c)) { best = dt2; lock = e; bc = c; } }
+      const share = (end) => { const v = end.clone().sub(start), L = v.length() || 1; kEmit(f, id, { fx: 'chain', dist: L, originX: start.x, originY: start.y, originZ: start.z, dirX: v.x / L, dirY: v.y / L, dirZ: v.z / L }); };
+      if (lock) { const L = Math.hypot(o.x - bc.x, o.z - bc.z) || 1; kHurt(f, lock, w.damage || 24, id, w, { x: (o.x - bc.x) / L, z: (o.z - bc.z) / L, force: 16 }, 700); share(bc); return true; }
+      const hd = rayDist(o, d, 30);
+      if (hd < 30) {
+        const an = o.clone().addScaledVector(d, hd); share(an);
+        if (hd > 4) { const vx = an.x - o.x, vz = an.z - o.z, vy = an.y - o.y, hl = Math.hypot(vx, vz) || 1, sp = 22 * Math.min(1, hd / 14); kick(f, vx / hl * sp, vz / hl * sp, Math.min(14, 6 + Math.max(0, vy) * 0.35)); }
+      } else share(start.clone().addScaledVector(d, 14));
+    } else if (kk === 'warota') {   // 神銃ワロタ：撃ち続けるほど速くなる。10発目ごとに大きい「草」（貫通・最後に爆発）
+      const S = kst(f);
+      S.ramp = (t - S.wLast < 420) ? S.ramp + 1 : 0; S.wLast = t;
+      w.fireRateMs = Math.max(85, 170 - S.ramp * 4);
+      S.wN++;
+      const big = S.wN % 10 === 0, so = o.clone().addScaledVector(d, 1.0).addScaledVector(camR(f), 0.22).addScaledVector(camU(f), -0.16), d2 = d.clone();
+      if (!big) { d2.x += (Math.random() - 0.5) * 0.012; d2.y += (Math.random() - 0.5) * 0.012; d2.z += (Math.random() - 0.5) * 0.012; d2.divideScalar(d2.length()); }
+      if (KP.length < 300) KP.push({ k: 'w', f: f, id: id, w: w, p: so, d: d2, sp: big ? 76 : 95, left: 70, big: big, hit: new Set(), dmg: big ? 26 : (w.damage || 5), rad: big ? 1.6 : 0.7, pierce: big ? 2 : 0, born: t });
+      kEmit(f, id, { fx41: 'w', big: big ? 1 : 0, originX: so.x, originY: so.y, originZ: so.z, dirX: d2.x, dirY: d2.y, dirZ: d2.z });
+    } else return false;
+    return true;
+  }
+  // ---- 飛ぶ物・流星（1秒に20回）----
+  function kStep(t, dt) {
+    for (let i = KP.length - 1; i >= 0; i--) {
+      const p = KP[i], f = p.f;
+      if (F.get(f.pid) !== f || !(f.health > 0) || t - p.born > 6000) { KP.splice(i, 1); continue; }   // 投げた人がやられた（本物でも、やられた人の攻撃はサーバーが通さない）
+      let done = true;
+      try { done = kMove(p, dt); } catch (e) { done = true; }
+      if (done) KP.splice(i, 1);
+    }
+    for (let i = KM.length - 1; i >= 0; i--) {
+      const m = KM[i]; if (t < m.at) continue;
+      KM.splice(i, 1);
+      if (F.get(m.f.pid) !== m.f || !(m.f.health > 0)) continue;
+      const P = new V3(m.x, groundAt(m.x, m.cy + 3, m.z), m.z);
+      kRing(m.f, P, 4.2, 3.2, 0.4, m.w.damage || 30, m.id, m.w, 6, false, 250, null);
+    }
+  }
+  function kMove(p, dt) {   // true＝消える
+    const prev = p.p.clone();
+    if (p.k === 'spear' && p.lock) {   // 槍：ねらった相手を追いかける
+      const e = TGM.get(p.lock);
+      if (e && !e.safe) { const want = ctr(e).sub(prev), L = want.length(); if (L > 1e-6) { p.d.lerp(want.divideScalar(L), Math.min(1, 6 * dt)); p.d.divideScalar(p.d.length() || 1); } } else p.lock = null;
+    }
+    const dd = p.sp * dt, hd = rayDist(prev, p.d, dd, p.k === 'wave'), stop = hd < dd - 1e-6, step = stop ? hd : dd;   // 斬撃波は壁でだけ止まる
+    p.p.addScaledVector(p.d, step); p.left -= step;
+    if (p.k === 'spear') {
+      let hitE = null, bd = 1e9;
+      for (const e of TG) { if (e.safe || !okT(p.f, e)) continue; const c = ctr(e); if (segDist(prev, p.p, c).d < 1.15) { const q = prev.distanceTo(c); if (q < bd) { bd = q; hitE = e; } } }
+      if (hitE) {   // 命中：60・しびれ。まわり 2.6m にも 22
+        const c = ctr(hitE);
+        kHurt(p.f, hitE, p.w.damage || 60, p.id, p.w, { x: p.d.x, z: p.d.z, force: 6 }, 300);
+        for (const e of TG) { if (e.id === hitE.id || e.safe || !okT(p.f, e)) continue; const c2 = ctr(e); if (c2.distanceTo(c) <= 2.6) kHurt(p.f, e, 22, p.id, p.w, { x: c2.x - c.x, z: c2.z - c.z, force: 4 }, 0); }
+        return true;
+      }
+      return stop || p.left <= 0;
+    }
+    let end = stop && p.k !== 'wave' ? true : false;
+    const rad = p.k === 'wave' ? (p.big ? 2.0 : 1.4) : p.k === 'arrow' ? (p.big ? 1.6 : 0.85) : p.rad;
+    for (const e of TG) {
+      if (e.safe || !okT(p.f, e) || p.hit.has(e.id)) continue;
+      if (segDist(prev, p.p, ctr(e)).d >= rad) continue;
+      p.hit.add(e.id);
+      if (p.k === 'wave') kHurt(p.f, e, p.dmg, p.id, p.w, { x: p.d.x, z: p.d.z, force: 5 }, 0);
+      else if (p.k === 'arrow') { kHurt(p.f, e, p.dmg, p.id, p.w, { x: p.d.x, z: p.d.z, force: p.big ? 8 : 3 }, 0); if (p.big) end = true; }
+      else { kHurt(p.f, e, p.dmg, p.id, p.w, { x: p.d.x, z: p.d.z, force: p.big ? 7 : 1.5 }, 0); p.pierce--; if (p.pierce < 0) end = true; }
+    }
+    if (p.k === 'wave') return stop || p.left <= 0;
+    if (p.k === 'w' && p.left <= 0) end = true;
+    if (end && p.big) {
+      if (p.k === 'arrow') { for (const e of TG) { if (e.safe || !okT(p.f, e) || p.hit.has(e.id)) continue; const c = ctr(e); if (c.distanceTo(p.p) <= 4.0) kHurt(p.f, e, 30, p.id, p.w, { x: c.x - p.p.x, z: c.z - p.p.z, force: 6 }, 400); } }   // 満月の爆発
+      else kRing(p.f, p.p, 3.2, 4, 0, 10, p.id, p.w, 4, false, 0, null);   // 大きい草の爆発
+    }
+    return end || p.left <= 0;
+  }
+  function kCrowd(f, tg, R) { if (!tg) return 0; let n = 0; for (const e of TG) { if (e.id === tg.id || e.safe || !okT(f, e)) continue; if (Math.hypot(e.x - tg.x, e.z - tg.z) <= R && Math.abs(e.y - tg.y) < 3) n++; } return n; }
+  function kAdj(f, kk, w, d, tg, t, stunned, s) {   // 神器ごとの使いどころ
+    const wait = (w.fireRateMs || 300) - (t - f.lastShot), tsp = tg ? Math.hypot(tg.vx, tg.vz) : 0;
+    if (kk === 'staff') { if (wait > 400) return -1; if (tsp < 3 || stunned) s += 18; s += Math.min(3, kCrowd(f, tg, 4.4)) * 10; }   // 止まっている相手・かたまっている相手に
+    else if (kk === 'chain') { if (stunned || d < 4 || d > 25) return -1; s += 18; }   // 引き寄せてから、ほかの武器で追い打ち
+    else if (kk === 'spear') { if (tsp > 5) s += 10; }   // 速く動く相手は、追いかける槍で
+    else if (kk === 'bow') s += 8;
+    else if (kk === 'sword') s -= Math.max(0, d - 4.5) * 1.5;   // 遠いほど、斬撃波だけになる
+    else if (kk === 'dagger') { if (d > 3.2 && d <= 9.2) s += 6; }
+    else if (kk === 'scythe' || kk === 'axe' || kk === 'hammer') s += Math.min(3, kCrowd(f, tg, 5)) * 8;   // 囲まれている時ほど
+    if (kk !== 'staff' && wait > 700) s -= Math.min(50, wait / 50);   // 待ち時間が長い（槍・鎖を使った直後）
+    return s;
   }
 
   // ---------- 体力・やられた・倒した ----------
@@ -726,7 +1096,7 @@ const FKM = IS_MAIN ? (function () {
       if (o.by) f.lastBy = String(o.by);
       if (o.hint) f.lastBy = o.hint;
       const kf = N(o.kbForce, 0);
-      if (kf && typeof o.kbX === 'number') { f.mx2 += o.kbX * kf; f.mz2 += o.kbZ * kf; if (o.kbVertical) { f.vy = Math.max(f.vy, kf * 0.35); f.onGround = false; } }   // ノックバック（ゲームと同じ）
+      if (kf && typeof o.kbX === 'number') kick(f, o.kbX * kf, o.kbZ * kf, o.kbVertical ? kf * 0.35 : undefined);   // ノックバック（ゲームと同じ）
       if (o.stunMs) f.stunUntil = Math.max(f.stunUntil, now + o.stunMs);
       if (o.slowMs) f.slowUntil = Math.max(f.slowUntil, now + o.slowMs);
       react(f, now);
@@ -734,7 +1104,7 @@ const FKM = IS_MAIN ? (function () {
     if (f.health <= 0) die(f);
   }
   function die(f) {
-    f.health = 0; f.deadAt = Date.now(); f.isGliding = false; f.air = null; f.q = [];
+    f.health = 0; f.deadAt = Date.now(); f.isGliding = false; f.isParachuting = false; f.air = null; f.q = [];
     const lh = f.lastHitBy && Date.now() - f.lastHitBy.at < 15000 ? f.lastHitBy : null;   // 落ちて死んでも、15秒以内に攻撃した人が倒したことになる
     io.emit('killFeed', { victimId: NOSTEAL.test(held(f)) ? f.pid + '_' : f.pid, victimName: f.name, killerId: lh ? lh.sid : null, killerName: lh ? lh.name : null, weaponId: lh ? lh.w : '' });
     if (lh && lh.sid && F.has(lh.sid)) onScore(F.get(lh.sid), 'f');
@@ -788,6 +1158,7 @@ const FKM = IS_MAIN ? (function () {
       if (stunned) { if (w.pelletCount && d < 12) s += 35; if ((sniper || id === 'marksman') && d >= 12) s += 30; }
       if (!hasAmmo(f, id)) s -= 45;
     }
+    const kk = kindOf(w, id); if (kk && s >= 0) s = kAdj(f, kk, w, d, tg, t, stunned, s);
     if (s < 0) return -1;
     if (/^kami_/.test(id)) s += A.kami ? 30 : -20;   // ときどき神器
     if (id === f.cur) s += 10;
@@ -814,7 +1185,7 @@ const FKM = IS_MAIN ? (function () {
   const openSky = (x, y, z) => !losBlocked(new V3(x, y, z), new V3(x, y + 26, z));
   function maceOf(f) { return f.ws.find((b) => { const w = WW(f, b); return w && w.isMace && w.hasWindBurst; }) || f.ws.find((b) => { const w = WW(f, b); return w && w.isMace && b !== 'kb_stick'; }) || ''; }
   function canAir(f, tg, d, t) {   // プロ：上からの急降下をするか（人が相手の時だけ）
-    if (!f.pro || tg.k === 'b' || t < f.ai.airCd || !f.onGround || busy(f, t) || f.health < 50 || f.isGliding) return false;
+    if (!f.pro || tg.k === 'b' || t < f.ai.airCd || !f.onGround || busy(f, t) || f.health < 50 || f.isGliding || f.isParachuting) return false;
     if (!((f.items.elytra || 0) > 0) || (f.items.firework || 0) < 2 || !maceOf(f) || !f.bi) return false;
     if (d < 14 || d > 70 || tg.y - (f.y - 1.7) > 6 || Math.random() > 0.12) return false;
     return openSky(tg.x, tg.oy + 1.2, tg.z) && openSky(f.x, f.y + 0.3, f.z);   // 相手の上も、自分の上もあいている
@@ -909,11 +1280,12 @@ const FKM = IS_MAIN ? (function () {
     f.pitch = clamp(f.pitch + clamp((pitT - f.pitch) * k, -m, m), -1.56, 1.56);
   }
   function aimAt(f, tg, dt, lead) {
-    const A = f.ai, w = WW(f, f.cur), gun = !!w && !w.isMelee && !isItemId(f.cur);
-    const head = gun && w.fireMode !== 'auto' && (A.head || (A.stunned[tg.id] > Date.now() && (f.cur === 'sniper' || f.cur === 'marksman' || !!w.hasScope)));
+    const A = f.ai, w = WW(f, f.cur), gun = !!w && !w.isMelee && !isItemId(f.cur), kk = w ? kindOf(w, f.cur) : '';
+    const head = gun && !kk && w.fireMode !== 'auto' && (A.head || (A.stunned[tg.id] > Date.now() && (f.cur === 'sniper' || f.cur === 'marksman' || !!w.hasScope)));
     let ax = tg.x, ay = tg.oy + (head ? 0.95 : 0.5), az = tg.z;
-    if (lead && gun) {   // 弾はゆっくり飛ぶので、動いている相手は先を撃つ
-      const tt = Math.hypot(ax - f.x, ay - f.y, az - f.z) / bulletSpeed(w, f.cur) * (f.pro ? 1 : 0.5);
+    if (kk === 'staff') { const k = lead ? (f.pro ? 1.3 : 0.6) : 0; ax += tg.vx * k; az += tg.vz * k; ay = tg.y + 0.1; }   // 杖：流星が落ちるころに相手がいる、足もとの地面
+    else if (lead && (gun || (kk && KS[kk].sp))) {   // 弾・斬撃波・槍・矢はゆっくり飛ぶので、動いている相手は先を撃つ
+      const tt = Math.hypot(ax - f.x, ay - f.y, az - f.z) / (kk ? (KS[kk].sp || 1e4) : bulletSpeed(w, f.cur)) * (f.pro ? 1 : 0.5);
       ax += tg.vx * tt; az += tg.vz * tt;
     }
     const dx = ax - f.x, dy = ay - f.y, dz = az - f.z;
@@ -921,74 +1293,111 @@ const FKM = IS_MAIN ? (function () {
     turn(f, yawT, pitT, dt);
     A.aimYaw = yawT; A.aimPit = pitT;
   }
-  function aimed(f, d) { const A = f.ai, tol = Math.atan2(0.42, Math.max(1, d)) * (f.pro ? 1 : 1.7) + 0.004; return Math.abs(wrapA(A.aimYaw - f.yaw)) < tol && Math.abs(A.aimPit - f.pitch) < tol; }
+  function aimed(f, d, m) { const A = f.ai, tol = Math.atan2(m || 0.42, Math.max(1, d)) * (f.pro ? 1 : 1.7) + 0.004; return Math.abs(wrapA(A.aimYaw - f.yaw)) < tol && Math.abs(A.aimPit - f.pitch) < tol; }
   function probeBlocked(f, dx, dz) { const tx = f.x + dx * 0.9, tz = f.z + dz * 0.9, r = resolveMove(f.x, f.z, tx, tz, f.y - (f.crouching ? 1.1 : 1.7), f.y + 0.2); return Math.hypot(r.x - tx, r.z - tz) > 0.05; }
-  function steer(f, dx, dz, t) {   // 壁にぶつかったら、少し向きを変えてためす（すり抜けない）
-    const A = f.ai;
-    if (t < A.avoidUntil) { const c = Math.cos(A.avoidAng), s = Math.sin(A.avoidAng); return { x: dx * c - dz * s, z: dx * s + dz * c }; }
-    if (f.blocked && f.onGround) {
-      for (const a of [0.7, -0.7, 1.3, -1.3, 2.0, -2.0]) { const c = Math.cos(a), s = Math.sin(a), rx = dx * c - dz * s, rz = dx * s + dz * c; if (!probeBlocked(f, rx, rz)) { A.avoidUntil = t + 500; A.avoidAng = a; return { x: rx, z: rz }; } }
-      A.wantJump = true;
-    }
-    return { x: dx, z: dz };
+  function dropAt(f, dx, dz, gy, dist) {   // その向きに 1.2m（dist）進むと、2.2m より深く落ちるか（掘った穴・崖）。ねらう相手が下にいる時は、相手の高さまでなら降りる
+    if (overTower(f.x, f.z)) return false;   // 出現の塔からは、落ちてもけがをしない
+    const k = dist || 1.2, feet = f.y - (f.crouching ? 1.1 : 1.7), g = groundAt(f.x + dx * k, feet + 0.6, f.z + dz * k), drop = feet - g;
+    if (drop <= 2.2) return false;
+    return !(typeof gy === 'number' && gy < feet - 2 && g >= gy - 1.5 && drop <= (f.pro && (f.items.parachute || 0) > 0 ? 60 : 14));   // パラシュートがあれば、高い所からでも降りる
   }
-  function goTo(f, gx, gz, t, dash) { const dx = gx - f.x, dz = gz - f.z, L = Math.hypot(dx, dz); if (L < 0.05) return; const s = steer(f, dx / L, dz / L, t); f.mv.x = s.x; f.mv.z = s.z; f.mv.dash = !!dash; }
+  function jumpSafe(f, gy) {   // とんだ先（いま動いている向き・動こうとしている向きの 2〜6m 先）が、穴・崖でないか
+    for (const v of [[f.vx + f.mx2, f.vz + f.mz2], [f.mv.x, f.mv.z]]) {
+      const L = Math.hypot(v[0], v[1]); if (L < 0.3) continue;
+      for (const s2 of [2, 4, 6]) if (dropAt(f, v[0] / L, v[1] / L, gy, s2)) return false;
+    }
+    return true;
+  }
+  function steer(f, dx, dz, t, gy) {   // 壁にぶつかったら、少し向きを変えてためす（すり抜けない）。穴・崖には入らない
+    const A = f.ai;
+    let rx = dx, rz = dz;
+    const turnTo = (a) => { const c = Math.cos(a), s = Math.sin(a); return { x: dx * c - dz * s, z: dx * s + dz * c }; };
+    if (t < A.avoidUntil) { const r = turnTo(A.avoidAng); rx = r.x; rz = r.z; }
+    else if (f.blocked && f.onGround) {
+      let ok = false;
+      for (const a of [0.7, -0.7, 1.3, -1.3, 2.0, -2.0]) { const r = turnTo(a); if (!probeBlocked(f, r.x, r.z) && !dropAt(f, r.x, r.z, gy)) { A.avoidUntil = t + 500; A.avoidAng = a; rx = r.x; rz = r.z; ok = true; break; } }
+      if (!ok) A.wantJump = true;
+    }
+    if (f.onGround && !f.isGliding && dropAt(f, rx, rz, gy)) {
+      for (const a of [0.6, -0.6, 1.2, -1.2, 1.9, -1.9]) { const r = turnTo(a); if (!dropAt(f, r.x, r.z, gy) && !probeBlocked(f, r.x, r.z)) { A.avoidUntil = t + 400; A.avoidAng = a; A.edgeAt = 0; return r; } }
+      const feet = f.y - (f.crouching ? 1.1 : 1.7);
+      if (typeof gy === 'number' && gy < feet - 2) { if (!A.edgeAt) A.edgeAt = t; if (t - A.edgeAt > 2500) return { x: rx, z: rz }; }   // 下の相手を追う：少し迷ってから飛び降りる
+      A.wantJump = false; A.jumpReq = false;
+      return { x: 0, z: 0 };   // 落ちない所で止まる
+    }
+    A.edgeAt = 0;
+    return { x: rx, z: rz };
+  }
+  function goTo(f, gx, gz, t, dash, gy) { const dx = gx - f.x, dz = gz - f.z, L = Math.hypot(dx, dz); if (L < 0.05) return; const s = steer(f, dx / L, dz / L, t, gy); f.mv.x = s.x; f.mv.z = s.z; f.mv.dash = !!dash; }
   function control(f, t, dt) {
     const A = f.ai;
     f.mv.x = 0; f.mv.z = 0; f.mv.dash = false;
+    fallGuard(f, t);   // 大ケガしそうな落ち方 → パラシュート／ウィングスーツ
     if (t < f.invUntil) return;   // 手持ちを開いている
     const tg = A.tgt ? TGM.get(A.tgt) : null;
     if (!f.move) { if (tg && !tg.safe) aimAt(f, tg, dt, false); return; }   // 的：向くだけ
     if (f.air) { airCtl(f, t, dt); return; }
-    if (f.isGliding) {   // 空中でウィングスーツが開いたまま → 閉じる
-      if (!f.q.length && (f.items.elytra || 0) > 0) useIt(f, 'elytra');
-      turn(f, f.yaw, -0.5, dt); return;
-    }
+    if (f.isGliding) { glideHome(f, t, dt, tg && !tg.safe ? tg : null); return; }   // ウィングスーツで飛んでいる → なめらかな角度で着地
     if (tg && !tg.safe) {
       const vis = !!(A.vis[tg.id] && A.vis[tg.id].ok);
       const w = WW(f, f.cur), dx = tg.x - f.x, dz = tg.z - f.z, d = Math.hypot(dx, dz) || 0.01, nx = dx / d, nz = dz / d;
       aimAt(f, tg, dt, true);
-      if (!w) { if (d > 2.4) goTo(f, tg.x, tg.z, t, f.pro && d > 12); }   // 武器なし：近くまで来るだけ
+      if (!w) { if (d > 2.4) goTo(f, tg.x, tg.z, t, f.pro && d > 12, tg.y); }   // 武器なし：近くまで来るだけ
       else if (isItemId(f.cur)) rangedMove(f, tg, d, nx, nz, t, null, vis);   // アイテムを持っている間：距離をとって横に動く
       else if (w.isMelee) meleeMove(f, tg, d, nx, nz, t, w);
       else rangedMove(f, tg, d, nx, nz, t, w, vis);
       if (w && !isItemId(f.cur)) tryFire(f, t, tg, d, vis, w);
     } else roam(f, t, dt);
-    if ((A.jumpReq || A.wantJump) && f.onGround) { jump(f, f.mv.dash); A.jumpReq = false; A.wantJump = false; }
+    if ((A.jumpReq || A.wantJump) && f.onGround) { if (jumpSafe(f, tg && !tg.safe ? tg.y : undefined)) jump(f, f.mv.dash); A.jumpReq = false; A.wantJump = false; }   // とんだ先が穴・崖なら、とばない
     // プロ：遠くをスナイパーでねらう時は、止まってしゃがむ
     const cw = WW(f, f.cur), wantCrouch = !!(f.pro && tg && cw && (f.cur === 'sniper' || f.cur === 'marksman') && A.vis[tg.id] && A.vis[tg.id].ok && Math.hypot(tg.x - f.x, tg.z - f.z) > 35 && Math.hypot(f.mv.x, f.mv.z) < 0.6);
     if (f.onGround && f.crouching !== wantCrouch && t > A.crouchAt) { f.crouching = wantCrouch; A.crouchAt = t + rnd(400, 900); }
   }
   function rangedMove(f, tg, d, nx, nz, t, w, vis) {
     const A = f.ai, b = w ? bandFor(f, w, f.cur) : [8, 18, 40];
-    if (!vis) { goTo(f, tg.x, tg.z, t, f.pro); return; }   // 見えない → 見える所まで近づく
+    if (!vis) { goTo(f, tg.x, tg.z, t, f.pro, tg.y); return; }   // 見えない → 見える所まで近づく
     let rx = 0, rz = 0, dash = false;
     if (d > b[2]) { rx = nx; rz = nz; dash = f.pro || d > b[2] + 25; }
     else if (d > b[1] + 6) { rx = nx * 0.6; rz = nz * 0.6; }
     else if (d < b[0]) { rx = -nx; rz = -nz; }
     const dodge = t < A.dodgeUntil, side = (dodge ? A.dodgeDir : A.sdir) * (f.pro || dodge ? 1 : 0.45);
     const mx = rx - nz * side, mz = rz + nx * side, L = Math.hypot(mx, mz);
-    if (L > 0.01) { const s = steer(f, mx / L, mz / L, t), k = Math.min(1, L); f.mv.x = s.x * k; f.mv.z = s.z * k; }
+    if (L > 0.01) { const s = steer(f, mx / L, mz / L, t, tg.y), k = Math.min(1, L); f.mv.x = s.x * k; f.mv.z = s.z * k; }
     f.mv.dash = dash || (f.pro && A.dashStrafe && f.cur !== 'sniper' && f.cur !== 'marksman');
   }
   function meleeMove(f, tg, d, nx, nz, t, w) {
     const A = f.ai, r = meleeR(w);
     if (!f.onGround) { f.mv.x = nx; f.mv.z = nz; f.mv.dash = f.pro || d > 12; return; }   // 空中：相手のほうへ寄せる
-    if (d > r - 0.6) { const s = steer(f, nx, nz, t); f.mv.x = s.x; f.mv.z = s.z; f.mv.dash = f.pro || d > 12; }   // 射程ギリギリまで近づく
-    else if (f.pro) { f.mv.x = -nz * A.sdir * 0.7; f.mv.z = nx * A.sdir * 0.7; }   // 近い時は、横に回りこむ
+    if (d > r - 0.6) { const s = steer(f, nx, nz, t, tg.y); f.mv.x = s.x; f.mv.z = s.z; f.mv.dash = f.pro || d > 12; }   // 射程ギリギリまで近づく
+    else if (f.pro) { const s = steer(f, -nz * A.sdir, nx * A.sdir, t, tg.y); f.mv.x = s.x * 0.7; f.mv.z = s.z * 0.7; }   // 近い時は、横に回りこむ
     if (!f.pro || t < A.hopAt) return;
+    if (!jumpSafe(f, tg.y) || dropAt(f, nx, nz, tg.y, 5)) return;   // 前が穴・崖：とびこまない
     if (w.isMace && d < 6.5 && d > 1.2) { A.hopAt = t + rnd(500, 900); f.mv.x = nx; f.mv.z = nz; f.mv.dash = true; jump(f, true); }   // メイス(旋風)はダッシュジャンプでスマッシュ → はね上がって連続。コンボスティックは空中で連打
     else if (f.cur === 'knife' && d < 3.2) { A.hopAt = t + rnd(700, 1100); jump(f, false); }   // ナイフ：とんで、落ちながら刺す（ときどき会心）
+  }
+  function staffOk(f, tg) {   // 杖：ねらっている地面が、相手（の少し先）の足もと近くか
+    const o = new V3(f.x, f.y, f.z), dir = aimDir(f.pitch, f.yaw), hd = rayDist(o, dir, 55);
+    if (hd >= 55) return false;
+    const p = o.addScaledVector(dir, hd), lead = f.pro ? 1.3 : 0.6;
+    return Math.hypot(p.x - (tg.x + tg.vx * lead), p.z - (tg.z + tg.vz * lead)) < 3.5 && Math.abs(p.y - tg.y) < 3;
   }
   function tryFire(f, t, tg, d, vis, w) {
     if (!canFire(f, t) || t < f.ai.reactUntil || !vis) return;
     if (!f.pro && t < f.ai.dodgeUntil) return;   // ふつう：よけている間は撃たない
+    const kk = kindOf(w, f.cur), D3 = Math.hypot(tg.x - f.x, tg.oy + 0.5 - f.y, tg.z - f.z);
     if (w.isMelee) {
-      if (Math.hypot(tg.x - f.x, tg.oy - f.y, tg.z - f.z) > meleeR(w) || !facing(f, tg, w)) return;
+      if (Math.hypot(tg.x - f.x, tg.oy - f.y, tg.z - f.z) > meleeR(w) || !facing(f, tg, w)) {
+        const far = kk ? KS[kk].far : 0;   // 剣：遠くの相手には斬撃波／短剣：9m までなら飛びこんで突く
+        if (!far || D3 > far || !aimed(f, d, kk === 'sword' ? 0.9 : 0.42)) return;
+        swing(f, t, w); return;
+      }
       if (f.pro && f.cur === 'knife' && !f.onGround && f.vy > -3 && f.vy < 6) return;   // ナイフ：落ち始めるまで待つ
       swing(f, t, w); return;
     }
-    if (d > bandFor(f, w, f.cur)[2] + 8 || !aimed(f, d)) return;
+    if (kk) {   // 撃つ神器：届く距離・ねらいの甘さは技ごと
+      if (D3 > Math.min(KS[kk].max, bandFor(f, w, f.cur)[2] + 8) || !aimed(f, d, kk === 'staff' ? 2.5 : kk === 'bow' ? 0.7 : 0.42)) return;
+      if (kk === 'staff' && !staffOk(f, tg)) return;
+    } else if (d > bandFor(f, w, f.cur)[2] + 8 || !aimed(f, d)) return;
     if (w.fireMode !== 'auto') { if (t - f.lastShot < (w.fireRateMs || 300) + f.ai.semiGap) return; f.ai.semiGap = f.pro ? rnd(15, 70) : rnd(90, 260); }   // 単発：クリックの速さ
     fire(f, t, w);
   }
@@ -1005,7 +1414,7 @@ const FKM = IS_MAIN ? (function () {
     if (!g) return;
     const dd = Math.hypot(g.x - f.x, g.z - f.z);
     if (dd < 2) { f.yaw = wrapA(f.yaw + 1.5 * dt); return; }   // 着いた：ゆっくり見回す
-    goTo(f, g.x, g.z, t, f.pro && dd > 15);
+    goTo(f, g.x, g.z, t, f.pro && dd > 15, typeof g.y === 'number' ? g.y - (g.t ? 1.7 : 0) : undefined);   // 聞こえた銃声は、目の高さ
     if (Math.hypot(f.mv.x, f.mv.z) > 0.1) turn(f, Math.atan2(-f.mv.x, -f.mv.z), 0, dt);
   }
   // プロ：走ってジャンプ → ウィングスーツ → 花火で相手の上へ → 下の相手を見て花火で急降下 → 着く寸前にメイスで叩く
@@ -1014,7 +1423,7 @@ const FKM = IS_MAIN ? (function () {
     const end = (ok) => { f.air = null; A.airCd = t + (ok ? rnd(25000, 45000) : rnd(12000, 20000)); };
     if (!tg || tg.safe || t - R.t0 > 16000 || f.health < 30) { end(false); return; }
     const dx = tg.x - f.x, dz = tg.z - f.z, d = Math.hypot(dx, dz) || 0.01, nx = dx / d, nz = dz / d;
-    const above = (f.y - 1.7) - tg.y, yawT = Math.atan2(-dx, -dz), boostLeft = f.glideBoostUntil - t, bz = busy(f, t);
+    const above = (f.y - 1.7) - tg.y, yawT = Math.atan2(-dx, -dz), boostLeft = Math.max(f.glideBoostUntil, f.gl ? f.gl.boostUntil : 0) - t, bz = busy(f, t);
     if (R.st === 'prep') {   // 地上で、手持ちにウィングスーツと花火を出しておく
       if (bz) return;
       const miss = ['item_elytra', 'item_firework'].filter((x) => f.bar.indexOf(x) < 0);
@@ -1023,6 +1432,7 @@ const FKM = IS_MAIN ? (function () {
       R.st = 'run'; R.ts = t; return;
     }
     if (R.st === 'run') {
+      if (f.onGround && dropAt(f, nx, nz, tg.y)) { end(false); return; }
       f.mv.x = nx; f.mv.z = nz; f.mv.dash = true; turn(f, yawT, 0.15, dt);
       if (!bz && f.onGround && t - R.ts > 220) { jump(f, true); R.st = 'deploy'; R.ts = t; } else if (t - R.ts > 2500) end(false);
       return;
@@ -1038,36 +1448,46 @@ const FKM = IS_MAIN ? (function () {
       if (f.isGliding) { useIt(f, 'firework'); R.fw = 1; R.st = 'climb'; R.ts = t; } else if (f.onGround || t - R.ts > 1200) end(false);
       return;
     }
-    if (R.st === 'climb') {   // 相手の上 25m くらいをめざす（15m 以上落ちてから叩くと、いちばん強いスマッシュ）
-      turn(f, yawT, clamp(Math.atan2(tg.y + 26 - (f.y - 1.7), Math.max(6, d)), -0.45, 0.9), dt);
+    if (R.st === 'climb') {   // 相手のまわりを回りながら、上 20m くらいへ（新しいウィングスーツは急には曲がれないので、真上ではなく、斜め上から急降下する。15m 以上落ちてから叩くと、いちばん強いスマッシュ）
+      const side = R.side || (R.side = Math.random() < 0.5 ? 1 : -1), high = above >= 19 && d >= 16 && d <= 48;
+      const yc = high ? yawT : yawT + side * (Math.PI / 2 - clamp((d - 30) / 20, -1, 1) * 0.9);   // 高さが足りた → 相手の方へ／まだ → 遠ければ内へ、近ければ外へ回る
+      turn(f, yc, clamp(Math.atan2(tg.y + 24 - (f.y - 1.7), 30), -0.3, 0.8), dt);
       if (bz) return;
       if (!f.isGliding) { end(false); return; }
-      if (above >= 20 && d <= 16) { R.st = 'aim'; R.ts = t; return; }
-      if (boostLeft <= 0) {
+      if (high && f.gl && Math.abs(wrapA(f.gl.fy - yawT)) < 0.45) { R.st = 'aim'; R.ts = t; return; }   // 体（進む向き）が相手を向いた
+      if (boostLeft <= 0 && above < 19) {
         if (R.fw < 3 && (f.items.firework || 0) > 1) { useIt(f, 'firework'); R.fw++; }
-        else if (above >= 10) { R.st = 'aim'; R.ts = t; } else end(false);
+        else if (above >= 10 && d <= 48) { R.st = 'aim'; R.ts = t; } else end(false);
       }
+      if (t - R.ts > 9000) end(false);
       return;
     }
-    if (R.st === 'aim') {   // 下にいる相手を見る → 花火で一気に急降下 → メイスに持ちかえ
+    if (R.st === 'aim') {   // 下にいる相手を見る。体（進む向き）が相手を向いたら急降下 → メイスに持ちかえ
       const pT = Math.atan2(tg.oy + 0.5 - f.y, d);
       turn(f, yawT, pT, dt);
       if (bz) return;
       if (!f.isGliding && f.onGround) { end(false); return; }
-      if ((Math.abs(wrapA(yawT - f.yaw)) < 0.14 && Math.abs(pT - f.pitch) < 0.14) || t - R.ts > 2200) {
-        if (f.isGliding && boostLeft < 900 && (f.items.firework || 0) > 0) useIt(f, 'firework');
+      const lined = f.gl && Math.abs(wrapA(f.gl.fy - yawT)) < 0.3 && Math.abs(f.gl.fp - pT) < 0.35;
+      if (lined || t - R.ts > 2200) {
+        if (f.isGliding && f.gl && f.gl.v < 22 && boostLeft < 900 && (f.items.firework || 0) > 0) useIt(f, 'firework');   // 遅い時だけ花火（速すぎると、ねらいがずれる）
         if (R.mace && f.cur !== R.mace) { if (f.bar.indexOf(R.mace) < 0) f.q.push({ k: 'inv', ms: INV(f), want: [R.mace] }); f.q.push({ k: 'sw', ms: SW(f), to: R.mace }); }
         R.st = 'dive'; R.ts = t; R.ld = 1e9;
       }
       return;
     }
     if (R.st === 'dive') {   // 相手めがけて落ちながら、着く寸前に叩く（高い所から落ちた分だけ強い）
-      aimAt(f, tg, dt, false);
+      {
+        const low0 = (f.y - 1.7) - f.gy, T0 = low0 / Math.max(1, -(f.gv ? f.gv.vy : f.vy)), pA = Math.atan2(tg.oy + 0.5 - f.y, d);
+        turn(f, yawT, T0 < 0.4 ? Math.max(pA, -0.84) : pA, dt);   // 地面の直前は、急すぎない角度に（急な角度・速いまま着くとケガ）
+      }
       f.mv.x = nx; f.mv.z = nz; f.mv.dash = true;
       const w = WW(f, f.cur), dist = Math.hypot(tg.x - f.x, tg.oy - f.y, tg.z - f.z);
       if (w && w.isMace && canFire(f, t) && dist <= meleeR(w) && facing(f, tg, w)) {
         const fall = f.peak - f.y, low = (f.y - 1.7) - f.gy;
         if (fall >= 15 || dist > R.ld || low < 1.6) { swing(f, t, w); end(true); return; }
+      }
+      if (f.isGliding) {   // よけられた・通りすぎた → 急降下をやめて、なめらかな角度で着地する
+        if (dist > R.ld + 0.25 && dist > (w && w.isMace ? meleeR(w) : 3)) { end(false); return; }
       }
       R.ld = dist;
       if (f.onGround) end(false);
@@ -1080,15 +1500,15 @@ const FKM = IS_MAIN ? (function () {
     body(f, dt, t);
     if (f.reload && t >= f.reload.until) { const w = WW(f, f.reload.w); if (w) f.ammo[f.reload.w] = w.magSize || 1; f.reload = null; }
     f.recoil *= Math.pow(0.85, dt * 60);
-    const yr = wrapA(f.yaw - f.lastYaw) / Math.max(dt, 0.001); f.lastYaw = f.yaw;
-    f.roll += ((f.isGliding ? clamp(-yr * 0.25, -1.2, 1.2) : 0) - f.roll) * Math.min(1, dt * 5);
+    f.lastYaw = f.yaw;
+    if (f.gl && !f.isGliding) f.gl.bank += (0 - f.gl.bank) * (1 - Math.exp(-dt * 6));   // ウィングスーツの傾きは、しまうと戻る
   }
 
   // ---------- 1秒に20回：みんなの頭と体を動かす ----------
   let lastTick = Date.now();
   setInterval(() => {
     const now = Date.now(), dt = clamp((now - lastTick) / 1000, 0.01, 0.1); lastTick = now;
-    if (!F.size) { BUL.length = 0; return; }
+    if (!F.size) { BUL.length = 0; KP.length = 0; KM.length = 0; return; }
     if (!MAP.ready) return;   // 地図がまだ無い（Owner の画面から届くまで、その場に立つ）
     buildTargets();
     for (const f of F.values()) {
@@ -1096,6 +1516,7 @@ const FKM = IS_MAIN ? (function () {
       try { step(f, now, dt); } catch (e) { if (f.err++ < 3) console.error('[偽物] ' + f.name + ':', e && e.message); }
     }
     bullets(now, dt);
+    kStep(now, dt);
   }, 50);
   setInterval(() => {   // 1秒ごと：倒されてから3.5秒で退出（本物が抜けた時と同じ playerLeft）。出した Owner が抜けて1時間たったものも
     const now = Date.now(), owners = new Set();
@@ -1116,7 +1537,7 @@ const FKM = IS_MAIN ? (function () {
     return { name: String(o.name || '').replace(/[\u0000-\u001f<>]/g, '').slice(0, 30), fireMode: ['auto', 'semi', 'charge'].indexOf(o.fireMode) >= 0 ? o.fireMode : 'semi',
       fireRateMs: n('fireRateMs', 30, 5000, 300), damage: n('damage', 0, 999, 0), magSize: Math.round(n('magSize', 0, 500, 0)), reloadMs: n('reloadMs', 0, 20000, 0),
       bulletSpeed: n('bulletSpeed', 0, 3000, 0), pelletCount: Math.round(n('pelletCount', 0, 30, 0)), spreadAngle: n('spreadAngle', 0, 1, 0), recoil: n('recoil', 0, 1, 0),
-      meleeRange: n('meleeRange', 0, 12, 0), meleeAim: n('meleeAim', -1, 1, 0), stunMs: n('stunMs', 0, 6000, 0),
+      meleeRange: n('meleeRange', 0, 12, 0), meleeAim: n('meleeAim', -1, 1, 0), stunMs: n('stunMs', 0, 6000, 0), kk: [o.fx24, o.fx31, o.fx41].find((k) => KINDS.indexOf(k) >= 0) || '',
       isMelee: b('isMelee'), isMace: b('isMace'), hasWindBurst: b('hasWindBurst'), infiniteAmmo: b('infiniteAmmo'), noReload: b('noReload'), isRocket: b('isRocket'), isThrowable: b('isThrowable'), hasScope: b('hasScope'), slowWhileFiring: b('slowWhileFiring'), isItem: b('isItem') };
   }
   function cleanI(o) {
@@ -1135,7 +1556,7 @@ const FKM = IS_MAIN ? (function () {
 
   return {
     pub(out) {   // 本物のプレイヤーと同じ項目・同じ順番
-      for (const f of F.values()) out[f.pid] = { name: f.name, x: round2(f.x), y: round2(originOf(f)), z: round2(f.z), yaw: round3(f.yaw), pitch: round3(f.pitch), weaponId: held(f), health: round2(Math.max(0, f.health)), armor: f.armor, costume: '', crouching: f.crouching, isGliding: f.isGliding, isParachuting: false, roll: f.isGliding ? round3(f.roll) : 0, hs: 0 };
+      for (const f of F.values()) out[f.pid] = { name: f.name, x: round2(f.x), y: round2(originOf(f)), z: round2(f.z), yaw: round3(f.yaw), pitch: round3(f.pitch), weaponId: held(f), health: round2(Math.max(0, f.health)), armor: f.armor, costume: '', crouching: f.crouching, isGliding: f.isGliding, isParachuting: !!f.isParachuting, roll: f.isGliding && f.gl && Math.abs(f.gl.bank) > 0.002 ? round2(clamp(f.gl.bank * G39.BODY, -1.5708, 1.5708)) : 0, hs: 0 };
     },
     count: () => F.size,
     has: (pid) => F.has(String(pid || '')),
@@ -1154,11 +1575,21 @@ const FKM = IS_MAIN ? (function () {
     killer(vsid, claimed) { const v = LH.get(vsid); if (!v || !claimed || String(claimed) !== v.pid || Date.now() - v.at > 15000) return null; LH.delete(vsid); return v; },
     scored(pid) { const f = F.get(String(pid || '')); if (f) onScore(f, 'p'); },   // 偽物が本物のプレイヤーを倒した
     heard(d) { if (d && Number.isFinite(+d.originX) && Number.isFinite(+d.originZ)) heardAt(+d.originX, +d.originY || 0, +d.originZ); },
+    byName(n) {   // 名前で（/tell・決闘）。本物のプレイヤーが見つからなかった時だけ使う
+      n = String(n || '').trim().toLowerCase(); if (!n) return null;
+      for (const f of F.values()) if (f.name.toLowerCase() === n) return { pid: f.pid, name: f.name, health: f.health };
+      return null;
+    },
+    person(pid) { const f = F.get(String(pid || '')); return f ? { name: f.name, health: f.health } : null; },   // トレードの申し込み先（返事はしない）
+    tell(pid, fromName, text) {   // 偽物への /tell：出した Owner にだけ見せる（送った人には、ふつうに届いたように見える）
+      const f = F.get(String(pid || '')); if (!f) return;
+      for (const sid in players) { const p = players[sid]; if (p && p.owner && String(p.id) === f.did) io.to(sid).emit('whisperRecv', { from: String(fromName || '') + ' → ' + f.name, text: text }); }
+    },
     bind(socket, on) {
       on('fkAdd', (d) => {   // 偽物を出す（Owner だけ）
         const did = ownerOf(socket.id); if (!did || !d || typeof d !== 'object') return;
         const say = (text) => socket.emit('fkEv', { t: 'msg', text: text });
-        if (!d.W || typeof d.W !== 'object') { say('⚠️ fx77 を v4 にしてください（今の fx77 は古いので、偽物を出せません）'); return; }
+        if (!d.W || typeof d.W !== 'object') { say('⚠️ fx77 を v5 にしてください（今の fx77 は古いので、偽物を出せません）'); return; }
         let mine = 0; for (const f of F.values()) if (f.did === did) mine++;
         if (mine >= 12) { say('⚠️ 偽物は 1人の Owner につき 12人まで'); return; }
         if (F.size >= 40) { say('⚠️ 偽物は、サーバー全体で 40人まで'); return; }
@@ -1310,9 +1741,10 @@ const FX_RANGED_REACH = 630;     // 遠距離武器の最大の距離(m)
 const FX_MULTI_WINDOW_MS = 400;  // この時間(ms)の間に…
 const FX_MULTI_MAX = 4;          // …この人数より多くに当てたら、killaura とみなす（爆発・オービタルは数えない）
 const FX_AREA_RE = /(nuke|stab|railgun|rocket|grenade|tnt|molotov|m79|flare|flash|lava|wither|thunder|blaze|mine|turret|bomb)/i;
+const FX_FAR_KAMI_RE = /^kami_(spear|staff|chain|sword)$/;   // ★ver.45：名前に spear などが入っていても、遠くまで届く神器（槍 75m・流星 55m・鎖 26m・斬撃波 30m）
 function fxHitReachOk(attacker, t, wid) {   // サーバーが知っている位置どうしで、本当に届く距離か
   const dx = attacker.x - t.x, dy = attacker.y - t.y, dz = attacker.z - t.z;
-  return Math.sqrt(dx * dx + dy * dy + dz * dz) <= (FX_MELEE_RE.test(wid) ? FX_MELEE_REACH : FX_RANGED_REACH);
+  return Math.sqrt(dx * dx + dy * dy + dz * dz) <= (FX_MELEE_RE.test(wid) && !FX_FAR_KAMI_RE.test(wid) ? FX_MELEE_REACH : FX_RANGED_REACH);
 }
 function fxMultiHit(attacker, tsid, now, wid) {   // いま何人に当てているか（爆発系は1人として数える）
   if (FX_AREA_RE.test(wid) || /^pet_/.test(wid)) return 1;   // ★ver.38：ペットの攻撃は、1人として数える（飼い主の攻撃と合わせて killaura あつかいにしない）
@@ -2719,7 +3151,7 @@ on('fxInvis', async (d) => {
   on('trdRequest', (d) => {
     const me = players[socket.id]; if (!me || !d || !fxRate(me, 'trdReq', 1, 3)) return;
     const reply = (msg) => socket.emit('trdMsg', { msg: msg });
-    const tsid = String(d.targetSid || ''), t = players[tsid];
+    const tsid = String(d.targetSid || ''), t = players[tsid] || (FKM ? FKM.person(tsid) : null);   // ★ver.45：偽物プレイヤーへの申請は、返事をしない人と同じに時間切れになる
     if (!t) { reply('その人は、もうオンラインにいません'); return; }
     if (tsid === socket.id) { reply('自分とはトレードできません'); return; }
     if (tradeOf.has(socket.id)) { reply('すでにトレード中（または申請中）です'); return; }
@@ -3152,7 +3584,11 @@ on('fxInvis', async (d) => {
     const tn = String(d.targetName || '').trim().toLowerCase();
     let tsid = null;
     for (const sid in players) { if (sid !== socket.id && String(players[sid].name || '').toLowerCase() === tn) { tsid = sid; break; } }
-    if (!tsid) { socket.emit('whisperFail', { targetName: String(d.targetName || '').slice(0, 30) }); return; }
+    if (!tsid) {
+      const fk = FKM ? FKM.byName(tn) : null;   // ★ver.45：偽物プレイヤー → ふつうに届いたことにして、出した Owner にだけ見せる
+      if (fk) { FKM.tell(fk.pid, me.name, text); return; }
+      socket.emit('whisperFail', { targetName: String(d.targetName || '').slice(0, 30) }); return;
+    }
     io.to(tsid).emit('whisperRecv', { from: me.name, text: text });
   });
 
@@ -3164,20 +3600,22 @@ on('fxInvis', async (d) => {
     const tn = String(d.targetName || '').trim().toLowerCase();
     let tsid = null;
     for (const s in players) { if (s !== socket.id && String(players[s].name || '').toLowerCase() === tn) { tsid = s; break; } }
+    let T = tsid ? players[tsid] : null;
+    if (!tsid && FKM) { const fk = FKM.byName(tn); if (fk) { tsid = fk.pid; T = fk; } }   // ★ver.45：偽物プレイヤー → 返事をしない人と同じに時間切れになる
     if (!tsid) { socket.emit('duelEnd', { reason: 'cancel' }); return reply('その人は、いまオンラインにいません'); }
-    if (!(me.health > 0) || !(players[tsid].health > 0)) { socket.emit('duelEnd', { reason: 'cancel' }); return reply('やられている人とは決闘できません'); }
+    if (!(me.health > 0) || !(T.health > 0)) { socket.emit('duelEnd', { reason: 'cancel' }); return reply('やられている人とは決闘できません'); }
     if (duelOf.has(socket.id)) return reply('いま決闘中（または申し込み中）です');
-    if (duelOf.has(tsid)) { socket.emit('duelEnd', { reason: 'cancel' }); return reply(players[tsid].name + ' は、ほかの決闘中（または申し込み中）です'); }
-    const du = { id: ++duelSeq, a: socket.id, b: tsid, phase: 'invite', backs: {}, winner: null, inviteT: null, lootT: null };
+    if (duelOf.has(tsid)) { socket.emit('duelEnd', { reason: 'cancel' }); return reply(T.name + ' は、ほかの決闘中（または申し込み中）です'); }
+    const du = { id: ++duelSeq, a: socket.id, b: tsid, bName: T.name, phase: 'invite', backs: {}, winner: null, inviteT: null, lootT: null };
     duels.set(du.id, du); duelOf.set(du.a, du); duelOf.set(du.b, du);
     du.inviteT = setTimeout(() => {
       if (du.phase !== 'invite') return;
-      if (players[du.a]) { io.to(du.a).emit('duelMsg', { text: (players[du.b] ? players[du.b].name : '相手') + ' から返事がなかったので、申し込みは取り消されました' }); io.to(du.a).emit('duelEnd', { reason: 'cancel' }); }
+      if (players[du.a]) { io.to(du.a).emit('duelMsg', { text: (players[du.b] ? players[du.b].name : du.bName || '相手') + ' から返事がなかったので、申し込みは取り消されました' }); io.to(du.a).emit('duelEnd', { reason: 'cancel' }); }
       if (players[du.b]) io.to(du.b).emit('duelEnd', { reason: 'cancel' });
       duelClear(du);
     }, DUEL_INVITE_MS);
     io.to(tsid).emit('duelInvite', { from: me.name, ms: DUEL_INVITE_MS });
-    reply(players[tsid].name + ' に決闘を申し込みました（60秒。取り消すなら /back）');
+    reply(T.name + ' に決闘を申し込みました（60秒。取り消すなら /back）');
   });
   on('duelReply', (d) => {
     const du = duelOf.get(socket.id);
