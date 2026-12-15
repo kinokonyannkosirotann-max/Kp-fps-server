@@ -1,5 +1,6 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.47：本人確認を速く（入場パス・GAS の待ち方と記録）・マイクラのスキンをみんなに配る・Owner と分かる印をみんなに送らない・偽物のパラシュートは上へ飛ばされたらたたむ。ver.46b：ウィングスーツの着地でぐるぐる回らない・パラシュートは地面すれすれで開く。ver.46：偽物プレイヤーが、大ケガしそうな落ち方でパラシュートを開く・ウィングスーツでなめらかに着地する・新ウィングスーツ(fx39)と同じ飛び方・手持ちを開いても落ち続ける。ver.45：偽物プレイヤーが神器の技を使う・掘った穴を歩く・/tell・トレード・決闘で偽物とばれない・遠くまで届く神器（槍・杖・鎖・剣）の当たりを通す。ver.44：偽物プレイヤーの頭脳をサーバーへ（Owner が抜けても動く）・Bot と戦う・倒すと GG。ver.43：偽物プレイヤー（/fakeplayer）を本物のプレイヤーと同じあつかいに。ver.41：擬態かくれんぼ（/hide）。ver.38：ペット（petState）。ver.37：車の助手席・ライト・クラクション。ver.36：車（carState）・飛行機とヘリの亜種（v）。ver.35：剣ゲーのチャット・街の建物でBotが止まる。ver.34：スプレー＋剣ゲー /sword を追加。ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
+//  KP銃ゲー オンライン対戦サーバー（ver.48：神器「天沼矛アメノヌボコ」（シールドを20倍で削る・盾を割る）の受け渡し・投げた神器が飛んでいる間に持ちかえても誤判定しない・偽物の聖剣の二重ヒットを直す）
+//   ★ver.47：本人確認を速く（入場パス・GAS の待ち方と記録）・マイクラのスキンをみんなに配る・Owner と分かる印をみんなに送らない・偽物のパラシュートは上へ飛ばされたらたたむ。ver.46b：ウィングスーツの着地でぐるぐる回らない・パラシュートは地面すれすれで開く。ver.46：偽物プレイヤーが、大ケガしそうな落ち方でパラシュートを開く・ウィングスーツでなめらかに着地する・新ウィングスーツ(fx39)と同じ飛び方・手持ちを開いても落ち続ける。ver.45：偽物プレイヤーが神器の技を使う・掘った穴を歩く・/tell・トレード・決闘で偽物とばれない・遠くまで届く神器（槍・杖・鎖・剣）の当たりを通す。ver.44：偽物プレイヤーの頭脳をサーバーへ（Owner が抜けても動く）・Bot と戦う・倒すと GG。ver.43：偽物プレイヤー（/fakeplayer）を本物のプレイヤーと同じあつかいに。ver.41：擬態かくれんぼ（/hide）。ver.38：ペット（petState）。ver.37：車の助手席・ライト・クラクション。ver.36：車（carState）・飛行機とヘリの亜種（v）。ver.35：剣ゲーのチャット・街の建物でBotが止まる。ver.34：スプレー＋剣ゲー /sword を追加。ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
 //   ★ver.30 の追加：/tpa（Owner専用）。Owner が /tpa 名前 と打つと、その人が Owner のところへテレポートします。イベント：fxTpa{pid}／fxTpaRes{to,ok,msg} ⇔ fxTpaGo{from,name,x,y,z}／fxTpaReply{ok,msg}。Admin は使えません（Owner だけ・GASで毎回確認）。
 //   ★ver.29 の追加：線路は『地面かブロックの上』にだけ置ける（下のブロックが壊れたら線路も外れる）・坂（1段上の線路）対応・線路／トロッコの回収はサーバーが確かめてから渡す（fxrGive・複製の防止）・トロッコの位置は『線路の上で、ありえる速さ』だけ受け取る・降りた時に線路の外ならトロッコを回収・線路の升目に2台目は置けない。fxrList に v:2。
 //   ★ver.28 の追加：地面を「1ブロックずつ」掘る方式に作り直し（横穴・トンネルもOK／下の段を掘っても、上は残る）。掘った所は、升目ごとのビット(lo/hi)で覚えて、20分で元に戻す。穴の中・トンネルの中に線路を置ける。戻る時に、中の線路・トロッコも片づける。fxServerInfo に digV:2。イベント：fxDigSync／fxDigHit{x,z,l}／fxDigBlast ⇔ fxDigList・fxDigSet{a:[ix,iz,lo,hi,…]}・fxDigGot{x,z,l,k}・fxDigDenied
@@ -239,7 +240,7 @@ const players = {};
 // ---------- ★ver.14：通信量を減らす道具 ----------
 const GAME_ROOM = 'fpsGame';            // ゲームに入っている人だけの「部屋」。位置の知らせは、この部屋の人にだけ送る（チャット用の接続には送らない）
 const BCAST_KEEPALIVE_MS = 3500;        // 前回と同じ内容の時は、この間隔(ms)に1回だけ送る（動いている間は、0.1秒ごとのまま）
-const HIDE_KEYS = { velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
+const HIDE_KEYS = { velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, farAt: 1, brkFrom: 1, };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
 const round2 = (v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v);      // 1cm 単位
 const round3 = (v) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 : v);    // 向きは 0.001 単位
 function publicPlayers() {   // みんなに送る形（中身は players と同じで、内部用の項目を外し、数字を丸めたもの）
@@ -857,14 +858,17 @@ const FKM = IS_MAIN ? (function () {
     if (typeof ex.kbX === 'number') { payload.kbX = clamp(ex.kbX, -1.5, 1.5); payload.kbZ = clamp(ex.kbZ, -1.5, 1.5); payload.kbForce = clamp(N(ex.kbForce, 6), 0, 30); payload.kbVertical = !!ex.kbVertical; }
     if (st) payload.stunMs = st;
     if (wid === 'godrifle' && now - (f.lastGodHitAt || 0) >= FX_GOD_MIN_GAP_MS) { f.lastGodHitAt = now; payload.pierce = true; payload.slowMs = GOD_SLOW; }   // ゴッドライフル：防具無視・鈍足
+    if (FX_SHIELD_MUL[wid]) payload.shieldMul = FX_SHIELD_MUL[wid];   // ★ver.48：天沼矛
+    if (FX_GUARD_BREAK[wid]) payload.guardBreak = 1;
     if (e.k === 'f') {
       const tf = F.get(e.id); if (!tf) return;
-      hurt(tf, payload.damage, { by: f.pid, byName: f.name, w: wid, pierce: !!payload.pierce, kbX: payload.kbX, kbZ: payload.kbZ, kbForce: payload.kbForce, kbVertical: payload.kbVertical, stunMs: payload.stunMs, slowMs: payload.slowMs });
+      hurt(tf, payload.damage, { by: f.pid, byName: f.name, w: wid, pierce: !!payload.pierce, kbX: payload.kbX, kbZ: payload.kbZ, kbForce: payload.kbForce, kbVertical: payload.kbVertical, stunMs: payload.stunMs, slowMs: payload.slowMs, shieldMul: payload.shieldMul });
       io.to(GAME_ROOM).emit('playerHitFlash', { targetId: e.id });
       return;
     }
     const tp = players[e.id]; if (!tp || tp.invis || !(tp.health > 0) || duelActive(e.id)) return;
     tp.lastHitBy = { sid: f.pid, at: now, w: wid };
+    if (payload.shieldMul) tp.brkFrom = { sid: f.pid, at: now };   // ★ver.48
     LH.set(e.id, { pid: f.pid, name: f.name, w: wid, at: now });
     io.to(e.id).emit('youWereHit', payload);
     io.to(GAME_ROOM).emit('playerHitFlash', { targetId: e.id });
@@ -940,6 +944,11 @@ const FKM = IS_MAIN ? (function () {
   }
   function kHurt(f, e, dmg, id, w, kb, stun) {   // ゲームの神器の hurt と同じ（Bot へのノックバックは 1/4）
     dmg = Math.round(dmg); if (!(dmg > 0)) return;
+    if (stun > 0 && FX_KAMI_STUN_GAP_MS > 0 && e.k !== 'b') {   // ★ver.48：神器のしびれは、切れてから少しの間、同じ相手にかからない（ゲームの fx80 と同じ。ずっとしびれさせ続けるのを防ぐ）
+      const ks = f.kStun || (f.kStun = new Map()), now = Date.now(), until = ks.get(e.id) || 0;
+      if (now < until + FX_KAMI_STUN_GAP_MS) stun = 0; else ks.set(e.id, now + stun);
+      if (ks.size > 64) for (const [k, v] of ks) if (now > v + 10000) ks.delete(k);
+    }
     const ex = { stunMs: stun || 0 };
     if (kb) { ex.kbX = kb.x; ex.kbZ = kb.z; ex.kbForce = e.k === 'b' ? kb.force * 0.25 : kb.force; ex.kbVertical = !!kb.vertical; }
     hitOut(f, e, dmg, id, w, ex);
@@ -981,7 +990,7 @@ const FKM = IS_MAIN ? (function () {
       const big = S.combo % 3 === 0, c = kCands(f, o, dir, range, aim)[0];
       if (c) kHurt(f, c.e, (w.damage || 50) * (big ? 1.5 : 1), id, w, { x: dir.x, z: dir.z, force: big ? 10 : 6 }, 0);
       const roll = (S.combo % 2 ? 1 : -1) * 0.6, p = o.clone().addScaledVector(dir, 1.4).addScaledVector(camU(f), -0.15);
-      KP.push({ k: 'wave', f: f, id: id, w: w, p: p, d: dir.clone(), sp: big ? 38 : 44, left: big ? 30 : 24, big: big, hit: new Set(), dmg: 28 * (big ? 1.5 : 1), born: t });
+      KP.push({ k: 'wave', f: f, id: id, w: w, p: p, d: dir.clone(), sp: big ? 38 : 44, left: big ? 30 : 24, big: big, hit: new Set(c ? [c.e.id] : []), dmg: 28 * (big ? 1.5 : 1), born: t });   // ★ver.48：斬った相手には、同じ振りの波は当たらない
       kEmit(f, id, { fx: 'wave', roll: roll, big: big ? 1 : 0, originX: p.x, originY: p.y, originZ: p.z, dirX: dir.x, dirY: dir.y, dirZ: dir.z });
     } else if (kk === 'dagger') {   // 疾風短剣：近くにいなければ、正面 9.5m までの相手の手前へ一瞬で飛んで突く
       let c = kCands(f, o, dir, range, aim)[0], dashed = false;
@@ -1158,8 +1167,16 @@ const FKM = IS_MAIN ? (function () {
   function hurt(f, dmg, o) {
     if (!(f.health > 0)) return;
     let d = Math.max(0, Number(dmg) || 0);
+    const raw = d;
     if (!o.fall) { if (o.pierce) { if (f.lv >= 5) d *= 0.5; } else d *= 1 - RED[f.lv]; }   // ゴッドライフルは防具無視（プリズムは半分）。落下は防具で減らない
-    if (f.shield > 0) { const a = Math.min(f.shield, d); f.shield -= a; d -= a; }
+    if (f.shield > 0) {
+      const m = o.shieldMul > 1 ? Math.min(50, o.shieldMul) : 0;
+      if (m && raw > 0) {   // ★ver.48：天沼矛＝シールドを「防具で減る前のダメージ × m」で削る。割れたあとの残りは、ふつうに体力へ
+        const cap = raw * m, a = Math.min(f.shield, cap);
+        f.shield -= a; d *= 1 - a / cap;
+        if (f.shield <= 0.001) { f.shield = 0; io.to(GAME_ROOM).emit('fxShieldBrk', { id: f.pid, by: o.by || '', s: 1, g: 0 }); }
+      } else { const a = Math.min(f.shield, d); f.shield -= a; d -= a; }
+    }
     f.health -= d;
     const now = Date.now();
     if (o.by || o.byName) f.lastHitBy = { sid: o.by || null, name: o.byName || '', w: o.w || '', at: now };
@@ -1638,7 +1655,7 @@ const FKM = IS_MAIN ? (function () {
     proxy: (pid) => { const f = F.get(String(pid || '')); return f && f.health > 0 ? proxy(f) : null; },
     hitBy(pid, payload, bySid, byName, w) {   // 本物のプレイヤーの攻撃が当たった（hitPlayer から）
       const f = F.get(pid); if (!f) return;
-      hurt(f, payload.damage, { by: bySid, byName: byName, w: w, pierce: !!payload.pierce, kbX: payload.kbX, kbZ: payload.kbZ, kbForce: payload.kbForce, kbVertical: payload.kbVertical, stunMs: payload.stunMs, slowMs: payload.slowMs });
+      hurt(f, payload.damage, { by: bySid, byName: byName, w: w, pierce: !!payload.pierce, kbX: payload.kbX, kbZ: payload.kbZ, kbForce: payload.kbForce, kbVertical: payload.kbVertical, stunMs: payload.stunMs, slowMs: payload.slowMs, shieldMul: payload.shieldMul });
     },
     botHit(pid, dmg, bot) { const f = F.get(pid); if (f) hurt(f, dmg, { byName: bot && bot.boss ? BOSS_NAME : '🤖 Bot', hint: bot ? 'bot:' + bot.id : '' }); },   // Bot の弾が当たった
     botTargets() {   // Bot がねらえる偽物（0.1秒ごとに作り直す）
@@ -1809,16 +1826,21 @@ function fxViolation(socket, p, why) {   // おかしな知らせを数えて、
   }
 }
   const FX_RESTRICTED_RE = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|nuke[0-9]*|stab|railgun)$/;   // Owner 以外は、持ち出し・トレード・出品ができない物
-const FX_MELEE_RE = /(knife|sword|mace|axe|hammer|spear|scythe|dagger|chain|stick|staff)/i;       // 近接武器
+const FX_MELEE_RE = /(knife|sword|mace|axe|hammer|spear|scythe|dagger|chain|stick|staff|nuboko)/i;       // 近接武器
 const FX_MELEE_REACH = 16;       // 近接武器が当てられる最大の距離(m)。ふつうは4mほど。通信の遅れの分を、多めに見ている
 const FX_RANGED_REACH = 630;     // 遠距離武器の最大の距離(m)
 const FX_MULTI_WINDOW_MS = 400;  // この時間(ms)の間に…
 const FX_MULTI_MAX = 4;          // …この人数より多くに当てたら、killaura とみなす（爆発・オービタルは数えない）
 const FX_AREA_RE = /(nuke|stab|railgun|rocket|grenade|tnt|molotov|m79|flare|flash|lava|wither|thunder|blaze|mine|turret|bomb)/i;
 const FX_FAR_KAMI_RE = /^kami_(spear|staff|chain|sword)$/;   // ★ver.45：名前に spear などが入っていても、遠くまで届く神器（槍 75m・流星 55m・鎖 26m・斬撃波 30m）
+const FX_FAR_GRACE_MS = 4000;   // ★ver.48：遠くへ飛ぶ物（槍・流星・矢・弾）を撃ってから この時間は、近接に持ちかえても遠距離あつかい（飛んでいる槍・流星が当たった時の「届かない距離」の誤判定を防ぐ）
+const FX_SHIELD_MUL = Object.assign(Object.create(null), { kami_nuboko: 20 });   // ★ver.48：シールド（防弾ベストなど）を、ふつうの何倍で削るか
+const FX_GUARD_BREAK = Object.assign(Object.create(null), { kami_nuboko: 1 });   // ★ver.48：盾のガードを割る武器
+const FX_KAMI_STUN_GAP_MS = 500;   // ★ver.48：偽物の神器のしびれが切れてから、同じ相手をまたしびれさせられるまで（ゲームの fx80 の KAMI_STUN_GAP_MS と同じにする）
 function fxHitReachOk(attacker, t, wid) {   // サーバーが知っている位置どうしで、本当に届く距離か
   const dx = attacker.x - t.x, dy = attacker.y - t.y, dz = attacker.z - t.z;
-  return Math.sqrt(dx * dx + dy * dy + dz * dz) <= (FX_MELEE_RE.test(wid) && !FX_FAR_KAMI_RE.test(wid) ? FX_MELEE_REACH : FX_RANGED_REACH);
+  const melee = FX_MELEE_RE.test(wid) && !FX_FAR_KAMI_RE.test(wid) && !(attacker.farAt && Date.now() - attacker.farAt < FX_FAR_GRACE_MS);
+  return Math.sqrt(dx * dx + dy * dy + dz * dz) <= (melee ? FX_MELEE_REACH : FX_RANGED_REACH);
 }
 function fxMultiHit(attacker, tsid, now, wid) {   // いま何人に当てているか（爆発系は1人として数える）
   if (FX_AREA_RE.test(wid) || /^pet_/.test(wid)) return 1;   // ★ver.38：ペットの攻撃は、1人として数える（飼い主の攻撃と合わせて killaura あつかいにしない）
@@ -2690,6 +2712,7 @@ io.on('connection', (socket) => {
     if (Object.keys(d).length > 40) return;         // 項目が多すぎるものは、変な知らせ
     const pa = players[socket.id]; if (pa) pa.lastAct = t;
     if (pa && fxWeaponBlock(pa, d.weaponId, 'shotFired')) return;   // ★ver.32
+    if (pa) { const sw = String(d.weaponId || ''); if (!FX_MELEE_RE.test(sw) || FX_FAR_KAMI_RE.test(sw)) pa.farAt = t; }   // ★ver.48
     socket.to(GAME_ROOM).emit('remoteShotFired', Object.assign({}, d, { id: socket.id }));
     if (FKM) FKM.heard(d);   // ★ver.44：偽物にも銃声が聞こえる   // ★撃った人のID（神器の「撃つ動き」を、その人の人形に出すため）
   });
@@ -2728,12 +2751,20 @@ io.on('connection', (socket) => {
         if (slow > 0) payload.slowMs = slow;
       }
     }
+    if (FX_SHIELD_MUL[d.weaponId]) { payload.shieldMul = FX_SHIELD_MUL[d.weaponId]; if (players[tsid]) players[tsid].brkFrom = { sid: socket.id, at: now }; }   // ★ver.48：天沼矛
+    if (FX_GUARD_BREAK[d.weaponId]) payload.guardBreak = 1;
     if (FKM && FKM.has(tsid)) { FKM.hitBy(tsid, payload, socket.id, attacker.name, String(d.weaponId || '').slice(0, 30)); socket.to(GAME_ROOM).emit('playerHitFlash', { targetId: tsid }); return; }   // ★ver.43：偽物プレイヤー（体力はサーバーが持つ）
     target.lastHitBy = { sid: socket.id, at: now, w: String(d.weaponId || '').slice(0, 30) };   // 「だれに倒されたか」の確認に使う（★どの武器かも覚える：キログ用）
     io.to(tsid).emit('youWereHit', payload);
     socket.to(GAME_ROOM).emit('playerHitFlash', { targetId: tsid });
   });
   if (FKM) FKM.bind(socket, on);   // ★ver.43：/fakeplayer の知らせ（Owner だけ）
+  on('fxShieldBrk', (d) => {   // ★ver.48：天沼矛でシールド（s）・盾のガード（g）が割れた（割られた本人から）→ みんなに割れる演出・割った人に知らせ
+    const p = players[socket.id], sb = d && d.s ? 1 : 0, gb = d && d.g ? 1 : 0;
+    if (!p || !(sb || gb) || !p.brkFrom || Date.now() - p.brkFrom.at > 3000 || !fxRate(p, 'sbrk', 1, 3)) return;   // 割った人は、サーバーが覚えている人だけ
+    const by = p.brkFrom.sid; p.brkFrom = null;
+    io.to(GAME_ROOM).emit('fxShieldBrk', { id: socket.id, by: by, s: sb, g: gb });
+  });
 
   on('playerDied', (d) => {
     const victim = players[socket.id];
