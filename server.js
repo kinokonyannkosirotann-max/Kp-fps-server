@@ -1,5 +1,7 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
+//  KP銃ゲー オンライン対戦サーバー（ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
+//   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
+//   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
 //   ★ver.48：神器「天沼矛アメノヌボコ」（シールドを20倍で削る・盾を割る）の受け渡し・投げた神器が飛んでいる間に持ちかえても誤判定しない・偽物の聖剣の二重ヒットを直す）
 //   ★ver.47：本人確認を速く（入場パス・GAS の待ち方と記録）・マイクラのスキンをみんなに配る・Owner と分かる印をみんなに送らない・偽物のパラシュートは上へ飛ばされたらたたむ。ver.46b：ウィングスーツの着地でぐるぐる回らない・パラシュートは地面すれすれで開く。ver.46：偽物プレイヤーが、大ケガしそうな落ち方でパラシュートを開く・ウィングスーツでなめらかに着地する・新ウィングスーツ(fx39)と同じ飛び方・手持ちを開いても落ち続ける。ver.45：偽物プレイヤーが神器の技を使う・掘った穴を歩く・/tell・トレード・決闘で偽物とばれない・遠くまで届く神器（槍・杖・鎖・剣）の当たりを通す。ver.44：偽物プレイヤーの頭脳をサーバーへ（Owner が抜けても動く）・Bot と戦う・倒すと GG。ver.43：偽物プレイヤー（/fakeplayer）を本物のプレイヤーと同じあつかいに。ver.41：擬態かくれんぼ（/hide）。ver.38：ペット（petState）。ver.37：車の助手席・ライト・クラクション。ver.36：車（carState）・飛行機とヘリの亜種（v）。ver.35：剣ゲーのチャット・街の建物でBotが止まる。ver.34：スプレー＋剣ゲー /sword を追加。ver.33：ver.30 ＋ /invis をOwnerだけ・武器の台帳・不正ログのシート保存）
 //   ★ver.30 の追加：/tpa（Owner専用）。Owner が /tpa 名前 と打つと、その人が Owner のところへテレポートします。イベント：fxTpa{pid}／fxTpaRes{to,ok,msg} ⇔ fxTpaGo{from,name,x,y,z}／fxTpaReply{ok,msg}。Admin は使えません（Owner だけ・GASで毎回確認）。
@@ -89,7 +91,7 @@ app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼
 const SERVER_VERSION = 21;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbwppGD3pKRNVxQ72IIRwDr9vH-bRBCqiTLK9WqbSlFbxvRAaD9D4L-3VKXGoB7UpHc/exec';   // ★★ここに、GAS 空のままだと、/kick も BAN杖も、だれも使えません（安全側）
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbz6ma7RIAmuUSBimDynGwTbOS65SQvW7LhViOC4rM9MCHV4yG3h6o7iOlRoFemgPZ4/exec';   // ★★ここに、GAS 空のままだと、/kick も BAN杖も、だれも使えません（安全側）
 const FX_BAN_SHOW_MS = 3500;          // BANの演出：相手の上にテレポートしてから、落ちてくるまで待つ時間(ms)
 const fxOwnerCache = new Map();   // 'ID' → { owner, at }（同じ人を何度もGASに聞かないための記憶。30秒）
 const fxPlaneSids = new Set();         // 飛行機を出している人（ほかの人に、飛行機の形を見せるため）
@@ -202,7 +204,7 @@ const TRADE_SECRET = 'Kinoko2013D';   // ★★GAS の「FX38_SECRET」と同じ
 //   （ブックマークレットなどで、勝手に作った武器を使う人への対策）。Owner が一度つながるまでは、台帳がないので何も止めない。false にすると、チェックを全部やめる
 const FX_WEAPON_GUARD = true;
 let fxWeaponIds = null;
-const FX_WEAPON_EXTRA = new Set(['pistol', 'bow', 'plane_gun', 'plane_bomb', 'heli_missile', 'kb_stick', 'banrod', 'turret', 'mine', 'fist', 'punch', 'melee', 'pet_peck', 'pet_shot', 'pet_skill', 'pet_arms']);   // ★ver.38：ペットの攻撃の名前も通す   // 台帳に入っていなくても、いつも通す名前（飛行機・ヘリ・BAN杖など、決まった名前）
+const FX_WEAPON_EXTRA = new Set(['pistol', 'bow', 'plane_gun', 'plane_bomb', 'heli_missile', 'kb_stick', 'banrod', 'turret', 'mine', 'fist', 'punch', 'melee', 'pet_peck', 'pet_shot', 'pet_skill', 'pet_arms', 'item_fx83_map', 'item_fx83_feather']);   // ★ver.38：ペットの攻撃の名前も通す   // 台帳に入っていなくても、いつも通す名前（飛行機・ヘリ・BAN杖など、決まった名前）
 const FX_ITEMFLAG_WEAPONS = new Set(['plane_gun', 'plane_bomb', 'heli_missile']);   // ★ver.33：不正アイテムの疑いがある人が、ダメージを出せなくなる武器
 const FX_ITEMFLAG_MS = 30 * 60 * 1000;                                              // その「疑い」が続く時間（つなぎ直すと、消えます。でも、またズルをすればすぐ付きます）
 // 🗒️ ★ver.33：不正ログ。ログに出すのと同時に、GAS を通して、スプレッドシートの「不正ログ」タブに保存します（GAS を入れていなくても、ゲームは普通に動きます）
@@ -241,7 +243,7 @@ const players = {};
 // ---------- ★ver.14：通信量を減らす道具 ----------
 const GAME_ROOM = 'fpsGame';            // ゲームに入っている人だけの「部屋」。位置の知らせは、この部屋の人にだけ送る（チャット用の接続には送らない）
 const BCAST_KEEPALIVE_MS = 3500;        // 前回と同じ内容の時は、この間隔(ms)に1回だけ送る（動いている間は、0.1秒ごとのまま）
-const HIDE_KEYS = { velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, farAt: 1, brkFrom: 1, landIn: 1, };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
+const HIDE_KEYS = { velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, farAt: 1, brkFrom: 1, landIn: 1, chatSp: 1, nickReal: 1, cbUntil: 1, cbSent: 1, cbInv: 1, cbJoin: 1, dgS: 1, dgOut: 1, dgNear: 1, dgGot: 1, lookSid: 1, };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
 const round2 = (v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v);      // 1cm 単位
 const round3 = (v) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 : v);    // 向きは 0.001 単位
 function publicPlayers() {   // みんなに送る形（中身は players と同じで、内部用の項目を外し、数字を丸めたもの）
@@ -386,7 +388,7 @@ const FKM = IS_MAIN ? (function () {
   function digSolid(ix, iz, L) { if (L < 0) return false; if (L >= DIG_MAXD || !digInGrid(ix, iz)) return true; return !digBitOf(digCols.get(digIdx(ix, iz)), L); }   // 地面の層 L（上から。0＝草）が、まだあるか
   const digDug = (ix, iz) => DIG_ON && digCols.size > 0 && digInGrid(ix, iz) && !!digCols.get(digIdx(ix, iz));
   function digSurf(ix, iz, yTop) { for (let L = Math.max(0, Math.ceil(-yTop - 1e-6)); L < DIG_MAXD; L++) if (digSolid(ix, iz, L)) return -L; return -DIG_MAXD; }   // その升目の、yTop より下で一番上の地面
-  function crateBox(c) { const y0 = hillH(c.x, c.z); return { lo: [c.x - 0.85, y0, c.z - 0.85], hi: [c.x + 0.85, y0 + 1.7, c.z + 0.85] }; }
+  function crateBox(c) { const y0 = (typeof c.y === 'number') ? c.y : hillH(c.x, c.z); return { lo: [c.x - 0.85, y0, c.z - 0.85], hi: [c.x + 0.85, y0 + 1.7, c.z + 0.85] }; }
   function cellsOnRay(ox, oz, dx, dz, max, fn) {   // 線が通る升目（8m）を、順に
     let cx = Math.floor(ox / CELL), cz = Math.floor(oz / CELL);
     const ex = Math.floor((ox + dx * max) / CELL), ez = Math.floor((oz + dz * max) / CELL), sx = dx > 0 ? 1 : -1, sz = dz > 0 ? 1 : -1;
@@ -471,7 +473,7 @@ const FKM = IS_MAIN ? (function () {
       const p = players[sid];
       if (!p || p.invis || !(p.health > 0) || !p.lastUpdateT || (p.banLock && p.banLock > now)) continue;
       const sy = p.crouching ? K.cs : 1;
-      add({ id: sid, k: 'p', did: String(p.id || ''), x: p.x, y: p.y - 0.85 * sy, z: p.z, oy: p.y, safe: fxInSafeTower(p) || !!duelActive(sid) || p.y >= NETHER_Y, vx: N(p.velX, 0), vz: N(p.velZ, 0), hp: p.health });
+      add({ id: sid, k: 'p', did: String(p.id || ''), x: p.x, y: p.y - 0.85 * sy, z: p.z, oy: p.y, safe: fxInSafeTower(p) || !!duelActive(sid) || p.y >= NETHER_Y || dgInB(p.x, p.z, 0), vx: N(p.velX, 0), vz: N(p.velZ, 0), hp: p.health });
     }
     for (const f of F.values()) {
       if (!(f.health > 0)) continue;
@@ -479,7 +481,7 @@ const FKM = IS_MAIN ? (function () {
       add({ id: f.pid, k: 'f', did: f.did, x: f.x, y: f.y - (f.crouching ? 1.1 : 1.7), z: f.z, oy: oy, safe: fxInSafeTower({ x: f.x, y: oy, z: f.z }), vx: f.vx + f.mx2, vz: f.vz + f.mz2, hp: f.health });
     }
     for (const b of bots) {
-      if (b.boss || !(b.health > 0)) continue;
+      if (b.boss || b.dg || !(b.health > 0)) continue;
       const oy = b.y > 500 ? b.y : b.y + hillH(b.x, b.z);
       add({ id: 'bot:' + b.id, k: 'b', bot: b, x: b.x, y: oy - 1.3, z: b.z, oy: oy, safe: false, vx: 0, vz: 0, hp: b.health });
     }
@@ -871,6 +873,7 @@ const FKM = IS_MAIN ? (function () {
     tp.lastHitBy = { sid: f.pid, at: now, w: wid };
     if (payload.shieldMul) tp.brkFrom = { sid: f.pid, at: now };   // ★ver.48
     LH.set(e.id, { pid: f.pid, name: f.name, w: wid, at: now });
+    if (f.pro && payload.damage > 0) cbTag(e.id);   // ★ver.51：pro の偽物の攻撃は「戦闘中」になる（ふつうの偽物・Bot はならない）
     io.to(e.id).emit('youWereHit', payload);
     io.to(GAME_ROOM).emit('playerHitFlash', { targetId: e.id });
   }
@@ -1205,7 +1208,7 @@ const FKM = IS_MAIN ? (function () {
     if (!f || !(f.health > 0) || now < f.chatCd || Math.random() > (kind === 'b' ? 0.2 : 0.5)) return;
     f.chatCd = now + rnd(9000, 20000);
     const text = PHR[Math.random() * PHR.length | 0];
-    setTimeout(() => { if (F.get(f.pid) === f && f.health > 0) io.emit('chatBroadcast', { name: f.name, text: text }); }, rnd(600, 2800));
+    setTimeout(() => { if (F.get(f.pid) === f && f.health > 0 && !muteByName(f.name)) io.emit('chatBroadcast', { name: f.name, text: text }); }, rnd(600, 2800));
   }
   function notify(did, text) { for (const sid in players) { const p = players[sid]; if (p && p.owner && String(p.id) === did) io.to(sid).emit('fkEv', { t: 'msg', text: text }); } }
   function drop(f) { if (F.get(f.pid) !== f) return; F.delete(f.pid); io.emit('playerLeft', { id: f.pid }); }
@@ -1652,6 +1655,7 @@ const FKM = IS_MAIN ? (function () {
     },
     count: () => F.size,
     has: (pid) => F.has(String(pid || '')),
+    isPro: (pid) => { const f = F.get(String(pid || '')); return !!(f && f.pro); },   // ★ver.51
     target: (pid) => { const f = F.get(String(pid || '')); return f ? proxy(f) : null; },
     proxy: (pid) => { const f = F.get(String(pid || '')); return f && f.health > 0 ? proxy(f) : null; },
     hitBy(pid, payload, bySid, byName, w) {   // 本物のプレイヤーの攻撃が当たった（hitPlayer から）
@@ -1727,7 +1731,7 @@ const FKM = IS_MAIN ? (function () {
   };
 })() : null;
 if (FKM) globalThis.__FKM = FKM;
-function publicBots() { return bots.filter(b => b.health > 0).map(b => { const o = { id: b.id, x: round2(b.x), y: round2(b.y), z: round2(b.z), weaponId: b.weaponId }; if (b.boss) { o.boss = 1; o.hp = Math.round(b.health); o.maxHp = b.maxHp; o.name = BOSS_NAME; } return o; }); }
+function publicBots() { return bots.filter(b => b.health > 0 && !b.dg).map(b => { const o = { id: b.id, x: round2(b.x), y: round2(b.y), z: round2(b.z), weaponId: b.weaponId }; if (b.boss) { o.boss = 1; o.hp = Math.round(b.health); o.maxHp = b.maxHp; o.name = BOSS_NAME; } return o; }); }
 const BOT_COUNT = IS_MAIN ? 4 : WCFG.botCount;              //オンラインのbotの数
 const BOT_BULLET_MUL = 1.7;      // ★クライアントの FX18_SPEED_ALL（全体の弾の速さの倍率）と同じ数字にしてください（見た目と当たる速さがそろいます）
 // ★Botの武器（確率で決まります）。数字を変えると、強さ・出やすさを調整できます
@@ -1807,7 +1811,9 @@ function fxBucket(p, name, cap, perSec, cost) {   // 「使える量」がたま
   r.t -= cost;
   return true;
 }
-function fxInSafeTower(p) { return Math.hypot(p.x - ONLINE_TOWER.x, p.z - ONLINE_TOWER.z) <= FX_HIT_SAFE_R && p.y >= FX_HIT_SAFE_Y; }
+const FX_HIT_SAFE_TOP = 128;   // ★ver.51：これより上は、塔の真上でも安全地帯ではない（前は空の上までずっと安全だった）
+function fxInSafeTower(p) { return Math.hypot(p.x - ONLINE_TOWER.x, p.z - ONLINE_TOWER.z) <= FX_HIT_SAFE_R && p.y >= FX_HIT_SAFE_Y && p.y <= FX_HIT_SAFE_TOP; }
+function botTowerSafe(p) { return Math.hypot(p.x - ONLINE_TOWER.x, p.z - ONLINE_TOWER.z) < 16 && p.y >= TOWER_SAFE_Y; }   // ★ver.51：Bot がねらわないのは「出現の塔のまわりの高い所」だけ（前は高さ20m より上なら、どこでもねらわなかった）
 function fxHasArmedTurret(sid) {   // ★銃を付けた台座を、いま置いている人か（台座の弾は、持ち主が何もしていなくても当たるため）
   for (const id in fxPlaced) { const o = fxPlaced[id]; if (o.ownerSid === sid && o.kind === 'turret' && o.gun) return true; }
   return false;
@@ -1963,6 +1969,7 @@ function onBossDead(b) {
 setTimeout(spawnBoss, BOSS_FIRST_MS);
 function respawnBotLater(bot) {
   if (bot.boss) { onBossDead(bot); return; }
+  if (bot.dg) { dgBotDead(bot); return; }   // ★ver.51：ダンジョンの Bot は、同じ場所に出なおす
   setTimeout(() => {
     const p = randomSpot();
     bot.health = 100; bot.x = p.x; bot.z = p.z; bot.y = BOT_REST_Y; bot.vy = 0; bot.stunnedUntil = 0; bot.slowUntil = 0;
@@ -1970,6 +1977,7 @@ function respawnBotLater(bot) {
   }, 6000);
 }
 function clampBotToWorld(bot) {
+  if (bot.dg) { const D = bot.dg; if (dgBlocked2(D.f, bot.x, bot.z)) { bot.x = D.px !== undefined ? D.px : D.hx; bot.z = D.pz !== undefined ? D.pz : D.hz; } return; }   // ★ver.51
   const lim = WORLD_HALF - 3;
   bot.x = Math.max(-lim, Math.min(lim, bot.x));
   bot.z = Math.max(-lim, Math.min(lim, bot.z));
@@ -2112,6 +2120,7 @@ function fxBlockAddNow(sid, p, x, y, z, kind) {
   const b = { x: x, y: y, z: z, kind: kind, owner: owner, ownerName: String(p.name || 'プレイヤー').slice(0, 24) };
   fxBlocks.set(fxKeyOf(x, y, z), b);
   fxBlockOwned[owner] = (fxBlockOwned[owner] || 0) + 1;
+  if (LAND_ON && landAt(x + 0.5, z + 0.5)) saveDirty();   // ★ver.50
   return b;
 }
 function fxBlockRemoveKey(key) {   // 1個消す（消せたら true）
@@ -2119,6 +2128,7 @@ function fxBlockRemoveKey(key) {   // 1個消す（消せたら true）
   if (!b) return false;
   if (b.kind === BOX_KIND) boxSpill(key);   // ★ver.49：チェストの中身は、その場に落とし物として出る
   fxBlocks.delete(key);
+  if (LAND_ON && landAt(b.x + 0.5, b.z + 0.5)) saveDirty();   // ★ver.50
   const n = (fxBlockOwned[b.owner] || 1) - 1;
   if (n > 0) fxBlockOwned[b.owner] = n; else delete fxBlockOwned[b.owner];
   if (fxRails.size) fxrDropRail(fxKeyOf(b.x, b.y + 1, b.z));   // ★ver.29：下のブロックが無くなったら、上の線路も外す
@@ -2389,7 +2399,7 @@ function landPubFor(p) {   // その人に見せる形（持ち主の ID は送�
   return out;
 }
 function landSendTo(sid) { const p = players[sid]; if (!p || !LAND_ON) return; io.to(sid).emit('fxLandList', { info: landInfo(), lands: landPubFor(p), now: Date.now() }); }
-function landBroadcast() { if (!LAND_ON) return; Object.keys(players).forEach(landSendTo); }
+function landBroadcast() { if (!LAND_ON) return; Object.keys(players).forEach(landSendTo); if (SAVE.ready) saveDirty(); }
 async function landLoad() {   // GAS から、いま有効な土地を読みこむ（起動した時・読めていない間は30秒ごと）
   if (!LAND_ON || landLoading) return;
   if (!GAS_URL) { landWhy = 'GAS_URL がないので、土地を使えません'; return; }
@@ -2401,6 +2411,7 @@ async function landLoad() {   // GAS から、いま有効な土地を読みこ�
       j.list.forEach((r) => { const l = landFromRow(r); if (l) lands.set(l.id, l); });
       const first = !landReady; landReady = true; landWhy = '';
       if (first) console.log('[土地] 読みこみ：' + lands.size + ' 件');
+      if (first) saveLoad().catch(() => {});   // ★ver.50
       landBroadcast();
     } else landWhy = (j && j.msg) ? 'GAS：' + String(j.msg).slice(0, 80) : 'GAS に「土地」の機能がまだありません（gas_land.gs を GAS に貼ってください）';
   } catch (e) { landWhy = 'GAS につながりません'; }
@@ -2420,6 +2431,408 @@ function landSweep() {   // 期限が切れた土地を消す ／ 入れない�
 if (LAND_ON) { setTimeout(() => { landLoad().catch(() => {}); }, 2500); setInterval(() => { if (!landReady) landLoad().catch(() => {}); }, 30000); setInterval(landSweep, 2000); }
 
 // ==========================================
+// 💾 ★ver.50：サーバーの保存（GAS の「サーバー保存」シート。gas_save.gs が必要）
+//   ・landBlocks：買われている土地の中のブロックと、チェストの中身（変わってから20秒後・サーバーが止まる時に保存。起動したら元にもどす）
+//   ・mutes：ミュートの記録
+//   ※ はじめに読みこめるまでは、保存しない（空っぽで上書きしないため）
+// ==========================================
+const SAVE = { ready: false, loading: false, dirty: false, t: null, why: '', saving: false, mutesT: null };
+async function srvGet(keys) {
+  const j = await fxGasPost({ action: 'fpsSrvGet', secret: TRADE_SECRET, keys: keys }, 25000);
+  if (j && j.status === 'success' && j.data && typeof j.data === 'object') return j.data;
+  throw new Error((j && j.msg) ? String(j.msg) : 'GAS に「サーバー保存」の機能がありません（gas_save.gs を貼ってください）');
+}
+async function srvSet(key, data) { const j = await fxGasPost({ action: 'fpsSrvSet', secret: TRADE_SECRET, key: key, data: data }, 30000); return !!(j && j.status === 'success'); }
+function landBlocksDump() {
+  const owners = [], oi = new Map(), b = [], c = {};
+  fxBlocks.forEach((blk) => {
+    if (!landAt(blk.x + 0.5, blk.z + 0.5)) return;
+    let i = oi.get(blk.owner); if (i === undefined) { i = owners.length; owners.push([blk.owner, blk.ownerName || '']); oi.set(blk.owner, i); }
+    b.push([blk.x, blk.y, blk.z, blk.kind, i]);
+  });
+  fxBoxes.forEach((x, key) => { const blk = fxBlocks.get(key); if (blk && x.items.length && landAt(blk.x + 0.5, blk.z + 0.5)) c[key] = x.items.map((it) => [it.k, it.id, it.n, it.am, it.at]); });
+  return JSON.stringify({ v: 1, at: Date.now(), o: owners, b: b, c: c });
+}
+function landBlocksRestore(json) {
+  let d = null; try { d = JSON.parse(json || '{}'); } catch (e) { return 0; }
+  const own = Array.isArray(d.o) ? d.o : []; let n = 0;
+  (Array.isArray(d.b) ? d.b : []).forEach((e) => {
+    if (!Array.isArray(e) || e.length < 4) return;
+    const x = Math.floor(Number(e[0])), y = Math.floor(Number(e[1])), z = Math.floor(Number(e[2])), kind = String(e[3]);
+    if (![x, y, z].every(Number.isFinite) || !FX_BLOCK_KIND_RE.test(kind) || !landAt(x + 0.5, z + 0.5)) return;   // 期限が切れた土地の分は、もどさない
+    const key = fxKeyOf(x, y, z); if (fxBlocks.has(key)) return;
+    const o = own[e[4]] || ['restored', '？'], ok = String(o[0] || 'restored');
+    fxBlocks.set(key, { x: x, y: y, z: z, kind: kind, owner: ok, ownerName: String(o[1] || '？').slice(0, 24) });
+    fxBlockOwned[ok] = (fxBlockOwned[ok] || 0) + 1; n++;
+  });
+  const cs = (d.c && typeof d.c === 'object') ? d.c : {};
+  Object.keys(cs).forEach((key) => {
+    const blk = fxBlocks.get(key); if (!blk || blk.kind !== BOX_KIND || !Array.isArray(cs[key])) return;
+    const items = cs[key].map((a) => boxItemClean(Array.isArray(a) ? { k: a[0], id: a[1], n: a[2], am: a[3], at: a[4] } : a)).filter(Boolean).slice(0, BOX_SLOTS);
+    if (items.length) { const x = fxBoxes.get(key) || { items: [], view: new Set() }; if (!x.items.length) x.items = items; fxBoxes.set(key, x); }
+  });
+  if (n && Object.keys(players).length) io.to(GAME_ROOM).emit('fxBlockList', fxBlockSnapshot());
+  return n;
+}
+async function saveLoad() {   // 起動した時：保存してある物を読む（読めるまで1分ごとに）
+  if (!IS_MAIN || SAVE.ready || SAVE.loading || !GAS_URL) return;
+  SAVE.loading = true;
+  try {
+    const data = await srvGet(['landBlocks', 'mutes']);
+    try { const ms = JSON.parse(data.mutes || '[]'); if (Array.isArray(ms)) ms.forEach((e) => { if (Array.isArray(e) && e[1] && e[1].until > Date.now()) mutes.set(String(e[0]), e[1]); }); } catch (e) {}
+    const n = landBlocksRestore(data.landBlocks);
+    SAVE.ready = true; SAVE.why = '';
+    console.log('[保存] 読みこみ：土地のブロック ' + n + ' 個・ミュート ' + mutes.size + ' 件');
+  } catch (e) { SAVE.why = String((e && e.message) || e).slice(0, 120); console.warn('[保存] 読めません：' + SAVE.why); }
+  finally { SAVE.loading = false; }
+}
+function saveDirty() { SAVE.dirty = true; if (!SAVE.t) SAVE.t = setTimeout(() => { SAVE.t = null; saveFlush().catch(() => {}); }, 20000); }
+async function saveFlush() {
+  if (!SAVE.dirty || !IS_MAIN) return true;
+  if (!SAVE.ready || SAVE.saving) { if (!SAVE.t) SAVE.t = setTimeout(() => { SAVE.t = null; saveFlush().catch(() => {}); }, 30000); return false; }
+  SAVE.saving = true; SAVE.dirty = false;
+  let ok = false;
+  try { ok = await srvSet('landBlocks', landBlocksDump()); } catch (e) { ok = false; }
+  SAVE.saving = false;
+  if (!ok) { SAVE.dirty = true; if (!SAVE.t) SAVE.t = setTimeout(() => { SAVE.t = null; saveFlush().catch(() => {}); }, 60000); }
+  return ok;
+}
+if (IS_MAIN) {
+  setInterval(() => { if (!SAVE.ready && landReady) saveLoad().catch(() => {}); }, 60000);
+  let exiting = false;
+  process.on('SIGTERM', () => {   // Render がサーバーを止める時：最後に保存してから止まる
+    if (exiting) return; exiting = true;
+    console.log('[保存] サーバーが止まるので、保存します…');
+    const jobs = [];
+    if (SAVE.ready && SAVE.dirty) jobs.push(saveFlush());
+    if (SAVE.ready) jobs.push(srvSet('mutes', muteDump()).catch(() => false));
+    Promise.race([Promise.all(jobs), new Promise((r) => setTimeout(r, 9000))]).finally(() => process.exit(0));
+  });
+}
+
+// ==========================================
+// 💬 ★ver.50：チャットの連投ブロック・ミュート
+//   ・同じ言葉を続けて送ると、6回目から ほかの人に見えない（ちがうことを言うか、5秒あければ、また送れる）
+//   ・1分に同じ言葉を30回以上 → 10分ミュート。ミュート中も /tell はできる
+//   ・Owner：/mute 名前 理由 時間 ・ /unmute 名前 ・ /mutelist
+// ==========================================
+const CHAT_SAME_MAX = 5, CHAT_SAME_GAP_MS = 5000, CHAT_FLOOD_N = 30, CHAT_FLOOD_MS = 60000, CHAT_AUTO_MUTE_MS = 10 * 60000;
+const mutes = new Map();   // 'i:ID' か 'n:名前' → { name, until, reason, by }
+function muteKeys(p) { const k = []; if (p && p.id) k.push('i:' + String(p.id).trim().toLowerCase()); if (p && p.name) k.push('n:' + String(p.name).trim().toLowerCase()); return k; }
+function muteGet(keys) { const now = Date.now(); for (const k of keys) { const m = mutes.get(k); if (m) { if (m.until > now) return m; mutes.delete(k); } } return null; }
+function muteOf(p) { return muteGet(muteKeys(p)); }
+function muteByName(name) { return muteGet(['n:' + String(name || '').trim().toLowerCase()]); }
+function muteDump() { const now = Date.now(), out = []; mutes.forEach((m, k) => { if (m.until > now) out.push([k, m]); }); return JSON.stringify(out); }
+function muteSaveSoon() { if (!IS_MAIN || !SAVE.ready) return; clearTimeout(SAVE.mutesT); SAVE.mutesT = setTimeout(() => { srvSet('mutes', muteDump()).catch(() => {}); }, 3000); }
+function muteLeft(ms) { const m = Math.max(1, Math.ceil(ms / 60000)); return m >= 1440 ? Math.floor(m / 1440) + '日' + (Math.floor(m % 1440 / 60) ? Math.floor(m % 1440 / 60) + '時間' : '') : m >= 60 ? Math.floor(m / 60) + '時間' + (m % 60 ? (m % 60) + '分' : '') : m + '分'; }
+function chatSpam(p, text) {   // '' ＝ OK ／ 'block' ＝ ほかの人に見せない ／ 'mute' ＝ 10分ミュート
+  const now = Date.now(), n = String(text).toLowerCase().replace(/\s+/g, ' ').trim();
+  const c = p.chatSp || (p.chatSp = { last: '', run: 0, at: 0, blk: false, hist: [] });
+  c.hist.push([now, n]); while (c.hist.length && now - c.hist[0][0] > CHAT_FLOOD_MS) c.hist.shift(); if (c.hist.length > 150) c.hist.shift();
+  let same = 0; for (const h of c.hist) if (h[1] === n) same++;
+  const gap = now - c.at; c.at = now;
+  if (same >= CHAT_FLOOD_N) { c.hist = []; c.run = 0; c.blk = false; return 'mute'; }
+  if (n !== c.last || gap >= CHAT_SAME_GAP_MS) { c.last = n; c.run = 1; c.blk = false; return ''; }
+  if (c.blk) return 'block';
+  c.run++;
+  if (c.run > CHAT_SAME_MAX) { c.blk = true; return 'block'; }
+  return '';
+}
+
+// ==========================================
+// 🏯 ★ver.51：ダンジョン「試練の塔」（マップの東の壁の外・まん中より南。メインのワールドだけ）
+//   1F 兵舎 → 2F 倉庫 → 3F 研究所 → 屋上。階段で上っていく。上の階ほど Bot が強い
+//   屋上の「🗿 塔の番人」をたおすと「🏆 宝箱」が開く（1F から階段で上ってきた人だけ。空から屋上に下りても開かない）
+//   形はここで決めて、入ってきた人に送る（fxDgInfo → クライアントの fx83 が建てる）。Bot の動き・見通しもこの形で調べる
+//   ダンジョンの Bot は、塔の近くにいる人にだけ送る（fxDgBots）。近くにだれもいない間は止まっている
+// ==========================================
+const DG_ON = IS_MAIN;
+const DG_BOT_HP = [100, 120, 150, 150];          // 階ごとの Bot の体力（1F・2F・3F・屋上）
+const DG_GUARD_HP = 800;                         // 🗿 塔の番人の体力
+const DG_GUARD_MS = 3 * 60 * 1000;               // 番人がたおされてから、また出るまで
+const DG_CHEST_MS = 4 * 60 * 1000;               // 宝箱を開けてから、また宝が入るまで
+const DG_BOT_RESPAWN_MS = 30 * 1000;             // ふつうの Bot が出なおすまで
+const DG_CRATE_MS = 90 * 1000;                   // 物資の箱が戻るまで
+const DG_SIGHT = 38;                             // Bot が見つけられる距離(m)
+const DG_GUNS = [['pistol', 'smg', 'pistol', 'shotgun'], ['smg', 'rifle', 'shotgun', 'rifle', 'pistol'], ['rifle', 'revolver', 'marksman', 'smg', 'shotgun'], ['rifle', 'marksman']];
+const DG_GUARD_GUN = { gap: 1300, dmg: 8, n: 3, burstGap: 110, spread: 0.06, speed: 72, range: 42 };   // 番人の銃（ボスより少し弱い）
+const DG_CHEST_WEAPONS = ['barrett', 'm79', 'flamethrower', 'katana', 'laser', 'warp', 'thunder', 'minigun', 'sniper', 'lmg', 'rocket', 'crossbow'];
+const DG_CHEST_ITEMS = ['elytra', 'parachute', 'firework', 'armor_plate', 'energy_drink', 'medkit'];
+
+function makeDG() {
+  const X0 = WORLD_HALF + 1, W = 72, X1 = X0 + W, Z0 = 40, L = 200, Z1 = Z0 + L;   // 中の広さ 72m × 200m（西の壁＝マップの東の壁）
+  const FY = [0, 10, 20, 30], SLAB = 2.5, TOP = 32, SW = 8;                       // 床の高さ・床の厚み・壁のてっぺん（屋上の手すり）・階段のはば
+  const U = (u) => X0 + u, V = (v) => Z0 + v, r2 = (n) => Math.round(n * 100) / 100;   // 建物の中の座標（u：西→東 0〜72、v：北→南 0〜200）
+  const boxes = [];   // [x0, y0, z0, x1, y1, z1, 種類]  W＝壁 G＝地面 S＝床 R＝手すり o:〜＝障害物 c＝宝箱
+  const B = (x0, y0, z0, x1, y1, z1, k) => { boxes.push([r2(x0), r2(y0), r2(z0), r2(x1), r2(y1), r2(z1), k]); };
+  const O = (f, u, v, w, d, h, k) => B(U(u - w / 2), FY[f], V(v - d / 2), U(u + w / 2), FY[f] + h, V(v + d / 2), k);
+  const door = [V(6), V(20)], DOOR_H = 6, drop = [V(5), V(11)];
+  // 外の壁（西の壁は 1F に門、屋上に降下口）
+  B(X0 - 2, 0, Z0 - 2, X0, FY[3], door[0], 'W');
+  B(X0 - 2, 0, door[1], X0, FY[3], Z1 + 2, 'W');
+  B(X0 - 2, DOOR_H, door[0], X0, FY[3], door[1], 'W');
+  B(X0 - 2, FY[3], Z0 - 2, X0, TOP, drop[0], 'W');
+  B(X0 - 2, FY[3], drop[1], X0, TOP, Z1 + 2, 'W');
+  B(X1, 0, Z0 - 2, X1 + 2, TOP, Z1 + 2, 'W');
+  B(X0, 0, Z0 - 2, X1, TOP, Z0, 'W');
+  B(X0, 0, Z1, X1, TOP, Z1 + 2, 'W');
+  B(X0 - 1, -1, Z0 - 2, X1 + 2, 0, Z1 + 2, 'G');
+  // 階段（A：1F→2F 東のはし ／ B：2F→3F 西のはし ／ C：3F→屋上 A の真上。どれも南へ上る）
+  const st = [
+    { f: 0, x0: X1 - SW, x1: X1, z0: V(176), z1: V(196) },
+    { f: 1, x0: X0, x1: X0 + SW, z0: V(4), z1: V(24) },
+    { f: 2, x0: X1 - SW, x1: X1, z0: V(176), z1: V(196) },
+  ];
+  st.forEach((s) => { s.y0 = FY[s.f]; s.y1 = FY[s.f + 1]; });
+  for (let k = 1; k <= 3; k++) {   // 床（下からの階段の上はあける）
+    const h = st[k - 1], y0 = FY[k] - SLAB, y1 = FY[k];
+    B(X0, y0, Z0, X1, y1, h.z0, 'S');
+    B(X0, y0, h.z1, X1, y1, Z1, 'S');
+    if (h.x0 > X0) B(X0, y0, h.z0, h.x0, y1, h.z1, 'S');
+    if (h.x1 < X1) B(h.x1, y0, h.z0, X1, y1, h.z1, 'S');
+  }
+  [st[0], st[2]].forEach((s) => {   // A・C：西の横壁（上の階では手すり）・上の階のあなの北の手すり・上のはしの下（すき間をうめる）
+    B(s.x0 - 0.6, s.y0, s.z0, s.x0, s.y1 + 1.1, s.z1, 'W');
+    B(s.x0, s.y1, s.z0 - 0.6, s.x1, s.y1 + 1.1, s.z0, 'R');
+    B(s.x0, s.y0, s.z1, s.x1, s.y1 - SLAB, Z1, 'W');
+  });
+  { const s = st[1];   // B：東の横壁・上の階のあなの北の手すり・上のはしの面（下から入れない）
+    B(s.x1, s.y0, s.z0, s.x1 + 0.6, s.y1 + 1.1, s.z1, 'W');
+    B(s.x0, s.y1, s.z0 - 0.6, s.x1, s.y1 + 1.1, s.z0, 'R');
+    B(s.x0, s.y0, s.z1 - 0.6, s.x1, s.y1 - 0.6, s.z1, 'W');
+  }
+  const CEIL = FY[1] - SLAB - FY[0];
+  // 1F 兵舎：バリケード（ジグザグに進む）・柱・土のう・コンテナ
+  [[23, 36], [49, 72], [23, 108], [49, 144]].forEach((a) => O(0, a[0], a[1], 46, 1, 3.2, 'o:bar'));
+  [[36, 54], [10, 90], [62, 92], [36, 126], [12, 162], [46, 166]].forEach((a) => O(0, a[0], a[1], 2, 2, CEIL, 'o:pil'));
+  [[16, 22], [56, 18], [22, 56], [50, 58], [44, 90], [24, 122], [54, 126], [30, 158], [58, 158]].forEach((a) => O(0, a[0], a[1], 5, 1.2, 1.2, 'o:sand'));
+  O(0, 60, 50, 3, 8, 2.8, 'o:cont'); O(0, 18, 128, 8, 3, 2.8, 'o:cont');
+  // 2F 倉庫：たな（通路）・コンテナ・パレット
+  [14, 26, 38, 50].forEach((u) => { O(1, u, 60, 1.6, 48, 4.2, 'o:shelf'); O(1, u, 128, 1.6, 48, 4.2, 'o:shelf'); });
+  O(1, 62, 118, 3, 10, 2.8, 'o:cont'); O(1, 4, 96, 3, 8, 2.8, 'o:cont');
+  [[32, 94], [44, 172], [22, 170], [58, 26], [8, 46]].forEach((a) => O(1, a[0], a[1], 2.4, 2.4, 1.3, 'o:pal'));
+  // 3F 研究所：ガラスのしきり・実験台・サーバーラック
+  O(2, 43, 50, 58, 0.3, 3.4, 'o:glass'); O(2, 29, 95, 58, 0.3, 3.4, 'o:glass'); O(2, 43, 140, 58, 0.3, 3.4, 'o:glass');
+  [[30, 34], [50, 34], [22, 72], [42, 72], [62, 78], [20, 118], [40, 118], [30, 160], [50, 162]].forEach((a) => O(2, a[0], a[1], 5, 2, 1.0, 'o:table'));
+  [[62, 20], [66, 108], [8, 70], [8, 124]].forEach((a) => O(2, a[0], a[1], 1.2, 6, 2.6, 'o:rack'));
+  // 屋上：室外機・土のう・給水タンク・宝箱の台
+  [[14, 150], [56, 120], [20, 90], [60, 64], [12, 44]].forEach((a) => O(3, a[0], a[1], 3, 3, 2.2, 'o:ac'));
+  [[36, 170], [40, 110], [30, 60], [50, 40]].forEach((a) => O(3, a[0], a[1], 5, 1.2, 1.3, 'o:sand'));
+  O(3, 54, 156, 4, 4, 4.2, 'o:tank');
+  O(3, 36, 12, 3.2, 3.2, 0.4, 'o:ped');
+  B(U(36 - 0.9), FY[3] + 0.4, V(12 - 0.6), U(36 + 0.9), FY[3] + 1.7, V(12 + 0.6), 'c');
+  // 物資の箱：[階, u, v, レア]
+  const crates = [[0, 66, 28, 0], [0, 4, 62, 0], [0, 66, 116, 0], [0, 4, 136, 0],
+    [1, 66, 160, 0], [1, 6, 162, 0], [1, 44, 96, 1], [1, 66, 70, 0], [1, 30, 26, 0],
+    [2, 66, 38, 1], [2, 4, 108, 0], [2, 66, 126, 0], [2, 36, 186, 1]].map((c, i) => ({ id: 'dg_crate_' + i, x: U(c[1]), y: FY[c[0]], z: V(c[2]), isRare: !!c[3], alive: true, dg: c[0] + 1 }));
+  // Bot：[階, u, v, 番人]
+  const bts = [[0, 24, 50], [0, 58, 86], [0, 16, 116], [0, 50, 164],
+    [1, 52, 186], [1, 32, 140], [1, 60, 96], [1, 20, 76], [1, 40, 24],
+    [2, 40, 40], [2, 30, 82], [2, 56, 118], [2, 24, 152], [2, 48, 182],
+    [3, 36, 34, 1], [3, 20, 120], [3, 50, 148]].map((b) => ({ f: b[0], x: U(b[1]), z: V(b[2]), guard: !!b[3] }));
+  // Bot がぶつかる物（階ごと。上から見た四角）：その階の障害物・その階から上る階段・下からの階段のあな
+  const rects = [0, 1, 2, 3].map((f) => {
+    const R = [];
+    boxes.forEach((b) => { if (b[6] === 'G' || b[6] === 'S') return; if (b[4] < FY[f] + 0.3 || b[1] > FY[f] + 1.9) return; R.push([b[0], b[2], b[3], b[5]]); });
+    st.forEach((s) => { if (s.f === f || s.f === f - 1) R.push([s.x0, s.z0, s.x1, s.z1]); });
+    return R;
+  });
+  const los = boxes.filter((b) => b[6] !== 'G');
+  return { X0, X1, Z0, Z1, FY, SLAB, TOP, door, DOOR_H, drop, st, boxes, crates, bots: bts, rects, los,
+    chest: { x: U(36), y: FY[3] + 0.4, z: V(12) }, pad: { x: U(2.4), z: V(8) }, names: ['兵舎', '倉庫', '研究所', '屋上'] };
+}
+const DG = DG_ON ? makeDG() : null;
+const dgS = { chestAt: 0, active: false, lastJson: '', lastAt: 0, info: null };
+function dgInB(x, z, m) { m = m || 0; return !!DG && x > DG.X0 - 2 - m && x < DG.X1 + 2 + m && z > DG.Z0 - 2 - m && z < DG.Z1 + 2 + m; }   // 塔（壁をふくむ）＋まわり m(m)
+function dgFloorOf(p) {   // 塔の中なら 0〜3（1F〜屋上）、外なら -1（門のすぐ外も 1F あつかい：門の外から撃っても、1F の Bot が撃ち返す）
+  if (!DG || !p || p.y >= NETHER_Y) return -1;
+  if (p.x > DG.X0 - 6 && p.x <= DG.X0 && p.z > DG.door[0] && p.z < DG.door[1] && p.y - 0.85 < DG.DOOR_H) return 0;
+  if (!(p.x > DG.X0 && p.x < DG.X1 && p.z > DG.Z0 && p.z < DG.Z1)) return -1;
+  const feet = p.y - 0.85;
+  for (let k = 3; k >= 1; k--) if (feet >= DG.FY[k] - 0.9) return k;
+  return 0;
+}
+function dgInfoPub() {
+  if (!dgS.info) dgS.info = { v: 1, half: WORLD_HALF, x0: DG.X0, x1: DG.X1, z0: DG.Z0, z1: DG.Z1, fy: DG.FY, slab: DG.SLAB, top: DG.TOP, door: DG.door, doorH: DG.DOOR_H, drop: DG.drop,
+    st: DG.st.map((s) => ({ f: s.f, x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1, y0: s.y0, y1: s.y1 })), boxes: DG.boxes, chest: DG.chest, pad: DG.pad, names: DG.names };
+  return dgS.info;
+}
+function dgGuard() { return bots.find((b) => b.dg && b.dg.guard) || null; }
+function dgStatePub() { const g = dgGuard(); return { chest: Math.max(0, dgS.chestAt - Date.now()), guard: g && g.health > 0 ? 1 : 0, gin: g && g.health <= 0 && g.dg.backAt ? Math.max(0, g.dg.backAt - Date.now()) : 0 }; }
+function dgStateAll() { io.to(GAME_ROOM).emit('fxDgState', dgStatePub()); }
+function dgAnn(text) { io.to(GAME_ROOM).emit('fxDgAnn', { text: text }); }
+function dgPickGun(f) { const L = DG_GUNS[f] || DG_GUNS[0]; return L[Math.random() * L.length | 0]; }
+function dgBlocked2(f, x, z) {   // Bot の体（はば約1m）が、その階の物・外の壁にぶつかるか
+  if (x < DG.X0 + 0.6 || x > DG.X1 - 0.6 || z < DG.Z0 + 0.6 || z > DG.Z1 - 0.6) return true;
+  const R = DG.rects[f];
+  for (let i = 0; i < R.length; i++) { const r = R[i]; if (x > r[0] - 0.5 && x < r[2] + 0.5 && z > r[1] - 0.5 && z < r[3] + 0.5) return true; }
+  return false;
+}
+function dgMove(bot, dx, dz) {   // 横・たてに分けて動く（ぶつかる向きだけ止まる）
+  const f = bot.dg.f; let moved = false;
+  if (dx && !dgBlocked2(f, bot.x + dx, bot.z)) { bot.x += dx; moved = true; }
+  if (dz && !dgBlocked2(f, bot.x, bot.z + dz)) { bot.z += dz; moved = true; }
+  return moved;
+}
+function dgSegBox(ax, ay, az, bx, by, bz, b) {   // 線分が箱を通るか
+  let t0 = 0, t1 = 1; const o = [ax, ay, az], d = [bx - ax, by - ay, bz - az];
+  for (let i = 0; i < 3; i++) {
+    const lo = b[i], hi = b[i + 3];
+    if (Math.abs(d[i]) < 1e-9) { if (o[i] < lo || o[i] > hi) return false; continue; }
+    let ta = (lo - o[i]) / d[i], tb = (hi - o[i]) / d[i]; if (ta > tb) { const t = ta; ta = tb; tb = t; }
+    if (ta > t0) t0 = ta; if (tb < t1) t1 = tb; if (t0 > t1) return false;
+  }
+  return true;
+}
+function dgLineBlocked(ax, ay, az, bx, by, bz) {   // 塔の壁・床・障害物にさえぎられるか
+  if (!DG) return false;
+  const yl = Math.min(ay, by), yh = Math.max(ay, by), L = DG.los;
+  for (let i = 0; i < L.length; i++) { const b = L[i]; if (b[4] < yl || b[1] > yh) continue; if (dgSegBox(ax, ay, az, bx, by, bz, b)) return true; }
+  return false;
+}
+if (DG) {
+  DG.crates.forEach((c) => onlineCrates.push(c));
+  DG.bots.forEach((b, i) => {
+    const hp = b.guard ? DG_GUARD_HP : DG_BOT_HP[b.f];
+    bots.push({ id: (b.guard ? 'dgg_' : 'dgb_') + i, x: b.x, y: DG.FY[b.f] + BOT_REST_Y, vy: 0, z: b.z, targetX: b.x, targetZ: b.z, health: hp, weaponId: b.guard ? 'lmg' : dgPickGun(b.f), lastShot: 0, stunnedUntil: 0, slowUntil: 0,
+      dg: { f: b.f, hx: b.x, hz: b.z, px: b.x, pz: b.z, maxHp: hp, guard: b.guard, seen: 0, tx: b.x, tz: b.z, side: 0, sideUntil: 0, patrolAt: 0, killer: '', backAt: 0 } });
+  });
+}
+function dgBotTick(bot, now, slowK) {
+  const D = bot.dg, f = D.f, eyeY = bot.y + 1.3;
+  D.px = bot.x; D.pz = bot.z;
+  let best = null, bestSid = null, bestD = 1e9;
+  for (const sid in players) {
+    const p = players[sid];
+    if (!p || !(p.health > 0) || p.invis || dgFloorOf(p) !== f) continue;
+    const d = Math.hypot(p.x - bot.x, p.z - bot.z);
+    if (d > DG_SIGHT || d >= bestD) continue;
+    if (dgLineBlocked(bot.x, eyeY, bot.z, p.x, p.y + 0.6, p.z) || fxLineBlocked(bot.x, eyeY, bot.z, p.x, p.y + 0.6, p.z)) continue;
+    best = p; bestSid = sid; bestD = d;
+  }
+  if (best) { D.seen = now; D.tx = best.x; D.tz = best.z; }
+  const chasing = now - D.seen < 5000 && Math.hypot(D.tx - D.hx, D.tz - D.hz) < 48;
+  if (chasing) {
+    const dx = D.tx - bot.x, dz = D.tz - bot.z, L = Math.hypot(dx, dz) || 1;
+    if (L > (best ? 9 : 1.2)) {
+      let sx = dx / L, sz = dz / L;
+      if (now < D.sideUntil) { const t = sx; sx = -sz * D.side; sz = t * D.side; }   // ぶつかった：しばらく横へよける
+      const sp = 0.55 * slowK;
+      if (!dgMove(bot, sx * sp, sz * sp) && now >= D.sideUntil) { D.side = Math.random() < 0.5 ? -1 : 1; D.sideUntil = now + 1200; }
+    } else if (best && Math.random() < 0.35) { const sp = 0.3 * slowK, s = Math.random() < 0.5 ? -1 : 1; dgMove(bot, -dz / L * sp * s, dx / L * sp * s); }   // 近い：少し横に動く
+    if (best) {
+      const gun = D.guard ? DG_GUARD_GUN : (BOT_GUNS[bot.weaponId] || BOT_GUNS.pistol);
+      if (now - bot.lastShot > gun.gap && bestD <= gun.range) { bot.lastShot = now; botFireVolley(bot, gun, bestSid); }
+    }
+  } else {   // 見回り（出てきた場所のまわり 10m）
+    if (Math.hypot(bot.targetX - bot.x, bot.targetZ - bot.z) < 0.8 || now > D.patrolAt) {
+      D.patrolAt = now + 9000;
+      for (let t = 0; t < 8; t++) { const a = Math.random() * Math.PI * 2, r = 2 + Math.random() * 9, x = D.hx + Math.cos(a) * r, z = D.hz + Math.sin(a) * r; if (!dgBlocked2(f, x, z)) { bot.targetX = x; bot.targetZ = z; break; } }
+    }
+    const dx = bot.targetX - bot.x, dz = bot.targetZ - bot.z, L = Math.hypot(dx, dz);
+    if (L > 0.3) { const sp = Math.min(L, 0.25 * slowK); if (!dgMove(bot, dx / L * sp, dz / L * sp)) D.patrolAt = 0; }
+  }
+}
+function dgBotDead(bot) {
+  const D = bot.dg, wait = D.guard ? DG_GUARD_MS : DG_BOT_RESPAWN_MS;
+  D.backAt = Date.now() + wait;
+  if (D.guard) { dgStateAll(); dgAnn('🗿 塔の番人が ' + (D.killer || 'だれか') + ' にたおされた！ 屋上の 🏆 宝箱が開けられます'); }
+  setTimeout(() => {
+    bot.health = D.maxHp; bot.x = D.hx; bot.z = D.hz; bot.targetX = D.hx; bot.targetZ = D.hz; bot.y = DG.FY[D.f] + BOT_REST_Y; bot.vy = 0;
+    bot.stunnedUntil = 0; bot.slowUntil = 0; bot.lastShot = 0; D.seen = 0; D.px = D.hx; D.pz = D.hz; D.killer = ''; D.backAt = 0;
+    if (!D.guard) bot.weaponId = dgPickGun(D.f);
+    if (D.guard) { dgStateAll(); dgAnn('🗿 試練の塔の屋上に、塔の番人がもどってきた'); }
+  }, wait);
+}
+function dgPublicBots() {
+  const out = [];
+  for (const b of bots) {
+    if (!b.dg || !(b.health > 0)) continue;
+    const o = { id: b.id, x: round2(b.x), y: round2(b.y), z: round2(b.z), weaponId: b.weaponId };
+    if (b.dg.guard) { o.gh = Math.round(b.health); o.gm = b.dg.maxHp; }
+    out.push(o);
+  }
+  return out;
+}
+function dgSendBots(now) {   // 塔の近くの人にだけ（0.1秒ごと。変わらない時は 3.5 秒に1回）
+  const dl = dgPublicBots(), ds = JSON.stringify(dl), ch = ds !== dgS.lastJson || now - dgS.lastAt >= BCAST_KEEPALIVE_MS;
+  if (ch) { dgS.lastJson = ds; dgS.lastAt = now; }
+  for (const sid in players) {
+    const p = players[sid]; if (!p) continue;
+    if (p.dgNear) { if (ch || !p.dgGot) { p.dgGot = true; io.to(sid).emit('fxDgBots', { list: dl }); } }
+    else if (p.dgGot) { p.dgGot = false; io.to(sid).emit('fxDgBots', { list: [] }); }
+  }
+}
+if (DG) setInterval(() => {   // 0.5秒ごと：塔の近くにいる人・どこまで上ったか
+  const now = Date.now(); let act = false;
+  for (const sid in players) {
+    const p = players[sid]; if (!p) continue;
+    const self = dgInB(p.x, p.z, 40) && p.y < NETHER_Y, lt = p.lookSid ? players[p.lookSid] : null;
+    p.dgNear = self || !!(lt && dgInB(lt.x, lt.z, 40) && lt.y < NETHER_Y);   // /lookplayer で塔の中の人を見ている Owner にも送る
+    if (self) act = true;
+    const f = self ? dgFloorOf(p) : -1, s = p.dgS | 0;
+    if (f >= 0) { p.dgOut = 0; if (f <= s && f + 1 > s) p.dgS = f + 1; }   // 1つ下の階まで来ていた人だけ、1つ上の階に進める
+    else if (s) { if (!p.dgOut) p.dgOut = now; else if (now - p.dgOut > 20000) p.dgS = 0; }   // 塔の外に 20 秒いたら、やり直し
+  }
+  dgS.active = act;
+}, 500);
+function dgChestLoot() {
+  const R = (a) => a[Math.random() * a.length | 0], out = [];
+  out.push({ k: 'a', id: 'armor_' + (Math.random() < 0.3 ? 4 : 3) + '_' + R(['helmet', 'chest', 'legs', 'boots']) });
+  out.push({ k: 'w', id: R(DG_CHEST_WEAPONS), am: 0 });
+  out.push({ k: 'i', id: 'fx83_map', n: 1 });
+  if (Math.random() < 0.6) out.push({ k: 'i', id: 'fx83_feather', n: 1 });
+  out.push({ k: 'i', id: 'medkit', n: 2 });
+  out.push({ k: 'i', id: R(DG_CHEST_ITEMS), n: 1 });
+  return out;
+}
+
+// ==========================================
+// ⚔️ ★ver.51：戦闘中（Combat）
+//   ほかのプレイヤー（と pro の偽物）に攻撃された・攻撃した → 15秒の「戦闘中」。15秒のうちにまた攻撃されたら、15秒からやり直し
+//   戦闘中に抜けると、持ち物がその場に落ちる（入ってすぐの5分の保護中・決闘中・PvP なしの個人サーバーは落ちない）
+//   ふつうの Bot・ボス・pro でない偽物の攻撃は、数えない。持ち物は、戦闘中だけクライアントから教えてもらう（fxCbInv）
+// ==========================================
+const CB_MS = 15000, CB_GRACE_MS = 300 * 1000;
+function cbOn() { return IS_MAIN || !!WCFG.pvp; }
+function cbTag(sid) {
+  const p = players[sid]; if (!p || !cbOn()) return;
+  const now = Date.now(), was = p.cbUntil > now;
+  p.cbUntil = now + CB_MS;
+  if (!was || now - (p.cbSent || 0) >= 700) { p.cbSent = now; io.to(sid).emit('fxCombat', { ms: CB_MS, inv: was ? 0 : 1 }); }
+}
+function cbClear(sid) { const p = players[sid]; if (!p || !(p.cbUntil > 0)) return; p.cbUntil = 0; p.cbInv = null; io.to(sid).emit('fxCombat', { ms: 0 }); }
+function cbInvClean(list) {   // クライアントから来た持ち物の一覧を点検（落とせない物・守るアイテムは入れない）
+  const out = [];
+  for (let i = 0; i < list.length && out.length < 80; i++) {
+    const d = list[i]; if (!d || typeof d !== 'object') continue;
+    const k = String(d.k || ''), id = String(d.id || '');
+    if (!/^[wia]$/.test(k) || !FX_DROP_ID_RE.test(id) || FX_DROP_DENY_RE.test(id) || FX_PROT_RE.test(id)) continue;
+    out.push({ k: k, id: id, n: Math.round(num(d.n, 1, 999, 1)), am: Math.round(num(d.am, 0, 9999, 0)), at: d.at === 'omni' ? 'omni' : '' });
+  }
+  return out;
+}
+function fxDropsAt(items, cx, cy, cz, src, sid, rare) {   // サーバーが落とし物を出す（まわりに、うずまきに並べる）
+  const recs = [], now = Date.now();
+  items.forEach((it) => { let n = Math.max(1, it.n | 0); do { const m = Math.min(99, n); n -= m; recs.push({ did: 0, k: it.k, id: it.id, n: m, am: it.am | 0, at: it.at === 'omni' ? 'omni' : '', s: sid || '', src: src, rare: rare ? 1 : 0, born: now }); } while (n > 0 && recs.length < 120); });
+  if (!recs.length) return;
+  recs.forEach((r, i) => { const a = i * 2.399963, rad = Math.min(2.6, 0.7 + 0.3 * Math.sqrt(i + 1)); r.x = Math.round((cx + Math.cos(a) * rad) * 100) / 100; r.y = Math.round(cy * 100) / 100; r.z = Math.round((cz + Math.sin(a) * rad) * 100) / 100; });
+  fxDropMakeRoom(recs.length);
+  const pub = recs.map((r) => { r.did = ++fxDropSeq; fxDrops.set(r.did, r); return fxDropPublic(r); });
+  io.to(GAME_ROOM).emit('fxDropAdd', { list: pub });
+}
+function cbOnLeave(sid) {
+  const p = players[sid]; if (!p || !cbOn()) return;
+  if (!(p.cbUntil - 1000 > Date.now())) return;   // 画面の数字が 0 になっていたら、もう戦闘中ではない（通信の遅れの分、1秒おまけ）
+  if (duelActive(sid) || (!IS_MAIN && !WCFG.dropOnDeath)) return;
+  if (Date.now() - (p.cbJoin || 0) < CB_GRACE_MS) return;   // 入ってすぐの保護（やられた時と同じ）
+  const list = Array.isArray(p.cbInv) ? p.cbInv : [];
+  if (list.length) fxDropsAt(list, p.x, p.y - 0.15, p.z, 'death', sid, false);
+  io.to(GAME_ROOM).emit('fxCbLog', { name: p.name, n: list.length });
+  console.log('[戦闘中に退出] ' + p.name + '（' + list.length + ' 種類を落とした）');
+}
+
+// ==========================================
 // 🧰 ★ver.49：置けるチェスト（ブロックの種類 'chest'）。中身はサーバーだけが持つ。だれでも開けられる（人の土地は設定しだい）
 //   壊れた時（つるはし・爆発）は、中身がその場に「落とし物」として出る（やられた時と同じ。だれでも拾える）
 //   ※ブロックと同じく、サーバーの記憶だけ（再起動すると消える）。誰もいなくなった時も、買った土地の中なら残る
@@ -2428,7 +2841,7 @@ const BOX_KIND = 'chest', BOX_SLOTS = 27, BOX_REACH = 8;
 const BOX_DENY_RE = /^(item_)?(craft_table|star_book)$/;   // アカウントごとのアイテムは入れない
 const fxBoxes = new Map();         // ブロックのキー → { items: [{k,id,n,am,at}], view: Set(見ている人) }
 function boxPub(key, x) { return { key: key, items: x.items.map((it) => ({ k: it.k, id: it.id, n: it.n, am: it.am, at: it.at })), max: BOX_SLOTS }; }
-function boxTell(key, x) { x.view.forEach((sid) => { if (players[sid]) io.to(sid).emit('fxBoxView', boxPub(key, x)); else x.view.delete(sid); }); }
+function boxTell(key, x) { x.view.forEach((sid) => { if (players[sid]) io.to(sid).emit('fxBoxView', boxPub(key, x)); else x.view.delete(sid); }); const b = fxBlocks.get(key); if (b && LAND_ON && landAt(b.x + 0.5, b.z + 0.5)) saveDirty(); }
 function boxItemClean(it) {
   if (!it || typeof it !== 'object') return null;
   const k = String(it.k || ''), id = String(it.id || '');
@@ -2767,7 +3180,7 @@ io.on('connection', (socket) => {
         name: name,
         x: ONLINE_TOWER.x, y: SPAWN_Y, z: ONLINE_TOWER.z, yaw: 0, pitch: 0,
         weaponId: 'pistol', health: 100, armor: '0,0,0,0', costume: '', crouching: false,
-        velX: 0, velZ: 0, lastUpdateT: 0, lastGodHitAt: 0
+        velX: 0, velZ: 0, lastUpdateT: 0, lastGodHitAt: 0, cbJoin: Date.now()
       };
       console.log('参加:', name);
             dups.forEach((s) => { io.to(s).emit('youWereKicked', {}); const old = io.sockets.sockets.get(s); if (old) old.disconnect(true); });   // ★前にいた人を、新しい人を入れたあとで切る
@@ -2782,13 +3195,14 @@ io.on('connection', (socket) => {
             setTimeout(() => { try { socket.disconnect(true); } catch (e) {} }, 400);
             return;
           }
-          if (inf.name && inf.name.slice(0, 24) !== q.name) q.name = inf.name.slice(0, 24);
+          if (inf.name && !q.nickReal && inf.name.slice(0, 24) !== q.name) q.name = inf.name.slice(0, 24);   // ★ver.51：/nick 中は変えない
           const nt = fxTokMake(rawId, q.name); if (nt) socket.emit('fxIdTok', { tok: nt });   // パスを新しくする（3日）
         }).catch(() => {});
       } else if (info && info.verified && info.exists && !info.banned && !info.stale) { const nt = fxTokMake(rawId, name); if (nt) socket.emit('fxIdTok', { tok: nt }); }
       for (const s2 in players) { const o2 = players[s2]; if (s2 !== socket.id && o2 && o2.skin) socket.emit('fxSkinOf', { id: s2, png: o2.skin, slim: !!o2.skinSlim }); }   // ★ver.47：入っている人のスキン
       fxOwnerRefresh(false).catch(() => {});   // さっきの確認の記憶を使うので、GASにはもう聞かない
       socket.emit('crateUpdate', onlineCrates);
+      if (DG) { socket.emit('fxDgInfo', dgInfoPub()); socket.emit('fxDgState', dgStatePub()); }   // ★ver.51：試練の塔の形・宝箱
       if (LAND_ON) landSendTo(socket.id);   // ★ver.49：土地
       socket.emit('playersUpdate', publicPlayers());
       socket.emit('botsUpdate', publicBots());
@@ -2877,7 +3291,9 @@ io.on('connection', (socket) => {
     }
     if (FX_SHIELD_MUL[d.weaponId]) { payload.shieldMul = FX_SHIELD_MUL[d.weaponId]; if (players[tsid]) players[tsid].brkFrom = { sid: socket.id, at: now }; }   // ★ver.48：天沼矛
     if (FX_GUARD_BREAK[d.weaponId]) payload.guardBreak = 1;
+    if (FKM && FKM.has(tsid) && dmg > 0 && FKM.isPro(tsid) && !viaT) cbTag(socket.id);   // ★ver.51：pro の偽物をなぐった → 戦闘中
     if (FKM && FKM.has(tsid)) { FKM.hitBy(tsid, payload, socket.id, attacker.name, String(d.weaponId || '').slice(0, 30)); socket.to(GAME_ROOM).emit('playerHitFlash', { targetId: tsid }); return; }   // ★ver.43：偽物プレイヤー（体力はサーバーが持つ）
+    if (dmg > 0 && !fxInSafeTower(target) && target.health > 0) { cbTag(tsid); if (!viaT) cbTag(socket.id); }   // ★ver.51：⚔️ 戦闘中（なぐった人・なぐられた人。台座の弾は、なぐられた人だけ）
     target.lastHitBy = { sid: socket.id, at: now, w: String(d.weaponId || '').slice(0, 30) };   // 「だれに倒されたか」の確認に使う（★どの武器かも覚える：キログ用）
     io.to(tsid).emit('youWereHit', payload);
     socket.to(GAME_ROOM).emit('playerHitFlash', { targetId: tsid });
@@ -2904,6 +3320,7 @@ io.on('connection', (socket) => {
     io.emit('killFeed', { victimId: socket.id, victimName: victim.name, killerId: killerId || (fkK ? fkK.pid : null), killerName: killerName, weaponId: killWeapon });
     if (fkK && FKM) FKM.scored(fkK.pid);   // ★ver.44：偽物が倒した → ときどき GG など
     duelOnDeath(socket.id);
+    cbClear(socket.id); victim.dgS = 0;   // ★ver.51：やられたら、戦闘中・塔の進み具合はおしまい
   });
 
   on('weaponStolen', (d) => {   // 倒した人から「武器を受け取れた」の知らせ → 倒された人の手持ちから、その武器を消させる
@@ -3073,6 +3490,7 @@ const dmgIn = num(d.damage, 0, 550, 0), hpBefore = bot.health;
     socket.to(GAME_ROOM).emit('botHitFlash', { botId: bot.id }); // 本人は既にローカルで点滅済みなので、他の人にだけ知らせる
     if (bot.health <= 0) {
       const attacker = players[socket.id];
+      if (bot.dg) bot.dg.killer = attacker ? attacker.name : '';   // ★ver.51
       io.emit('botKilled', { botId: bot.id, killerId: socket.id, killerName: attacker ? attacker.name : '???' });
       respawnBotLater(bot);
     } else if (!bot.boss && typeof d.kbX === 'number' && typeof d.kbZ === 'number') {
@@ -3090,6 +3508,7 @@ const dmgIn = num(d.damage, 0, 550, 0), hpBefore = bot.health;
     crate.alive = false;
     { const bp = players[socket.id]; if (bp) bp.crateAt = Date.now(); }   // ★箱をこわした：すぐあとの「箱の落とし物」に、守るアイテムを出していい（1回だけ）
     io.emit('crateUpdate', onlineCrates);
+    if (crate.dg) { setTimeout(() => { crate.alive = true; io.emit('crateUpdate', onlineCrates); }, DG_CRATE_MS); return; }   // ★ver.51：試練の塔の箱は、同じ場所に戻る
     setTimeout(() => {
       const H = FIELD_HALF;
       let x, z;
@@ -3654,6 +4073,7 @@ on('fxInvis', async (d) => {
     if (!kind || !Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z) || Math.abs(x) > WORLD_HALF + 10 || Math.abs(z) > WORLD_HALF + 10 || y < -5 || y > PLACE_MAX_Y) {
       socket.emit('fxPlaceDenied', { kind: kind || 'mine', reason: '場所が正しくありません' }); return;
     }
+    if (DG && dgInB(x, z, 1)) { socket.emit('fxPlaceDenied', { kind: kind, reason: '⚔️ 試練の塔の中には置けません' }); return; }   // ★ver.51
     const lim = kind === 'turret' ? FX_MAX_TURRETS : FX_MAX_MINES;
     if (fxPlacedOwnedCount(socket.id, kind) >= lim) {
       socket.emit('fxPlaceDenied', { kind: kind, reason: (kind === 'turret' ? '銃台座は' : '地雷は') + lim + '個までです' }); return;
@@ -3935,9 +4355,119 @@ on('fxInvis', async (d) => {
   on('chatMessage', (d) => {
     const p = players[socket.id];
     const text = String((d && d.text) || '').slice(0, 200);
-        if (!p || !fxRate(p, 'chat', 0.05, 15)) return;
-    if (!text) return;
-    socket.broadcast.emit('chatBroadcast', { name: p ? p.name : '???', text: text });
+    if (!p || !text.trim()) return;
+    const no = (why) => socket.emit('fxChatNo', { why: why });
+    const m = muteOf(p);   // ★ver.50：ミュート中（/tell はできる）
+    if (m) { if (fxRate(p, 'muteMsg', 0.2, 2)) no('🔇 ミュート中です（あと ' + muteLeft(m.until - Date.now()) + (m.reason ? '・理由：' + m.reason : '') + '）。ほかの人には見えていません。/tell は使えます'); return; }
+    const sp = chatSpam(p, text);
+    if (sp === 'mute') {
+      const rec = { name: String(p.name || '？').slice(0, 24), until: Date.now() + CHAT_AUTO_MUTE_MS, reason: '同じことを1分に' + CHAT_FLOOD_N + '回以上', by: 'じどう' };
+      muteKeys(p).forEach((k) => mutes.set(k, rec)); muteSaveSoon();
+      socket.emit('fxMuted', { on: true, until: rec.until, reason: rec.reason, now: Date.now() });
+      console.log('[ミュート] ' + p.name + '：連投で10分');
+      return;
+    }
+    if (sp === 'block') { if (fxRate(p, 'spamMsg', 0.3, 2)) no('🚫 同じ言葉が続いているので、ほかの人には見えていません（ちがうことを言うか、' + (CHAT_SAME_GAP_MS / 1000) + '秒あければ、また送れます）'); return; }
+    if (!fxRate(p, 'chat', 0.05, 15)) return;
+    socket.broadcast.emit('chatBroadcast', { name: p.name || '???', text: text });
+  });
+  on('fxCbInv', (d) => {   // ★ver.51：戦闘中の持ち物（戦闘中に抜けた時に、その場に落とすため）
+    const p = players[socket.id];
+    if (!p || !d || !Array.isArray(d.list) || !fxRate(p, 'cbInv', 2, 4)) return;
+    if (!(p.cbUntil > Date.now())) return;
+    p.cbInv = cbInvClean(d.list);
+  });
+  on('fxNick', async (d) => {   // ★ver.51：Owner だけ：/nick 名前（ほかの人から見える名前を、入り直すまで変える）・/nickoff
+    const me = players[socket.id];
+    if (!me || !d || !fxRate(me, 'nick', 1, 5)) return;
+    const reply = (ok, msg) => socket.emit('fxNickRes', { ok: !!ok, msg: String(msg).slice(0, 200), name: me.name, nick: !!me.nickReal });
+    if (!(await fxOwnerFast(false))) { reply(false, 'Owner だけが使えます'); return; }
+    if (d.off) {
+      if (!me.nickReal) { reply(false, 'いまは /nick していません'); return; }
+      me.name = me.nickReal; me.nickReal = '';
+      reply(true, '🪪 名前を元にもどしました（' + me.name + '）'); return;
+    }
+    const nm = String(d.name || '').trim(), low = nm.toLowerCase();
+    if (!/^[^\s<>&"'`\\\/\u0000-\u001f]{1,16}$/.test(nm)) { reply(false, '名前は 1〜16 文字（空白と < > & " \' / は使えません）'); return; }
+    if (FX_BAD_NAMES.indexOf(low) >= 0) { reply(false, 'その名前は使えません'); return; }
+    for (const sid in players) { if (sid !== socket.id && String(players[sid].name || '').toLowerCase() === low) { reply(false, 'その名前の人がいます'); return; } }
+    if (FKM && FKM.byName(low)) { reply(false, 'その名前の人がいます'); return; }
+    if (!me.nickReal) me.nickReal = me.name;
+    if (low === String(me.nickReal).toLowerCase()) { me.name = me.nickReal; me.nickReal = ''; reply(true, '🪪 名前を元にもどしました（' + me.name + '）'); return; }
+    me.name = nm;
+    console.log('[nick] ' + me.nickReal + ' → ' + nm);
+    reply(true, '🪪 ほかの人から見える名前を「' + nm + '」にしました（/nickoff・入り直し・再読み込みで元にもどる）');
+  });
+  on('fxLook', async (d) => {   // ★ver.51：Owner だけ：/lookplayer 名前（その人の視点を見る。位置は、ふつうに配っているものを使う）
+    const me = players[socket.id];
+    if (!me || !d || !fxRate(me, 'look', 1, 4)) return;
+    const reply = (o) => socket.emit('fxLookRes', o);
+    if (!(await fxOwnerFast(false))) { reply({ ok: false, msg: 'Owner だけが使えます' }); return; }
+    const low = String(d.name || '').trim().toLowerCase();
+    if (!low) { reply({ ok: false, msg: '使い方：/lookplayer 名前' }); return; }
+    let sid = null, name = '';
+    for (const s in players) { if (String(players[s].name || '').toLowerCase() === low) { sid = s; name = players[s].name; break; } }
+    if (!sid && FKM) { const f = FKM.byName(low); if (f) { sid = f.pid; name = f.name; } }
+    if (!sid) {   // 名前の先だけでも、1人に決まれば OK
+      const hit = []; for (const s in players) { const n = String(players[s].name || ''); if (n.toLowerCase().indexOf(low) === 0) hit.push([s, n]); }
+      if (hit.length === 1) { sid = hit[0][0]; name = hit[0][1]; }
+      else if (hit.length > 1) { reply({ ok: false, msg: '何人もいます：' + hit.slice(0, 6).map((h) => h[1]).join('、') }); return; }
+    }
+    if (!sid) { reply({ ok: false, msg: '「' + String(d.name).slice(0, 24) + '」という人はいません' }); return; }
+    if (sid === socket.id) { reply({ ok: false, msg: '自分は監視できません' }); return; }
+    if (players[sid] && players[sid].invis) { reply({ ok: false, msg: 'その人は、いま見えない状態です' }); return; }
+    me.lookSid = sid;
+    reply({ ok: true, sid: sid, name: name });
+  });
+  on('fxLookOff', () => { const me = players[socket.id]; if (me) me.lookSid = null; });
+  on('fxDgChest', () => {   // ★ver.51：試練の塔の屋上の宝箱
+    const p = players[socket.id];
+    if (!DG || !p || !fxRate(p, 'dgChest', 1, 3)) return;
+    const no = (msg) => socket.emit('fxDgRes', { ok: false, msg: msg });
+    if (!(p.health > 0)) return;
+    if (dgFloorOf(p) !== 3 || Math.hypot(p.x - DG.chest.x, p.z - DG.chest.z) > 4.5) { no('宝箱のそばで開けてください'); return; }
+    if ((p.dgS | 0) < 4) { no('🔒 この宝箱は、1F から階段で上ってきた人だけが開けられます'); return; }
+    const g = dgGuard();
+    if (g && g.health > 0) { no('🗿 塔の番人がいる間は開きません（先に番人をたおそう）'); return; }
+    const left = dgS.chestAt - Date.now();
+    if (left > 0) { no('🏆 宝箱は空っぽです（あと ' + Math.ceil(left / 1000) + ' 秒で、また宝が入ります）'); return; }
+    dgS.chestAt = Date.now() + DG_CHEST_MS;
+    fxDropsAt(dgChestLoot(), DG.chest.x, DG.FY[3] + 0.7, DG.chest.z + 2.2, 'crate', socket.id, true);
+    dgStateAll();
+    socket.emit('fxDgRes', { ok: true, msg: '🏆 宝箱を開けた！ 宝が飛び出した' });
+    dgAnn('🏆 ' + p.name + ' が 試練の塔の宝箱を開けた！');
+  });
+  on('fxMute', async (d) => {   // ★ver.50：Owner だけ：/mute 名前 理由 時間 ・ /unmute 名前 ・ /mutelist
+    const me = players[socket.id];
+    if (!me || !d || !fxRate(me, 'mute', 1, 4)) return;
+    const reply = (ok, msg, list) => socket.emit('fxMuteRes', { ok: !!ok, msg: String(msg).slice(0, 200), list: list || null });
+    if (!(await fxOwnerFast(false))) { reply(false, 'Owner だけが使えます'); return; }
+    if (d.list) {
+      const now = Date.now(), seen = new Set(), list = [];
+      mutes.forEach((m) => { if (m.until > now && !seen.has(m)) { seen.add(m); list.push({ name: m.name, left: m.until - now, reason: m.reason || '', by: m.by || '' }); } });
+      reply(true, list.length ? '🔇 ミュート中：' + list.length + ' 人' : '🔇 ミュート中の人はいません', list); return;
+    }
+    const name = String(d.name || '').trim().slice(0, 24), low = name.toLowerCase();
+    if (!name) { reply(false, '名前を入れてください'); return; }
+    let tsid = null; for (const sid in players) { if (String(players[sid].name || '').toLowerCase() === low) { tsid = sid; break; } }
+    const t = tsid ? players[tsid] : null;
+    if (d.off) {
+      let n = 0; const drop = (k) => { if (mutes.delete(k)) n++; };
+      drop('n:' + low); if (t) muteKeys(t).forEach(drop);
+      mutes.forEach((m, k) => { if (String(m.name || '').toLowerCase() === low) { mutes.delete(k); n++; } });
+      if (tsid) io.to(tsid).emit('fxMuted', { on: false });
+      muteSaveSoon();
+      reply(n > 0, n > 0 ? '🔊 ' + name + ' のミュートを解除しました' : name + ' はミュートされていません'); return;
+    }
+    const ms = Math.round(num(d.ms, 10000, 365 * 86400000, 600000)), reason = String(d.reason || '').replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, 60);
+    const fk = (!t && FKM) ? FKM.byName(low) : null;
+    const rec = { name: t ? String(t.name).slice(0, 24) : fk ? String(fk.name || name).slice(0, 24) : name, until: Date.now() + ms, reason: reason, by: String(me.name || 'Owner').slice(0, 24) };
+    (t ? muteKeys(t) : ['n:' + low]).forEach((k) => mutes.set(k, rec));
+    if (fk) mutes.set('n:' + String(fk.name || '').toLowerCase(), rec);
+    if (tsid) io.to(tsid).emit('fxMuted', { on: true, until: rec.until, reason: reason, now: Date.now(), owner: true });
+    muteSaveSoon();
+    console.log('[ミュート] ' + me.name + ' が ' + rec.name + ' を ' + muteLeft(ms) + '（' + reason + '）');
+    reply(true, '🔇 ' + rec.name + ' を ' + muteLeft(ms) + ' ミュートしました' + (reason ? '（理由：' + reason + '）' : '') + (t || fk ? '' : '（いまはいない人なので、名前でミュート）'));
   });
 
   // ---- 🔎 デバッグ操作の記録（誰が使ったか）----
@@ -4071,6 +4601,7 @@ on('fxInvis', async (d) => {
     if (fxPetLast.delete(socket.id)) io.to(GAME_ROOM).emit('petGone', { sid: socket.id });   // ★ver.38：ペットも消す
     if (fxCarLast.delete(socket.id)) io.to(GAME_ROOM).emit('carGone', { sid: socket.id });   // ★ver.36
     { const ps = fxCarSeat.get(socket.id); if (ps) { fxCarSeat.delete(socket.id); io.to(ps).emit('carKick', {}); } for (const [o, p2] of fxCarSeat) if (p2 === socket.id) { fxCarSeat.delete(o); io.to(o).emit('carPs', { ps: '' }); } }   // ★ver.37：助手席の後片付け
+    try { cbOnLeave(socket.id); } catch (e) { console.error('[combat]', e); }   // ★ver.51：戦闘中に抜けた → 持ち物がその場に落ちる
     try { duelLeft(socket.id); } catch (e) { console.error('[duel]', e); }
     delete players[socket.id];
     io.emit('playerLeft', { id: socket.id });
@@ -4096,6 +4627,7 @@ setInterval(() => {   // ゲームに入っている人にだけ、全員の位�
   if (ps !== lastPlayersJson || now - lastPlayersAt >= BCAST_KEEPALIVE_MS) { lastPlayersJson = ps; lastPlayersAt = now; io.to(GAME_ROOM).emit('playersUpdate', pl); }
   const bl = publicBots(), bs = JSON.stringify(bl);
   if (bs !== lastBotsJson || now - lastBotsAt >= BCAST_KEEPALIVE_MS) { lastBotsJson = bs; lastBotsAt = now; io.to(GAME_ROOM).emit('botsUpdate', bl); }
+  if (DG) dgSendBots(now);   // ★ver.51
 }, 100);
 
 setInterval(() => {
@@ -4151,10 +4683,11 @@ setInterval(() => {   // Botの上下の動き（吹き飛ばされたら、重�
   const dt = 0.05;
   for (const bot of bots) {
     if (bot.health <= 0) continue;
-    if (bot.vy === 0 && bot.y <= BOT_REST_Y) continue;
+    const rest = bot.dg ? DG.FY[bot.dg.f] + BOT_REST_Y : BOT_REST_Y;   // ★ver.51：ダンジョンの Bot は、その階の床
+    if (bot.vy === 0 && bot.y <= rest) continue;
     bot.vy -= BOT_GRAV * dt;
     bot.y += bot.vy * dt;
-    if (bot.y <= BOT_REST_Y) { bot.y = BOT_REST_Y; bot.vy = 0; }
+    if (bot.y <= rest) { bot.y = rest; bot.vy = 0; }
   }
 }, 50);
 
@@ -4163,7 +4696,7 @@ function botFireVolley(bot, gun, targetSid) {   // 1回ぶんの射撃（連射�
     const fire = () => {
       if (bot.health <= 0) return;                 // 撃っている途中でやられたら、そこでやめる
       const p = players[targetSid] || (FKM ? FKM.proxy(targetSid) : null);   // ★ver.44：偽物もねらう
-      if (!p || p.health <= 0 || p.y >= TOWER_SAFE_Y) return;
+      if (!p || p.health <= 0 || botTowerSafe(p)) return;
       botFireBullet(bot, gun, p, targetSid);
     };
     if (k === 0) fire(); else setTimeout(fire, k * gun.burstGap);
@@ -4185,12 +4718,13 @@ function botFireBullet(bot, gun, p, targetSid) {   // 1発（ショットガン�
     return { x: ax / al, y: ay / al, z: az / al };
   };
   const main = aim(gun.spread);
-  io.to(GAME_ROOM).emit('remoteShotFired', { originX, originY, originZ, dirX: main.x, dirY: main.y, dirZ: main.z, weaponId: bot.weaponId });
-  if (FKM) FKM.heard({ originX, originY, originZ });   // ★ver.44
+  const shotTo = (pay) => { if (bot.dg) { for (const s in players) if (players[s].dgNear) io.to(s).emit('remoteShotFired', pay); } else io.to(GAME_ROOM).emit('remoteShotFired', pay); };   // ★ver.51
+  shotTo({ originX, originY, originZ, dirX: main.x, dirY: main.y, dirZ: main.z, weaponId: bot.weaponId });
+  if (FKM && !bot.dg) FKM.heard({ originX, originY, originZ });   // ★ver.44
   const pellets = gun.pellets || 1;
   for (let k = 1; k < pellets; k++) {   // ショットガンの、見た目だけの粒
     const a2 = aim(gun.spread + 0.1);
-    io.to(GAME_ROOM).emit('remoteShotFired', { originX, originY, originZ, dirX: a2.x, dirY: a2.y, dirZ: a2.z, weaponId: bot.weaponId });
+    shotTo({ originX, originY, originZ, dirX: a2.x, dirY: a2.y, dirZ: a2.z, weaponId: bot.weaponId });
   }
   const bulletTravelMs = Math.min(1800, Math.max(60, travelTime * 1000));
   setTimeout(() => {
@@ -4202,7 +4736,7 @@ function botFireBullet(bot, gun, p, targetSid) {   // 1発（ショットガン�
     const bulletZ = originZ + main.z * bulletSpeed * travelSec;
     const ddx = p2.x - bulletX, ddy = (p2.y - 0.8) - bulletY, ddz = p2.z - bulletZ;
     const hitDist = Math.sqrt(ddx * ddx + ddy * ddy + ddz * ddz);
-    if (hitDist < 2.2 && !fxLineBlocked(originX, originY, originZ, p2.x, p2.y - 0.8, p2.z)) {   // ★弾が飛んでいる間にブロックが置かれたら、当たらない
+    if (hitDist < 2.2 && !fxLineBlocked(originX, originY, originZ, p2.x, p2.y - 0.8, p2.z) && !(bot.dg && dgLineBlocked(originX, originY, originZ, p2.x, p2.y - 0.2, p2.z))) {   // ★弾が飛んでいる間にブロックが置かれたら、当たらない
       let damage = gun.dmg;
       if (pellets > 1) damage = gun.dmg * Math.round(pellets * Math.max(0, 1 - dist / gun.range));   // ショットガン：近いほど、粒がたくさん当たる
       damage = Math.round(damage);
@@ -4217,6 +4751,7 @@ setInterval(() => {   // BotのAI（0.2秒ごと）
     if (bot.health <= 0) continue;
     if (bot.stunnedUntil && now < bot.stunnedUntil) continue;
     const slowK = (bot.slowUntil && now < bot.slowUntil) ? BOT_SLOW_MUL : 1;   // ★鈍足中は、動きが 0.4 倍
+    if (bot.dg) { if (dgS.active) dgBotTick(bot, now, slowK); continue; }   // ★ver.51：ダンジョンの Bot（近くにだれもいない時は止まっている）
 
     let nearest = null, nearestDist = Infinity, nearestSid = null;
     for (const sid of Object.keys(players)) {
@@ -4230,7 +4765,7 @@ setInterval(() => {   // BotのAI（0.2秒ごと）
       if (d < nearestDist) { nearestDist = d; nearest = p; nearestSid = sid; }
     }
 
-    if (nearest && nearestDist < 40 && nearest.y < TOWER_SAFE_Y) {
+    if (nearest && nearestDist < 40 && !botTowerSafe(nearest)) {
       const dx = nearest.x - bot.x, dz = nearest.z - bot.z;
       const horizLen = Math.hypot(dx, dz) || 1;
       if (horizLen > 8) {
