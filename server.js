@@ -1,5 +1,6 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
+//  KP銃ゲー オンライン対戦サーバー（ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
 //   ★ver.48：神器「天沼矛アメノヌボコ」（シールドを20倍で削る・盾を割る）の受け渡し・投げた神器が飛んでいる間に持ちかえても誤判定しない・偽物の聖剣の二重ヒットを直す）
@@ -91,7 +92,7 @@ app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼
 const SERVER_VERSION = 21;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbxc6KUt4DuZi68ckV6BcqctmE8up3_7zf0nVbaDJ2V1WPRx3wObOrecFZNZ1yGeuZQ/exec';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbz6ma7RIAmuUSBimDynGwTbOS65SQvW7LhViOC4rM9MCHV4yG3h6o7iOlRoFemgPZ4/exec';   // ★★ここに、GAS 空のままだと、/kick も BAN杖も、だれも使えません（安全側）
 const FX_BAN_SHOW_MS = 3500;          // BANの演出：相手の上にテレポートしてから、落ちてくるまで待つ時間(ms)
 const fxOwnerCache = new Map();   // 'ID' → { owner, at }（同じ人を何度もGASに聞かないための記憶。30秒）
 const fxPlaneSids = new Set();         // 飛行機を出している人（ほかの人に、飛行機の形を見せるため）
@@ -243,7 +244,7 @@ const players = {};
 // ---------- ★ver.14：通信量を減らす道具 ----------
 const GAME_ROOM = 'fpsGame';            // ゲームに入っている人だけの「部屋」。位置の知らせは、この部屋の人にだけ送る（チャット用の接続には送らない）
 const BCAST_KEEPALIVE_MS = 3500;        // 前回と同じ内容の時は、この間隔(ms)に1回だけ送る（動いている間は、0.1秒ごとのまま）
-const HIDE_KEYS = { velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, farAt: 1, brkFrom: 1, landIn: 1, chatSp: 1, nickReal: 1, cbUntil: 1, cbSent: 1, cbInv: 1, cbJoin: 1, dgS: 1, dgOut: 1, dgNear: 1, dgGot: 1, lookSid: 1, };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
+const HIDE_KEYS = { velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, farAt: 1, brkFrom: 1, landIn: 1, chatSp: 1, nickReal: 1, cbUntil: 1, cbSent: 1, cbInv: 1, cbJoin: 1, dgS: 1, dgOut: 1, dgNear: 1, dgGot: 1, lookSid: 1, gmUlt: 1, mineK: 1, };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
 const round2 = (v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v);      // 1cm 単位
 const round3 = (v) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 : v);    // 向きは 0.001 単位
 function publicPlayers() {   // みんなに送る形（中身は players と同じで、内部用の項目を外し、数字を丸めたもの）
@@ -473,7 +474,7 @@ const FKM = IS_MAIN ? (function () {
       const p = players[sid];
       if (!p || p.invis || !(p.health > 0) || !p.lastUpdateT || (p.banLock && p.banLock > now)) continue;
       const sy = p.crouching ? K.cs : 1;
-      add({ id: sid, k: 'p', did: String(p.id || ''), x: p.x, y: p.y - 0.85 * sy, z: p.z, oy: p.y, safe: fxInSafeTower(p) || !!duelActive(sid) || p.y >= NETHER_Y || dgInB(p.x, p.z, 0), vx: N(p.velX, 0), vz: N(p.velZ, 0), hp: p.health });
+      add({ id: sid, k: 'p', did: String(p.id || ''), x: p.x, y: p.y - 0.85 * sy, z: p.z, oy: p.y, safe: fxInSafeTower(p) || !!duelActive(sid) || p.y >= NETHER_Y || dgInB(p.x, p.z, 0) || mineSafe(p), vx: N(p.velX, 0), vz: N(p.velZ, 0), hp: p.health });
     }
     for (const f of F.values()) {
       if (!(f.health > 0)) continue;
@@ -1771,8 +1772,8 @@ const NETHER_Y = 900;            // これより上にいる人は「ネザー�
 const PLACE_MAX_Y = 130;         // 銃台座・地雷を置ける高さの上限（塔のてっぺんは約92m）
 
 // ---------- ブロック（クライアントの⑲）の決まり ----------
-const FX_BLOCK_MAX_TOTAL = IS_MAIN ? 50000 : 5000;           // ★クライアントの FX19_MAX_PLACED と同じ数字にしてください（ブロックの合計の上限・みんなの分）
-const FX_BLOCK_MAX_PER_PLAYER = 1500;      // 1人が同時に置いておける数
+const FX_BLOCK_MAX_TOTAL = Infinity;   // ★ver.52：上限なし（前は 50000）。           // ★クライアントの FX19_MAX_PLACED と同じ数字にしてください（ブロックの合計の上限・みんなの分）
+const FX_BLOCK_MAX_PER_PLAYER = Infinity;   // ★ver.52：上限なし（前は 1500）。      // 1人が同時に置いておける数
 const FX_BLOCK_MAX_Y = 120;               // ★クライアントの FX19_MAX_Y と同じ数字に（置ける高さの上限）
 const FX_BLOCK_HALF = WORLD_HALF - 2;     // 置ける範囲（マップの半幅 − 2。クライアントと同じ考え方）
 const FX_BLOCK_REACH = 14;                // 置く・壊す時に、サーバーが知っているプレイヤーの位置からこの距離(m)まで（通信の遅れの余裕を含む。ふつうの遊び方は6m）
@@ -1797,7 +1798,10 @@ function guard(name, fn) {   // 1つの通信でエラーが出ても、サー�
 // 🛡️ ★ver.18：ダメージの不正対策（ヒットの知らせを、サーバーが確かめる）
 // ==========================================
 const FX_HIT_SAFE_R = 10.5, FX_HIT_SAFE_Y = 88;   // 出現の塔（半径9・てっぺん約92m）の上からは、ダメージを出せない（クライアントの「塔を出るまで攻撃できない」と同じ）
-const FX_HIT_ORBITAL_RE = /^(nuke[0-9]*|stab|railgun|godrifle)$/;   // 大きなダメージが出てよい武器（別の入れ物で数える）
+const FX_HIT_ORBITAL_RE = /^(nuke[0-9]*|stab|railgun|godrifle|gm_star|gm_seal|gm_holy)$/;   // ★ver.52：とても強い魔導書も、別の入れ物で数える
+const FX_FX84_RE = /^(gm_(fire|frost|thunder|heal|ward|gale|blink|mine|star|seal|holy)|item_(ore_[a-z]+|fk_coin|gm_[a-z]+_[1-5]))$/;   // ★ver.52：魔導書の魔法・鉱山のアイテム（台帳になくても通す）
+const FX_GM_ULT_HIT_RE = /^gm_(star|seal|holy)$/;   // ★ver.52：とても強い魔導書（/grimoire で Owner と確かめた人だけ）
+//   // 大きなダメージが出てよい武器（別の入れ物で数える）
 const FX_ACTION_WINDOW_MS = 45000;   // 「撃った／振った」知らせから、この時間の間だけヒットを受け付ける（0 にすると、この確認をしない）
 const FX_VIOLATION_KICK = 12;        // 10秒の間に、おかしな知らせがこの回数に届いた接続は、切る
 const FX_TEMPBAN_MS = 10 * 60 * 1000;   // 切られた人が、また入れるようになるまで
@@ -1813,7 +1817,7 @@ function fxBucket(p, name, cap, perSec, cost) {   // 「使える量」がたま
 }
 const FX_HIT_SAFE_TOP = 128;   // ★ver.51：これより上は、塔の真上でも安全地帯ではない（前は空の上までずっと安全だった）
 function fxInSafeTower(p) { return Math.hypot(p.x - ONLINE_TOWER.x, p.z - ONLINE_TOWER.z) <= FX_HIT_SAFE_R && p.y >= FX_HIT_SAFE_Y && p.y <= FX_HIT_SAFE_TOP; }
-function botTowerSafe(p) { return Math.hypot(p.x - ONLINE_TOWER.x, p.z - ONLINE_TOWER.z) < 16 && p.y >= TOWER_SAFE_Y; }   // ★ver.51：Bot がねらわないのは「出現の塔のまわりの高い所」だけ（前は高さ20m より上なら、どこでもねらわなかった）
+function botTowerSafe(p) { return (Math.hypot(p.x - ONLINE_TOWER.x, p.z - ONLINE_TOWER.z) < 16 && p.y >= TOWER_SAFE_Y) || mineSafe(p); }   // ★ver.52：鉱山の中の人もねらわない   // ★ver.51：Bot がねらわないのは「出現の塔のまわりの高い所」だけ（前は高さ20m より上なら、どこでもねらわなかった）
 function fxHasArmedTurret(sid) {   // ★銃を付けた台座を、いま置いている人か（台座の弾は、持ち主が何もしていなくても当たるため）
   for (const id in fxPlaced) { const o = fxPlaced[id]; if (o.ownerSid === sid && o.kind === 'turret' && o.gun) return true; }
   return false;
@@ -1838,7 +1842,7 @@ const FX_MELEE_REACH = 16;       // 近接武器が当てられる最大の距�
 const FX_RANGED_REACH = 630;     // 遠距離武器の最大の距離(m)
 const FX_MULTI_WINDOW_MS = 400;  // この時間(ms)の間に…
 const FX_MULTI_MAX = 4;          // …この人数より多くに当てたら、killaura とみなす（爆発・オービタルは数えない）
-const FX_AREA_RE = /(nuke|stab|railgun|rocket|grenade|tnt|molotov|m79|flare|flash|lava|wither|thunder|blaze|mine|turret|bomb)/i;
+const FX_AREA_RE = /(nuke|stab|railgun|rocket|grenade|tnt|molotov|m79|flare|flash|lava|wither|thunder|blaze|mine|turret|bomb|gm_)/i;   // ★ver.52：魔導書の魔法（範囲）も
 const FX_FAR_KAMI_RE = /^kami_(spear|staff|chain|sword)$/;   // ★ver.45：名前に spear などが入っていても、遠くまで届く神器（槍 75m・流星 55m・鎖 26m・斬撃波 30m）
 const FX_FAR_GRACE_MS = 4000;   // ★ver.48：遠くへ飛ぶ物（槍・流星・矢・弾）を撃ってから この時間は、近接に持ちかえても遠距離あつかい（飛んでいる槍・流星が当たった時の「届かない距離」の誤判定を防ぐ）
 const FX_SHIELD_MUL = Object.assign(Object.create(null), { kami_nuboko: 20 });   // ★ver.48：シールド（防弾ベストなど）を、ふつうの何倍で削るか
@@ -2109,8 +2113,7 @@ function fxPlaceWhyNot(p, sid, x, y, z) {   // 置けない理由の文（置け
   if (y > FX_BLOCK_MAX_Y) return 'これより高くは置けません';
   if (!fxNear(p, x + 0.5, y + 0.5, z + 0.5, FX_BLOCK_REACH)) return '遠すぎます。近づいてください';
   if (fxBlocks.has(fxKeyOf(x, y, z))) return 'そこには、もうブロックがあります';
-  if (fxBlocks.size >= FX_BLOCK_MAX_TOTAL) return 'ブロックは、みんなで合計 ' + FX_BLOCK_MAX_TOTAL + ' 個までです（壊して回収しよう）';
-  if ((fxBlockOwned[fxOwnerKey(p, sid)] || 0) >= FX_BLOCK_MAX_PER_PLAYER) return 'あなたが置いておけるブロックは ' + FX_BLOCK_MAX_PER_PLAYER + ' 個までです';
+  // ★ver.52：ブロックの数の上限はなし（みんなの合計・1人あたり）。土地の外のブロックは、サーバーが止まると消える
   if (Math.abs(x + 0.5 - ONLINE_TOWER.x) < 14 && Math.abs(z + 0.5 - ONLINE_TOWER.z) < 14 && y > FX_TOWER_TOP_Y - 6) return '塔のまわりの高い所には置けません';
   if (fxBodyHits(x, y, z, sid)) return '誰かの体と重なる場所には置けません';
   return '';
@@ -2310,7 +2313,7 @@ const FX_DROP_MAX = 400;                  // 地面に落ちていられる合�
 const FX_DROP_PER_EVENT = 60;             // 1回の知らせで落とせる数
 const FX_DROP_PICK_REACH = 8;             // 拾う時：サーバーが知っている位置から、この距離(m)まで（通信の遅れの余裕を含む）
 const FX_DROP_ID_RE = /^[a-z0-9_]{1,32}$/;
-const FX_DROP_DENY_RE = /^(item_)?(banrod|godrifle|kami_.*)$/;
+const FX_DROP_DENY_RE = /^(item_)?(banrod|godrifle|kami_.*|gm_(star|seal|holy)_[1-5])$/;   // ★ver.52：とても強い魔導書も
 const FX_PROT_RE = /^(item_)?(plane_kit|plane_bomb|heli_kit|heli_missile|plane_kit_(jet|stunt|heavy)|heli_kit_(scout|gunship|rescue))$/;   // ★ver.24：「コマンド・落とし物・宝箱以外では手に入らない」アイテム（増やす時は、クライアント fx49 の GD_ITEMS にも同じものを足してください）
 function fxProtDropOk(socket, p, it, src) {   // 守るアイテムを「落とし物」に出していいか：やられた直後／箱をこわした直後（1つにつき1個）／拾った直後の戻し（1回）だけ。それ以外は出せない
   if (!it || typeof it !== 'object') return true;
@@ -2478,11 +2481,13 @@ async function saveLoad() {   // 起動した時：保存してある物を読�
   if (!IS_MAIN || SAVE.ready || SAVE.loading || !GAS_URL) return;
   SAVE.loading = true;
   try {
-    const data = await srvGet(['landBlocks', 'mutes']);
+    const data = await srvGet(['landBlocks', 'mutes', 'mine']);
     try { const ms = JSON.parse(data.mutes || '[]'); if (Array.isArray(ms)) ms.forEach((e) => { if (Array.isArray(e) && e[1] && e[1].until > Date.now()) mutes.set(String(e[0]), e[1]); }); } catch (e) {}
     const n = landBlocksRestore(data.landBlocks);
+    const nm = mineRestore(data.mine);   // ★ver.52
     SAVE.ready = true; SAVE.why = '';
-    console.log('[保存] 読みこみ：土地のブロック ' + n + ' 個・ミュート ' + mutes.size + ' 件');
+    if (MINEP.dirty) mineSaveSoon();
+    console.log('[保存] 読みこみ：土地のブロック ' + n + ' 個・ミュート ' + mutes.size + ' 件・つるはし ' + nm + ' 人');
   } catch (e) { SAVE.why = String((e && e.message) || e).slice(0, 120); console.warn('[保存] 読めません：' + SAVE.why); }
   finally { SAVE.loading = false; }
 }
@@ -2506,6 +2511,7 @@ if (IS_MAIN) {
     const jobs = [];
     if (SAVE.ready && SAVE.dirty) jobs.push(saveFlush());
     if (SAVE.ready) jobs.push(srvSet('mutes', muteDump()).catch(() => false));
+    if (SAVE.ready && MINEP.loaded && MINEP.dirty) jobs.push(srvSet('mine', mineDump()).catch(() => false));   // ★ver.52
     Promise.race([Promise.all(jobs), new Promise((r) => setTimeout(r, 9000))]).finally(() => process.exit(0));
   });
 }
@@ -2833,12 +2839,89 @@ function cbOnLeave(sid) {
 }
 
 // ==========================================
+// ⛏️ ★ver.52：鉱山（マップの西の壁のまん中から道。ショップの人・鉱石はクライアントが作る）
+//   ・鉱山の中は PvP なし（戦闘中の人は別。Bot・偽物もねらわない）。置く物は置けない
+//   ・つるはしの強化（Lv・エンチャント）は、アカウントごとにサーバーが覚える（GAS の「サーバー保存」の mine）
+//   ・魔導書：魔法の見た目を まわりの人にも送る（fxSpell → fxSpellFx）。Owner の /grimoire（とても強い魔導書）
+// ==========================================
+const MINE_ON = IS_MAIN;
+const MINE = { road: 5, x1: -WORLD_HALF - 36, x0: -WORLD_HALF - 36 - 210, z0: -100, z1: 100 };   // 道は x＝壁〜x1、囲いは x0〜x1・z0〜z1（★クライアントはこの数字で作ります）
+function minePubInfo() { return { v: 1, on: MINE_ON, wallX: -WORLD_HALF, road: MINE.road, x0: MINE.x0, x1: MINE.x1, z0: MINE.z0, z1: MINE.z1 }; }
+function mineIn(x, z) {   // 鉱山（道と囲い。壁の分も少し入れる）
+  if (!MINE_ON || !Number.isFinite(x) || !Number.isFinite(z)) return false;
+  if (x > -WORLD_HALF + 1.5) return false;
+  if (x >= MINE.x1 - 2 && Math.abs(z) <= MINE.road + 1.5) return true;
+  return x > MINE.x0 - 3 && x < MINE.x1 + 3 && z > MINE.z0 - 3 && z < MINE.z1 + 3;
+}
+function mineSafe(p) { return !!p && !(p.y >= NETHER_Y) && mineIn(p.x, p.z) && !(p.cbUntil > Date.now()); }   // 鉱山の中で、戦闘中ではない人（攻撃できない・されない）
+
+// ---------- つるはしの強化（アカウントごと） ----------
+const MINE_MAX = { lv: 10, ef: 5, fo: 3, ey: 3 };
+const MINE_REQ = { ef: [2, 3, 5, 7, 9], fo: [3, 5, 8], ey: [2, 4, 7] };   // エンチャントの Lv を上げるのに必要な「つるはし Lv」（クライアントと同じ）
+const mineProf = new Map();   // アカウントのかぎ（ハッシュ）→ { lv, ef, fo, ey, at }
+const MINEP = { loaded: false, dirty: false, t: null, saving: false };
+function mineKey(p) {
+  const base = p && p.id ? 'i:' + String(p.id).trim() : 'n:' + String((p && (p.nickReal || p.name)) || '').trim().toLowerCase();
+  return crypto.createHash('sha256').update('fx84mine|' + TRADE_SECRET + '|' + base).digest('hex').slice(0, 24);
+}
+function mineClean(o) {
+  const n = (v, a, b) => { v = Math.floor(Number(v)); return Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : a; };
+  const r = { lv: n(o && o.lv, 1, MINE_MAX.lv), ef: n(o && o.ef, 0, MINE_MAX.ef), fo: n(o && o.fo, 0, MINE_MAX.fo), ey: n(o && o.ey, 0, MINE_MAX.ey), at: n(o && o.at, 0, 9e15) };
+  ['ef', 'fo', 'ey'].forEach((k) => { while (r[k] > 0 && r.lv < MINE_REQ[k][r[k] - 1]) r[k]--; });   // つるはしの Lv が足りないエンチャントは下げる
+  return r;
+}
+function mineGetOf(p) { return mineProf.get(p.mineK || (p.mineK = mineKey(p))) || null; }
+function minePub(p, extra) { const k = p.mineK || (p.mineK = mineKey(p)), m = mineProf.get(k); return Object.assign({ p: m ? { lv: m.lv, ef: m.ef, fo: m.fo, ey: m.ey } : { lv: 1, ef: 0, fo: 0, ey: 0 }, fresh: !m, on: MINE_ON, info: minePubInfo() }, extra || {}); }
+function mineUpgrade(p, k, to) {   // '' ＝ OK ／ 文 ＝ できない理由
+  if (!MINE_ON) return 'このサーバーには鉱山がありません';
+  if (!Object.prototype.hasOwnProperty.call(MINE_MAX, k)) return '変な強化です';
+  const key = p.mineK || (p.mineK = mineKey(p));
+  const m = mineProf.get(key) || { lv: 1, ef: 0, fo: 0, ey: 0, at: 0 };
+  if (to !== m[k] + 1) return 'いまの強さとちがいます（画面を開き直してください）';
+  if (to > MINE_MAX[k]) return 'これ以上は強くできません';
+  if (k !== 'lv' && m.lv < MINE_REQ[k][to - 1]) return 'つるはしを Lv.' + MINE_REQ[k][to - 1] + ' まで強化してから';
+  m[k] = to; m.at = Date.now(); mineProf.set(key, m);
+  mineSaveSoon();
+  return '';
+}
+function mineRestore(json) {   // 起動した時：保存してあった強化を読む（もう覚えている分とは、大きい方を使う）
+  let o = {};
+  try { o = JSON.parse(json || '{}') || {}; } catch (e) { o = {}; }
+  let n = 0;
+  Object.keys(o).forEach((k) => {
+    if (!/^[0-9a-f]{24}$/.test(k)) return;
+    const s = mineClean(o[k]), cur = mineProf.get(k);
+    if (cur) { ['lv', 'ef', 'fo', 'ey', 'at'].forEach((f) => { cur[f] = Math.max(cur[f] | 0, s[f]); }); } else mineProf.set(k, s);
+    n++;
+  });
+  MINEP.loaded = true;
+  return n;
+}
+function mineDump() { const o = {}; mineProf.forEach((m, k) => { o[k] = { lv: m.lv, ef: m.ef, fo: m.fo, ey: m.ey, at: m.at || 0 }; }); return JSON.stringify(o); }
+function mineSaveSoon() { if (!IS_MAIN) return; MINEP.dirty = true; if (!MINEP.t) MINEP.t = setTimeout(() => { MINEP.t = null; mineFlush().catch(() => {}); }, 15000); }
+async function mineFlush() {
+  if (!MINEP.dirty || !IS_MAIN) return true;
+  if (!SAVE.ready || !MINEP.loaded || MINEP.saving) { if (!MINEP.t) MINEP.t = setTimeout(() => { MINEP.t = null; mineFlush().catch(() => {}); }, 30000); return false; }   // 読みこめるまでは保存しない（空っぽで上書きしないため）
+  MINEP.saving = true; MINEP.dirty = false;
+  let ok = false;
+  try { ok = await srvSet('mine', mineDump()); } catch (e) { ok = false; }
+  MINEP.saving = false;
+  if (!ok) { MINEP.dirty = true; if (!MINEP.t) MINEP.t = setTimeout(() => { MINEP.t = null; mineFlush().catch(() => {}); }, 60000); }
+  return ok;
+}
+
+// ---------- 魔導書 ----------
+const GM_TYPE_RE = /^(fire|frost|thunder|heal|ward|gale|blink|mine|star|seal|holy)$/;
+const GM_ULT_RE = /^(star|seal|holy)$/;   // とても強い魔導書（いまは Owner の /grimoire だけ）
+function gmNum(v, a, b) { v = Number(v); return Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : 0; }
+
+// ==========================================
 // 🧰 ★ver.49：置けるチェスト（ブロックの種類 'chest'）。中身はサーバーだけが持つ。だれでも開けられる（人の土地は設定しだい）
 //   壊れた時（つるはし・爆発）は、中身がその場に「落とし物」として出る（やられた時と同じ。だれでも拾える）
 //   ※ブロックと同じく、サーバーの記憶だけ（再起動すると消える）。誰もいなくなった時も、買った土地の中なら残る
 // ==========================================
 const BOX_KIND = 'chest', BOX_SLOTS = 27, BOX_REACH = 8;
-const BOX_DENY_RE = /^(item_)?(craft_table|star_book)$/;   // アカウントごとのアイテムは入れない
+const BOX_DENY_RE = /^(item_)?(craft_table|star_book|gm_(star|seal|holy)_[1-5])$/;   // アカウントごとのアイテムは入れない
 const fxBoxes = new Map();         // ブロックのキー → { items: [{k,id,n,am,at}], view: Set(見ている人) }
 function boxPub(key, x) { return { key: key, items: x.items.map((it) => ({ k: it.k, id: it.id, n: it.n, am: it.am, at: it.at })), max: BOX_SLOTS }; }
 function boxTell(key, x) { x.view.forEach((sid) => { if (players[sid]) io.to(sid).emit('fxBoxView', boxPub(key, x)); else x.view.delete(sid); }); const b = fxBlocks.get(key); if (b && LAND_ON && landAt(b.x + 0.5, b.z + 0.5)) saveDirty(); }
@@ -3025,7 +3108,7 @@ io.on('connection', (socket) => {
   };
 
   // 「新しいサーバーです」と知らせる（クライアントは、これが届いた時だけ、新しい機能を使います）
-  socket.emit('fxServerInfo', { v: SERVER_VERSION, nChests: FX_NCHEST_COUNT, blocks: true, blockMax: FX_BLOCK_MAX_TOTAL, restoreMs: FX_MAP_RESTORE_MS, drops: true, dig: DIG_ON, digV: 2, digHalf: DIG_HALF, digRestoreMs: DIG_RESTORE_MS });   // blocks＝ブロック対応／drops＝ドロップアイテム対応
+  socket.emit('fxServerInfo', { v: SERVER_VERSION, nChests: FX_NCHEST_COUNT, blocks: true, blockMax: 0, restoreMs: FX_MAP_RESTORE_MS, drops: true, dig: DIG_ON, digV: 2, digHalf: DIG_HALF, digRestoreMs: DIG_RESTORE_MS });   // blocks＝ブロック対応／drops＝ドロップアイテム対応
   socket.emit('fxWorldInfo', pubInfo());
 
     async function fxOwnerRefresh(fresh) {   // いまこの接続の人が Owner かを、GASで確かめて、本人に知らせる（Admin かどうかも一緒に覚える）
@@ -3084,7 +3167,7 @@ io.on('connection', (socket) => {
       return true;
     }
     if (!FX_WEAPON_GUARD || !fxWeaponIds) return false;
-    if (fxWeaponIds.has(wid) || FX_WEAPON_EXTRA.has(wid) || FX_HIT_ORBITAL_RE.test(wid)) return false;
+    if (fxWeaponIds.has(wid) || FX_WEAPON_EXTRA.has(wid) || FX_HIT_ORBITAL_RE.test(wid) || FX_FX84_RE.test(wid)) return false;
     const now = Date.now(), m = p.fxWBad || (p.fxWBad = {});
     if (!(m[wid] > now - 60000) && Object.keys(m).length < 50) {
       m[wid] = now;
@@ -3203,6 +3286,7 @@ io.on('connection', (socket) => {
       fxOwnerRefresh(false).catch(() => {});   // さっきの確認の記憶を使うので、GASにはもう聞かない
       socket.emit('crateUpdate', onlineCrates);
       if (DG) { socket.emit('fxDgInfo', dgInfoPub()); socket.emit('fxDgState', dgStatePub()); }   // ★ver.51：試練の塔の形・宝箱
+      socket.emit('fxMineInfo', minePubInfo());   // ★ver.52：鉱山の形
       if (LAND_ON) landSendTo(socket.id);   // ★ver.49：土地
       socket.emit('playersUpdate', publicPlayers());
       socket.emit('botsUpdate', publicBots());
@@ -3259,6 +3343,7 @@ io.on('connection', (socket) => {
     const attacker = players[socket.id];
     if (!attacker || !d || typeof d !== 'object') return;
     if (fxWeaponBlock(attacker, d.weaponId, 'hitPlayer')) return;   // ★ver.32
+    if (FX_GM_ULT_HIT_RE.test(String(d.weaponId || '')) && !attacker.gmUlt) return;   // ★ver.52
     const tsid = String(d.targetId || '');
     const target = players[tsid] || (FKM ? FKM.target(tsid) : null);   // ★ver.43：偽物プレイヤーにも当たる
     if (!target || tsid === socket.id) { fxViolation(socket, attacker, 'ゲームにいない相手・自分への hitPlayer'); return; }
@@ -3267,6 +3352,7 @@ io.on('connection', (socket) => {
     if (!fxHitReachOk(attacker, target, String(d.weaponId || ''))) { fxViolation(socket, attacker, '届かない距離へのヒット'); return; }
     if (fxMultiHit(attacker, tsid, Date.now(), String(d.weaponId || '')) > FX_MULTI_MAX) { fxViolation(socket, attacker, '一瞬で何人にも当てている（killaura？）'); return; }
     if (!(attacker.health > 0) || fxInSafeTower(attacker)) return;   // やられている人・出現の塔の上の人は、ダメージを出せない
+    if (mineSafe(attacker) || mineSafe(target)) return;   // ★ver.52：鉱山の中（戦闘中ではない人）は、攻撃できない・されない
     const now = Date.now();
     const viaT = !!d.viaTurret && fxHasArmedTurret(socket.id);   // ★本当に「銃つきの台座」を持っている人の、台座の弾だけ
     if (!viaT && FX_ACTION_WINDOW_MS > 0 && now - (attacker.lastAct || 0) > FX_ACTION_WINDOW_MS) { fxViolation(socket, attacker, '撃っても振ってもいないのにダメージ'); return; }
@@ -3476,8 +3562,9 @@ io.on('connection', (socket) => {
   on('hitBot', (d) => {
     if (!d) return;
     const me = players[socket.id];
-    if (!me || !(me.health > 0) || fxInSafeTower(me) || !fxBucket(me, 'hitB', 40, 30, 1)) return;
+    if (!me || !(me.health > 0) || fxInSafeTower(me) || mineSafe(me) || !fxBucket(me, 'hitB', 40, 30, 1)) return;   // ★ver.52：鉱山の中からは Bot も撃てない
     if (fxWeaponBlock(me, d.weaponId, 'hitBot')) return;   // ★ver.32
+    if (FX_GM_ULT_HIT_RE.test(String(d.weaponId || '')) && !me.gmUlt) return;   // ★ver.52
     const bot = bots.find(b => b.id === d.botId);
     if (!bot || bot.health <= 0) return;
     if (!fxHitReachOk(me, bot, String(d.weaponId || ''))) { fxViolation(socket, me, '届かない距離のBotへのヒット'); return; }
@@ -4074,6 +4161,7 @@ on('fxInvis', async (d) => {
       socket.emit('fxPlaceDenied', { kind: kind || 'mine', reason: '場所が正しくありません' }); return;
     }
     if (DG && dgInB(x, z, 1)) { socket.emit('fxPlaceDenied', { kind: kind, reason: '⚔️ 試練の塔の中には置けません' }); return; }   // ★ver.51
+    if (mineIn(x, z)) { socket.emit('fxPlaceDenied', { kind: kind, reason: '⛏️ 鉱山には置けません' }); return; }   // ★ver.52
     const lim = kind === 'turret' ? FX_MAX_TURRETS : FX_MAX_MINES;
     if (fxPlacedOwnedCount(socket.id, kind) >= lim) {
       socket.emit('fxPlaceDenied', { kind: kind, reason: (kind === 'turret' ? '銃台座は' : '地雷は') + lim + '個までです' }); return;
@@ -4189,7 +4277,7 @@ on('fxInvis', async (d) => {
     (Array.isArray(d.blocks) ? d.blocks : []).slice(0, 400).forEach((k) => {
       const c = fxParseKey(k);
       if (!c) return;
-      { const L = landAt(c[0] + 0.5, c[2] + 0.5); if (L && !landCan(L, p, 'build')) return; }   // ★ver.49：人の土地は守る
+      if (landAt(c[0] + 0.5, c[2] + 0.5)) return;   // ★ver.52：土地（買った敷地）の中のブロックは、爆発では壊れない（持ち主の爆発でも）
       const key = fxKeyOf(c[0], c[1], c[2]);
       if (fxBlockRemoveKey(key)) gone.push(key);
     });
@@ -4436,6 +4524,53 @@ on('fxInvis', async (d) => {
     dgStateAll();
     socket.emit('fxDgRes', { ok: true, msg: '🏆 宝箱を開けた！ 宝が飛び出した' });
     dgAnn('🏆 ' + p.name + ' が 試練の塔の宝箱を開けた！');
+  });
+  // ---------- ★ver.52：⛏️ 鉱山（つるはしの強化）・📖 魔導書 ----------
+  on('fxMineGet', () => {   // つるはしの強さを聞く
+    const me = players[socket.id];
+    if (!me || !fxRate(me, 'mineGet', 0.5, 4)) return;
+    socket.emit('fxMineProf', minePub(me));
+  });
+  on('fxMineUp', (d) => {   // つるはしの Lv・エンチャントを1つ上げる（FK の支払いはゲームの画面がする）
+    const me = players[socket.id];
+    if (!me || !d || !fxRate(me, 'mineUp', 1, 6)) return;
+    const k = String(d.k || '').slice(0, 4), to = Math.floor(Number(d.to)) || 0;
+    const why = mineUpgrade(me, k, to);
+    socket.emit('fxMineProf', minePub(me, { up: 1, ok: !why, k: k, to: to, msg: why, rid: Math.floor(Number(d.rid)) || 0 }));
+  });
+  on('fxMineSync', (d) => {   // サーバーが覚えていない人だけ：この端末に残っていた強さを受け取る（サーバーの保存が消えた時のため）
+    const me = players[socket.id];
+    if (!me || !d || !d.p || !MINE_ON || !fxRate(me, 'mineSync', 0.2, 2)) return;
+    const key = me.mineK || (me.mineK = mineKey(me));
+    if (mineProf.has(key)) { socket.emit('fxMineProf', minePub(me)); return; }
+    const m = mineClean(d.p); m.at = Date.now();
+    mineProf.set(key, m); mineSaveSoon();
+    socket.emit('fxMineProf', minePub(me));
+  });
+  on('fxSpell', (d) => {   // 魔法を使った：まわりの人に見た目だけ送る（ダメージは hitPlayer・hitBot で別に来る）
+    const me = players[socket.id];
+    if (!me || !d || typeof d !== 'object' || !(me.health > 0)) return;
+    const t = String(d.t || '');
+    if (!GM_TYPE_RE.test(t) || (GM_ULT_RE.test(t) && !me.gmUlt)) return;
+    if (!fxRate(me, 'spell', 3, 8)) return;
+    const now = Date.now(); me.lastAct = now; me.farAt = now;
+    const out = { sid: socket.id, t: t, lv: Math.max(1, Math.min(5, Math.floor(gmNum(d.lv, 1, 5)))), x: gmNum(d.x, -3000, 3000), y: gmNum(d.y, -80, 2000), z: gmNum(d.z, -3000, 3000), tx: gmNum(d.tx, -3000, 3000), ty: gmNum(d.ty, -80, 2000), tz: gmNum(d.tz, -3000, 3000), ph: d.ph ? 1 : 0 };   // ph：1＝火の玉が当たった所
+    for (const sid in players) {
+      if (sid === socket.id) continue;
+      const o = players[sid];
+      if (!o || (Math.hypot(o.x - out.x, o.z - out.z) > 240 && Math.hypot(o.x - out.tx, o.z - out.tz) > 240)) continue;
+      io.to(sid).emit('fxSpellFx', out);
+    }
+  });
+  on('fxGrimoire', async (d) => {   // Owner だけ：/grimoire 種類 レベル（とても強い魔導書も）
+    const me = players[socket.id];
+    if (!me || !d || !fxRate(me, 'gmq', 1, 5)) return;
+    const t = String(d.t || ''), lv = Math.max(1, Math.min(5, Math.floor(Number(d.lv)) || 1));
+    const reply = (ok, msg) => socket.emit('fxGrimoireRes', { ok: !!ok, t: t, lv: lv, use: !!d.use, msg: String(msg || '').slice(0, 200) });
+    if (!GM_TYPE_RE.test(t)) { reply(false, 'その魔導書はありません'); return; }
+    if (!(await fxOwnerFast(false))) { reply(false, 'Owner だけが使えます'); return; }
+    me.gmUlt = true;
+    reply(true, '');
   });
   on('fxMute', async (d) => {   // ★ver.50：Owner だけ：/mute 名前 理由 時間 ・ /unmute 名前 ・ /mutelist
     const me = players[socket.id];
