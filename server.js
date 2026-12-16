@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -92,7 +92,7 @@ app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼
 const SERVER_VERSION = 21;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbwroJ-CYLY7E0Q0k-7EM6yaApJonxKFD26bxF_G4mS4Mdx5hNQip5XEqQtm_gEJElU/exec';   // ★★ここに、GAS 空のままだと、/kick も BAN杖も、だれも使えません（安全側）
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbz6ma7RIAmuUSBimDynGwTbOS65SQvW7LhViOC4rM9MCHV4yG3h6o7iOlRoFemgPZ4/exec';   // ★★ここに、GAS 空のままだと、/kick も BAN杖も、だれも使えません（安全側）
 const FX_BAN_SHOW_MS = 3500;          // BANの演出：相手の上にテレポートしてから、落ちてくるまで待つ時間(ms)
 const fxOwnerCache = new Map();   // 'ID' → { owner, at }（同じ人を何度もGASに聞かないための記憶。30秒）
 const fxPlaneSids = new Set();         // 飛行機を出している人（ほかの人に、飛行機の形を見せるため）
@@ -1799,7 +1799,7 @@ function guard(name, fn) {   // 1つの通信でエラーが出ても、サー�
 // ==========================================
 const FX_HIT_SAFE_R = 10.5, FX_HIT_SAFE_Y = 88;   // 出現の塔（半径9・てっぺん約92m）の上からは、ダメージを出せない（クライアントの「塔を出るまで攻撃できない」と同じ）
 const FX_HIT_ORBITAL_RE = /^(nuke[0-9]*|stab|railgun|godrifle|gm_star|gm_seal|gm_holy)$/;   // ★ver.52：とても強い魔導書も、別の入れ物で数える
-const FX_FX84_RE = /^(gm_(fire|frost|thunder|heal|ward|gale|blink|mine|star|seal|holy)|item_(ore_[a-z]+|fk_coin|gm_[a-z]+_[1-5]))$/;   // ★ver.52：魔導書の魔法・鉱山のアイテム（台帳になくても通す）
+const FX_FX84_RE = /^(gm_(fire|frost|thunder|heal|ward|gale|blink|mine|star|seal|holy)|item_(ore_[a-z]+|fk_coin|gm_[a-z]+_[1-5]|fx19_b_[a-z0-9_]{1,14}))$/;   // ★ver.53：fx84 の建築ブロック（item_fx19_b_〜）も通す   // ★ver.52：魔導書の魔法・鉱山のアイテム（台帳になくても通す）
 const FX_GM_ULT_HIT_RE = /^gm_(star|seal|holy)$/;   // ★ver.52：とても強い魔導書（/grimoire で Owner と確かめた人だけ）
 //   // 大きなダメージが出てよい武器（別の入れ物で数える）
 const FX_ACTION_WINDOW_MS = 45000;   // 「撃った／振った」知らせから、この時間の間だけヒットを受け付ける（0 にすると、この確認をしない）
