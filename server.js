@@ -5582,3 +5582,4 @@ function fkTotal() { try { return globalThis.__FKM ? globalThis.__FKM.count() : 
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => console.log('KP銃ゲー オンラインサーバー（ver.24・ヘリ／/hp／ボス／/tell／/duel／トレード／Bot BAN／飛行機つき）起動しました。ポート: ' + PORT));
+ 
