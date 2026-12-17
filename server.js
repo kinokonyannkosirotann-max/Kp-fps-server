@@ -1,6 +1,6 @@
 
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -2199,13 +2199,14 @@ function digBlastCells(x, y, z, R, maxD, maxCols, cb) {   // 爆発（中心 x,y
 }
 
 const DIG_ON = IS_MAIN || !!WCFG.blocks;        // ブロックが使えるワールドだけ、地面も掘れる
-const DIG_HALF = 300, DIG_N = DIG_HALF * 2;     // ★クライアント(fx53)の DIG_HALF と同じ数字に（掘れる範囲：中心から ±300m）
+const DIG_HALF = 300, DIG_N = DIG_HALF * 2, DIG_ZMAX = 944;   // ★ver.55：DIG_ZMAX＝南の土地エリアまで（クライアント fx53 と同じ数字に）     // ★クライアント(fx53)の DIG_HALF と同じ数字に（掘れる範囲：中心から ±300m）
 const DIG_RESTORE_MS = 20 * 60 * 1000;          // ★クライアントの DIG_RESTORE_MS と同じ数字に（最後に掘ってから、元に戻るまで）
 const DIG_TOWER_R = 16, DIG_REACH = 14, DIG_MAX_COLS = 40000;   // 塔のまわりの掘れない半径／届く距離／掘れていられる升目の合計
 const DIG_BLAST_R = 14, DIG_BLAST_D = 10, DIG_BLAST_COLS = 700, DIG_BLAST_MIN_R = 2;   // ★クライアントと同じ数字に（爆発の穴）
 const digCols = new Map();                      // 掘れている升目：番号 → { lo: 層0〜31のビット, hi: 層32〜63のビット, t: 最後に変わった時刻 }（ビット1＝掘って空気）
 function digIdx(ix, iz) { return (iz + DIG_HALF) * DIG_N + (ix + DIG_HALF); }
-function digInGrid(ix, iz) { return ix >= -DIG_HALF && ix < DIG_HALF && iz >= -DIG_HALF && iz < DIG_HALF; }
+function digInGrid(ix, iz) { return ix >= -DIG_HALF && ix < DIG_HALF && iz >= -DIG_HALF && iz < DIG_ZMAX; }
+function digLandOk(p, ix, iz) { if (!digInGrid(ix, iz) || !landInPlot(ix + 0.5, iz + 0.5)) return false; const l = landAt(ix + 0.5, iz + 0.5); return !!l && landCan(l, p, 'build'); }   // ★ver.55：自分の土地（建築OK）なら掘れる
 function digBitOf(c, L) { return !!c && (L < 32 ? ((c.lo >>> L) & 1) === 1 : ((c.hi >>> (L - 32)) & 1) === 1); }
 function digAirAt(x, y, z) {   // ブロックの升目 (x,y,z) が、掘って空気になっているか（y は floor(高さ)。y=-1 が上から1層目）
   if (y >= 0 || !digInGrid(x, z)) return false;
@@ -2226,7 +2227,7 @@ function digRailsOnTopOf(ix, iz, L) {   // 層 L のブロックの上に乗っ�
 setInterval(() => {   // 5秒ごとに、20分たった所を元に戻す（中に置かれたブロック・線路・トロッコも消える）
   if (!digCols.size) return;
   const now = Date.now(), due = [];
-  digCols.forEach((c, idx) => { if (now - c.t >= DIG_RESTORE_MS) due.push(idx); });
+  digCols.forEach((c, idx) => { if (now - c.t >= DIG_RESTORE_MS && idx < DIG_N * DIG_N) due.push(idx); });   // ★ver.55：土地の穴は元に戻さない
   if (!due.length) return;
   const quads = [], keys = [], dueSet = new Set(due);
   due.forEach((idx) => {
@@ -2455,7 +2456,9 @@ function landBlocksDump() {
     b.push([blk.x, blk.y, blk.z, blk.kind, i]);
   });
   fxBoxes.forEach((x, key) => { const blk = fxBlocks.get(key); if (blk && x.items.length && landAt(blk.x + 0.5, blk.z + 0.5)) c[key] = x.items.map((it) => [it.k, it.id, it.n, it.am, it.at]); });
-  return JSON.stringify({ v: 1, at: Date.now(), o: owners, b: b, c: c });
+  const h = [];   // ★ver.56：土地で掘った穴 [x, z, lo, hi]
+  digCols.forEach((col, idx) => { if (idx < DIG_N * DIG_N) return; const ix = idx % DIG_N - DIG_HALF, iz = Math.floor(idx / DIG_N) - DIG_HALF; if (landAt(ix + 0.5, iz + 0.5) && (col.lo || col.hi)) h.push([ix, iz, col.lo >>> 0, col.hi >>> 0]); });
+  return JSON.stringify({ v: 1, at: Date.now(), o: owners, b: b, c: c, h: h });
 }
 function landBlocksRestore(json) {
   let d = null; try { d = JSON.parse(json || '{}'); } catch (e) { return 0; }
@@ -2475,6 +2478,14 @@ function landBlocksRestore(json) {
     const items = cs[key].map((a) => boxItemClean(Array.isArray(a) ? { k: a[0], id: a[1], n: a[2], am: a[3], at: a[4] } : a)).filter(Boolean).slice(0, BOX_SLOTS);
     if (items.length) { const x = fxBoxes.get(key) || { items: [], view: new Set() }; if (!x.items.length) x.items = items; fxBoxes.set(key, x); }
   });
+  const hq = [];   // ★ver.56：土地の穴をもどす（期限が切れた土地の分は、もどさない）
+  (Array.isArray(d.h) ? d.h : []).forEach((e) => {
+    if (!Array.isArray(e) || e.length < 4) return;
+    const ix = Math.floor(Number(e[0])), iz = Math.floor(Number(e[1])), lo = Number(e[2]) >>> 0, hi = Number(e[3]) >>> 0;
+    if (![ix, iz].every(Number.isFinite) || !(lo || hi) || !digInGrid(ix, iz) || !landAt(ix + 0.5, iz + 0.5)) return;
+    digCols.set(digIdx(ix, iz), { lo: lo, hi: hi, t: Date.now() }); hq.push(ix, iz, lo, hi);
+  });
+  if (hq.length) { console.log('[保存] 土地の穴 ' + (hq.length / 4) + ' 列をもどしました'); if (Object.keys(players).length) digBroadcast(hq); }
   if (n && Object.keys(players).length) io.to(GAME_ROOM).emit('fxBlockList', fxBlockSnapshot());
   return n;
 }
@@ -4310,7 +4321,7 @@ on('fxInvis', async (d) => {
     if (p.y >= NETHER_Y) { deny('ネザーでは掘れません'); return; }
     if (!fxRate(p, 'dig', 14, 18)) { deny('速すぎます。少しゆっくり掘ってください'); return; }
     if (L < 0 || L >= DIG_MAXD) { deny('これ以上は掘れません（岩盤）'); return; }
-    if (!digInField(ix, iz) || digTower(ix, iz)) { deny('ここは掘れません'); return; }
+    if (!(digInField(ix, iz) || digLandOk(p, ix, iz)) || digTower(ix, iz)) { deny(landInPlot(ix + 0.5, iz + 0.5) ? '自分の土地（建築OKの土地）だけ掘れます' : 'ここは掘れません'); return; }
     const key = digIdx(ix, iz), cur = digCols.get(key);
     if (digBitOf(cur, L)) { socket.emit('fxDigSet', { a: [ix, iz, cur.lo, cur.hi] }); return; }   // 先に誰かが掘っていた：本当の姿だけ教える
     if (!fxNear(p, ix + 0.5, -L - 0.5, iz + 0.5, DIG_REACH)) { deny('遠すぎます。近づいてください'); return; }
@@ -4319,6 +4330,7 @@ on('fxInvis', async (d) => {
     let lo = cur ? cur.lo : 0, hi = cur ? cur.hi : 0;
     if (L < 32) lo = (lo | (1 << L)) >>> 0; else hi = (hi | (1 << (L - 32))) >>> 0;
     digCols.set(key, { lo: lo, hi: hi, t: Date.now() });
+    if (LAND_ON && landInPlot(ix + 0.5, iz + 0.5)) saveDirty();   // ★ver.56：土地の穴は保存する
     digRailsOnTopOf(ix, iz, L);
     socket.emit('fxDigGot', { x: ix, z: iz, l: L, k: [DIG_KINDS[digKindIdx(ix, iz, L)]] });   // 掘った本人にだけ、手に入る物を知らせる（サーバーが決めた物だけ）
     io.emit('fxDigSet', { a: [ix, iz, lo, hi] });
