@@ -1,5 +1,6 @@
+
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -3624,6 +3625,19 @@ const dmgIn = num(d.damage, 0, 550, 0), hpBefore = bot.health;
     const p = players[socket.id]; if (!p || !d || typeof d !== 'object' || !fxRate(p, 'shd', 5, 10)) return;
     p.shd = Math.round(num(d.v, 0, 500, 0));
   });
+  on('fxReloadReq', (d) => {   // ★ver.54：Owner だけ：/reload 名前 → その人のサイトを再読み込みさせる
+    const me = players[socket.id]; if (!me || !fxRate(me, 'reload', 1, 4)) return;
+    const name = String((d && d.name) || '').trim().slice(0, 40).toLowerCase();
+    (async () => {
+      if (!(await fxOwnerRefresh(false))) { socket.emit('fxReloadRes', { ok: false, why: 'Owner だけが使えます' }); return; }
+      if (!name) { socket.emit('fxReloadRes', { ok: false, why: '名前がありません（/reload 名前）' }); return; }
+      const sids = Object.keys(players).filter((s) => String(players[s].name || '').toLowerCase() === name);
+      if (!sids.length) { socket.emit('fxReloadRes', { ok: false, why: 'その名前の人はいません' }); return; }
+      sids.forEach((sid) => io.to(sid).emit('fxReloadNow', {}));
+      console.log('[reload] ' + me.name + ' → ' + players[sids[0]].name);
+      socket.emit('fxReloadRes', { ok: true, name: players[sids[0]].name });
+    })().catch((e) => console.error('[reload]', e && e.message));
+  });
   on('fxHpAsk', (d) => {   // ★Owner だけ：その人の体力＋シールドを、聞いた本人にだけ返す
     const me = players[socket.id]; if (!me || !fxRate(me, 'hpask', 2, 4)) return;
     const name = String((d && d.name) || '').trim().slice(0, 40).toLowerCase();
@@ -5582,4 +5596,3 @@ function fkTotal() { try { return globalThis.__FKM ? globalThis.__FKM.count() : 
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => console.log('KP銃ゲー オンラインサーバー（ver.24・ヘリ／/hp／ボス／/tell／/duel／トレード／Bot BAN／飛行機つき）起動しました。ポート: ' + PORT));
- 
