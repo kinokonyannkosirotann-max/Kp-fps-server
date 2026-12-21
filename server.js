@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -20,6 +20,12 @@
 //   ★ver.20 の追加：エリトラの傾き（roll）を updateState で受け取り、全員に配る（1行だけ）
 //   ★ver.19 の追加：トレードの中継（申請→承認→両者承認で5秒→交換）／ Owner の BAN杖で Bot を倒す fxBanBot
 //   ★KP を含むトレードには、下の TRADE_SECRET（GAS の FX38_SECRET と同じ文字列）が要ります
+//
+//  ↓ ここから下は ver.18 のときの説明です
+//   ★今回の変更は「飛行機」だけです（ほかの動きは、今のサーバーと同じ）
+//    ・飛行機の最後の状態をサーバーが覚える → あとから入ってきた人にも、止まっている飛行機が見える
+//    ・飛行機を片づけた／持ち主が抜けた時は、覚えていた状態も消す
+//    ・誰もいなくなったら、飛行機の記憶もぜんぶ消す
 //
 //  これまでの主な機能：ブロック・壊れる建物の共有／ドロップアイテム／ゴッドライフル／Botの武器／宝箱／台座・地雷／
 //   通信量の削減（位置は「ゲームに入っている人」にだけ）／Owner専用 /kick・BAN杖／本人確認つきの参加／ダメージの不正対策
@@ -86,7 +92,7 @@ app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼
 const SERVER_VERSION = 21;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbwroJ-CYLY7E0Q0k-7EM6yaApJonxKFD26bxF_G4mS4Mdx5hNQip5XEqQtm_gEJElU/exec';   // ★★ここに、GAS 空のままだと、/kick も BAN杖も、だれも使えません（安全側）
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbz6ma7RIAmuUSBimDynGwTbOS65SQvW7LhViOC4rM9MCHV4yG3h6o7iOlRoFemgPZ4/exec';   // ★★ここに、GAS 空のままだと、/kick も BAN杖も、だれも使えません（安全側）
 const FX_BAN_SHOW_MS = 3500;          // BANの演出：相手の上にテレポートしてから、落ちてくるまで待つ時間(ms)
 const fxOwnerCache = new Map();   // 'ID' → { owner, at }（同じ人を何度もGASに聞かないための記憶。30秒）
 const fxPlaneSids = new Set();         // 飛行機を出している人（ほかの人に、飛行機の形を見せるため）
@@ -1657,6 +1663,11 @@ const FKM = IS_MAIN ? (function () {
       const f = F.get(pid); if (!f) return;
       hurt(f, payload.damage, { by: bySid, byName: byName, w: w, pierce: !!payload.pierce, kbX: payload.kbX, kbZ: payload.kbZ, kbForce: payload.kbForce, kbVertical: payload.kbVertical, stunMs: payload.stunMs, slowMs: payload.slowMs, shieldMul: payload.shieldMul });
     },
+    yank(pid, vx, vy, vz) {   // ★ver.58：釣り竿で引っぱられた
+      const f = F.get(String(pid || '')); if (!f || !(f.health > 0)) return false;
+      if (f.isGliding && f.gl) { kick(f, vx, vz, vy); return true; }
+      f.mx2 = vx; f.mz2 = vz; f.vy = Math.max(f.vy, vy); f.onGround = false; return true;
+    },
     botHit(pid, dmg, bot) { const f = F.get(pid); if (f) hurt(f, dmg, { byName: bot && bot.boss ? BOSS_NAME : '🤖 Bot', hint: bot ? 'bot:' + bot.id : '' }); },   // Bot の弾が当たった
     botTargets() {   // Bot がねらえる偽物（0.1秒ごとに作り直す）
       const now = Date.now(); if (now - btAt < 100) return btList;
@@ -1793,7 +1804,7 @@ function guard(name, fn) {   // 1つの通信でエラーが出ても、サー�
 // ==========================================
 const FX_HIT_SAFE_R = 10.5, FX_HIT_SAFE_Y = 88;   // 出現の塔（半径9・てっぺん約92m）の上からは、ダメージを出せない（クライアントの「塔を出るまで攻撃できない」と同じ）
 const FX_HIT_ORBITAL_RE = /^(nuke[0-9]*|stab|railgun|godrifle|gm_star|gm_seal|gm_holy)$/;   // ★ver.52：とても強い魔導書も、別の入れ物で数える
-const FX_FX84_RE = /^(gm_(fire|frost|thunder|heal|ward|gale|blink|mine|star|seal|holy)|item_(ore_[a-z]+|fk_coin|gm_[a-z]+_[1-5]|fx19_b_[a-z0-9_]{1,14}|fx87_[a-z0-9_]{1,24}))$/;   // ★ver.53：fx84 の建築ブロック（item_fx19_b_〜）も通す   // ★ver.52：魔導書の魔法・鉱山のアイテム（台帳になくても通す）
+const FX_FX84_RE = /^(gm_(fire|frost|thunder|heal|ward|gale|blink|mine|star|seal|holy)|item_(ore_[a-z]+|fk_coin|gm_[a-z]+_[1-5]|fx19_b_[a-z0-9_]{1,14}|fx87_[a-z0-9_]{1,24}|fx88_(rod|tnt)|fx89_[a-z0-9_]{1,30}))$/;   // ★ver.53：fx84 の建築ブロック（item_fx19_b_〜）も通す   // ★ver.52：魔導書の魔法・鉱山のアイテム（台帳になくても通す）
 const FX_GM_ULT_HIT_RE = /^gm_(star|seal|holy)$/;   // ★ver.52：とても強い魔導書（/grimoire で Owner と確かめた人だけ）
 //   // 大きなダメージが出てよい武器（別の入れ物で数える）
 const FX_ACTION_WINDOW_MS = 45000;   // 「撃った／振った」知らせから、この時間の間だけヒットを受け付ける（0 にすると、この確認をしない）
@@ -2124,6 +2135,7 @@ function fxBlockRemoveKey(key) {   // 1個消す（消せたら true）
   const b = fxBlocks.get(key);
   if (!b) return false;
   if (b.kind === BOX_KIND) boxSpill(key);   // ★ver.49：チェストの中身は、その場に落とし物として出る
+  if (FRAME_RE.test(b.kind)) frameSpill(key, b);   // ★ver.58：額縁の中身も、その場に落ちる
   fxBlocks.delete(key);
   if (LAND_ON && landAt(b.x + 0.5, b.z + 0.5)) saveDirty();   // ★ver.50
   const n = (fxBlockOwned[b.owner] || 1) - 1;
@@ -2452,7 +2464,8 @@ function landBlocksDump() {
   const h = [];   // ★ver.56：土地で掘った穴 [x, z, lo, hi]
   digCols.forEach((col, idx) => { if (idx < DIG_N * DIG_N) return; const ix = idx % DIG_N - DIG_HALF, iz = Math.floor(idx / DIG_N) - DIG_HALF; if (landAt(ix + 0.5, iz + 0.5) && (col.lo || col.hi)) h.push([ix, iz, col.lo >>> 0, col.hi >>> 0]); });
   const L = mechLocksOf((key) => { const q = fxParseKey(key); return !!q && !!landAt(q[0] + 0.5, q[2] + 0.5); });   // ★ver.57：南京錠
-  return JSON.stringify({ v: 1, at: Date.now(), o: owners, b: b, c: c, h: h, L: L });
+  const F = framesDump();   // ★ver.58：額縁の中身
+  return JSON.stringify({ v: 1, at: Date.now(), o: owners, b: b, c: c, h: h, L: L, F: F });
 }
 function landBlocksRestore(json) {
   let d = null; try { d = JSON.parse(json || '{}'); } catch (e) { return 0; }
@@ -2483,16 +2496,18 @@ function landBlocksRestore(json) {
   (Array.isArray(d.L) ? d.L : []).forEach((e) => { if (!Array.isArray(e) || e.length < 2) return; const key = String(e[0]), num = String(e[1]), q = fxParseKey(key), bb = fxBlocks.get(key); if (q && /^\d{6}$/.test(num) && bb && mkDoor(bb.kind) && landAt(q[0] + 0.5, q[2] + 0.5)) MECH.locks.set(key, num); });   // ★ver.57
   if (MECH.locks.size && Object.keys(players).length) io.emit('fxLockList', { keys: Array.from(MECH.locks.keys()) });
   if (n && Object.keys(players).length) io.to(GAME_ROOM).emit('fxBlockList', fxBlockSnapshot());
+  try { const nf = framesRestore(d.F); if (nf) console.log('[保存] 額縁の中身 ' + nf + ' 個をもどしました'); } catch (e) { console.warn('[保存] 額縁', e && e.message); }   // ★ver.58
   return n;
 }
 async function saveLoad() {   // 起動した時：保存してある物を読む（読めるまで1分ごとに）
   if (!IS_MAIN || SAVE.ready || SAVE.loading || !GAS_URL) return;
   SAVE.loading = true;
   try {
-    const data = await srvGet(['landBlocks', 'mutes', 'mine']);
+    const data = await srvGet(['landBlocks', 'mutes', 'mine', 'gdig', 'gdsp']);
     try { const ms = JSON.parse(data.mutes || '[]'); if (Array.isArray(ms)) ms.forEach((e) => { if (Array.isArray(e) && e[1] && e[1].until > Date.now()) mutes.set(String(e[0]), e[1]); }); } catch (e) {}
     const n = landBlocksRestore(data.landBlocks);
     const nm = mineRestore(data.mine);   // ★ver.52
+    try { const ng = gdRestore(data.gdig, data.gdsp); console.log('[保存] 地面採掘ゾーン：取り出し済み ' + ng + ' 個・使用済みID ' + GDS.spent.size + ' 個'); } catch (e) { GDS.loaded = true; console.warn('[保存] 地面採掘', e && e.message); }   // ★ver.58
     SAVE.ready = true; SAVE.why = '';
     if (MINEP.dirty) mineSaveSoon();
     console.log('[保存] 読みこみ：土地のブロック ' + n + ' 個・ミュート ' + mutes.size + ' 件・つるはし ' + nm + ' 人');
@@ -2520,6 +2535,7 @@ if (IS_MAIN) {
     if (SAVE.ready && SAVE.dirty) jobs.push(saveFlush());
     if (SAVE.ready) jobs.push(srvSet('mutes', muteDump()).catch(() => false));
     if (SAVE.ready && MINEP.loaded && MINEP.dirty) jobs.push(srvSet('mine', mineDump()).catch(() => false));   // ★ver.52
+    if (SAVE.ready && GDS.loaded && (GDS.dirty || GDS.spDirty)) jobs.push(gdFlush().catch(() => false));   // ★ver.58
     Promise.race([Promise.all(jobs), new Promise((r) => setTimeout(r, 9000))]).finally(() => process.exit(0));
   });
 }
@@ -2856,6 +2872,7 @@ const MINE_ON = IS_MAIN;
 const MINE = { road: 5, x1: -WORLD_HALF - 36, x0: -WORLD_HALF - 36 - 210, z0: -100, z1: 100 };   // 道は x＝壁〜x1、囲いは x0〜x1・z0〜z1（★クライアントはこの数字で作ります）
 function minePubInfo() { return { v: 1, on: MINE_ON, wallX: -WORLD_HALF, road: MINE.road, x0: MINE.x0, x1: MINE.x1, z0: MINE.z0, z1: MINE.z1 }; }
 function mineIn(x, z) {   // 鉱山（道と囲い。壁の分も少し入れる）
+  if (GD_ON && gdIn(x, z)) return true;   // ★ver.58：地面採掘ゾーンも、鉱山と同じあつかい（PvPなし・置く物は置けない）
   if (!MINE_ON || !Number.isFinite(x) || !Number.isFinite(z)) return false;
   if (x > -WORLD_HALF + 1.5) return false;
   if (x >= MINE.x1 - 2 && Math.abs(z) <= MINE.road + 1.5) return true;
@@ -2918,6 +2935,176 @@ async function mineFlush() {
   return ok;
 }
 
+// ==========================================
+// ⛏️💎 ★ver.58：地面採掘ゾーン（マップの東の壁・まん中より北から道。試練の塔とは重ならない）
+//   ・地面の高さ（0.5m の網・深さ cm）と、埋まっている物（3日ごとに作り直す）はサーバーが持つ
+//   ・掘る力（つるはしの Lv・効率）はサーバーの鉱山の記録から。1回で掘る量もサーバーが決める
+//   ・埋まっている物は「見えてきた物」だけクライアントに教える（透視のズル対策）
+//   ・手に入れた物は アイテムID に中身と「しるし（HMAC）」が入っている。売った・みがいた・割った物は使用済みに（2回売れない）
+//   ・KP に換える時は GAS（fpsMineSell）。1日の上限は GAS の MINE_KP_DAILY
+// ==========================================
+const GD_ON = IS_MAIN;
+const GD = (() => { const x0 = WORLD_HALF + 36, zr = -45; return { wallX: WORLD_HALF, zr: zr, road: 5, x0: x0, x1: x0 + 110, z0: -112, z1: 20, ax0: x0 + 34, az0: zr - 28, N: 112, cs: 0.5, dmax: 16, st: [x0 + 16, zr + 20] }; })();
+const GD_CYCLE_MS = 3 * 86400000;   // 3日でリセット
+const GD_COUNT = 4500;              // 埋まっている物の数
+const GD_REACH = 7.5, GD_ST_R = 9.5, GD_KP_PER_FK = 10;
+const GD_PICK_SP = [1, 1, 1.2, 1.4, 1.65, 1.9, 2.2, 2.5, 2.85, 3.2, 3.6], GD_BR = 0.85;
+//  [分類, 名前, アイコン, 色, 色2, 基本の値段(FK), 出はじめる深さ(m), 出やすさ, 小さい半径, 大きい半径, 形]  ★クライアント（fx89）と同じ
+const GD_TY = {
+  s1: ['st', '石ころ', '', '', '', 0.12, 0, 30, 0.12, 0.40], s2: ['st', '花崗岩', '', '', '', 0.16, 0, 14, 0.14, 0.45], s3: ['st', '玄武岩', '', '', '', 0.16, 2, 12, 0.14, 0.45], s4: ['st', '砂岩', '', '', '', 0.12, 0, 12, 0.12, 0.40],
+  s5: ['st', '火打石', '', '', '', 0.30, 1, 7, 0.10, 0.28], s6: ['st', '黒曜石', '', '', '', 1.6, 6, 3, 0.12, 0.32],
+  o1: ['or', '石炭', '', '', '', 0.5, 0, 12, 0.15, 0.40], o2: ['or', '銅鉱石', '', '', '', 0.9, 0, 9, 0.15, 0.40], o3: ['or', '鉄鉱石', '', '', '', 1.2, 1, 8, 0.15, 0.42], o4: ['or', '銀鉱石', '', '', '', 2.4, 3, 5, 0.14, 0.38],
+  o5: ['or', '金鉱石', '', '', '', 4.5, 5, 3.5, 0.14, 0.38], o6: ['or', 'プラチナ鉱石', '', '', '', 7, 8, 1.8, 0.13, 0.34], o7: ['or', 'ラピスラズリ', '', '', '', 3, 3, 3, 0.12, 0.34], o8: ['or', 'マラカイト', '', '', '', 3.5, 4, 2.5, 0.12, 0.34],
+  o9: ['or', 'ミスリル鉱石', '', '', '', 14, 11, 0.7, 0.12, 0.30],
+  g1: ['gm', '水晶', '', '', '', 1.2, 0, 6, 0.05, 0.16], g2: ['gm', 'アメジスト', '', '', '', 2.2, 2, 4, 0.05, 0.15], g3: ['gm', 'シトリン', '', '', '', 2.4, 2, 3.5, 0.05, 0.15], g4: ['gm', 'ガーネット', '', '', '', 3, 3, 3, 0.04, 0.12],
+  g5: ['gm', 'ペリドット', '', '', '', 3.4, 3, 2.6, 0.04, 0.12], g6: ['gm', 'トパーズ', '', '', '', 4, 5, 2.2, 0.04, 0.13], g7: ['gm', 'アクアマリン', '', '', '', 4.5, 5, 2, 0.04, 0.13], g8: ['gm', 'トルマリン', '', '', '', 5, 6, 1.7, 0.04, 0.13],
+  g9: ['gm', 'ヒスイ', '', '', '', 5, 5, 1.6, 0.06, 0.16], ga: ['gm', 'オパール', '', '', '', 7, 7, 1.2, 0.05, 0.13], gb: ['gm', 'ムーンストーン', '', '', '', 4, 4, 1.8, 0.05, 0.13], gc: ['gm', 'ルビー', '', '', '', 9, 8, 1.1, 0.035, 0.11],
+  gd: ['gm', 'サファイア', '', '', '', 9, 8, 1.1, 0.035, 0.11], ge: ['gm', 'エメラルド', '', '', '', 10, 9, 0.9, 0.035, 0.11], gf: ['gm', 'タンザナイト', '', '', '', 11, 10, 0.7, 0.035, 0.10], gg: ['gm', 'ダイヤモンド', '', '', '', 16, 11, 0.55, 0.03, 0.09],
+  gh: ['gm', 'アレキサンドライト', '', '', '', 22, 12, 0.25, 0.03, 0.08], gi: ['gm', 'ペイナイト', '', '', '', 40, 14, 0.08, 0.03, 0.07],
+  e1: ['ge', 'まるい石（ジオード）', '', '', '', 0, 2, 2.4, 0.14, 0.34], e2: ['ge', 'こぶだらけの石（ジオード）', '', '', '', 0, 6, 1.0, 0.18, 0.42],
+  f1: ['fo', 'アンモナイトの化石', '', '', '', 3, 2, 1.6, 0.12, 0.30], f2: ['fo', '三葉虫の化石', '', '', '', 3.5, 3, 1.3, 0.10, 0.24], f3: ['fo', '魚の化石', '', '', '', 4, 3, 1.1, 0.14, 0.32],
+  f4: ['fo', '恐竜の歯の化石', '', '', '', 7, 6, 0.6, 0.08, 0.20], f5: ['fo', '琥珀（虫入り）', '', '', '', 8, 4, 0.7, 0.06, 0.16],
+  k1: ['k', '割れたジオード', '', '', '', 0, 99, 0, 0.14, 0.42]
+};
+const GD_CRY = { c1: ['水晶', 1.5], c2: ['スモーキークォーツ', 1.8], c3: ['アメジスト', 2.8], c4: ['シトリン', 3], c5: ['セレスタイト', 3.6], c6: ['めのう', 3.2], c7: ['ホタル石', 4.2], c8: ['虹色の結晶', 10] };
+const GD_RREF = { st: 0.25, or: 0.25, gm: 0.1, ge: 0.3, fo: 0.22, k: 0.3 };
+const GD_ID_RE = /^fx89_([a-z0-9]{2})([a-z0-9]{2})(\d{2})([0-9a])([a-z0-9]{2})(\d)_([a-z0-9]{5})([a-z0-9]{5})$/;
+const gdPolishOk = (t) => { const T = GD_TY[t]; return !!T && (T[0] === 'gm' || T[0] === 'fo' || T[0] === 'k' || t === 's6' || t === 'o7' || t === 'o8'); };
+const gdCrackOk = (t) => { const T = GD_TY[t]; return !!T && (T[0] === 'ge' || (T[0] === 'st' && t !== 's6')); };
+const GDS = { cyc: -1, dep: null, objs: [], grid: new Map(), rev: null, tak: null, spent: new Set(), ops: 0, dirty: false, spDirty: false, t: null, loaded: false, saving: false, pend: null };
+const gdCyc = () => Math.floor(Date.now() / GD_CYCLE_MS);
+const gdNext = () => (gdCyc() + 1) * GD_CYCLE_MS - Date.now();
+const gdR2 = (n) => Math.round(n * 100) / 100;
+function gdIn(x, z) {   // 道と囲い（壁の分も少し入れる）
+  if (!GD_ON || !Number.isFinite(x) || !Number.isFinite(z)) return false;
+  if (x > GD.wallX - 1.5 && x <= GD.x0 + 1 && Math.abs(z - GD.zr) <= GD.road + 1.5) return true;
+  return x > GD.x0 - 3 && x < GD.x1 + 3 && z > GD.z0 - 3 && z < GD.z1 + 3;
+}
+function gdInArea(x, z) { const S = GD.N * GD.cs; return x >= GD.ax0 && x <= GD.ax0 + S && z >= GD.az0 && z <= GD.az0 + S; }
+function gdProf(p) { const m = p ? mineGetOf(p) : null; return { lv: m ? m.lv : 1, ef: m ? m.ef : 0 }; }
+function gdInfo(p) { gdEnsure(); return { v: 1, on: GD_ON, wallX: GD.wallX, zr: GD.zr, road: GD.road, x0: GD.x0, x1: GD.x1, z0: GD.z0, z1: GD.z1, ax0: GD.ax0, az0: GD.az0, N: GD.N, cs: GD.cs, dmax: GD.dmax, st: GD.st, cyc: GDS.cyc, next: gdNext(), prof: gdProf(p) }; }
+function gdRng(seed) { let a = seed >>> 0 || 1; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gdGridKey(x, z) { return Math.floor(x / 2) + ',' + Math.floor(z / 2); }
+function gdNear(x, z, R, fn) { const a = Math.floor((x - R - 0.5) / 2), b = Math.floor((x + R + 0.5) / 2), c = Math.floor((z - R - 0.5) / 2), e = Math.floor((z + R + 0.5) / 2); for (let i = a; i <= b; i++) for (let j = c; j <= e; j++) { const L = GDS.grid.get(i + ',' + j); if (L) for (const o of L) if (Math.hypot(o.x - x, o.z - z) <= R + o.r) fn(o); } }
+function gdPick(depth, R) {
+  const dd = depth / GD.dmax; let tot = 0; const W = [];
+  for (const k in GD_TY) { const T = GD_TY[k]; if (T[0] === 'k' || depth < T[6]) continue; let w = T[7] * (1 + (depth - T[6]) / (GD.dmax - T[6] + 0.5)); if (T[0] === 'st') w *= (1.6 - dd); W.push([k, w]); tot += w; }
+  let x = R() * tot; for (const e of W) { if ((x -= e[1]) <= 0) return e[0]; } return 's1';
+}
+function gdGen(cyc) {   // その回（3日）の地面と、埋まっている物
+  const h = crypto.createHash('sha256').update('gd|' + TRADE_SECRET + '|' + cyc).digest(), R = gdRng(h.readUInt32LE(0));
+  const Vn = GD.N + 1, S = GD.N * GD.cs;
+  GDS.dep = new Uint16Array(Vn * Vn); GDS.objs = []; GDS.grid = new Map(); GDS.ops = 0;
+  for (let tries = 0; GDS.objs.length < GD_COUNT && tries < GD_COUNT * 4; tries++) {
+    const depth = 0.25 + Math.pow(R(), 0.85) * (GD.dmax - 0.9), t = gdPick(depth, R), T = GD_TY[t];
+    const r = Math.round((T[8] + (T[9] - T[8]) * Math.pow(R(), 1.6 - Math.min(0.6, depth * 0.035))) * 1000) / 1000;
+    const x = gdR2(GD.ax0 + 1 + R() * (S - 2)), z = gdR2(GD.az0 + 1 + R() * (S - 2)), y = gdR2(-Math.max(depth, r + 0.15));
+    if (y - r < -GD.dmax + 0.05) continue;
+    let hit = false; gdNear(x, z, r + 0.05, (o) => { if (!hit && Math.hypot(o.x - x, o.y - y, o.z - z) < o.r + r + 0.05) hit = true; }); if (hit) continue;
+    const q = Math.max(0, Math.min(99, Math.round(30 + depth * 3 + (R() + R() + R() - 1.5) * 30)));
+    const o = { i: GDS.objs.length, t: t, x: x, y: y, z: z, r: r, q: q, d: Math.min(9, Math.floor(depth / 1.6)) };
+    GDS.objs.push(o); const gk = gdGridKey(x, z); if (!GDS.grid.has(gk)) GDS.grid.set(gk, []); GDS.grid.get(gk).push(o);
+  }
+  GDS.rev = new Uint8Array(GDS.objs.length); GDS.tak = new Uint8Array(GDS.objs.length); GDS.cyc = cyc;
+  if (GDS.pend && GDS.pend.cyc === cyc) { gdApplySaved(GDS.pend); GDS.pend = null; }
+  console.log('[⛏️地面採掘] ' + cyc + ' 回目の地面を作りました（埋まっている物 ' + GDS.objs.length + ' 個）');
+}
+function gdEnsure() {
+  if (!GD_ON) return;
+  const c = gdCyc(); if (GDS.cyc === c && GDS.dep) return;
+  const first = GDS.cyc < 0; gdGen(c);
+  if (!first) { io.to(GAME_ROOM).emit('fxGdReset', { cyc: c, next: gdNext() }); GDS.dirty = true; gdSaveSoon(); }
+}
+function gdDepNear(x, z) { const i = Math.round((x - GD.ax0) / GD.cs), j = Math.round((z - GD.az0) / GD.cs); if (i < 0 || j < 0 || i > GD.N || j > GD.N) return 0; return GDS.dep[j * (GD.N + 1) + i]; }
+function gdH(x, z) {   // ★クライアントと同じ
+  const N = GD.N, Vn = N + 1, fx = (x - GD.ax0) / GD.cs, fz = (z - GD.az0) / GD.cs, d = GDS.dep; if (!(fx >= 0 && fz >= 0 && fx <= N && fz <= N)) return 0;
+  const i = Math.min(N - 1, Math.floor(fx)), j = Math.min(N - 1, Math.floor(fz)), u = fx - i, v = fz - j;
+  const a = d[j * Vn + i], b = d[j * Vn + i + 1], c = d[(j + 1) * Vn + i], e = d[(j + 1) * Vn + i + 1];
+  return -((a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + e * u) * v) / 100;
+}
+function gdAmt(lv, ef, dcm) { const sp = GD_PICK_SP[Math.max(1, Math.min(10, lv | 0))] * (1 + 0.2 * Math.max(0, Math.min(5, ef | 0))), dm = dcm / 100, hard = 1 + 0.24 * dm + 0.012 * dm * dm; return Math.round(30 * Math.sqrt(sp) / hard * 10) / 10; }
+function gdBrush(x, z, a) {   // ★クライアントと同じ
+  const N = GD.N, Vn = N + 1, cs = GD.cs, dmax = Math.round(GD.dmax * 100), d = GDS.dep;
+  const i0 = Math.max(1, Math.ceil((x - GD_BR - GD.ax0) / cs)), i1 = Math.min(N - 1, Math.floor((x + GD_BR - GD.ax0) / cs)), j0 = Math.max(1, Math.ceil((z - GD_BR - GD.az0) / cs)), j1 = Math.min(N - 1, Math.floor((z + GD_BR - GD.az0) / cs));
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const dx = GD.ax0 + i * cs - x, dz = GD.az0 + j * cs - z, q = Math.sqrt(dx * dx + dz * dz) / GD_BR; if (q >= 1) continue; const k = j * Vn + i; d[k] = Math.min(dmax, Math.round(d[k] + a * (1 - q * q))); }
+}
+function gdExpo(o) { const r = o.r, k = r * 0.7, S = (gdH(o.x, o.z) + gdH(o.x + k, o.z) + gdH(o.x - k, o.z) + gdH(o.x, o.z + k) + gdH(o.x, o.z - k)) / 5; return Math.max(0, Math.min(1, (o.y + r - S) / (2 * r))); }
+const gdObjPub = (o) => ({ i: o.i, t: o.t, x: o.x, y: o.y, z: o.z, r: o.r });
+function gdReveal(x, z) {   // 掘ったまわりで「見えてきた物」を、みんなに知らせる
+  const out = [];
+  gdNear(x, z, GD_BR + 0.6, (o) => {
+    if (GDS.rev[o.i] || GDS.tak[o.i]) return;
+    const k = o.r * 0.7, S = Math.min(gdH(o.x, o.z), gdH(o.x + k, o.z), gdH(o.x - k, o.z), gdH(o.x, o.z + k), gdH(o.x, o.z - k));
+    if (o.y + o.r > S - 0.18) { GDS.rev[o.i] = 1; out.push(gdObjPub(o)); }
+  });
+  if (out.length) io.to(GAME_ROOM).emit('fxGdObj', { list: out });
+}
+function gdRle(a) { const out = []; let v = a[0], n = 0; for (let i = 0; i < a.length; i++) { if (a[i] === v) n++; else { out.push(v, n); v = a[i]; n = 1; } } out.push(v, n); return out; }
+function gdState(p) { gdEnsure(); const objs = []; GDS.objs.forEach((o) => { if (GDS.rev[o.i] && !GDS.tak[o.i]) objs.push(gdObjPub(o)); }); return { cyc: GDS.cyc, dep: gdRle(GDS.dep), objs: objs, prof: gdProf(p) }; }
+function gdPatch(x, z) { const N = GD.N, Vn = N + 1, ci = Math.round((x - GD.ax0) / GD.cs), cj = Math.round((z - GD.az0) / GD.cs), i0 = Math.max(0, ci - 12), j0 = Math.max(0, cj - 12), i1 = Math.min(N, ci + 12), j1 = Math.min(N, cj + 12), w = i1 - i0 + 1, h = j1 - j0 + 1, d = []; if (w <= 0 || h <= 0) return null; for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) d.push(GDS.dep[j * Vn + i]); return { i0: i0, j0: j0, w: w, h: h, d: d }; }
+// ---- アイテムID（中身＋しるし） ----
+const gdB36 = (n, len) => { let s = Math.max(0, Math.floor(n)).toString(36); while (s.length < len) s = '0' + s; return s.slice(-len); };
+const gdSig = (body, uid) => gdB36(crypto.createHmac('sha256', TRADE_SECRET).update('fx89|' + body + uid).digest().readUIntBE(0, 3), 5);
+function gdUid() { let u = ''; do { u = gdB36(crypto.randomBytes(4).readUInt32BE(0) % 60466176, 5); } while (GDS.spent.has(u)); return u; }
+function gdMakeId(o) {
+  const body = o.t + gdB36(Math.round(o.r * 1000), 2) + String(Math.max(0, Math.min(99, o.q | 0))).padStart(2, '0') + gdB36(Math.max(0, Math.min(10, o.p | 0)), 1) + (o.c || '00') + String(Math.max(0, Math.min(9, o.d | 0)));
+  const uid = gdUid(); return 'fx89_' + body + '_' + uid + gdSig(body, uid);
+}
+function gdParse(id) {
+  const m = GD_ID_RE.exec(String(id || '')); if (!m || !GD_TY[m[1]]) return null;
+  if (gdSig(m[1] + m[2] + m[3] + m[4] + m[5] + m[6], m[7]) !== m[8]) return null;
+  return { id: String(id), t: m[1], r: parseInt(m[2], 36) / 1000, q: parseInt(m[3], 10), p: parseInt(m[4], 36), c: m[5] === '00' ? '' : m[5], d: parseInt(m[6], 10), uid: m[7] };
+}
+function gdValue(o) {   // FK（小数）★クライアントと同じ
+  const T = GD_TY[o.t]; if (!T) return 0;
+  const base = T[0] === 'k' ? ((GD_CRY[o.c] && GD_CRY[o.c][1]) || 1) : T[5];
+  return Math.max(0, base * Math.pow(o.r / GD_RREF[T[0]], 2) * (0.4 + o.q / 100 * 1.2) * (gdPolishOk(o.t) ? 1 + 0.16 * o.p : 1));
+}
+function gdPolish(o) {   // みがく：きれいになる（欠けることも）
+  if (Math.random() >= 0.03 + 0.035 * o.p) return { res: 'ok', neu: Object.assign({}, o, { p: o.p + 1 }) };
+  const T = GD_TY[o.t], r = Math.round(o.r * (0.6 + Math.random() * 0.2) * 1000) / 1000, q = Math.max(0, o.q - Math.round(4 + Math.random() * 8));
+  if (r < T[8] * 0.6) return { res: 'break', neu: null };
+  return { res: 'chip', neu: Object.assign({}, o, { r: r, q: q, p: Math.max(0, o.p - 1) }) };
+}
+function gdCrack(o) {   // 割る：ジオードは必ず結晶。ただの石は、たまに結晶入り（深い物ほど）
+  const T = GD_TY[o.t], h = crypto.createHmac('sha256', TRADE_SECRET).update('crack|' + o.uid).digest(), u = (k) => h.readUInt16BE(k) / 65535;
+  if (T[0] === 'st' && u(0) >= 0.04 + o.d * 0.012) return { res: 'stone', neu: null };
+  const W = [['c1', 30], ['c2', 18], ['c3', 16 + o.d * 1.2], ['c4', 12 + o.d], ['c5', 6 + o.d * 0.8], ['c6', 8], ['c7', 4 + o.d * 0.6], ['c8', 0.6 + o.d * 0.25]];
+  if (o.t === 'e2') W.forEach((w) => { if (/c[5-8]/.test(w[0])) w[1] *= 1.8; });
+  let tot = 0; W.forEach((w) => { tot += w[1]; }); let x = u(2) * tot, c = 'c1'; for (const w of W) { if ((x -= w[1]) <= 0) { c = w[0]; break; } }
+  const q = Math.max(0, Math.min(99, Math.round(25 + o.d * 4 + u(4) * 45 + (o.t === 'e2' ? 10 : 0) - (T[0] === 'st' ? 8 : 0))));
+  return { res: 'geode', neu: { t: 'k1', r: o.r, q: q, p: 0, c: c, d: o.d } };
+}
+// ---- 保存（GAS の「サーバー保存」：gdig＝今の回の地面、gdsp＝使用済みのID） ----
+function gdDump() { const rv = [], tk = []; for (let i = 0; i < GDS.objs.length; i++) { if (GDS.rev[i]) rv.push(i); if (GDS.tak[i]) tk.push(i); } return JSON.stringify({ v: 1, cyc: GDS.cyc, dep: gdRle(GDS.dep), rv: rv, tk: tk }); }
+function gdApplySaved(o) {   // 今の地面と合わせる（深い方・取った方を使う）
+  const a = GDS.dep, R = Array.isArray(o.dep) ? o.dep : []; let k = 0;
+  for (let i = 0; i + 1 < R.length && k < a.length; i += 2) { const v = R[i] | 0, n = R[i + 1] | 0; for (let j = 0; j < n && k < a.length; j++, k++) if (v > a[k]) a[k] = v; }
+  (Array.isArray(o.rv) ? o.rv : []).forEach((i) => { if (i >= 0 && i < GDS.rev.length) GDS.rev[i] = 1; });
+  (Array.isArray(o.tk) ? o.tk : []).forEach((i) => { if (i >= 0 && i < GDS.tak.length) GDS.tak[i] = 1; });
+}
+function gdRestore(json, sp) {
+  String(sp || '').split(',').forEach((u) => { if (/^[a-z0-9]{5}$/.test(u)) GDS.spent.add(u); });
+  let o = null; try { o = JSON.parse(json || 'null'); } catch (e) { o = null; }
+  GDS.loaded = true;
+  if (!o || typeof o !== 'object') return 0;
+  if (o.cyc === GDS.cyc && GDS.dep) { gdApplySaved(o); if (Object.keys(players).length) io.to(GAME_ROOM).emit('fxGdReset', { cyc: GDS.cyc, next: gdNext() }); }
+  else if (o.cyc > GDS.cyc) GDS.pend = o;
+  return (o.tk || []).length;
+}
+function gdSaveSoon() { if (!IS_MAIN) return; GDS.dirty = true; if (!GDS.t) GDS.t = setTimeout(() => { GDS.t = null; gdFlush().catch(() => {}); }, 25000); }
+async function gdFlush() {
+  if ((!GDS.dirty && !GDS.spDirty) || !IS_MAIN) return true;
+  if (!SAVE.ready || !GDS.loaded || GDS.saving) { if (!GDS.t) GDS.t = setTimeout(() => { GDS.t = null; gdFlush().catch(() => {}); }, 30000); return false; }
+  GDS.saving = true; const d1 = GDS.dirty, d2 = GDS.spDirty; GDS.dirty = false; GDS.spDirty = false;
+  let ok = true;
+  try { if (d1) ok = await srvSet('gdig', gdDump()); if (ok && d2) ok = await srvSet('gdsp', Array.from(GDS.spent).join(',')); } catch (e) { ok = false; }
+  GDS.saving = false;
+  if (!ok) { GDS.dirty = GDS.dirty || d1; GDS.spDirty = GDS.spDirty || d2; if (!GDS.t) GDS.t = setTimeout(() => { GDS.t = null; gdFlush().catch(() => {}); }, 60000); }
+  return ok;
+}
+if (GD_ON) { gdEnsure(); setInterval(() => { try { gdEnsure(); } catch (e) { console.warn('[⛏️地面採掘]', e && e.message); } }, 60000); }
+
 // ---------- 魔導書 ----------
 const GM_TYPE_RE = /^(fire|frost|thunder|heal|ward|gale|blink|mine|star|seal|holy)$/;
 const GM_ULT_RE = /^(star|seal|holy)$/;   // とても強い魔導書（いまは Owner の /grimoire だけ）
@@ -2966,7 +3153,102 @@ function mechCellOk(x, y, z, land, any) {   // ピストン・フィルでブロ
   if (Math.abs(x + 0.5 - ONLINE_TOWER.x) < 14 && Math.abs(z + 0.5 - ONLINE_TOWER.z) < 14 && y > FX_TOWER_TOP_Y - 6) return false;
   return true;
 }
-function pisMovable(b) { return !!b && b.kind !== BOX_KIND && b.kind !== 'b_obsid' && !/^b_p(sx|h)_/.test(b.kind); }
+function pisMovable(b) { return !!b && b.kind !== BOX_KIND && b.kind !== 'b_obsid' && !/^b_p(sx|h)_/.test(b.kind) && !/^b_drf_/.test(b.kind); }   // ★ver.58：額縁も動かない
+// ==========================================
+// 🖼️ ★ver.58：額縁（ブロックの種類 b_drf_向き）。中身はサーバーが持つ。だれでも取り出せる（人の土地は設定しだい）
+//   神器・飛行機などの特別な物は、飾った本人と Owner だけが取り出せる・壊せる（トレードできない物の抜け道にならないように）
+//   額縁が無くなると、中身はその場に「落とし物」として出る（特別な物は、飾った本人に返す）
+// ==========================================
+const FRAME_RE = /^b_drf_(px|nx|py|ny|pz|nz)$/;
+const FRAME_LOCK_RE = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|cool_[a-z0-9_]*|nuke[0-9]*|stab|railgun|lapaix|fakelapaix|gm_(star|seal|holy)(_[1-5])?|plane_kit|plane_bomb|heli_kit|heli_missile|plane_kit_(jet|stunt|heavy)|heli_kit_(scout|gunship|rescue))$/;
+const FRAMES = new Map();   // 'x,y,z' → { k, id, am, at, r, by, byName, lock }
+function framePub(key, f) { return [key, f.k, f.id, f.r | 0, f.lock ? 1 : 0]; }
+function frameList() { const out = []; FRAMES.forEach((f, key) => { const b = fxBlocks.get(key); if (b && FRAME_RE.test(b.kind)) out.push(framePub(key, f)); else FRAMES.delete(key); }); return out; }
+function frameInLand(key) { const q = fxParseKey(key); return !!(LAND_ON && q && landAt(q[0] + 0.5, q[2] + 0.5)); }
+function frameSet(key, f) {
+  if (f) FRAMES.set(key, f); else FRAMES.delete(key);
+  io.to(GAME_ROOM).emit('fxFrameSet', f ? { key: key, k: f.k, id: f.id, r: f.r | 0, lock: f.lock ? 1 : 0 } : { key: key, k: '', id: '' });
+  if (frameInLand(key)) saveDirty();
+}
+function frameCan(f, p, sid) { return !f || !f.lock || f.by === fxOwnerKey(p, sid) || !!p.owner; }
+function frameSpill(key, b) {   // 額縁が無くなった（壊れた・消えた）
+  const f = FRAMES.get(key); if (!f) return;
+  FRAMES.delete(key); io.to(GAME_ROOM).emit('fxFrameSet', { key: key, k: '', id: '' });
+  if (frameInLand(key)) saveDirty();
+  if (f.lock) {
+    for (const sid in players) { const q = players[sid]; if (q && fxOwnerKey(q, sid) === f.by) { io.to(sid).emit('fxFrameRes', { ok: true, op: 'take', key: key, k: f.k, id: f.id, am: f.am | 0, at: f.at || '', back: 1 }); return; } }
+    console.log('[額縁] 飾った人がいないので、特別な物は消えました：' + f.id + '（' + (f.byName || '？') + '）'); return;
+  }
+  fxDropsAt([{ k: f.k, id: f.id, n: 1, am: f.am | 0, at: f.at || '' }], b.x + 0.5, b.y + 0.3, b.z + 0.5, 'trash', '', false);
+}
+function framesDump() { const F = []; FRAMES.forEach((f, key) => { if (frameInLand(key)) F.push([key, f.k, f.id, f.am | 0, f.at || '', f.r | 0, f.by, f.byName || '', f.lock ? 1 : 0]); }); return F; }
+function framesRestore(F) {
+  let n = 0;
+  (Array.isArray(F) ? F : []).forEach((e) => {
+    if (!Array.isArray(e) || e.length < 3) return;
+    const key = String(e[0]), b = fxBlocks.get(key), k = e[1] === 'w' ? 'w' : 'i', id = String(e[2] || '');
+    if (!b || !FRAME_RE.test(b.kind) || !FX_DROP_ID_RE.test(id) || FRAMES.has(key) || !frameInLand(key)) return;
+    FRAMES.set(key, { k: k, id: id, am: Math.max(0, Number(e[3]) | 0), at: String(e[4] || '').slice(0, 60), r: (Number(e[5]) | 0) & 7, by: String(e[6] || ''), byName: String(e[7] || '').slice(0, 24), lock: !!e[8] }); n++;
+  });
+  if (n && Object.keys(players).length) io.to(GAME_ROOM).emit('fxFrameList', { list: frameList() });
+  return n;
+}
+
+// ==========================================
+// 🎣 ★ver.58：釣り竿（引っかけた相手を引っぱる。サーバーが位置から力を決める）・🧨 TNT（置いた人のクライアントが動かして、爆発させる）
+// ==========================================
+const ROD_REACH = 36;
+const TNTS = new Map();   // id → { id, sid, x, y, z, vx, vy, vz, at }
+let tntSeq = 0;
+function tntPub(t) { return { id: t.id, sid: t.sid, x: t.x, y: t.y, z: t.z, age: Date.now() - t.at }; }
+setInterval(() => { const now = Date.now(); TNTS.forEach((t, id) => { if (now - t.at > 9000) { TNTS.delete(id); io.to(GAME_ROOM).emit('fxTnt', { op: 'gone', id: id }); } }); }, 2000);
+function rodPos(h) {
+  if (h.k === 'p') return players[h.id] || (FKM && FKM.has(h.id) ? FKM.target(h.id) : null);
+  if (h.k === 'b') { const b = bots.find((x) => String(x.id) === h.id); return b && b.health > 0 ? b : null; }
+  if (h.k === 'pet') return fxPetLast.get(h.id) || null;
+  if (h.k === 't') return TNTS.get(h.id) || null;
+  return null;
+}
+function rodPvpOk(sid, a, tsid, t) {   // 攻撃できない場所・相手は、引っぱれない
+  if (!IS_MAIN && !WCFG.pvp) return false;
+  if (duelActive(sid) !== duelActive(tsid)) return false;
+  if (LAND_ON && lands.size) { const La = landAt(a.x, a.z), Lt = landAt(t.x, t.z); if ((La && !La.set.pvp) || (Lt && !Lt.set.pvp)) return false; }
+  if (fxInSafeTower(a) || fxInSafeTower(t)) return false;
+  if (mineSafe(a) || mineSafe(t)) return false;
+  return true;
+}
+function rodYank(from, to, pull, kd) {   // マイクラと同じ考え：遠いほど強い（だいたい 1.1 倍の距離まで飛ぶ。走り・ジャンプ中は 1.35 倍）
+  const dx = to.x - from.x, dz = to.z - from.z, dy = (Number(to.y) || 0) - (Number(from.y) || 0), dh = Math.hypot(dx, dz), d = Math.min(ROD_REACH, Math.hypot(dh, dy));
+  const k = (pull.air || pull.dash) ? 1.35 : 1.12;
+  const vy = Math.min(15, 5.5 + 0.95 * Math.sqrt(d) + Math.max(-3, Math.min(6, dy * 0.35)) + (pull.air ? 1.5 : 0));
+  const T = 2 * vy / 22, f = 1 - Math.exp(-kd * T), vh = Math.min(42, kd * dh * k / Math.max(0.15, f));
+  const ux = dh > 0.01 ? dx / dh : 0, uz = dh > 0.01 ? dz / dh : 0, r2 = (n) => Math.round(n * 100) / 100;
+  return { vx: r2(Math.max(-45, Math.min(45, ux * vh + pull.vx * 0.6))), vy: r2(vy), vz: r2(Math.max(-45, Math.min(45, uz * vh + pull.vz * 0.6))) };
+}
+
+// ==========================================
+// 💥 ★ver.58：nuke（Lv3/5/10/20）と飛行機の爆弾の「250 より大きいダメージ」
+//   クライアントが「爆撃した」と知らせる（fxBlast）→ サーバーが確かめる（nuke：その nuke を撃った直後だけ／爆弾：飛行機に乗っている時だけ）
+//   250 より大きいヒットは、その爆撃のはんいの中の相手に、1回の爆撃につき（nuke 2回・爆弾 1回）まで
+// ==========================================
+const BLAST_NUKE_DMG = { 3: 80, 5: 300, 10: 500, 20: 800 };   // ★クライアント（fx88）と同じ
+const BLAST_NUKE_R = { 1: 10, 3: 33, 5: 100, 10: 220, 20: 330, 67: 5 };
+const BLAST_PLB_DMG = 300;
+function fxBlastFor(a, tsid, t, wid) {   // 確かめられた爆撃のダメージの上限（だめなら 0）
+  const B = a && a.blasts; if (!B || !B.length) return 0;
+  const now = Date.now(), nuke = /^nuke[0-9]*$/.test(wid), lv = nuke ? (parseInt(wid.slice(4), 10) || 2) : 0;
+  for (let i = B.length - 1; i >= 0; i--) {
+    const b = B[i]; if (now > b.until) continue;
+    if (nuke ? (b.k !== 'nuke' || b.lv !== lv) : b.k !== 'plb') continue;
+    if (Math.hypot(t.x - b.x, t.z - b.z) > b.R) continue;
+    if (b.k === 'plb' && Math.abs((Number(t.y) || 0) - b.y) > 30) continue;
+    const n = b.hit.get(tsid) | 0; if (n >= (b.k === 'plb' ? 1 : 2)) continue;
+    b.hit.set(tsid, n + 1);
+    return b.k === 'plb' ? BLAST_PLB_DMG : (BLAST_NUKE_DMG[lv] || 250);
+  }
+  return 0;
+}
+
 function pisPowered(x, y, z) {   // となり、または、となりのブロックのとなりに、オンのレバーがある
   for (const a of N6) {
     const b1 = fxBlocks.get(fxKeyOf(x + a[0], y + a[1], z + a[2])); if (!b1) continue;
@@ -3445,6 +3727,7 @@ io.on('connection', (socket) => {
     const pa = players[socket.id]; if (pa) pa.lastAct = t;
     if (pa && fxWeaponBlock(pa, d.weaponId, 'shotFired')) return;   // ★ver.32
     if (pa) { const sw = String(d.weaponId || ''); if (!FX_MELEE_RE.test(sw) || FX_FAR_KAMI_RE.test(sw)) pa.farAt = t; }   // ★ver.48
+    if (pa && /^nuke[0-9]*$/.test(String(d.weaponId || ''))) pa.nukeShot = { at: t, w: String(d.weaponId) };   // ★ver.58：nuke を撃った（大きいダメージの確認に使う）
     socket.to(GAME_ROOM).emit('remoteShotFired', Object.assign({}, d, { id: socket.id }));
     if (FKM) FKM.heard(d);   // ★ver.44：偽物にも銃声が聞こえる   // ★撃った人のID（神器の「撃つ動き」を、その人の人形に出すため）
   });
@@ -3468,9 +3751,12 @@ io.on('connection', (socket) => {
     const viaT = !!d.viaTurret && fxHasArmedTurret(socket.id);   // ★本当に「銃つきの台座」を持っている人の、台座の弾だけ
     if (!viaT && FX_ACTION_WINDOW_MS > 0 && now - (attacker.lastAct || 0) > FX_ACTION_WINDOW_MS) { fxViolation(socket, attacker, '撃っても振ってもいないのにダメージ'); return; }
     const orbital = FX_HIT_ORBITAL_RE.test(String(d.weaponId || '').slice(0, 30));
-    const dmg = num(d.damage, 0, /^pet_/.test(String(d.weaponId || '')) ? 90 : 550, 0);   // ★ver.38：ペットの攻撃は 90 まで
+    const wid58 = String(d.weaponId || '').slice(0, 30), bigW = /^nuke[0-9]*$/.test(wid58) || wid58 === 'plane_bomb';   // ★ver.58：nuke と飛行機の爆弾は、確かめられた爆撃の時だけ 250 より大きく
+    let cap58 = /^pet_/.test(wid58) ? 90 : (bigW ? 250 : 550), big58 = false;
+    if (bigW && Number(d.damage) > 250) { const c58 = fxBlastFor(attacker, tsid, target, wid58); if (c58 > 250) { cap58 = c58; big58 = true; } }
+    const dmg = num(d.damage, 0, cap58, 0);   // ★ver.38：ペットの攻撃は 90 まで
     if (!fxBucket(attacker, 'hitN', 60, 40, 1)) { fxViolation(socket, attacker, 'ヒットの数が多すぎる'); return; }
-    if (dmg > 0 && !(orbital ? fxBucket(attacker, 'dmgO', 4000, 150, dmg) : fxBucket(attacker, 'dmgN', 900, 500, dmg))) { fxViolation(socket, attacker, 'ダメージの合計が多すぎる'); return; }
+    if (dmg > 0 && !big58 && !(orbital ? fxBucket(attacker, 'dmgO', 4000, 150, dmg) : fxBucket(attacker, 'dmgN', 900, 500, dmg))) { fxViolation(socket, attacker, 'ダメージの合計が多すぎる'); return; }
     const payload = { damage: dmg, attackerName: attacker.name + (viaT ? 'のタレット' : ''), attackerId: socket.id };
     if (typeof d.kbX === 'number' && typeof d.kbZ === 'number') {
       payload.kbX = num(d.kbX, -1.5, 1.5, 0); payload.kbZ = num(d.kbZ, -1.5, 1.5, 0);
@@ -3776,6 +4062,7 @@ const dmgIn = num(d.damage, 0, 550, 0), hpBefore = bot.health;
     const pay = { sid: socket.id, x: fxNum(d.x, 1000), y: fxNum(d.y, 1000), z: fxNum(d.z, 1000), yaw: fxNum(d.yaw, 7), pitch: fxNum(d.pitch, 7), roll: fxNum(d.roll, 7), thr: fxNum(d.thr, 1), eng: d.eng ? 1 : 0, lt: d.lt ? 1 : 0, bm: Math.max(0, Math.min(10, Math.floor(Number(d.bm) || 0))), rd: d.rd ? 1 : 0 };
     pay.v = Math.max(0, Math.min(3, Math.floor(Number(d.v) || 0)));   // ★ver.36：亜種（0=ふつう 1〜3）
     fxPlaneLast.set(socket.id, pay);   // ★覚えておく（止まっている飛行機を、あとから入った人にも見せるため）
+    { const pp = players[socket.id]; if (pp) pp.plAt = Date.now(); }   // ★ver.58：飛行機に乗っている（爆弾の確認）
     socket.to(GAME_ROOM).emit('plRemote', pay);
   });
   let carLastAt = 0;
@@ -4356,6 +4643,7 @@ on('fxInvis', async (d) => {
   on('fxBlockSync', () => {   // いまの全部を教えて（参加した時・つなぎ直した時・食い違った時）
     socket.emit('fxBlockList', fxBlockSnapshot());
     socket.emit('fxLockList', { keys: Array.from(MECH.locks.keys()) });   // ★ver.57
+    socket.emit('fxFrameList', { list: frameList() });   // ★ver.58
   });
   on('fxBlockPlace', (d) => {
         if (!IS_MAIN && !WCFG.blocks) { const c0 = fxCell(d); if (c0) socket.emit('fxBlockDenied', { act: 'place', x: c0[0], y: c0[1], z: c0[2], reason: 'このサーバーではブロックを使えません' }); return; }
@@ -4381,6 +4669,7 @@ on('fxInvis', async (d) => {
       socket.emit('fxBlockDenied', { act: 'break', x: c[0], y: c[1], z: c[2], kind: b.kind, reason: '遠すぎます。近づいてください' });
       return;
     }
+    if (FRAME_RE.test(b.kind) && !frameCan(FRAMES.get(key), p, socket.id)) { socket.emit('fxBlockDenied', { act: 'break', x: c[0], y: c[1], z: c[2], kind: b.kind, reason: '中の物を飾った人しか、この額縁は壊せません' }); return; }   // ★ver.58
     fxBlockRemoveKey(key);
     io.emit('fxBlockRemove', { keys: [key], fx: true });
     try { mechAfterBreak(b, socket); } catch (e) { console.error('[mech]', e && e.message); }   // ★ver.57
@@ -4461,6 +4750,196 @@ on('fxInvis', async (d) => {
       res({ ok: true, n: add.length, kind: kind });
     })().catch((e) => console.error('[fill]', e && e.message));
   });
+  // ==========================================
+  // ★ver.58：🖼️ 額縁・🎣 釣り竿・🧨 TNT・💥 爆撃の確認・⛏️💎 地面採掘ゾーン
+  // ==========================================
+  on('fxFrameSync', () => { socket.emit('fxFrameList', { list: frameList() }); socket.emit('fxTnt', { op: 'list', list: Array.from(TNTS.values()).map(tntPub) }); });
+  on('fxFrame', (d) => {
+    const p = players[socket.id], c = d && fxCell(d); if (!p || !c || !fxRate(p, 'frame', 4, 6)) return;
+    const key = fxKeyOf(c[0], c[1], c[2]), b = fxBlocks.get(key), op = String(d.op || '');
+    const res = (ok, why, ex) => socket.emit('fxFrameRes', Object.assign({ ok: ok, why: why || '', op: op, key: key, x: c[0], y: c[1], z: c[2] }, ex || {}));
+    if (!b || !FRAME_RE.test(b.kind)) return res(false, '額縁がありません');
+    if (p.y >= NETHER_Y || !fxNear(p, c[0] + 0.5, c[1] + 0.5, c[2] + 0.5, FX_BLOCK_REACH + 1)) return res(false, '遠すぎます。近づいてください');
+    const L = landAt(c[0] + 0.5, c[2] + 0.5); if (L && !landCan(L, p, 'build')) return res(false, 'ここは ' + L.on + ' さんの土地です');
+    const f = FRAMES.get(key);
+    if (op === 'put') {
+      const k = d.k === 'w' ? 'w' : (d.k === 'i' ? 'i' : ''), id = String(d.id || '');
+      if (f) return res(false, 'もう何か入っています');
+      if (!k || !FX_DROP_ID_RE.test(id) || /^fx19_b_drf/.test(id)) return res(false, 'それは飾れません');
+      if (k === 'w' && fxWeaponBlock(p, id, 'frame')) return res(false, 'それは飾れません');
+      if (/^fx89_/.test(id) && !gdParse(id)) return res(false, 'その宝石は本物ではないみたいです');
+      const lock = FRAME_LOCK_RE.test(id);
+      frameSet(key, { k: k, id: id, am: Math.max(0, Math.min(99999, Number(d.am) | 0)), at: String(d.at || '').slice(0, 60), r: 0, by: fxOwnerKey(p, socket.id), byName: String(p.name || '').slice(0, 24), lock: lock });
+      console.log('[🖼️額縁] ' + p.name + ' が ' + id + ' を飾った（' + key + '）' + (lock ? '・本人だけ取り出せる' : ''));
+      return res(true, '', { k: k, id: id });
+    }
+    if (op === 'take') {
+      if (!f) return res(false, '空っぽです');
+      if (!frameCan(f, p, socket.id)) return res(false, 'これは、飾った ' + (f.byName || '人') + ' さんしか取り出せません');
+      frameSet(key, null);
+      console.log('[🖼️額縁] ' + p.name + ' が ' + f.id + ' を取り出した（飾った人：' + (f.byName || '？') + '）');
+      return res(true, '', { k: f.k, id: f.id, am: f.am | 0, at: f.at || '' });
+    }
+    if (op === 'rot') { if (f) { f.r = ((f.r | 0) + 1) & 7; frameSet(key, f); } return; }
+  });
+  on('fxRod', (d) => {
+    const p = players[socket.id]; if (!p || !d || typeof d !== 'object' || !fxRate(p, 'rod', 6, 8)) return;
+    const now = Date.now(), op = String(d.op || '');
+    if (op === 'cast') {
+      const x = num(d.x, -6000, 6000, NaN), y = num(d.y, -300, 4000, NaN), z = num(d.z, -6000, 6000, NaN);
+      if (![x, y, z].every(Number.isFinite) || Math.hypot(x - p.x, y - p.y, z - p.z) > 5) return;
+      p.rod = { at: now, hook: null }; p.lastAct = now;
+      socket.to(GAME_ROOM).emit('fxRod', { op: 'cast', sid: socket.id, x: x, y: y, z: z, vx: num(d.vx, -60, 60, 0), vy: num(d.vy, -60, 60, 0), vz: num(d.vz, -60, 60, 0) });
+    } else if (op === 'hook') {
+      if (!p.rod || p.rod.hook || now - p.rod.at > 9000) return;
+      const k = String(d.k || ''), id = String(d.id || '').slice(0, 40); if (!/^(p|b|pet|t)$/.test(k) || (k === 'p' && id === socket.id)) return;
+      const q = rodPos({ k: k, id: id }); if (!q || Math.hypot(q.x - p.x, (Number(q.y) || 0) - p.y, q.z - p.z) > ROD_REACH + 3) return;
+      p.rod.hook = { k: k, id: id, at: now };
+      io.to(GAME_ROOM).emit('fxRod', { op: 'hook', sid: socket.id, k: k, id: id });
+    } else if (op === 'reel') {
+      const h = p.rod && p.rod.hook; p.rod = null;
+      io.to(GAME_ROOM).emit('fxRod', { op: 'end', sid: socket.id });
+      if (!h || now - h.at > 90000 || !(p.health > 0) || p.y >= NETHER_Y) return;
+      const q = rodPos(h); if (!q || Math.hypot(q.x - p.x, (Number(q.y) || 0) - p.y, q.z - p.z) > ROD_REACH + 4) return;
+      const pull = { vx: num(p.velX, -30, 30, 0), vz: num(p.velZ, -30, 30, 0), air: !!d.air, dash: !!d.dash };
+      p.lastAct = now;
+      if (h.k === 'p') {
+        if (!rodPvpOk(socket.id, p, h.id, q)) return;
+        const v = rodYank(q, p, pull, 1.2);
+        if (FKM && FKM.has(h.id)) FKM.yank(h.id, v.vx, v.vy, v.vz); else io.to(h.id).emit('fxYank', { vx: v.vx, vy: v.vy, vz: v.vz, by: String(p.name || '').slice(0, 24) });
+      } else if (h.k === 'b') {
+        if (q.boss || mineSafe(p)) return;
+        const dx = p.x - q.x, dz = p.z - q.z; q.x += dx * 0.8; q.z += dz * 0.8; try { clampBotToWorld(q); } catch (e) {} q.vy = Math.max(q.vy || 0, 8);
+      } else if (h.k === 'pet') {
+        if (h.id !== socket.id && !rodPvpOk(socket.id, p, h.id, q)) return;
+        const v = rodYank(q, p, pull, 1.2); io.to(h.id).emit('fxYank', { pet: 1, vx: v.vx, vy: v.vy, vz: v.vz });
+      } else if (h.k === 't') {
+        const v = rodYank(q, p, pull, 0.4); q.vx = v.vx; q.vy = v.vy; q.vz = v.vz;
+        io.to(GAME_ROOM).emit('fxTnt', { op: 'yank', id: q.id, vx: v.vx, vy: v.vy, vz: v.vz });
+      }
+    } else if (op === 'end') { p.rod = null; socket.to(GAME_ROOM).emit('fxRod', { op: 'end', sid: socket.id }); }
+  });
+  on('fxTnt', (d) => {
+    const p = players[socket.id]; if (!p || !d || typeof d !== 'object') return;
+    const op = String(d.op || ''), now = Date.now();
+    if (op === 'place') {
+      const deny = (why) => socket.emit('fxTnt', { op: 'deny', why: why });
+      if (!fxRate(p, 'tnt', 3, 4)) return deny('置くのが速すぎます');
+      const x = num(d.x, -6000, 6000, NaN), y = num(d.y, -300, 4000, NaN), z = num(d.z, -6000, 6000, NaN);
+      if (![x, y, z].every(Number.isFinite)) return deny('置けません');
+      if (p.y >= NETHER_Y) return deny('煉獄では使えません');
+      if (Math.hypot(x - p.x, y - p.y, z - p.z) > 9) return deny('遠すぎます');
+      if (mineIn(x, z)) return deny('鉱山・地面採掘ゾーンには置けません');
+      if (Math.hypot(x - ONLINE_TOWER.x, z - ONLINE_TOWER.z) < 16 && y > FX_HIT_SAFE_Y - 8) return deny('塔の上には置けません');
+      let n = 0; TNTS.forEach((t) => { if (t.sid === socket.id) n++; }); if (n >= 12) return deny('TNT は同時に 12 個まで');
+      const t = { id: 't' + (++tntSeq), sid: socket.id, x: Math.round(x * 100) / 100, y: Math.round(y * 100) / 100, z: Math.round(z * 100) / 100, vx: 0, vy: 0, vz: 0, at: now };
+      TNTS.set(t.id, t); p.lastAct = now;
+      io.to(GAME_ROOM).emit('fxTnt', Object.assign({ op: 'add' }, tntPub(t)));
+    } else if (op === 'st') {
+      const t = TNTS.get(String(d.id || '')); if (!t || t.sid !== socket.id || !fxRate(p, 'tntSt', 60, 90)) return;
+      const x = num(d.x, -6000, 6000, NaN), y = num(d.y, -300, 4000, NaN), z = num(d.z, -6000, 6000, NaN);
+      if (![x, y, z].every(Number.isFinite) || Math.hypot(x - t.x, y - t.y, z - t.z) > 40) return;
+      t.x = x; t.y = y; t.z = z; t.vx = num(d.vx, -50, 50, 0); t.vy = num(d.vy, -60, 30, 0); t.vz = num(d.vz, -50, 50, 0);
+      socket.to(GAME_ROOM).emit('fxTnt', { op: 'st', id: t.id, x: x, y: y, z: z, vx: t.vx, vy: t.vy, vz: t.vz });
+    } else if (op === 'boom') {
+      const t = TNTS.get(String(d.id || '')); if (!t || t.sid !== socket.id || now - t.at < 3300) return;
+      TNTS.delete(t.id); p.lastAct = now;
+      let x = num(d.x, -6000, 6000, t.x), y = num(d.y, -300, 4000, t.y), z = num(d.z, -6000, 6000, t.z);
+      if (Math.hypot(x - t.x, y - t.y, z - t.z) > 25) { x = t.x; y = t.y; z = t.z; }
+      socket.to(GAME_ROOM).emit('fxTnt', { op: 'boom', id: t.id, x: x, y: y, z: z, sid: socket.id });
+    }
+  });
+  on('fxBlast', (d) => {   // 💥 nuke・飛行機の爆弾を落とした（250 より大きいダメージを確かめるため）
+    const p = players[socket.id]; if (!p || !d || typeof d !== 'object') return;
+    const now = Date.now(), k = d.k === 'nuke' ? 'nuke' : (d.k === 'plb' ? 'plb' : ''); if (!k) return;
+    const x = num(d.x, -6000, 6000, NaN), z = num(d.z, -6000, 6000, NaN); if (!Number.isFinite(x) || !Number.isFinite(z)) return;
+    const B = p.blasts || (p.blasts = []); while (B.length && now > B[0].until) B.shift(); if (B.length > 30) return;
+    if (k === 'nuke') {
+      const lv = Math.floor(num(d.lv, 0, 999, 0)); if (!BLAST_NUKE_DMG[lv]) return;
+      const ns = p.nukeShot; if (!ns || now - ns.at > 20000 || ns.w !== 'nuke' + lv) return;
+      if (!fxRate(p, 'blastN', 0.25, 2)) return;
+      p.nukeShot = null;   // 1発につき1回
+      B.push({ k: k, lv: lv, x: x, z: z, y: 0, R: (BLAST_NUKE_R[lv] || 30) + 12, at: now, until: now + 30000, hit: new Map() });
+    } else {
+      const pl = fxPlaneLast.get(socket.id); if (!pl || now - (p.plAt || 0) > 4000 || Math.hypot(pl.x - x, pl.z - z) > 450) return;
+      if (!fxRate(p, 'blastP', 2, 8)) return;
+      B.push({ k: k, lv: 0, x: x, z: z, y: num(d.y, -300, 4000, 0), R: 17, at: now, until: now + 4000, hit: new Map() });
+    }
+  });
+  // ---- ⛏️💎 地面採掘ゾーン ----
+  on('fxGdHello', () => { const p = players[socket.id]; if (p && GD_ON && fxRate(p, 'gdHello', 1, 4)) socket.emit('fxGdInfo', gdInfo(p)); });
+  on('fxGdSync', () => { const p = players[socket.id]; if (!p || !GD_ON || !fxRate(p, 'gdSync', 0.5, 3)) return; socket.emit('fxGdInfo', gdInfo(p)); socket.emit('fxGdState', gdState(p)); });
+  on('fxGdReq', (d) => { const p = players[socket.id]; if (!p || !GD_ON || !d || !fxRate(p, 'gdReq', 0.7, 3)) return; const pt = gdPatch(num(d.x, -9000, 9000, p.x), num(d.z, -9000, 9000, p.z)); if (pt) socket.emit('fxGdPatch', pt); });
+  on('fxGdDig', (d) => {
+    const p = players[socket.id]; if (!p || !GD_ON || !d || typeof d !== 'object') return;
+    gdEnsure();
+    const x = Math.round(num(d.x, -9000, 9000, NaN) * 100) / 100, z = Math.round(num(d.z, -9000, 9000, NaN) * 100) / 100;
+    if (!Number.isFinite(x) || !Number.isFinite(z) || !gdInArea(x, z) || p.y >= NETHER_Y || !gdIn(p.x, p.z)) return;
+    if (Math.hypot(x - p.x, gdH(x, z) - p.y, z - p.z) > GD_REACH + 1.5) { socket.emit('fxGdPatch', gdPatch(x, z)); return; }
+    if (!fxBucket(p, 'gdDig', 12, 8, 1)) { socket.emit('fxGdPatch', gdPatch(x, z)); return; }
+    const dcm = gdDepNear(x, z); if (dcm >= Math.round(GD.dmax * 100) - 1) return;
+    const m = gdProf(p), a = gdAmt(m.lv, m.ef, dcm);
+    gdBrush(x, z, a); GDS.ops++; p.lastAct = Date.now();
+    socket.to(GAME_ROOM).emit('fxGdOp', [x, z, a]);
+    gdReveal(x, z); gdSaveSoon();
+  });
+  on('fxGdTake', (d) => {
+    const p = players[socket.id]; if (!p || !GD_ON || !d || !fxRate(p, 'gdTake', 4, 6)) return;
+    const i = Number(d.i) | 0, o = GDS.objs[i], deny = (why) => socket.emit('fxGdDeny', { why: why, i: i });
+    if (!o || !GDS.rev[i]) return deny('見つかりません');
+    if (GDS.tak[i]) { socket.emit('fxGdGone', { i: i }); return deny('もう だれかが取り出しました'); }
+    if (Math.hypot(o.x - p.x, o.y - p.y, o.z - p.z) > GD_REACH + 2) return deny('遠すぎます。近づいてください');
+    if (gdExpo(o) < 0.37) return deny('まわりを、もう少し掘ってください');
+    GDS.tak[i] = 1;
+    const id = gdMakeId({ t: o.t, r: o.r, q: o.q, p: 0, c: '', d: o.d });
+    socket.emit('fxGdGot', { id: id, i: i }); io.to(GAME_ROOM).emit('fxGdGone', { i: i });
+    gdSaveSoon();
+    if (GD_TY[o.t][0] === 'gm' && GD_TY[o.t][5] >= 9) console.log('[⛏️地面採掘] ' + p.name + ' が ' + GD_TY[o.t][1] + ' を掘り出した（深さ ' + (-o.y).toFixed(1) + 'm）');
+  });
+  const gdStation = (p) => Math.hypot(p.x - GD.st[0], p.z - GD.st[1]) <= GD_ST_R && p.y < NETHER_Y;
+  on('fxGdPolish', (d) => {
+    const p = players[socket.id]; if (!p || !GD_ON || !d) return;
+    const res = (ok, why, ex) => socket.emit('fxGdRes', Object.assign({ op: 'polish', ok: ok, why: why || '' }, ex || {}));
+    if (!fxRate(p, 'gdPol', 3, 4)) return res(false, 'ゆっくりみがいてください');
+    if (!gdStation(p)) return res(false, '研磨所の近くでみがけます');
+    const o = gdParse(d.id); if (!o) return res(false, 'その宝石は本物ではないみたいです');
+    if (GDS.spent.has(o.uid)) return res(false, 'それは、もう使った物です');
+    if (!gdPolishOk(o.t)) return res(false, 'それは、みがけません');
+    if (o.p >= 10) return res(false, 'これ以上きれいにできません');
+    const r = gdPolish(o); GDS.spent.add(o.uid); GDS.spDirty = true; gdSaveSoon();
+    res(true, '', { old: o.id, neu: r.neu ? gdMakeId(r.neu) : '', res: r.res });
+  });
+  on('fxGdCrack', (d) => {
+    const p = players[socket.id]; if (!p || !GD_ON || !d) return;
+    const res = (ok, why, ex) => socket.emit('fxGdRes', Object.assign({ op: 'crack', ok: ok, why: why || '' }, ex || {}));
+    if (!fxRate(p, 'gdCrk', 2, 3)) return res(false, 'ゆっくり割ってください');
+    if (!gdStation(p)) return res(false, '研磨所の近くで割れます');
+    const o = gdParse(d.id); if (!o) return res(false, 'その石は本物ではないみたいです');
+    if (GDS.spent.has(o.uid)) return res(false, 'それは、もう使った物です');
+    if (!gdCrackOk(o.t)) return res(false, 'それは割れません');
+    const r = gdCrack(o); GDS.spent.add(o.uid); GDS.spDirty = true; gdSaveSoon();
+    if (r.neu && r.neu.c === 'c8') console.log('[⛏️地面採掘] ' + p.name + ' が 虹色の結晶のジオードを割った');
+    res(true, '', { old: o.id, neu: r.neu ? gdMakeId(r.neu) : '', res: r.res });
+  });
+  on('fxGdSell', async (d) => {
+    const p = players[socket.id]; if (!p || !GD_ON || !d || typeof d !== 'object') return;
+    const res = (ok, why, ex) => socket.emit('fxGdRes', Object.assign({ op: 'sell', ok: ok, why: why || '' }, ex || {}));
+    if (!fxRate(p, 'gdSell', 0.5, 2)) return res(false, '少し待ってから売ってください');
+    if (!gdStation(p)) return res(false, '研磨所の近くで売れます');
+    const cur = d.cur === 'kp' ? 'kp' : 'fk', ids = Array.isArray(d.ids) ? d.ids.slice(0, 60) : [], ok = [], uids = new Set();
+    let total = 0;
+    ids.forEach((id) => { const o = gdParse(id); if (!o || GDS.spent.has(o.uid) || uids.has(o.uid)) return; uids.add(o.uid); ok.push(o); total += gdValue(o); });
+    if (!ok.length) return res(false, '売れる物がありません（もう売った物かも）');
+    ok.forEach((o) => GDS.spent.add(o.uid)); GDS.spDirty = true; gdSaveSoon();
+    if (cur === 'fk') { const fk = Math.floor(total + 1e-9); console.log('[⛏️地面採掘] ' + p.name + ' が ' + ok.length + ' 個を ' + fk + ' FK で売った'); return res(true, '', { ids: ok.map((o) => o.id), fk: fk, kp: 0 }); }
+    const kp = Math.floor(total * GD_KP_PER_FK + 1e-9);
+    if (!p.id) { ok.forEach((o) => GDS.spent.delete(o.uid)); return res(false, 'KP のアカウントがわかりません（入り直してください）'); }
+    let j = null; try { j = await fxGasPost({ action: 'fpsMineSell', secret: TRADE_SECRET, uid: String(p.id), kp: kp, n: ok.length }, 25000); } catch (e) { j = null; }
+    if (!j || j.status !== 'success') { ok.forEach((o) => GDS.spent.delete(o.uid)); return res(false, (j && j.msg) ? String(j.msg).slice(0, 80) : 'KP に換えられませんでした（GAS に gas_fx88_fx89.gs を貼ってね）。もう一度'); }
+    const added = Math.max(0, Math.min(kp, Number(j.added) | 0)), left = Math.floor((kp - added) / GD_KP_PER_FK);
+    console.log('[⛏️地面採掘] ' + p.name + ' が ' + ok.length + ' 個を ' + added + ' KP で売った' + (left ? '（上限で ' + left + ' FK）' : ''));
+    res(true, '', { ids: ok.map((o) => o.id), kp: added, fk: left, point: typeof j.point === 'number' ? j.point : undefined, note: left ? '今日の KP の上限なので、残りは FK にしました' : '' });
+  });
   on('fxMapBreak', (d) => {   // つるはしで、マップの建物・岩・壁を壊した（名前はクライアントが決めた物）
     const p = players[socket.id];
     if (!p || !d || !Array.isArray(d.keys) || p.y >= NETHER_Y || !fxRate(p, 'mapbreak', 8, 12)) return;
@@ -4482,6 +4961,7 @@ on('fxInvis', async (d) => {
       if (!c) return;
       if (landAt(c[0] + 0.5, c[2] + 0.5)) return;   // ★ver.52：土地（買った敷地）の中のブロックは、爆発では壊れない（持ち主の爆発でも）
       const key = fxKeyOf(c[0], c[1], c[2]);
+      { const fb = fxBlocks.get(key), ff = FRAMES.get(key); if (fb && ff && ff.lock && FRAME_RE.test(fb.kind)) return; }   // ★ver.58：特別な物が入った額縁は、爆発で壊れない
       if (fxBlockRemoveKey(key)) gone.push(key);
     });
     (Array.isArray(d.maps) ? d.maps : []).slice(0, 400).forEach((k) => { if (fxMapKeyInfo(k)) maps.push(k); });
@@ -4934,6 +5414,7 @@ on('fxInvis', async (d) => {
     console.log('退出:', players[socket.id] ? players[socket.id].name : socket.id);
     try { trdLeft(socket.id); } catch (e) { console.error('[trade]', e); }   // ★トレード中なら、取りやめにする
     fxPlaneLast.delete(socket.id);   // ★飛行機の記憶も消す
+    try { if (players[socket.id] && players[socket.id].rod) io.to(GAME_ROOM).emit('fxRod', { op: 'end', sid: socket.id }); TNTS.forEach((t, id) => { if (t.sid === socket.id) { TNTS.delete(id); io.to(GAME_ROOM).emit('fxTnt', { op: 'gone', id: id }); } }); } catch (e) {}   // ★ver.58
     try { hlLeft(socket.id); } catch (e) { console.error('[heli]', e); }   // ★ヘリに乗っていた／持っていたなら、後始末
         fxrFreeRider(socket.id);   // ★乗っていたトロッコを空きにする
     if (fxPlaneSids.delete(socket.id)) io.to(GAME_ROOM).emit('plGone', { sid: socket.id, boom: 0 });
