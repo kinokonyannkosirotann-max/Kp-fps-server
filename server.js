@@ -1,6 +1,5 @@
-
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -21,12 +20,6 @@
 //   ★ver.20 の追加：エリトラの傾き（roll）を updateState で受け取り、全員に配る（1行だけ）
 //   ★ver.19 の追加：トレードの中継（申請→承認→両者承認で5秒→交換）／ Owner の BAN杖で Bot を倒す fxBanBot
 //   ★KP を含むトレードには、下の TRADE_SECRET（GAS の FX38_SECRET と同じ文字列）が要ります
-//
-//  ↓ ここから下は ver.18 のときの説明です
-//   ★今回の変更は「飛行機」だけです（ほかの動きは、今のサーバーと同じ）
-//    ・飛行機の最後の状態をサーバーが覚える → あとから入ってきた人にも、止まっている飛行機が見える
-//    ・飛行機を片づけた／持ち主が抜けた時は、覚えていた状態も消す
-//    ・誰もいなくなったら、飛行機の記憶もぜんぶ消す
 //
 //  これまでの主な機能：ブロック・壊れる建物の共有／ドロップアイテム／ゴッドライフル／Botの武器／宝箱／台座・地雷／
 //   通信量の削減（位置は「ゲームに入っている人」にだけ）／Owner専用 /kick・BAN杖／本人確認つきの参加／ダメージの不正対策
@@ -93,7 +86,7 @@ app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼
 const SERVER_VERSION = 21;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbwroJ-CYLY7E0Q0k-7EM6yaApJonxKFD26bxF_G4mS4Mdx5hNQip5XEqQtm_gEJElU/exec';   // ★★ここに、GAS 空のままだと、/kick も BAN杖も、だれも使えません（安全側）
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbz6ma7RIAmuUSBimDynGwTbOS65SQvW7LhViOC4rM9MCHV4yG3h6o7iOlRoFemgPZ4/exec';   // ★★ここに、GAS 空のままだと、/kick も BAN杖も、だれも使えません（安全側）
 const FX_BAN_SHOW_MS = 3500;          // BANの演出：相手の上にテレポートしてから、落ちてくるまで待つ時間(ms)
 const fxOwnerCache = new Map();   // 'ID' → { owner, at }（同じ人を何度もGASに聞かないための記憶。30秒）
 const fxPlaneSids = new Set();         // 飛行機を出している人（ほかの人に、飛行機の形を見せるため）
@@ -1800,7 +1793,7 @@ function guard(name, fn) {   // 1つの通信でエラーが出ても、サー�
 // ==========================================
 const FX_HIT_SAFE_R = 10.5, FX_HIT_SAFE_Y = 88;   // 出現の塔（半径9・てっぺん約92m）の上からは、ダメージを出せない（クライアントの「塔を出るまで攻撃できない」と同じ）
 const FX_HIT_ORBITAL_RE = /^(nuke[0-9]*|stab|railgun|godrifle|gm_star|gm_seal|gm_holy)$/;   // ★ver.52：とても強い魔導書も、別の入れ物で数える
-const FX_FX84_RE = /^(gm_(fire|frost|thunder|heal|ward|gale|blink|mine|star|seal|holy)|item_(ore_[a-z]+|fk_coin|gm_[a-z]+_[1-5]|fx19_b_[a-z0-9_]{1,14}))$/;   // ★ver.53：fx84 の建築ブロック（item_fx19_b_〜）も通す   // ★ver.52：魔導書の魔法・鉱山のアイテム（台帳になくても通す）
+const FX_FX84_RE = /^(gm_(fire|frost|thunder|heal|ward|gale|blink|mine|star|seal|holy)|item_(ore_[a-z]+|fk_coin|gm_[a-z]+_[1-5]|fx19_b_[a-z0-9_]{1,14}|fx87_[a-z0-9_]{1,24}))$/;   // ★ver.53：fx84 の建築ブロック（item_fx19_b_〜）も通す   // ★ver.52：魔導書の魔法・鉱山のアイテム（台帳になくても通す）
 const FX_GM_ULT_HIT_RE = /^gm_(star|seal|holy)$/;   // ★ver.52：とても強い魔導書（/grimoire で Owner と確かめた人だけ）
 //   // 大きなダメージが出てよい武器（別の入れ物で数える）
 const FX_ACTION_WINDOW_MS = 45000;   // 「撃った／振った」知らせから、この時間の間だけヒットを受け付ける（0 にすると、この確認をしない）
@@ -2458,7 +2451,8 @@ function landBlocksDump() {
   fxBoxes.forEach((x, key) => { const blk = fxBlocks.get(key); if (blk && x.items.length && landAt(blk.x + 0.5, blk.z + 0.5)) c[key] = x.items.map((it) => [it.k, it.id, it.n, it.am, it.at]); });
   const h = [];   // ★ver.56：土地で掘った穴 [x, z, lo, hi]
   digCols.forEach((col, idx) => { if (idx < DIG_N * DIG_N) return; const ix = idx % DIG_N - DIG_HALF, iz = Math.floor(idx / DIG_N) - DIG_HALF; if (landAt(ix + 0.5, iz + 0.5) && (col.lo || col.hi)) h.push([ix, iz, col.lo >>> 0, col.hi >>> 0]); });
-  return JSON.stringify({ v: 1, at: Date.now(), o: owners, b: b, c: c, h: h });
+  const L = mechLocksOf((key) => { const q = fxParseKey(key); return !!q && !!landAt(q[0] + 0.5, q[2] + 0.5); });   // ★ver.57：南京錠
+  return JSON.stringify({ v: 1, at: Date.now(), o: owners, b: b, c: c, h: h, L: L });
 }
 function landBlocksRestore(json) {
   let d = null; try { d = JSON.parse(json || '{}'); } catch (e) { return 0; }
@@ -2486,6 +2480,8 @@ function landBlocksRestore(json) {
     digCols.set(digIdx(ix, iz), { lo: lo, hi: hi, t: Date.now() }); hq.push(ix, iz, lo, hi);
   });
   if (hq.length) { console.log('[保存] 土地の穴 ' + (hq.length / 4) + ' 列をもどしました'); if (Object.keys(players).length) digBroadcast(hq); }
+  (Array.isArray(d.L) ? d.L : []).forEach((e) => { if (!Array.isArray(e) || e.length < 2) return; const key = String(e[0]), num = String(e[1]), q = fxParseKey(key), bb = fxBlocks.get(key); if (q && /^\d{6}$/.test(num) && bb && mkDoor(bb.kind) && landAt(q[0] + 0.5, q[2] + 0.5)) MECH.locks.set(key, num); });   // ★ver.57
+  if (MECH.locks.size && Object.keys(players).length) io.emit('fxLockList', { keys: Array.from(MECH.locks.keys()) });
   if (n && Object.keys(players).length) io.to(GAME_ROOM).emit('fxBlockList', fxBlockSnapshot());
   return n;
 }
@@ -2933,6 +2929,109 @@ function gmNum(v, a, b) { v = Number(v); return Number.isFinite(v) ? Math.max(a,
 //   ※ブロックと同じく、サーバーの記憶だけ（再起動すると消える）。誰もいなくなった時も、買った土地の中なら残る
 // ==========================================
 const BOX_KIND = 'chest', BOX_SLOTS = 27, BOX_REACH = 8;
+// ==========================================
+// ★ver.57：ドア・カーテン・レバー・ピストン・南京錠・フィル（Owner）
+//   ・ドア：下の段 b_dr(o)_x/z・上の段 b_dr(o)t_x/z（o＝開いている）。だれでも開け閉めできる（南京錠が付いていたら、合う鍵の人だけ）
+//   ・カーテン：b_ct(o)_色_x/z。つながっている同じ色のカーテンを、まとめて開け閉め
+//   ・レバー：b_lever（オフ）／b_lever1（オン）。となり（または、となりのブロックのとなり）のピストンを動かす
+//   ・ピストン：b_ps_向き（ちぢんでいる）／b_psx_向き（のびている）＋ 頭 b_ph_向き。のびる時、前のブロックを12個まで押す。
+//     ちぢむ時は、頭にくっついているブロック1個だけを引く（ねばるピストン）。押されたブロックの奥は、押されるだけ（引かれない）
+//   ・南京錠：ドアの下の段の key → 6けたの番号（土地の中の分は保存する）
+// ==========================================
+const MECH = { locks: new Map() };
+const PIS_D = { px: [1, 0, 0], nx: [-1, 0, 0], py: [0, 1, 0], ny: [0, -1, 0], pz: [0, 0, 1], nz: [0, 0, -1] };
+const PIS_PUSH_MAX = 12, FILL_MAX = 4096;
+const N6 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+function mkDoor(k) { const m = /^b_dr(o?)(t?)_([xz])$/.exec(String(k || '')); return m ? { open: !!m[1], top: !!m[2], ax: m[3] } : null; }
+function doorKind(open, top, ax) { return 'b_dr' + (open ? 'o' : '') + (top ? 't' : '') + '_' + ax; }
+function mkCur(k) { const m = /^b_ct(o?)_([a-z])_([xz])$/.exec(String(k || '')); return m ? { open: !!m[1], c: m[2], ax: m[3] } : null; }
+function mkPis(k) { const m = /^b_p(s|sx|h)_(px|nx|py|ny|pz|nz)$/.exec(String(k || '')); return m ? { t: m[1], d: m[2], v: PIS_D[m[2]] } : null; }
+const isLeverOn = (b) => !!b && b.kind === 'b_lever1';
+function mechOut() { return { rm: [], add: [], lk: [], land: false }; }
+function mechTouch(out, x, z) { if (LAND_ON && landAt(x + 0.5, z + 0.5)) out.land = true; }
+function mechFlush(out) {   // まとめて、みんなに知らせる（消す → 足す の順）
+  if (out.rm.length) io.emit('fxBlockRemove', { keys: out.rm, fx: false });
+  const last = new Map(); out.add.forEach((b) => last.set(fxKeyOf(b.x, b.y, b.z), b));
+  last.forEach((b, k) => { if (fxBlocks.get(k) === b) io.emit('fxBlockAdd', { x: b.x, y: b.y, z: b.z, kind: b.kind, by: b.ownerName }); });
+  out.lk.forEach((e) => io.emit('fxLockSet', { key: e[0], on: !!e[1] }));
+  if (out.land) saveDirty();
+}
+function mechCellOk(x, y, z, land, any) {   // ピストン・フィルでブロックが入ってよい升目か
+  if (y > FX_BLOCK_MAX_Y || y < -64) return false;
+  const inPlot = landInPlot(x + 0.5, z + 0.5);
+  if (landOnRoad(x + 0.5, z + 0.5)) return false;
+  if (!inPlot && (x < -FX_BLOCK_HALF || x + 1 > FX_BLOCK_HALF || z < -FX_BLOCK_HALF || z + 1 > FX_BLOCK_HALF)) return false;
+  if (!any && landAt(x + 0.5, z + 0.5) !== land) return false;   // ちがう土地には押し出さない
+  if (y < 0 && !(DIG_ON && digAirAt(x, y, z))) return false;
+  if (Math.abs(x + 0.5 - ONLINE_TOWER.x) < 14 && Math.abs(z + 0.5 - ONLINE_TOWER.z) < 14 && y > FX_TOWER_TOP_Y - 6) return false;
+  return true;
+}
+function pisMovable(b) { return !!b && b.kind !== BOX_KIND && b.kind !== 'b_obsid' && !/^b_p(sx|h)_/.test(b.kind); }
+function pisPowered(x, y, z) {   // となり、または、となりのブロックのとなりに、オンのレバーがある
+  for (const a of N6) {
+    const b1 = fxBlocks.get(fxKeyOf(x + a[0], y + a[1], z + a[2])); if (!b1) continue;
+    if (isLeverOn(b1)) return true;
+    if (b1.kind === 'b_lever' || mkPis(b1.kind)) continue;
+    for (const c of N6) if (isLeverOn(fxBlocks.get(fxKeyOf(b1.x + c[0], b1.y + c[1], b1.z + c[2])))) return true;
+  }
+  return false;
+}
+function mechMove(b, nx, ny, nz, out) {   // ブロック1個を動かす（持ち主はそのまま）
+  const ok = fxKeyOf(b.x, b.y, b.z), nk = fxKeyOf(nx, ny, nz);
+  mechTouch(out, b.x, b.z); mechTouch(out, nx, nz);
+  if (fxBlocks.get(ok) === b) fxBlocks.delete(ok);
+  out.rm.push(ok);
+  b.x = nx; b.y = ny; b.z = nz; fxBlocks.set(nk, b); out.add.push(b);
+  if (MECH.locks.has(ok)) { const v = MECH.locks.get(ok); MECH.locks.delete(ok); MECH.locks.set(nk, v); out.lk.push([ok, false], [nk, true]); }
+}
+function pisUpdate(x, y, z, out) {
+  const b = fxBlocks.get(fxKeyOf(x, y, z)), P = b && mkPis(b.kind); if (!P || P.t === 'h') return;
+  const want = pisPowered(x, y, z), ext = P.t === 'sx', v = P.v, land = landAt(x + 0.5, z + 0.5);
+  const hx = x + v[0], hy = y + v[1], hz = z + v[2], hk = fxKeyOf(hx, hy, hz);
+  if (want && !ext) {   // のびる
+    const chain = []; let cx = hx, cy = hy, cz = hz;
+    for (;;) { const nb = fxBlocks.get(fxKeyOf(cx, cy, cz)); if (!nb) break; if (!pisMovable(nb) || chain.length >= PIS_PUSH_MAX) return; chain.push(nb); cx += v[0]; cy += v[1]; cz += v[2]; }
+    if (!mechCellOk(cx, cy, cz, land, false) || !mechCellOk(hx, hy, hz, land, false)) return;
+    for (let i = chain.length - 1; i >= 0; i--) { const c = chain[i]; mechMove(c, c.x + v[0], c.y + v[1], c.z + v[2], out); }
+    const head = { x: hx, y: hy, z: hz, kind: 'b_ph_' + P.d, owner: b.owner, ownerName: b.ownerName };
+    fxBlocks.set(hk, head); fxBlockOwned[b.owner] = (fxBlockOwned[b.owner] || 0) + 1; out.add.push(head);
+    b.kind = 'b_psx_' + P.d; out.add.push(b); mechTouch(out, x, z);
+  } else if (!want && ext) {   // ちぢむ（頭にくっついているブロックを1個だけ引く）
+    const hb = fxBlocks.get(hk);
+    if (hb && hb.kind === 'b_ph_' + P.d) { fxBlocks.delete(hk); out.rm.push(hk); const n = (fxBlockOwned[hb.owner] || 1) - 1; if (n > 0) fxBlockOwned[hb.owner] = n; else delete fxBlockOwned[hb.owner]; }
+    b.kind = 'b_ps_' + P.d; out.add.push(b); mechTouch(out, x, z);
+    const sb = fxBlocks.get(fxKeyOf(hx + v[0], hy + v[1], hz + v[2]));
+    if (sb && pisMovable(sb) && !fxBlocks.has(hk) && mechCellOk(hx, hy, hz, land, false) && landAt(sb.x + 0.5, sb.z + 0.5) === land) mechMove(sb, hx, hy, hz, out);
+  }
+}
+function pisAround(x, y, z, out) {   // レバーのまわりのピストンを動かす
+  for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) for (let dz = -2; dz <= 2; dz++) {
+    if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) > 3) continue;
+    const b = fxBlocks.get(fxKeyOf(x + dx, y + dy, z + dz)); if (b && mkPis(b.kind)) pisUpdate(b.x, b.y, b.z, out);
+  }
+}
+function mechAfterPlace(b) {   // 置いた後：ピストンは、もうレバーがオンなら、すぐのびる
+  if (!b || !mkPis(b.kind)) return;
+  const out = mechOut(); pisUpdate(b.x, b.y, b.z, out); mechFlush(out);
+}
+function mechAfterBreak(b, sock) {   // 壊した後：ドアのもう半分・南京錠・ピストンの頭・オンのレバー
+  if (!b) return;
+  const out = mechOut(), dr = mkDoor(b.kind), P = mkPis(b.kind);
+  if (dr) {
+    const ly = dr.top ? b.y - 1 : b.y, lk = fxKeyOf(b.x, ly, b.z), ok = fxKeyOf(b.x, dr.top ? b.y - 1 : b.y + 1, b.z), ob = fxBlocks.get(ok), om = ob && mkDoor(ob.kind);
+    if (om && om.ax === dr.ax && om.top !== dr.top) { fxBlockRemoveKey(ok); out.rm.push(ok); mechTouch(out, b.x, b.z); }
+    if (MECH.locks.has(lk)) { const num = MECH.locks.get(lk); MECH.locks.delete(lk); out.lk.push([lk, false]); mechTouch(out, b.x, b.z); if (sock) sock.emit('fxLockDrop', { num: num }); }
+  } else if (P && P.t === 'sx') {
+    const hk = fxKeyOf(b.x + P.v[0], b.y + P.v[1], b.z + P.v[2]), hb = fxBlocks.get(hk);
+    if (hb && hb.kind === 'b_ph_' + P.d) { fxBlockRemoveKey(hk); out.rm.push(hk); mechTouch(out, b.x, b.z); }
+  } else if (P && P.t === 'h') {   // 頭だけ壊した → ピストンはちぢんだ形にもどる
+    const bk = fxKeyOf(b.x - P.v[0], b.y - P.v[1], b.z - P.v[2]), bb = fxBlocks.get(bk);
+    if (bb && bb.kind === 'b_psx_' + P.d) { bb.kind = 'b_ps_' + P.d; out.add.push(bb); mechTouch(out, bb.x, bb.z); }
+  } else if (b.kind === 'b_lever1') pisAround(b.x, b.y, b.z, out);
+  mechFlush(out);
+}
+function mechLocksOf(fn) { const o = []; MECH.locks.forEach((num, key) => { if (!fn || fn(key)) o.push([key, num]); }); return o; }
+
 const BOX_DENY_RE = /^(item_)?(craft_table|star_book|gm_(star|seal|holy)_[1-5])$/;   // アカウントごとのアイテムは入れない
 const fxBoxes = new Map();         // ブロックのキー → { items: [{k,id,n,am,at}], view: Set(見ている人) }
 function boxPub(key, x) { return { key: key, items: x.items.map((it) => ({ k: it.k, id: it.id, n: it.n, am: it.am, at: it.at })), max: BOX_SLOTS }; }
@@ -4256,6 +4355,7 @@ on('fxInvis', async (d) => {
   // ---- ブロック（⑲）：置く・壊す・爆発で壊れる／マップの建物を壊す ----
   on('fxBlockSync', () => {   // いまの全部を教えて（参加した時・つなぎ直した時・食い違った時）
     socket.emit('fxBlockList', fxBlockSnapshot());
+    socket.emit('fxLockList', { keys: Array.from(MECH.locks.keys()) });   // ★ver.57
   });
   on('fxBlockPlace', (d) => {
         if (!IS_MAIN && !WCFG.blocks) { const c0 = fxCell(d); if (c0) socket.emit('fxBlockDenied', { act: 'place', x: c0[0], y: c0[1], z: c0[2], reason: 'このサーバーではブロックを使えません' }); return; }
@@ -4269,6 +4369,7 @@ on('fxInvis', async (d) => {
     if (why) { deny(why); return; }
     const b = fxBlockAddNow(socket.id, p, c[0], c[1], c[2], kind);
     io.emit('fxBlockAdd', { x: b.x, y: b.y, z: b.z, kind: b.kind, by: b.ownerName });   // 置いた本人にも届く（本人の画面の「予想」を確かなものにする）
+    try { mechAfterPlace(b); } catch (e) { console.error('[mech]', e && e.message); }   // ★ver.57
   });
   on('fxBlockBreak', (d) => {   // つるはしで壊した
     const p = players[socket.id], c = fxCell(d);
@@ -4282,6 +4383,83 @@ on('fxInvis', async (d) => {
     }
     fxBlockRemoveKey(key);
     io.emit('fxBlockRemove', { keys: [key], fx: true });
+    try { mechAfterBreak(b, socket); } catch (e) { console.error('[mech]', e && e.message); }   // ★ver.57
+  });
+  // ★ver.57：ドア・カーテン・レバーを使う（だれでも。南京錠のドアは、合う鍵の人だけ）
+  on('fxUse', (d) => {
+    const p = players[socket.id], c = fxCell(d);
+    if (!p || !c || !fxRate(p, 'use', 6, 8)) return;
+    const res = (ok, why, extra) => socket.emit('fxUseRes', Object.assign({ ok: !!ok, why: String(why || ''), x: c[0], y: c[1], z: c[2] }, extra || {}));
+    if (p.y >= NETHER_Y || !fxNear(p, c[0] + 0.5, c[1] + 0.5, c[2] + 0.5, FX_BLOCK_REACH)) { res(false, '遠すぎます。近づいてください'); return; }
+    const b = fxBlocks.get(fxKeyOf(c[0], c[1], c[2])); if (!b) { res(false, ''); return; }
+    const out = mechOut(), dr = mkDoor(b.kind), cu = mkCur(b.kind);
+    if (dr) {
+      const ly = dr.top ? b.y - 1 : b.y, num = MECH.locks.get(fxKeyOf(b.x, ly, b.z));
+      if (num) { const keys = Array.isArray(d.keys) ? d.keys.slice(0, 60).map(String) : []; if (keys.indexOf(num) < 0) { res(false, '🔒 鍵がかかっています（合う鍵を持っていません）', { locked: true }); return; } }
+      const open = !dr.open;
+      [[ly, false], [ly + 1, true]].forEach((e) => { const bb = fxBlocks.get(fxKeyOf(b.x, e[0], b.z)), m = bb && mkDoor(bb.kind); if (m && m.ax === dr.ax && m.top === e[1]) { bb.kind = doorKind(open, e[1], dr.ax); out.add.push(bb); } });
+      mechTouch(out, b.x, b.z); mechFlush(out); res(true, open ? 'open' : 'close', { door: true }); return;
+    }
+    if (cu) {   // つながっている同じ色・同じ向きのカーテンを、まとめて
+      const open = !cu.open, seen = new Set([fxKeyOf(b.x, b.y, b.z)]), q = [b], list = [];
+      const dirs = cu.ax === 'x' ? [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]] : [[0, 0, 1], [0, 0, -1], [0, 1, 0], [0, -1, 0]];
+      while (q.length && list.length < 64) {
+        const x = q.shift(); list.push(x);
+        dirs.forEach((a) => { const k = fxKeyOf(x.x + a[0], x.y + a[1], x.z + a[2]); if (seen.has(k)) return; const bb = fxBlocks.get(k), m = bb && mkCur(bb.kind); if (m && m.c === cu.c && m.ax === cu.ax && m.open === cu.open) { seen.add(k); q.push(bb); } });
+      }
+      list.forEach((bb) => { bb.kind = 'b_ct' + (open ? 'o' : '') + '_' + cu.c + '_' + cu.ax; out.add.push(bb); mechTouch(out, bb.x, bb.z); });
+      mechFlush(out); res(true, open ? 'open' : 'close'); return;
+    }
+    if (b.kind === 'b_lever' || b.kind === 'b_lever1') {
+      b.kind = b.kind === 'b_lever' ? 'b_lever1' : 'b_lever'; out.add.push(b); mechTouch(out, b.x, b.z);
+      pisAround(b.x, b.y, b.z, out); mechFlush(out); res(true, b.kind === 'b_lever1' ? 'on' : 'off'); return;
+    }
+    res(false, '');
+  });
+  // ★ver.57：南京錠を付ける（set）／鍵で外す（take）
+  on('fxLock', (d) => {
+    const p = players[socket.id], c = fxCell(d);
+    if (!p || !c || !d || !fxRate(p, 'lock', 3, 5)) return;
+    const op = d.op === 'take' ? 'take' : 'set', num = String(d.num || '');
+    const res = (ok, why) => socket.emit('fxLockRes', { ok: !!ok, why: String(why || ''), op: op, num: num });
+    if (!/^\d{6}$/.test(num)) { res(false, '番号が正しくありません'); return; }
+    if (p.y >= NETHER_Y || !fxNear(p, c[0] + 0.5, c[1] + 0.5, c[2] + 0.5, FX_BLOCK_REACH)) { res(false, '遠すぎます。近づいてください'); return; }
+    const b = fxBlocks.get(fxKeyOf(c[0], c[1], c[2])), dr = b && mkDoor(b.kind);
+    if (!dr) { res(false, '南京錠はドアにだけ付けられます'); return; }
+    const lk = fxKeyOf(b.x, dr.top ? b.y - 1 : b.y, b.z), cur = MECH.locks.get(lk), L = landAt(b.x + 0.5, b.z + 0.5);
+    if (op === 'set') {
+      if (cur) { res(false, 'このドアには、もう南京錠が付いています'); return; }
+      if (L && !landCan(L, p, 'build')) { res(false, 'ここは ' + L.on + ' さんの土地です（付けられません）'); return; }
+      MECH.locks.set(lk, num); io.emit('fxLockSet', { key: lk, on: true }); if (L) saveDirty(); res(true, ''); return;
+    }
+    if (!cur) { res(false, 'このドアには南京錠が付いていません'); return; }
+    if (cur !== num) { res(false, '番号が合いません'); return; }
+    MECH.locks.delete(lk); io.emit('fxLockSet', { key: lk, on: false }); if (L) saveDirty(); res(true, '');
+  });
+  // ★ver.57：Owner だけ：フィルブロック（2つの角の間を、まとめてブロックでうめる）
+  on('fxFill', (d) => {
+    const p = players[socket.id];
+    if (!p || !d || !fxRate(p, 'fill', 1, 3)) return;
+    const res = (o) => socket.emit('fxFillRes', o);
+    (async () => {
+      if (!(await fxOwnerRefresh(false))) { res({ ok: false, why: 'Owner だけが使えます' }); return; }
+      if (d.op === 'give') { res({ ok: true, give: true }); return; }
+      const A = Array.isArray(d.a) ? fxCell({ x: d.a[0], y: d.a[1], z: d.a[2] }) : null, B = Array.isArray(d.b) ? fxCell({ x: d.b[0], y: d.b[1], z: d.b[2] }) : null;
+      const kind = typeof d.kind === 'string' ? d.kind : '';
+      if (!A || !B) { res({ ok: false, why: '角が正しくありません' }); return; }
+      if (!FX_BLOCK_KIND_RE.test(kind) || kind === BOX_KIND || /^b_(dr|ps|ph|door|piston|lever)/.test(kind)) { res({ ok: false, why: 'そのブロックではうめられません' }); return; }
+      const x0 = Math.min(A[0], B[0]), x1 = Math.max(A[0], B[0]), y0 = Math.min(A[1], B[1]), y1 = Math.max(A[1], B[1]), z0 = Math.min(A[2], B[2]), z1 = Math.max(A[2], B[2]);
+      const vol = (x1 - x0 + 1) * (y1 - y0 + 1) * (z1 - z0 + 1);
+      if (vol > FILL_MAX) { res({ ok: false, why: '大きすぎます（' + FILL_MAX + ' 個まで）' }); return; }
+      const maxN = Math.max(0, Math.min(vol, Math.floor(Number(d.n) || 0))), add = [];
+      for (let y = y0; y <= y1 && add.length < maxN; y++) for (let x = x0; x <= x1 && add.length < maxN; x++) for (let z = z0; z <= z1 && add.length < maxN; z++) {
+        if (fxBlocks.has(fxKeyOf(x, y, z)) || !mechCellOk(x, y, z, null, true) || fxBodyHits(x, y, z, null)) continue;
+        const b = fxBlockAddNow(socket.id, p, x, y, z, kind); add.push([b.x, b.y, b.z, b.kind, b.ownerName]);
+      }
+      for (let i = 0; i < add.length; i += 1500) io.emit('fxBlockMany', { add: add.slice(i, i + 1500) });
+      console.log('[fill] ' + p.name + ' が ' + kind + ' を ' + add.length + ' 個');
+      res({ ok: true, n: add.length, kind: kind });
+    })().catch((e) => console.error('[fill]', e && e.message));
   });
   on('fxMapBreak', (d) => {   // つるはしで、マップの建物・岩・壁を壊した（名前はクライアントが決めた物）
     const p = players[socket.id];
