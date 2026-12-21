@@ -1,5 +1,7 @@
+
+
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -1652,7 +1654,7 @@ const FKM = IS_MAIN ? (function () {
 
   return {
     pub(out) {   // 本物のプレイヤーと同じ項目・同じ順番
-      for (const f of F.values()) out[f.pid] = { name: f.name, x: round2(f.x), y: round2(originOf(f)), z: round2(f.z), yaw: round3(f.yaw), pitch: round3(f.pitch), weaponId: held(f), health: round2(Math.max(0, f.health)), armor: f.armor, costume: '', crouching: f.crouching, isGliding: f.isGliding, isParachuting: !!f.isParachuting, roll: f.isGliding && f.gl && Math.abs(f.gl.bank) > 0.002 ? round2(clamp(f.gl.bank * G39.BODY, -1.5708, 1.5708)) : 0, hs: 0 };
+      for (const f of F.values()) out[f.pid] = { name: f.name, x: round2(f.x), y: round2(originOf(f)), z: round2(f.z), yaw: round3(f.yaw), pitch: round3(f.pitch), weaponId: held(f), health: round2(Math.max(0, f.health)), armor: f.armor, costume: '', bcol: fkBcol(f), crouching: f.crouching, isGliding: f.isGliding, isParachuting: !!f.isParachuting, roll: f.isGliding && f.gl && Math.abs(f.gl.bank) > 0.002 ? round2(clamp(f.gl.bank * G39.BODY, -1.5708, 1.5708)) : 0, hs: 0 };
     },
     count: () => F.size,
     has: (pid) => F.has(String(pid || '')),
@@ -2136,6 +2138,7 @@ function fxBlockRemoveKey(key) {   // 1個消す（消せたら true）
   if (!b) return false;
   if (b.kind === BOX_KIND) boxSpill(key);   // ★ver.49：チェストの中身は、その場に落とし物として出る
   if (FRAME_RE.test(b.kind)) frameSpill(key, b);   // ★ver.58：額縁の中身も、その場に落ちる
+  if (SIGN_RE.test(b.kind)) signDrop(key);   // ★ver.59：看板の文字
   fxBlocks.delete(key);
   if (LAND_ON && landAt(b.x + 0.5, b.z + 0.5)) saveDirty();   // ★ver.50
   const n = (fxBlockOwned[b.owner] || 1) - 1;
@@ -2465,7 +2468,8 @@ function landBlocksDump() {
   digCols.forEach((col, idx) => { if (idx < DIG_N * DIG_N) return; const ix = idx % DIG_N - DIG_HALF, iz = Math.floor(idx / DIG_N) - DIG_HALF; if (landAt(ix + 0.5, iz + 0.5) && (col.lo || col.hi)) h.push([ix, iz, col.lo >>> 0, col.hi >>> 0]); });
   const L = mechLocksOf((key) => { const q = fxParseKey(key); return !!q && !!landAt(q[0] + 0.5, q[2] + 0.5); });   // ★ver.57：南京錠
   const F = framesDump();   // ★ver.58：額縁の中身
-  return JSON.stringify({ v: 1, at: Date.now(), o: owners, b: b, c: c, h: h, L: L, F: F });
+  const S = signsDump();    // ★ver.59：看板の文字
+  return JSON.stringify({ v: 1, at: Date.now(), o: owners, b: b, c: c, h: h, L: L, F: F, S: S });
 }
 function landBlocksRestore(json) {
   let d = null; try { d = JSON.parse(json || '{}'); } catch (e) { return 0; }
@@ -2497,6 +2501,7 @@ function landBlocksRestore(json) {
   if (MECH.locks.size && Object.keys(players).length) io.emit('fxLockList', { keys: Array.from(MECH.locks.keys()) });
   if (n && Object.keys(players).length) io.to(GAME_ROOM).emit('fxBlockList', fxBlockSnapshot());
   try { const nf = framesRestore(d.F); if (nf) console.log('[保存] 額縁の中身 ' + nf + ' 個をもどしました'); } catch (e) { console.warn('[保存] 額縁', e && e.message); }   // ★ver.58
+  try { const ns = signsRestore(d.S); if (ns) console.log('[保存] 看板の文字 ' + ns + ' 枚をもどしました'); } catch (e) { console.warn('[保存] 看板', e && e.message); }   // ★ver.59
   return n;
 }
 async function saveLoad() {   // 起動した時：保存してある物を読む（読めるまで1分ごとに）
@@ -3153,7 +3158,7 @@ function mechCellOk(x, y, z, land, any) {   // ピストン・フィルでブロ
   if (Math.abs(x + 0.5 - ONLINE_TOWER.x) < 14 && Math.abs(z + 0.5 - ONLINE_TOWER.z) < 14 && y > FX_TOWER_TOP_Y - 6) return false;
   return true;
 }
-function pisMovable(b) { return !!b && b.kind !== BOX_KIND && b.kind !== 'b_obsid' && !/^b_p(sx|h)_/.test(b.kind) && !/^b_drf_/.test(b.kind); }   // ★ver.58：額縁も動かない
+function pisMovable(b) { return !!b && b.kind !== BOX_KIND && b.kind !== 'b_obsid' && !/^b_p(sx|h)_/.test(b.kind) && !/^b_dr[fs]_/.test(b.kind); }   // ★ver.58：額縁も動かない（★ver.59：看板も）
 // ==========================================
 // 🖼️ ★ver.58：額縁（ブロックの種類 b_drf_向き）。中身はサーバーが持つ。だれでも取り出せる（人の土地は設定しだい）
 //   神器・飛行機などの特別な物は、飾った本人と Owner だけが取り出せる・壊せる（トレードできない物の抜け道にならないように）
@@ -3197,6 +3202,34 @@ function framesRestore(F) {
 // ==========================================
 // 🎣 ★ver.58：釣り竿（引っかけた相手を引っぱる。サーバーが位置から力を決める）・🧨 TNT（置いた人のクライアントが動かして、爆発させる）
 // ==========================================
+// ==========================================
+// 🪧 ★ver.59：看板（ブロックの種類 b_drs_向き）。文字はサーバーが持つ（土地の中の看板は保存される）
+//   書きかえられるのは：置いた本人・その土地で建築できる人・Owner。ミュート中の人は書けない
+// ==========================================
+const SIGN_RE = /^b_drs_(px|nx|pz|nz|py|ny)$/;
+const SIGN_LINES = 4, SIGN_CHARS = 14;
+const SIGNS = new Map();   // 'x,y,z' → { t: [行], c: '#rrggbb', r: 向き0〜7, b: 板0〜2, by, byName, at }
+function signClean(t) { return (Array.isArray(t) ? t : []).slice(0, SIGN_LINES).map((s) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, '').slice(0, SIGN_CHARS)); }
+function signPub(key, g) { return [key, g.t, g.c, g.r | 0, g.b | 0]; }
+function signList() { const out = []; SIGNS.forEach((g, key) => { const b = fxBlocks.get(key); if (b && SIGN_RE.test(b.kind)) out.push(signPub(key, g)); else SIGNS.delete(key); }); return out; }
+function signInLand(key) { const q = fxParseKey(key); return !!(LAND_ON && q && landAt(q[0] + 0.5, q[2] + 0.5)); }
+function signDrop(key) { if (!SIGNS.has(key)) return; SIGNS.delete(key); io.to(GAME_ROOM).emit('fxSignSet', { key: key, del: 1 }); if (signInLand(key)) saveDirty(); }
+function signsDump() { const S = []; SIGNS.forEach((g, key) => { if (signInLand(key)) S.push([key, g.t, g.c, g.r | 0, g.b | 0, g.by || '', g.byName || '']); }); return S; }
+function signsRestore(S) {
+  let n = 0;
+  (Array.isArray(S) ? S : []).forEach((e) => {
+    if (!Array.isArray(e) || e.length < 3) return;
+    const key = String(e[0]), b = fxBlocks.get(key);
+    if (!b || !SIGN_RE.test(b.kind) || SIGNS.has(key) || !signInLand(key)) return;
+    SIGNS.set(key, { t: signClean(e[1]), c: /^#[0-9a-f]{6}$/.test(String(e[2] || '')) ? String(e[2]) : '#111111', r: (Number(e[3]) | 0) & 7, b: Math.max(0, Math.min(2, Number(e[4]) | 0)), by: String(e[5] || ''), byName: String(e[6] || '').slice(0, 24), at: 0 }); n++;
+  });
+  if (n && Object.keys(players).length) io.to(GAME_ROOM).emit('fxSignList', { list: signList() });
+  return n;
+}
+// 🎨 ★ver.59：偽物プレイヤーの体の色（本物と同じように、選んでいる人もいる）
+const FK_BCOLS = ['#dd3333', '#2ecc71', '#f1c40f', '#e67e22', '#9b59b6', '#ff6fb5', '#1abc9c', '#00c8ff', '#1f2f6b', '#ecf0f1', '#7f8c8d', '#8b5a2b', '#222222'];
+function fkBcol(f) { if (f.bcol === undefined) f.bcol = Math.random() < 0.3 ? FK_BCOLS[Math.floor(Math.random() * FK_BCOLS.length)] : ''; return f.bcol; }
+
 const ROD_REACH = 36;
 const TNTS = new Map();   // id → { id, sid, x, y, z, vx, vy, vz, at }
 let tntSeq = 0;
@@ -3655,7 +3688,7 @@ io.on('connection', (socket) => {
         ipk: ipKey(ipOf(socket.request)),
         name: name,
         x: ONLINE_TOWER.x, y: SPAWN_Y, z: ONLINE_TOWER.z, yaw: 0, pitch: 0,
-        weaponId: 'pistol', health: 100, armor: '0,0,0,0', costume: '', crouching: false,
+        weaponId: 'pistol', health: 100, armor: '0,0,0,0', costume: '', bcol: '', crouching: false,
         velX: 0, velZ: 0, lastUpdateT: 0, lastGodHitAt: 0, cbJoin: Date.now()
       };
       console.log('参加:', name);
@@ -4644,6 +4677,7 @@ on('fxInvis', async (d) => {
     socket.emit('fxBlockList', fxBlockSnapshot());
     socket.emit('fxLockList', { keys: Array.from(MECH.locks.keys()) });   // ★ver.57
     socket.emit('fxFrameList', { list: frameList() });   // ★ver.58
+    socket.emit('fxSignList', { list: signList() });     // ★ver.59
   });
   on('fxBlockPlace', (d) => {
         if (!IS_MAIN && !WCFG.blocks) { const c0 = fxCell(d); if (c0) socket.emit('fxBlockDenied', { act: 'place', x: c0[0], y: c0[1], z: c0[2], reason: 'このサーバーではブロックを使えません' }); return; }
@@ -4753,6 +4787,32 @@ on('fxInvis', async (d) => {
   // ==========================================
   // ★ver.58：🖼️ 額縁・🎣 釣り竿・🧨 TNT・💥 爆撃の確認・⛏️💎 地面採掘ゾーン
   // ==========================================
+  // ==========================================
+  // ★ver.59：🎨 体の色・🪧 看板
+  // ==========================================
+  on('fxBodyCol', (d) => {   // マイクラのスキン（fxSkin）とは別
+    const p = players[socket.id]; if (!p || !fxRate(p, 'bcol', 1, 4)) return;
+    const c = String((d && d.c) || '').toLowerCase();
+    if (c && !/^#[0-9a-f]{6}$/.test(c)) return;
+    p.bcol = c;
+  });
+  on('fxSignSync', () => { socket.emit('fxSignList', { list: signList() }); });
+  on('fxSign', (d) => {
+    const p = players[socket.id], c = d && fxCell(d); if (!p || !c || !fxRate(p, 'sign', 1, 4)) return;
+    const key = fxKeyOf(c[0], c[1], c[2]), b = fxBlocks.get(key);
+    const res = (ok, why) => socket.emit('fxSignRes', { ok: ok, why: why || '', key: key });
+    if (!b || !SIGN_RE.test(b.kind)) return res(false, '看板がありません');
+    if (p.y >= NETHER_Y || !fxNear(p, c[0] + 0.5, c[1] + 0.5, c[2] + 0.5, FX_BLOCK_REACH + 2)) return res(false, '遠すぎます。近づいてください');
+    if (muteOf(p)) return res(false, '🔇 ミュート中は、看板に書けません');
+    const me = fxOwnerKey(p, socket.id), L = landAt(c[0] + 0.5, c[2] + 0.5);
+    if (!(p.owner || b.owner === me || (L && landCan(L, p, 'build')))) return res(false, L ? 'ここは ' + L.on + ' さんの土地です' : 'これは ' + (b.ownerName || 'ほかの人') + ' さんの看板です');
+    const g = { t: signClean(d.t), c: /^#[0-9a-f]{6}$/i.test(String(d.c || '')) ? String(d.c).toLowerCase() : '#111111', r: (Number(d.r) | 0) & 7, b: Math.max(0, Math.min(2, Number(d.b) | 0)), by: me, byName: String(p.name || '').slice(0, 24), at: Date.now() };
+    SIGNS.set(key, g);
+    io.to(GAME_ROOM).emit('fxSignSet', { key: key, t: g.t, c: g.c, r: g.r, b: g.b });
+    if (signInLand(key)) saveDirty();
+    console.log('[🪧看板] ' + p.name + '：' + JSON.stringify(g.t.filter((x) => x)) + '（' + key + '）');
+    res(true, '');
+  });
   on('fxFrameSync', () => { socket.emit('fxFrameList', { list: frameList() }); socket.emit('fxTnt', { op: 'list', list: Array.from(TNTS.values()).map(tntPub) }); });
   on('fxFrame', (d) => {
     const p = players[socket.id], c = d && fxCell(d); if (!p || !c || !fxRate(p, 'frame', 4, 6)) return;
