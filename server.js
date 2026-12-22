@@ -1,7 +1,6 @@
 
-
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -1654,7 +1653,7 @@ const FKM = IS_MAIN ? (function () {
 
   return {
     pub(out) {   // 本物のプレイヤーと同じ項目・同じ順番
-      for (const f of F.values()) out[f.pid] = { name: f.name, x: round2(f.x), y: round2(originOf(f)), z: round2(f.z), yaw: round3(f.yaw), pitch: round3(f.pitch), weaponId: held(f), health: round2(Math.max(0, f.health)), armor: f.armor, costume: '', bcol: fkBcol(f), crouching: f.crouching, isGliding: f.isGliding, isParachuting: !!f.isParachuting, roll: f.isGliding && f.gl && Math.abs(f.gl.bank) > 0.002 ? round2(clamp(f.gl.bank * G39.BODY, -1.5708, 1.5708)) : 0, hs: 0 };
+      for (const f of F.values()) out[f.pid] = { name: f.name, x: round2(f.x), y: round2(originOf(f)), z: round2(f.z), yaw: round3(f.yaw), pitch: round3(f.pitch), weaponId: held(f), health: round2(Math.max(0, f.health)), armor: f.armor, costume: '', bcol: fkBcol(f), crouching: f.crouching, pr: 0, isGliding: f.isGliding, isParachuting: !!f.isParachuting, roll: f.isGliding && f.gl && Math.abs(f.gl.bank) > 0.002 ? round2(clamp(f.gl.bank * G39.BODY, -1.5708, 1.5708)) : 0, hs: 0 };
     },
     count: () => F.size,
     has: (pid) => F.has(String(pid || '')),
@@ -3742,6 +3741,7 @@ io.on('connection', (socket) => {
     p.x = x; p.y = y; p.z = z; p.yaw = yaw;
     p.pitch = num(d.pitch, -1.6, 1.6, 0);            // ★上下の向き（頭・武器が上を向く）
     p.crouching = !!d.crouching;                      // ★しゃがみ（他の人の画面でもしゃがむ）
+    p.pr = (d.pr && p.crouching) ? 1 : 0;              // ★ver.60：🫳 伏せ（他の人の画面でも伏せた姿）
     p.weaponId = String(d.weaponId || 'pistol').slice(0, 30);
     if (fxWeaponBlock(p, p.weaponId, 'updateState')) p.weaponId = 'pistol';   // ★ver.32：台帳にない武器は、ほかの人には見せない
     p.health = num(d.health, -1000, 1000, p.health);
