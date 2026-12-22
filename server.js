@@ -1,6 +1,6 @@
 
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -206,7 +206,7 @@ const TRADE_SECRET = 'Kinoko2013D';   // ★★GAS の「FX38_SECRET」と同じ
 //   （ブックマークレットなどで、勝手に作った武器を使う人への対策）。Owner が一度つながるまでは、台帳がないので何も止めない。false にすると、チェックを全部やめる
 const FX_WEAPON_GUARD = true;
 let fxWeaponIds = null;
-const FX_WEAPON_EXTRA = new Set(['pistol', 'bow', 'plane_gun', 'plane_bomb', 'heli_missile', 'kb_stick', 'banrod', 'turret', 'mine', 'fist', 'punch', 'melee', 'pet_peck', 'pet_shot', 'pet_skill', 'pet_arms', 'item_fx83_map', 'item_fx83_feather']);   // ★ver.38：ペットの攻撃の名前も通す   // 台帳に入っていなくても、いつも通す名前（飛行機・ヘリ・BAN杖など、決まった名前）
+const FX_WEAPON_EXTRA = new Set(['pistol', 'bow', 'plane_gun', 'plane_bomb', 'heli_missile', 'kb_stick', 'banrod', 'turret', 'mine', 'fist', 'punch', 'melee', 'pet_peck', 'pet_shot', 'pet_skill', 'pet_arms', 'item_fx83_map', 'item_fx83_feather', 'item_fx93_grab', 'pronuke', 'prostab', 'prorailgun']);   // ★ver.38：ペットの攻撃の名前も通す   // 台帳に入っていなくても、いつも通す名前（飛行機・ヘリ・BAN杖など、決まった名前）
 const FX_ITEMFLAG_WEAPONS = new Set(['plane_gun', 'plane_bomb', 'heli_missile']);   // ★ver.33：不正アイテムの疑いがある人が、ダメージを出せなくなる武器
 const FX_ITEMFLAG_MS = 30 * 60 * 1000;                                              // その「疑い」が続く時間（つなぎ直すと、消えます。でも、またズルをすればすぐ付きます）
 // 🗒️ ★ver.33：不正ログ。ログに出すのと同時に、GAS を通して、スプレッドシートの「不正ログ」タブに保存します（GAS を入れていなくても、ゲームは普通に動きます）
@@ -245,7 +245,7 @@ const players = {};
 // ---------- ★ver.14：通信量を減らす道具 ----------
 const GAME_ROOM = 'fpsGame';            // ゲームに入っている人だけの「部屋」。位置の知らせは、この部屋の人にだけ送る（チャット用の接続には送らない）
 const BCAST_KEEPALIVE_MS = 3500;        // 前回と同じ内容の時は、この間隔(ms)に1回だけ送る（動いている間は、0.1秒ごとのまま）
-const HIDE_KEYS = { velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, farAt: 1, brkFrom: 1, landIn: 1, chatSp: 1, nickReal: 1, cbUntil: 1, cbSent: 1, cbInv: 1, cbJoin: 1, dgS: 1, dgOut: 1, dgNear: 1, dgGot: 1, lookSid: 1, gmUlt: 1, mineK: 1, };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
+const HIDE_KEYS = { velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, farAt: 1, brkFrom: 1, landIn: 1, chatSp: 1, nickReal: 1, cbUntil: 1, cbSent: 1, cbInv: 1, cbJoin: 1, dgS: 1, dgOut: 1, dgNear: 1, dgGot: 1, lookSid: 1, gmUlt: 1, mineK: 1, rod: 1, blasts: 1, nukeShot: 1 };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
 const round2 = (v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v);      // 1cm 単位
 const round3 = (v) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 : v);    // 向きは 0.001 単位
 function publicPlayers() {   // みんなに送る形（中身は players と同じで、内部用の項目を外し、数字を丸めたもの）
@@ -298,7 +298,7 @@ const FKM = IS_MAIN ? (function () {
   const GOD_SLOW = 3000, GOD_SPEED = 1100;
   const FAR_BOT = 90;   // いちばん近い人がこれより遠い時は、Bot もねらう
   const RED = [0, 0.29, 0.51, 0.8, 0.8, 0.91];   // 防具 Lv.0〜5 をフルで着た時のダメージカット（Lv.5＝プリズム）
-  const NOSTEAL = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|cool_[a-z0-9_]*|nuke[0-9]*|stab|railgun|lapaix|fakelapaix)$/;   // 倒した人に渡してはいけない武器
+  const NOSTEAL = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|cool_[a-z0-9_]*|nuke[0-9]*|stab|railgun|pro(nuke|stab|railgun)|lapaix|fakelapaix)$/;   // 倒した人に渡してはいけない武器
   const ITEM_ORDER = ['medkit', 'firework', 'elytra', 'bandage', 'canned_food', 'armor_plate', 'energy_drink', 'onigiri'];
   const HEALS = ['medkit', 'canned_food', 'bandage', 'energy_drink', 'onigiri'];
   const STYLES = [   // プロの手持ちの「型」（武器6つ。残り3つは 医療キット・花火・ウィングスーツ）。戦っていない時に、ときどき入れかえる
@@ -501,7 +501,7 @@ const FKM = IS_MAIN ? (function () {
       pid: o.pid, did: o.did, name: o.name, lv: o.lv, armor: o.armor, move: o.move, pro: o.pro, W: o.W, IT: o.IT, bi: o.bi, ws: o.ws.slice(), pin: o.pin.slice(), born: t,
       x: o.x + rnd(-0.004, 0.004), y: o.eye, z: o.z + rnd(-0.004, 0.004), yaw: o.yaw, pitch: 0, roll: 0, vx: 0, vy: 0, vz: 0, mx2: 0, mz2: 0, onGround: false, blocked: false, gy: o.eye - 1.7,
       crouching: false, isGliding: false, glideSpeed: 12, glideBoostUntil: 0, gl: null, gv: null, isParachuting: false, quick: '', peak: o.eye, peakTower: false, hoverUntil: 0,
-      stunUntil: 0, slowUntil: 0, boostUntil: 0, boostMul: 1, health: 100, shield: 0, hurtAt: 0, lastBy: '', lastHitBy: null, deadAt: 0, left: 0, lastGodHitAt: 0, chatCd: 0, err: 0,
+      stunUntil: 0, slowUntil: 0, boostUntil: 0, boostMul: 1, cr: null, thr: null, health: 100, shield: 0, hurtAt: 0, lastBy: '', lastHitBy: null, deadAt: 0, left: 0, lastGodHitAt: 0, chatCd: 0, err: 0,
       bar: [], cur: '', ammo: {}, reload: null, lastShot: 0, recoil: 0, q: [], invUntil: 0, itemAt: 0, items: {},
       mv: { x: 0, z: 0, dash: false }, air: null, lastYaw: o.yaw,
       ai: { next: 0, tgt: null, hint: '', vis: {}, err: { y: 0, p: 0 }, reactUntil: 0, head: false, kami: false, qs: false, mm: 'mace', meleePref: true, kamiAt: 0, stunned: {}, stunCd: 0,
@@ -1199,7 +1199,7 @@ const FKM = IS_MAIN ? (function () {
     if (f.health <= 0) die(f);
   }
   function die(f) {
-    f.health = 0; f.deadAt = Date.now(); f.isGliding = false; f.isParachuting = false; f.air = null; f.q = [];
+    f.health = 0; f.deadAt = Date.now(); f.isGliding = false; f.isParachuting = false; f.air = null; f.q = []; f.thr = null; if (f.cr) { f.cr = null; crGone(f.pid, 'dead'); }
     const lh = f.lastHitBy && Date.now() - f.lastHitBy.at < 15000 ? f.lastHitBy : null;   // 落ちて死んでも、15秒以内に攻撃した人が倒したことになる
     io.emit('killFeed', { victimId: NOSTEAL.test(held(f)) ? f.pid + '_' : f.pid, victimName: f.name, killerId: lh ? lh.sid : null, killerName: lh ? lh.name : null, weaponId: lh ? lh.w : '' });
     if (lh && lh.sid && F.has(lh.sid)) onScore(F.get(lh.sid), 'f');
@@ -1213,7 +1213,7 @@ const FKM = IS_MAIN ? (function () {
     setTimeout(() => { if (F.get(f.pid) === f && f.health > 0 && !muteByName(f.name)) io.emit('chatBroadcast', { name: f.name, text: text }); }, rnd(600, 2800));
   }
   function notify(did, text) { for (const sid in players) { const p = players[sid]; if (p && p.owner && String(p.id) === did) io.to(sid).emit('fkEv', { t: 'msg', text: text }); } }
-  function drop(f) { if (F.get(f.pid) !== f) return; F.delete(f.pid); io.emit('playerLeft', { id: f.pid }); }
+  function drop(f) { if (F.get(f.pid) !== f) return; F.delete(f.pid); crGone(f.pid, 'left'); io.emit('playerLeft', { id: f.pid }); }
 
   // ---------- 頭脳 ----------
   function react(f, t) {   // 撃たれた
@@ -1591,6 +1591,8 @@ const FKM = IS_MAIN ? (function () {
     }
   }
   function step(f, t, dt) {
+    if (f.cr) { carried(f, t, dt); f.lastYaw = f.yaw; return; }   // ★ver.61：🧤 頭の上に乗せられている
+    if (f.thr) { thrown(f, t, dt); f.lastYaw = f.yaw; f.recoil = 0; if (f.gl && !f.isGliding) f.gl.bank *= Math.exp(-dt * 6); return; }   // ★ver.61：🤾 投げられて飛んでいる
     qTick(f, t);
     if (t >= f.ai.next) { f.ai.next = t + (f.pro ? rnd(70, 130) : rnd(180, 320)); decide(f, t); }
     control(f, t, dt);
@@ -1651,9 +1653,51 @@ const FKM = IS_MAIN ? (function () {
   function proxy(f) { return { x: f.x, y: originOf(f), z: f.z, health: f.health, velX: f.vx + f.mx2, velZ: f.vz + f.mz2 }; }
   let btAt = 0, btList = [];
 
+  function fkAd(f) {   // ★ver.61：ズームしてかまえているか（本物と同じように、遠くの相手を銃でねらっている時だけ）
+    const w = WW(f, f.cur); if (!w || !(f.health > 0) || w.isMelee || w.isThrowable || w.isItem || w.fireMode === 'charge' || kindOf(w, f.cur) || Date.now() - f.lastShot > 900 || f.isGliding || f.cr) return 0;
+    const tg = f.ai.tgt ? TGM.get(f.ai.tgt) : null, d = tg ? Math.hypot(tg.x - f.x, tg.z - f.z) : 0; return d > (w.hasScope ? 12 : f.pro ? 22 : 34) ? 1 : 0;
+  }
+  // ---------- 🧤 ★ver.61：キャリーグローブ（つかまれる・投げられる。本物のプレイヤーと同じ動き） ----------
+  function carried(f, t, dt) {   // だれかの頭の上に乗せられている
+    const c = f.cr, q = players[c.a]; if (!q || !(q.health > 0)) { f.cr = null; return; }
+    f.x = q.x; f.z = q.z; f.y = q.y + (q.isGliding ? 0.95 : q.crouching ? 0.92 : CR_HEAD) + 0.85; f.vx = f.vz = f.vy = f.mx2 = f.mz2 = 0; f.onGround = false; f.isGliding = false; f.isParachuting = false; f.crouching = false; f.peak = f.y; f.peakTower = false; f.air = null; f.q.length = 0; f.mv.x = f.mv.z = 0; f.mv.dash = false;
+    if (c.ty === undefined || t > c.ta) { c.ta = t + rnd(180, 620); c.ty = f.yaw + rnd(-1.5, 1.5); c.tp = rnd(-0.7, 0.4); }
+    f.yaw = wrapA(f.yaw + clamp(wrapA(c.ty - f.yaw), -5 * dt, 5 * dt)); f.pitch += clamp(c.tp - f.pitch, -3 * dt, 3 * dt);
+    if (t < c.lk) return; if (!c.off) c.off = t + (f.pro ? rnd(140, 420) : rnd(300, 1100)); else if (t >= c.off) crOff(f.pid);
+  }
+  function thrown(f, t, dt) {   // 投げられて飛んでいる（ゲームの fx93 と同じ計算）
+    const h = f.thr, hs = Math.hypot(h.hx, h.hz), n = Math.max(1, Math.ceil(hs * dt / 0.45)), k = dt / n; f.mv.x = f.mv.z = 0; f.mv.dash = false;
+    const plain = !f.isGliding && !f.isParachuting && !h.free;
+    if (!plain) { if (f.isGliding) { const lo = (f.y - 1.7) - groundAt(f.x, f.y + 0.5, f.z); f.pitch += clamp((lo < 7 ? -0.12 : -0.3) - f.pitch, -2 * dt, 2 * dt); f.yaw = wrapA(f.yaw + clamp(wrapA((f.gl ? f.gl.fy : f.yaw) - f.yaw), -2 * dt, 2 * dt)); } body(f, dt, t); }
+    else for (let i = 0; i < n; i++) {
+      f.mx2 = h.hx; f.mz2 = h.hz; f.vx = f.vz = 0; const x0 = f.x, z0 = f.z; body(f, k, t); if (f.onGround || !(f.health > 0)) break;
+      if (hs * k > 0.04 && Math.hypot(f.x - x0, f.z - z0) < hs * k * 0.4) { h.hx = h.hz = 0; f.mx2 = f.mz2 = 0; break; }
+      const q = Math.exp(-0.1 * k); h.hx *= q; h.hz *= q; f.mx2 = h.hx; f.mz2 = h.hz;
+    }
+    const age = t - h.at; if (!(f.health > 0) || (f.onGround && age > 120) || age > 40000) { f.thr = null; return; }
+    if (!h.apex && age > 250 && f.vy <= 0.5) {
+      h.apex = true;
+      if ((h.m & 2) && !f.isGliding && !f.isParachuting && (f.y - 1.7) - groundAt(f.x, f.y + 0.5, f.z) > 3.3) { f.vx = h.hx; f.vz = h.hz; f.mx2 = f.mz2 = 0; f.isGliding = true; f.gl = null; glOpen(f); f.vx = f.vz = 0; h.free = true; h.wing = t; h.wv = clamp(24 + h.v0 * 0.9, 36, 80); f.pitch = clamp(f.pitch, -0.3, 0.2); }
+    }
+    if (h.wing && f.isGliding && f.gl) {
+      h.wv *= Math.exp(-0.17 * dt); const ex = h.wv - 46;
+      if (h.wv > f.gl.v) { f.gl.v = Math.min(46, h.wv); if (ex > 0.2) { const c = Math.cos(f.gl.the), nx = f.x - Math.sin(f.gl.fy) * ex * c * dt, nz = f.z - Math.cos(f.gl.fy) * ex * c * dt, r = resolveMove(f.x, f.z, nx, nz, f.y - 1.7, f.y + 0.2); if (Math.abs(r.x - nx) + Math.abs(r.z - nz) < 0.01) { f.x = nx; f.z = nz; f.y += Math.sin(f.gl.the) * ex * dt; } else h.wv = 40; } }
+    }
+    if ((h.m & 1) && !f.isParachuting && f.vy < -3 && (f.isGliding ? (h.wing && t - h.wing > 1500) : f.peak - f.y > 4)) {
+      const g = groundAt(f.x, f.y + 0.5, f.z); if (f.y - 1.7 - g <= 15 + Math.abs(f.vy) * dt) { if (f.isGliding && f.gl) { h.hx = -Math.sin(f.gl.fy) * f.gl.v; h.hz = -Math.cos(f.gl.fy) * f.gl.v; } f.isGliding = false; f.isParachuting = true; h.free = true; f.vy = Math.max(f.vy, -6); f.mx2 = h.hx * 0.3; f.mz2 = h.hz * 0.3; }
+    }
+  }
   return {
+    carry(pid, a, lk) { const f = F.get(String(pid || '')); if (!f) return; const t = Date.now(); f.cr = { a: a, lk: lk }; f.thr = null; f.air = null; f.q.length = 0; f.reload = null; f.isGliding = false; f.isParachuting = false; if (lk > t) f.stunUntil = Math.max(f.stunUntil, lk); f.ai.hint = a; f.lastBy = a; carried(f, t, 0.001); },
+    uncarry(pid, o) {   // 下ろす・投げる・飛び降りる・はなれる
+      const f = F.get(String(pid || '')); if (!f || !(f.health > 0)) return; const t = Date.now(); f.cr = null; f.peak = f.y; f.peakTower = false; f.onGround = false;
+      if (o.lk > t) f.stunUntil = Math.max(f.stunUntil, o.lk); else f.stunUntil = Math.min(f.stunUntil, t);
+      if (o.op === 'down') { f.x = o.x; f.z = o.z; f.y = o.y - 0.85 + 1.7; f.vy = 0; f.peak = f.y; }
+      else if (o.op === 'throw') { f.vy = o.vy; f.vx = f.vz = 0; f.mx2 = o.vx; f.mz2 = o.vz; f.thr = { hx: o.vx, hz: o.vz, m: o.m, v0: Math.hypot(o.vx, o.vy, o.vz), at: t, apex: false, free: false, wing: 0, wv: 0 }; f.lastHitBy = { sid: o.by, name: o.name, w: 'item_fx93_grab', at: t }; f.lastBy = o.by; }
+      else if (o.op === 'off') { f.vy = 7.5; f.mx2 = -Math.sin(f.yaw) * 5; f.mz2 = -Math.cos(f.yaw) * 5; }
+    },
     pub(out) {   // 本物のプレイヤーと同じ項目・同じ順番
-      for (const f of F.values()) out[f.pid] = { name: f.name, x: round2(f.x), y: round2(originOf(f)), z: round2(f.z), yaw: round3(f.yaw), pitch: round3(f.pitch), weaponId: held(f), health: round2(Math.max(0, f.health)), armor: f.armor, costume: '', bcol: fkBcol(f), crouching: f.crouching, pr: 0, isGliding: f.isGliding, isParachuting: !!f.isParachuting, roll: f.isGliding && f.gl && Math.abs(f.gl.bank) > 0.002 ? round2(clamp(f.gl.bank * G39.BODY, -1.5708, 1.5708)) : 0, hs: 0 };
+      for (const f of F.values()) out[f.pid] = { name: f.name, x: round2(f.x), y: round2(originOf(f)), z: round2(f.z), yaw: round3(f.yaw), pitch: round3(f.pitch), weaponId: held(f), health: round2(Math.max(0, f.health)), armor: f.armor, costume: '', bcol: fkBcol(f), crouching: f.crouching, pr: 0, ad: fkAd(f), isGliding: f.isGliding, isParachuting: !!f.isParachuting, roll: f.isGliding && f.gl && Math.abs(f.gl.bank) > 0.002 ? round2(clamp(f.gl.bank * G39.BODY, -1.5708, 1.5708)) : 0, hs: 0 };
     },
     count: () => F.size,
     has: (pid) => F.has(String(pid || '')),
@@ -1842,7 +1886,7 @@ function fxViolation(socket, p, why) {   // おかしな知らせを数えて、
     setTimeout(() => { try { socket.disconnect(true); } catch (e) {} }, 200);
   }
 }
-  const FX_RESTRICTED_RE = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|nuke[0-9]*|stab|railgun)$/;   // Owner 以外は、持ち出し・トレード・出品ができない物
+  const FX_RESTRICTED_RE = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|nuke[0-9]*|stab|railgun|pro(nuke|stab|railgun))$/;   // Owner 以外は、持ち出し・トレード・出品ができない物
 const FX_MELEE_RE = /(knife|sword|mace|axe|hammer|spear|scythe|dagger|chain|stick|staff|nuboko)/i;       // 近接武器
 const FX_MELEE_REACH = 16;       // 近接武器が当てられる最大の距離(m)。ふつうは4mほど。通信の遅れの分を、多めに見ている
 const FX_RANGED_REACH = 630;     // 遠距離武器の最大の距離(m)
@@ -2322,7 +2366,7 @@ const FX_DROP_MAX = 400;                  // 地面に落ちていられる合�
 const FX_DROP_PER_EVENT = 60;             // 1回の知らせで落とせる数
 const FX_DROP_PICK_REACH = 8;             // 拾う時：サーバーが知っている位置から、この距離(m)まで（通信の遅れの余裕を含む）
 const FX_DROP_ID_RE = /^[a-z0-9_]{1,32}$/;
-const FX_DROP_DENY_RE = /^(item_)?(banrod|godrifle|kami_.*|gm_(star|seal|holy)_[1-5])$/;   // ★ver.52：とても強い魔導書も
+const FX_DROP_DENY_RE = /^(item_)?(banrod|godrifle|kami_.*|gm_(star|seal|holy)_[1-5]|pro(nuke|stab|railgun))$/;   // ★ver.52：とても強い魔導書も
 const FX_PROT_RE = /^(item_)?(plane_kit|plane_bomb|heli_kit|heli_missile|plane_kit_(jet|stunt|heavy)|heli_kit_(scout|gunship|rescue))$/;   // ★ver.24：「コマンド・落とし物・宝箱以外では手に入らない」アイテム（増やす時は、クライアント fx49 の GD_ITEMS にも同じものを足してください）
 function fxProtDropOk(socket, p, it, src) {   // 守るアイテムを「落とし物」に出していいか：やられた直後／箱をこわした直後（1つにつき1個）／拾った直後の戻し（1回）だけ。それ以外は出せない
   if (!it || typeof it !== 'object') return true;
@@ -3164,7 +3208,7 @@ function pisMovable(b) { return !!b && b.kind !== BOX_KIND && b.kind !== 'b_obsi
 //   額縁が無くなると、中身はその場に「落とし物」として出る（特別な物は、飾った本人に返す）
 // ==========================================
 const FRAME_RE = /^b_drf_(px|nx|py|ny|pz|nz)$/;
-const FRAME_LOCK_RE = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|cool_[a-z0-9_]*|nuke[0-9]*|stab|railgun|lapaix|fakelapaix|gm_(star|seal|holy)(_[1-5])?|plane_kit|plane_bomb|heli_kit|heli_missile|plane_kit_(jet|stunt|heavy)|heli_kit_(scout|gunship|rescue))$/;
+const FRAME_LOCK_RE = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|cool_[a-z0-9_]*|nuke[0-9]*|stab|railgun|pro(?:nuke|stab|railgun)|lapaix|fakelapaix|gm_(star|seal|holy)(_[1-5])?|plane_kit|plane_bomb|heli_kit|heli_missile|plane_kit_(jet|stunt|heavy)|heli_kit_(scout|gunship|rescue))$/;
 const FRAMES = new Map();   // 'x,y,z' → { k, id, am, at, r, by, byName, lock }
 function framePub(key, f) { return [key, f.k, f.id, f.r | 0, f.lock ? 1 : 0]; }
 function frameList() { const out = []; FRAMES.forEach((f, key) => { const b = fxBlocks.get(key); if (b && FRAME_RE.test(b.kind)) out.push(framePub(key, f)); else FRAMES.delete(key); }); return out; }
@@ -3248,6 +3292,75 @@ function rodPvpOk(sid, a, tsid, t) {   // 攻撃できない場所・相手は�
   if (fxInSafeTower(a) || fxInSafeTower(t)) return false;
   if (mineSafe(a) || mineSafe(t)) return false;
   return true;
+}
+// ==========================================
+// 🧤 ★ver.61：キャリーグローブ（人をつかんで頭の上に乗せる → 下ろす・投げる）
+//   fxCarry：grab{t} → up{a,b,lk}（lk＝動けない時間ms）／drop{x,y,z} → down／throw{q,yaw,pitch,m} → throw{vx,vy,vz,m}／off（乗せられた人が降りる）／no（乗せられない時）
+//   攻撃できない場所（PvP なしの土地など）では、相手に ask を送って、yes が来た時だけ運べる（動けない時間なし）
+//   動けない間は、その人の攻撃をサーバーも受け付けない。位置は、運んでいる人に合わせる
+// ==========================================
+const CR_LOCK_MS = 4000;          // 動けない時間
+const CR_CD_MS = 12000;           // つかんだあと、次につかめるまで
+const CR_IMMUNE_MS = 8000;        // はなされた人が、しばらくつかまれない時間
+const CR_REACH = 7;               // つかめる距離(m)。ゲームでは 4.6m（通信の遅れの分を多めに）
+const CR_FLY_LOCK_MS = 2000;      // 投げたあとも動けない時間（の上限）
+const CR_VMIN = 14, CR_VMAX = 58; // 投げる速さ(m/秒)。ゲームの THROW_MIN・THROW_MAX と同じに
+const CR_HEAD = 1.3;              // 運ぶ人の体の中心 → 乗る人の体の中心
+const CRB = new Map(), CRA = new Map(), CRX = new Map();   // のせられた人→{a,b,st,lk,at}／のせている人→のせられた人／人→{cd,im,ask}
+const crX = (sid) => { let x = CRX.get(sid); if (!x) { if (CRX.size > 400) CRX.forEach((v, k) => { if (!players[k] && !(FKM && FKM.has(k))) CRX.delete(k); }); CRX.set(sid, x = { cd: 0, im: 0, ask: null }); } return x; };
+const crPos = (sid) => players[sid] || (FKM && FKM.has(sid) ? FKM.target(sid) : null);
+function crLocked(sid) { const c = CRB.get(sid); return !!c && Date.now() < c.lk; }
+function crSend(c, o) { io.to(GAME_ROOM).emit('fxCarry', Object.assign({ a: c.a, b: c.b }, o)); }
+function crRiding(sid) {   // 飛行機・ヘリ・車・トロッコに乗っている
+  if (fxPlaneSids.has(sid)) return true;
+  for (const h of fxHeli.values()) if (h.seats && h.seats.indexOf(sid) >= 0) return true;
+  for (const p2 of fxCarSeat.values()) if (p2 === sid) return true;
+  for (const c of fxCarts.values()) if (c.rider === sid) return true;
+  return false;
+}
+function crFollow(c) { const p = players[c.a], q = players[c.b]; if (p && q) { q.x = p.x; q.z = p.z; q.y = p.y + (p.isGliding ? 0.95 : p.crouching ? 0.92 : CR_HEAD); q.isGliding = false; q.isParachuting = false; q.crouching = false; q.pr = 0; } }
+function crStart(a, b, ms) {
+  const now = Date.now(), c = { a: a, b: b, st: 'up', lk: ms > 0 ? now + ms : 0, at: now };
+  CRB.set(b, c); CRA.set(a, b); crX(a).cd = now + (ms > 0 ? CR_CD_MS : 2000); crX(b).ask = null;
+  if (FKM && FKM.has(b)) FKM.carry(b, a, c.lk); else crFollow(c);
+  crSend(c, { op: 'up', lk: ms });
+}
+function crRelease(c, st) {   // 頭の上からはなれる（st＝'lock'・'fly' なら、動けない時間の残りがある間だけ覚えておく）
+  const now = Date.now(); CRA.delete(c.a); crX(c.b).im = now + (c.ok ? 0 : CR_IMMUNE_MS);
+  if (st && c.lk > now) { c.st = st; } else { CRB.delete(c.b); c.lk = 0; }
+}
+function crEnd(c, why) { if (c.st === 'up') { crRelease(c); if (FKM && FKM.has(c.b)) FKM.uncarry(c.b, { op: 'end' }); crSend(c, { op: 'end', why: why || '' }); } else { CRB.delete(c.b); } }
+function crGone(sid, why) { const v = CRA.get(sid); if (v) { const c = CRB.get(v); if (c) crEnd(c, why); CRA.delete(sid); } const c2 = CRB.get(sid); if (c2) crEnd(c2, why); }   // やられた・抜けた
+function crOff(sid) { const c = CRB.get(sid); if (!c || c.st !== 'up' || Date.now() < c.lk - 200) return false; crRelease(c); if (FKM && FKM.has(sid)) FKM.uncarry(sid, { op: 'off' }); crSend(c, { op: 'off' }); return true; }
+function crMoved(sid, x0, y0, z0) {   // 運んでいる人が動いた → 乗っている人もついていく。ワープ・煉獄に行ったら、はなれる
+  const b = CRA.get(sid), c = b && CRB.get(b); if (!c) return; const p = players[sid];
+  if (p.y >= NETHER_Y || Math.hypot(p.x - x0, p.y - y0, p.z - z0) > 45) { crEnd(c, 'warp'); return; }
+  crFollow(c);
+}
+setInterval(() => {
+  const now = Date.now();
+  CRB.forEach((c, b) => { if (c.st !== 'up') { if (now >= c.lk) CRB.delete(b); return; } const p = players[c.a], q = crPos(b); if (!p || !q || !(p.health > 0) || !(q.health > 0)) crEnd(c, 'dead'); else if (LAND_ON && lands.size && players[b]) { const L = landAt(p.x, p.z); if (L && !landCan(L, players[b], 'enter')) crEnd(c, 'land'); } });
+}, 400);
+
+// ==========================================
+// ☄️ ★ver.61：/proorbital（PRO nuke・stab・railgun）。Owner だけが出せる・あげられる。撃った時だけ、決まった強さまでのダメージを通す
+// ==========================================
+const PRO61 = Object.assign(Object.create(null), { pronuke: { one: 650, all: 650, r: 78, ms: 9000 }, prostab: { one: 160, all: 830, r: 15, ms: 6000 }, prorailgun: { one: 400, all: 1200, r: 15, ms: 6000 } });
+const proHave = new Map(), proShots = new Map();   // sid → { 武器: 数 }／sid → [{ w, x, z, at, hit: Map }]
+function proGive(sid, w) { const h = proHave.get(sid) || {}; h[w] = Math.min(20, (h[w] | 0) + 1); proHave.set(sid, h); }
+function proTake(sid, p, w, d) {   // 撃ってよいか（持っている数を減らす）。よければ、その爆撃を覚える
+  const x = Number(d.aimX), z = Number(d.aimZ), y = Number(d.aimY); if (![x, y, z].every(Number.isFinite) || Math.hypot(x - p.x, z - p.z) > 900) return false;
+  const h = proHave.get(sid); if (h && h[w] > 0) h[w]--; else if (!p.owner) return false;
+  const L = (proShots.get(sid) || []).filter((q) => Date.now() - q.at < 9000); if (L.length >= 8) return false;
+  L.push({ w: w, x: x, y: y, z: z, at: Date.now(), hit: new Map() }); proShots.set(sid, L); return true;
+}
+function proHit(sid, tsid, t, w, dmg) {   // 本当にその爆撃の中にいる人だけ・1回と合計の上限まで
+  const K = PRO61[w], now = Date.now(); if (!(dmg > 0)) return 0;
+  for (const q of (proShots.get(sid) || [])) {
+    if (q.w !== w || now - q.at > K.ms || Math.hypot(t.x - q.x, t.z - q.z) > K.r) continue;
+    const used = q.hit.get(tsid) || 0, v = Math.min(dmg, K.one, K.all - used); if (v > 0) { q.hit.set(tsid, used + v); return v; }
+  }
+  return 0;
 }
 function rodYank(from, to, pull, kd) {   // マイクラと同じ考え：遠いほど強い（だいたい 1.1 倍の距離まで飛ぶ。走り・ジャンプ中は 1.35 倍）
   const dx = to.x - from.x, dz = to.z - from.z, dy = (Number(to.y) || 0) - (Number(from.y) || 0), dh = Math.hypot(dx, dz), d = Math.min(ROD_REACH, Math.hypot(dh, dy));
@@ -3719,6 +3832,7 @@ io.on('connection', (socket) => {
       fxPlaneLast.forEach((pay, psid) => { if (psid !== socket.id && players[psid]) socket.emit('plRemote', pay); });
       fxPetLast.forEach((pay, psid) => { if (psid !== socket.id && players[psid]) socket.emit('petRemote', pay); });   // ★ver.38：ペットも
       fxCarLast.forEach((pay, psid) => { if (psid !== socket.id && players[psid]) socket.emit('carRemote', pay); });   // ★ver.36：車も   // ★いま出ている飛行機（止まっているものも）を、入ってきた人に教える
+      { const now61 = Date.now(), L61 = []; CRB.forEach((c, b) => { if (b !== socket.id && c.a !== socket.id) L61.push([c.a, b, c.st, Math.max(0, c.lk - now61)]); }); if (L61.length) socket.emit('fxCarry', { op: 'list', list: L61 }); }   // ★ver.61：🧤 いま運ばれている人
       fxHeli.forEach((h, osid) => { if (osid !== socket.id && players[osid]) { const pl = hlPayload(osid, h); if (pl) socket.emit('hlRemote', pl); } });   // ★いま出ているヘリ（席のようすつき）を、入ってきた人に教える
     })().catch((e) => { console.error('[join]', e && e.message); deny('busy', '本人確認でエラーが出ました'); });
   });
@@ -3729,9 +3843,11 @@ io.on('connection', (socket) => {
     const p = players[socket.id];
     if (!p || !d) return;
     if (p.banLock && Date.now() < p.banLock) { p.pitch = num(d.pitch, -1.6, 1.6, 0); return; }   // ★演出中は位置は変えない。見上げる向きだけは、ほかの人にも見せる   // ★BANの演出中の人は、動かせない（位置を変えない）
+    const cr61 = CRB.get(socket.id);
+    if (cr61 && cr61.st === 'up' && players[cr61.a]) { const a61 = players[cr61.a]; d = Object.assign({}, d, { x: a61.x, y: a61.y + (a61.isGliding ? 0.95 : a61.crouching ? 0.92 : CR_HEAD), z: a61.z, crouching: false, isGliding: false, isParachuting: false, ad: cr61.lk > Date.now() ? 0 : d.ad }); }   // ★ver.61：🧤 乗せられている間は、運んでいる人の頭の上
     const x = Number(d.x), y = Number(d.y), z = Number(d.z), yaw = Number(d.yaw);
     if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z) || !Number.isFinite(yaw)) return;   // おかしな数字は無視
-    const now = Date.now();
+    const now = Date.now(), x61 = p.x, y61 = p.y, z61 = p.z;
     if (p.lastUpdateT) {
       const dtSec = Math.max(0.02, (now - p.lastUpdateT) / 1000);
       p.velX = (x - p.x) / dtSec;
@@ -3742,12 +3858,14 @@ io.on('connection', (socket) => {
     p.pitch = num(d.pitch, -1.6, 1.6, 0);            // ★上下の向き（頭・武器が上を向く）
     p.crouching = !!d.crouching;                      // ★しゃがみ（他の人の画面でもしゃがむ）
     p.pr = (d.pr && p.crouching) ? 1 : 0;              // ★ver.60：🫳 伏せ（他の人の画面でも伏せた姿）
+    p.ad = d.ad ? 1 : 0;                              // ★ver.61：🔭 ズーム中（他の人の画面でも、両手で顔の前にかまえる）
     p.weaponId = String(d.weaponId || 'pistol').slice(0, 30);
     if (fxWeaponBlock(p, p.weaponId, 'updateState')) p.weaponId = 'pistol';   // ★ver.32：台帳にない武器は、ほかの人には見せない
     p.health = num(d.health, -1000, 1000, p.health);
     p.isGliding = !!d.isGliding; p.isParachuting = !!d.isParachuting;
     p.roll = p.isGliding ? num(d.roll, -1.6, 1.6, 0) : 0;   // ★エリトラで傾いている角度（他の人の画面でも体が傾く）
     p.hs = d.hs ? 1 : 0;                              // ★ホームボタンのシールド中（他の人の画面でも、まわりにバリアが見える）
+    if (CRA.has(socket.id)) crMoved(socket.id, x61, y61, z61);   // ★ver.61：🧤
   });
 
   let shotWinAt = 0, shotWinN = 0;
@@ -3759,6 +3877,8 @@ io.on('connection', (socket) => {
     if (Object.keys(d).length > 40) return;         // 項目が多すぎるものは、変な知らせ
     const pa = players[socket.id]; if (pa) pa.lastAct = t;
     if (pa && fxWeaponBlock(pa, d.weaponId, 'shotFired')) return;   // ★ver.32
+    if (crLocked(socket.id)) return;   // ★ver.61：🧤 動けない間は撃てない
+    if (PRO61[String(d.weaponId || '')] && (!pa || !proTake(socket.id, pa, String(d.weaponId), d))) return;   // ★ver.61：☄️ もらった人・Owner だけ
     if (pa) { const sw = String(d.weaponId || ''); if (!FX_MELEE_RE.test(sw) || FX_FAR_KAMI_RE.test(sw)) pa.farAt = t; }   // ★ver.48
     if (pa && /^nuke[0-9]*$/.test(String(d.weaponId || ''))) pa.nukeShot = { at: t, w: String(d.weaponId) };   // ★ver.58：nuke を撃った（大きいダメージの確認に使う）
     socket.to(GAME_ROOM).emit('remoteShotFired', Object.assign({}, d, { id: socket.id }));
@@ -3770,6 +3890,7 @@ io.on('connection', (socket) => {
     const attacker = players[socket.id];
     if (!attacker || !d || typeof d !== 'object') return;
     if (fxWeaponBlock(attacker, d.weaponId, 'hitPlayer')) return;   // ★ver.32
+    if (crLocked(socket.id)) return;   // ★ver.61：🧤 動けない間は攻撃できない
     if (FX_GM_ULT_HIT_RE.test(String(d.weaponId || '')) && !attacker.gmUlt) return;   // ★ver.52
     const tsid = String(d.targetId || '');
     const target = players[tsid] || (FKM ? FKM.target(tsid) : null);   // ★ver.43：偽物プレイヤーにも当たる
@@ -3787,9 +3908,11 @@ io.on('connection', (socket) => {
     const wid58 = String(d.weaponId || '').slice(0, 30), bigW = /^nuke[0-9]*$/.test(wid58) || wid58 === 'plane_bomb';   // ★ver.58：nuke と飛行機の爆弾は、確かめられた爆撃の時だけ 250 より大きく
     let cap58 = /^pet_/.test(wid58) ? 90 : (bigW ? 250 : 550), big58 = false;
     if (bigW && Number(d.damage) > 250) { const c58 = fxBlastFor(attacker, tsid, target, wid58); if (c58 > 250) { cap58 = c58; big58 = true; } }
-    const dmg = num(d.damage, 0, cap58, 0);   // ★ver.38：ペットの攻撃は 90 まで
-    if (!fxBucket(attacker, 'hitN', 60, 40, 1)) { fxViolation(socket, attacker, 'ヒットの数が多すぎる'); return; }
-    if (dmg > 0 && !big58 && !(orbital ? fxBucket(attacker, 'dmgO', 4000, 150, dmg) : fxBucket(attacker, 'dmgN', 900, 500, dmg))) { fxViolation(socket, attacker, 'ダメージの合計が多すぎる'); return; }
+    const pro61 = PRO61[wid58] ? proHit(socket.id, tsid, target, wid58, Number(d.damage)) : -1;   // ★ver.61：☄️ PRO の爆撃は、撃った場所・時間・上限をサーバーが確かめる
+    if (pro61 === 0) return;
+    const dmg = pro61 > 0 ? pro61 : num(d.damage, 0, cap58, 0);   // ★ver.38：ペットの攻撃は 90 まで
+    if (pro61 < 0 && !fxBucket(attacker, 'hitN', 60, 40, 1)) { fxViolation(socket, attacker, 'ヒットの数が多すぎる'); return; }
+    if (pro61 < 0 && dmg > 0 && !big58 && !(orbital ? fxBucket(attacker, 'dmgO', 4000, 150, dmg) : fxBucket(attacker, 'dmgN', 900, 500, dmg))) { fxViolation(socket, attacker, 'ダメージの合計が多すぎる'); return; }
     const payload = { damage: dmg, attackerName: attacker.name + (viaT ? 'のタレット' : ''), attackerId: socket.id };
     if (typeof d.kbX === 'number' && typeof d.kbZ === 'number') {
       payload.kbX = num(d.kbX, -1.5, 1.5, 0); payload.kbZ = num(d.kbZ, -1.5, 1.5, 0);
@@ -3836,6 +3959,7 @@ io.on('connection', (socket) => {
     io.emit('killFeed', { victimId: socket.id, victimName: victim.name, killerId: killerId || (fkK ? fkK.pid : null), killerName: killerName, weaponId: killWeapon });
     if (fkK && FKM) FKM.scored(fkK.pid);   // ★ver.44：偽物が倒した → ときどき GG など
     duelOnDeath(socket.id);
+    crGone(socket.id, 'dead');   // ★ver.61：🧤
     cbClear(socket.id); victim.dgS = 0;   // ★ver.51：やられたら、戦闘中・塔の進み具合はおしまい
   });
 
@@ -3994,6 +4118,8 @@ io.on('connection', (socket) => {
     const me = players[socket.id];
     if (!me || !(me.health > 0) || fxInSafeTower(me) || mineSafe(me) || !fxBucket(me, 'hitB', 40, 30, 1)) return;   // ★ver.52：鉱山の中からは Bot も撃てない
     if (fxWeaponBlock(me, d.weaponId, 'hitBot')) return;   // ★ver.32
+    if (crLocked(socket.id)) return;   // ★ver.61
+    if (PRO61[String(d.weaponId || '')] && !(proShots.get(socket.id) || []).some((q) => q.w === String(d.weaponId) && Date.now() - q.at < 9000)) return;   // ★ver.61
     if (FX_GM_ULT_HIT_RE.test(String(d.weaponId || '')) && !me.gmUlt) return;   // ★ver.52
     const bot = bots.find(b => b.id === d.botId);
     if (!bot || bot.health <= 0) return;
@@ -4541,6 +4667,7 @@ on('fxInvis', async (d) => {
   on('meleeSwing', (d) => {
     const pa = players[socket.id]; if (pa) pa.lastAct = Date.now();
     if (pa && fxWeaponBlock(pa, d && d.weaponId, 'meleeSwing')) return;   // ★ver.32
+    if (crLocked(socket.id)) return;   // ★ver.61
     socket.to(GAME_ROOM).emit('remoteMeleeSwing', { id: socket.id, weaponId: d && d.weaponId });
   });
 
@@ -4841,6 +4968,57 @@ on('fxInvis', async (d) => {
       return res(true, '', { k: f.k, id: f.id, am: f.am | 0, at: f.at || '' });
     }
     if (op === 'rot') { if (f) { f.r = ((f.r | 0) + 1) & 7; frameSet(key, f); } return; }
+  });
+  on('fxCarry', (d) => {   // ★ver.61：🧤 キャリーグローブ
+    const p = players[socket.id]; if (!p || !d || typeof d !== 'object' || !fxRate(p, 'carry', 6, 10)) return;
+    const op = String(d.op || ''), now = Date.now(), me = socket.id, deny = (why, cd) => socket.emit('fxCarry', { op: 'deny', why: why, cd: cd > 0 ? Math.ceil(cd) : 0 });
+    if (op === 'grab' || op === 'yes') {
+      const a = op === 'yes' ? String(d.a || '') : me, b = op === 'yes' ? me : String(d.t || ''), pa = op === 'yes' ? players[a] : p, q = op === 'yes' ? p : crPos(b);
+      if (op === 'yes') { const k = crX(me).ask; crX(me).ask = null; if (!k || k.a !== a || now - k.at > 12000 || !pa) return; }
+      if (!pa || !q || a === b || !(pa.health > 0) || !(q.health > 0)) return deny('その人は つかめません');
+      if (CRA.has(a)) return;
+      if (CRB.has(a)) return deny('つかまれている間は使えません');
+      if (CRB.has(b)) return deny('その人は、もう だれかに つかまれています');
+      if (CRA.has(b)) return deny('その人は、いま だれかを 運んでいます');
+      if (pa.y >= NETHER_Y || q.y >= NETHER_Y) return deny('煉獄では使えません');
+      if (fxInSafeTower(pa) || fxInSafeTower(q)) return deny('塔の上では使えません');
+      if (Math.hypot(q.x - pa.x, q.y - pa.y, q.z - pa.z) > (op === 'yes' ? 14 : CR_REACH)) return deny('遠すぎます');
+      if (crRiding(a) || crRiding(b)) return deny('乗り物に乗っている人は つかめません');
+      if (pa.banLock > now || q.banLock > now) return deny('今は つかめません');
+      if (op === 'yes') { const c0 = Date.now(); crStart(a, b, 0); const c = CRB.get(b); if (c) c.ok = c0; return; }
+      const X = crX(me); if (now < X.cd) return deny('あと ' + Math.ceil((X.cd - now) / 1000) + ' 秒で、また使えます', X.cd - now);
+      const im = crX(b).im - now; if (im > 0) return deny('その人は、さっき つかまれたばかりです（あと ' + Math.ceil(im / 1000) + ' 秒）');
+      p.lastAct = now;
+      if (rodPvpOk(me, p, b, q)) {
+        if (FKM && FKM.has(b)) { if (FKM.isPro(b)) cbTag(me); } else { cbTag(b); cbTag(me); }
+        crStart(me, b, CR_LOCK_MS); return;
+      }
+      if (duelActive(me) !== duelActive(b)) return deny('ここでは使えません');
+      const Y = crX(b); if (Y.ask && now - Y.ask.at < 6000) return deny('その人には、いま聞いているところです'); X.cd = now + 3000;
+      Y.ask = { a: me, at: now }; if (players[b]) io.to(b).emit('fxCarry', { op: 'ask', a: me, name: String(p.name || '').slice(0, 24) }); socket.emit('fxCarry', { op: 'wait' }); return;
+    }
+    if (op === 'off') { crOff(me); return; }
+    if (op === 'no') { const c = CRB.get(me); if (c && c.st === 'up' && now - c.at < 2500) { const A = c.a; crEnd(c, 'no'); crX(A).cd = now + 1500; crX(me).im = 0; io.to(A).emit('fxCarry', { op: 'deny', why: 'その人は、今は つかめません', cd: 1500 }); } return; }
+    const b = CRA.get(me), c = b && CRB.get(b); if (!c || c.st !== 'up') return;
+    if (op === 'drop') {
+      let x = num(d.x, -6000, 6000, p.x), y = num(d.y, -300, 4000, p.y), z = num(d.z, -6000, 6000, p.z); if (Math.hypot(x - p.x, z - p.z) > 3.2 || Math.abs(y - p.y) > 4) { x = p.x; y = p.y; z = p.z; }
+      crRelease(c, 'lock'); const lk = Math.max(0, c.lk - now), q = players[b]; if (q) { q.x = x; q.y = y; q.z = z; } else if (FKM) FKM.uncarry(b, { op: 'down', x: x, y: y, z: z, lk: c.lk });
+      crSend(c, { op: 'down', x: round2(x), y: round2(y), z: round2(z), lk: lk });
+    } else if (op === 'throw') {
+      const q0 = num(d.q, 0, 1, 0), v = CR_VMIN + (CR_VMAX - CR_VMIN) * q0, yaw = Number(d.yaw), pit = num(d.pitch, -1.56, 1.56, 0); if (!Number.isFinite(yaw)) return; const cp = Math.cos(pit), m = (Number(d.m) | 0) & 3;
+      const vx = -Math.sin(yaw) * cp * v + num(p.velX, -40, 40, 0) * 0.5, vy = Math.sin(pit) * v, vz = -Math.cos(yaw) * cp * v + num(p.velZ, -40, 40, 0) * 0.5;   // 走りながら・飛びながらだと、その分も速い
+      c.lk = Math.min(c.lk, now + CR_FLY_LOCK_MS); crRelease(c, 'fly'); const lk = Math.max(0, c.lk - now), q = players[b]; p.lastAct = now;
+      if (q) { if (!c.ok) q.lastHitBy = { sid: me, at: now, w: 'item_fx93_grab' }; } else if (FKM) FKM.uncarry(b, { op: 'throw', vx: vx, vy: vy, vz: vz, m: m, lk: c.lk, by: me, name: p.name });
+      crSend(c, { op: 'throw', vx: round2(vx), vy: round2(vy), vz: round2(vz), m: m, lk: lk });
+    }
+  });
+  on('fxProOrb', (d) => {   // ★ver.61：☄️ /proorbital（Owner だけ）
+    const me = players[socket.id]; if (!me || !me.owner || !d || d.op !== 'give' || !fxRate(me, 'pro61', 3, 8)) return;
+    const w = { nuke: 'pronuke', stab: 'prostab', railgun: 'prorailgun' }[String(d.t || '')], to = String(d.to || '').trim(); if (!w || !to) return;
+    const say = (t) => socket.emit('fxProOrb', { op: 'msg', text: t }), lo = to.toLowerCase(), sid = to === '@s' ? socket.id : Object.keys(players).find((s) => String(players[s].name).toLowerCase() === lo);
+    if (!sid) { if (FKM && FKM.byName(to)) return say('☄️ ' + to + ' に渡しました'); return say('「' + to.slice(0, 24) + '」という人は、いま このワールドにいません'); }
+    proGive(sid, w); io.to(sid).emit('fxProOrb', { op: 'got', w: w, by: me.name, sid: socket.id }); say(sid === socket.id ? '☄️ 手に入れました（攻撃ボタンで発動）' : '☄️ ' + players[sid].name + ' に渡しました');
+    console.log('[proorbital] ' + me.name + ' → ' + players[sid].name + ' : ' + w);
   });
   on('fxRod', (d) => {
     const p = players[socket.id]; if (!p || !d || typeof d !== 'object' || !fxRate(p, 'rod', 6, 8)) return;
@@ -5475,6 +5653,7 @@ on('fxInvis', async (d) => {
     try { trdLeft(socket.id); } catch (e) { console.error('[trade]', e); }   // ★トレード中なら、取りやめにする
     fxPlaneLast.delete(socket.id);   // ★飛行機の記憶も消す
     try { if (players[socket.id] && players[socket.id].rod) io.to(GAME_ROOM).emit('fxRod', { op: 'end', sid: socket.id }); TNTS.forEach((t, id) => { if (t.sid === socket.id) { TNTS.delete(id); io.to(GAME_ROOM).emit('fxTnt', { op: 'gone', id: id }); } }); } catch (e) {}   // ★ver.58
+    try { crGone(socket.id, 'left'); CRX.delete(socket.id); proHave.delete(socket.id); proShots.delete(socket.id); } catch (e) { console.error('[carry]', e); }   // ★ver.61：🧤
     try { hlLeft(socket.id); } catch (e) { console.error('[heli]', e); }   // ★ヘリに乗っていた／持っていたなら、後始末
         fxrFreeRider(socket.id);   // ★乗っていたトロッコを空きにする
     if (fxPlaneSids.delete(socket.id)) io.to(GAME_ROOM).emit('plGone', { sid: socket.id, boom: 0 });
