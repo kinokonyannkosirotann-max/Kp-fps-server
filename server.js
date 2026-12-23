@@ -1,6 +1,6 @@
 
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -93,7 +93,9 @@ app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼
 const SERVER_VERSION = 21;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
+
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbz8ZO9YJVvd79S-OWim8Vmh9LJk7eH167lNDyXndRF7h2xdpT6E8Q67LfLKzI0-5Ng/exec';   // ★★ここに、GAS 空のままだと、/kick も BAN杖も、だれも使えません（安全側）
+
 const FX_BAN_SHOW_MS = 3500;          // BANの演出：相手の上にテレポートしてから、落ちてくるまで待つ時間(ms)
 const fxOwnerCache = new Map();   // 'ID' → { owner, at }（同じ人を何度もGASに聞かないための記憶。30秒）
 const fxPlaneSids = new Set();         // 飛行機を出している人（ほかの人に、飛行機の形を見せるため）
@@ -206,7 +208,7 @@ const TRADE_SECRET = 'Kinoko2013D';   // ★★GAS の「FX38_SECRET」と同じ
 //   （ブックマークレットなどで、勝手に作った武器を使う人への対策）。Owner が一度つながるまでは、台帳がないので何も止めない。false にすると、チェックを全部やめる
 const FX_WEAPON_GUARD = true;
 let fxWeaponIds = null;
-const FX_WEAPON_EXTRA = new Set(['pistol', 'bow', 'plane_gun', 'plane_bomb', 'heli_missile', 'kb_stick', 'banrod', 'turret', 'mine', 'fist', 'punch', 'melee', 'pet_peck', 'pet_shot', 'pet_skill', 'pet_arms', 'item_fx83_map', 'item_fx83_feather', 'item_fx93_grab', 'pronuke', 'prostab', 'prorailgun']);   // ★ver.38：ペットの攻撃の名前も通す   // 台帳に入っていなくても、いつも通す名前（飛行機・ヘリ・BAN杖など、決まった名前）
+const FX_WEAPON_EXTRA = new Set(['pistol', 'bow', 'plane_gun', 'plane_bomb', 'heli_missile', 'kb_stick', 'banrod', 'turret', 'mine', 'fist', 'punch', 'melee', 'pet_peck', 'pet_shot', 'pet_skill', 'pet_arms', 'item_fx83_map', 'item_fx83_feather', 'item_fx93_grab', 'pronuke', 'prostab', 'prorailgun', 'proremote', 'prometeor', 'prorod', 'problackhole', 'prosweep', 'profreeze', 'prothunder', 'procarpet', 'protsunami', 'proquake', 'provolcano', 'prostars', 'protornado', 'uzi', 'usp', 'aug', 'svd', 'vss', 'mg42', 'm1887', 'frypan']);   // ★ver.38：ペットの攻撃の名前も通す   // 台帳に入っていなくても、いつも通す名前（飛行機・ヘリ・BAN杖など、決まった名前）
 const FX_ITEMFLAG_WEAPONS = new Set(['plane_gun', 'plane_bomb', 'heli_missile']);   // ★ver.33：不正アイテムの疑いがある人が、ダメージを出せなくなる武器
 const FX_ITEMFLAG_MS = 30 * 60 * 1000;                                              // その「疑い」が続く時間（つなぎ直すと、消えます。でも、またズルをすればすぐ付きます）
 // 🗒️ ★ver.33：不正ログ。ログに出すのと同時に、GAS を通して、スプレッドシートの「不正ログ」タブに保存します（GAS を入れていなくても、ゲームは普通に動きます）
@@ -298,7 +300,7 @@ const FKM = IS_MAIN ? (function () {
   const GOD_SLOW = 3000, GOD_SPEED = 1100;
   const FAR_BOT = 90;   // いちばん近い人がこれより遠い時は、Bot もねらう
   const RED = [0, 0.29, 0.51, 0.8, 0.8, 0.91];   // 防具 Lv.0〜5 をフルで着た時のダメージカット（Lv.5＝プリズム）
-  const NOSTEAL = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|cool_[a-z0-9_]*|nuke[0-9]*|stab|railgun|pro(nuke|stab|railgun)|lapaix|fakelapaix)$/;   // 倒した人に渡してはいけない武器
+  const NOSTEAL = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|cool_[a-z0-9_]*|nuke[0-9]*|stab|railgun|pro(nuke|stab|railgun|remote|meteor|rod|blackhole|sweep|freeze|thunder|carpet|tsunami|quake|volcano|stars|tornado)|lapaix|fakelapaix)$/;   // 倒した人に渡してはいけない武器
   const ITEM_ORDER = ['medkit', 'firework', 'elytra', 'bandage', 'canned_food', 'armor_plate', 'energy_drink', 'onigiri'];
   const HEALS = ['medkit', 'canned_food', 'bandage', 'energy_drink', 'onigiri'];
   const STYLES = [   // プロの手持ちの「型」（武器6つ。残り3つは 医療キット・花火・ウィングスーツ）。戦っていない時に、ときどき入れかえる
@@ -1886,8 +1888,8 @@ function fxViolation(socket, p, why) {   // おかしな知らせを数えて、
     setTimeout(() => { try { socket.disconnect(true); } catch (e) {} }, 200);
   }
 }
-  const FX_RESTRICTED_RE = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|nuke[0-9]*|stab|railgun|pro(nuke|stab|railgun))$/;   // Owner 以外は、持ち出し・トレード・出品ができない物
-const FX_MELEE_RE = /(knife|sword|mace|axe|hammer|spear|scythe|dagger|chain|stick|staff|nuboko)/i;       // 近接武器
+  const FX_RESTRICTED_RE = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|nuke[0-9]*|stab|railgun|pro(nuke|stab|railgun|remote|meteor|rod|blackhole|sweep|freeze|thunder|carpet|tsunami|quake|volcano|stars|tornado))$/;   // Owner 以外は、持ち出し・トレード・出品ができない物
+const FX_MELEE_RE = /(knife|sword|mace|axe|hammer|spear|scythe|dagger|chain|stick|staff|nuboko|frypan)/i;       // 近接武器
 const FX_MELEE_REACH = 16;       // 近接武器が当てられる最大の距離(m)。ふつうは4mほど。通信の遅れの分を、多めに見ている
 const FX_RANGED_REACH = 630;     // 遠距離武器の最大の距離(m)
 const FX_MULTI_WINDOW_MS = 400;  // この時間(ms)の間に…
@@ -1904,7 +1906,7 @@ function fxHitReachOk(attacker, t, wid) {   // サーバーが知っている位
   return Math.sqrt(dx * dx + dy * dy + dz * dz) <= (melee ? FX_MELEE_REACH : FX_RANGED_REACH);
 }
 function fxMultiHit(attacker, tsid, now, wid) {   // いま何人に当てているか（爆発系は1人として数える）
-  if (FX_AREA_RE.test(wid) || /^pet_/.test(wid)) return 1;   // ★ver.38：ペットの攻撃は、1人として数える（飼い主の攻撃と合わせて killaura あつかいにしない）
+  if (FX_AREA_RE.test(wid) || PRO61[wid] || /^pet_/.test(wid)) return 1;   // ★ver.62：軌道兵器も範囲の攻撃   // ★ver.38：ペットの攻撃は、1人として数える（飼い主の攻撃と合わせて killaura あつかいにしない）
   const w = attacker.hits || (attacker.hits = []);
   w.push({ t: now, s: tsid });
   while (w.length && now - w[0].t > FX_MULTI_WINDOW_MS) w.shift();
@@ -2366,7 +2368,7 @@ const FX_DROP_MAX = 400;                  // 地面に落ちていられる合�
 const FX_DROP_PER_EVENT = 60;             // 1回の知らせで落とせる数
 const FX_DROP_PICK_REACH = 8;             // 拾う時：サーバーが知っている位置から、この距離(m)まで（通信の遅れの余裕を含む）
 const FX_DROP_ID_RE = /^[a-z0-9_]{1,32}$/;
-const FX_DROP_DENY_RE = /^(item_)?(banrod|godrifle|kami_.*|gm_(star|seal|holy)_[1-5]|pro(nuke|stab|railgun))$/;   // ★ver.52：とても強い魔導書も
+const FX_DROP_DENY_RE = /^(item_)?(banrod|godrifle|kami_.*|gm_(star|seal|holy)_[1-5]|pro(nuke|stab|railgun|remote|meteor|rod|blackhole|sweep|freeze|thunder|carpet|tsunami|quake|volcano|stars|tornado))$/;   // ★ver.52：とても強い魔導書も
 const FX_PROT_RE = /^(item_)?(plane_kit|plane_bomb|heli_kit|heli_missile|plane_kit_(jet|stunt|heavy)|heli_kit_(scout|gunship|rescue))$/;   // ★ver.24：「コマンド・落とし物・宝箱以外では手に入らない」アイテム（増やす時は、クライアント fx49 の GD_ITEMS にも同じものを足してください）
 function fxProtDropOk(socket, p, it, src) {   // 守るアイテムを「落とし物」に出していいか：やられた直後／箱をこわした直後（1つにつき1個）／拾った直後の戻し（1回）だけ。それ以外は出せない
   if (!it || typeof it !== 'object') return true;
@@ -3208,7 +3210,7 @@ function pisMovable(b) { return !!b && b.kind !== BOX_KIND && b.kind !== 'b_obsi
 //   額縁が無くなると、中身はその場に「落とし物」として出る（特別な物は、飾った本人に返す）
 // ==========================================
 const FRAME_RE = /^b_drf_(px|nx|py|ny|pz|nz)$/;
-const FRAME_LOCK_RE = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|cool_[a-z0-9_]*|nuke[0-9]*|stab|railgun|pro(?:nuke|stab|railgun)|lapaix|fakelapaix|gm_(star|seal|holy)(_[1-5])?|plane_kit|plane_bomb|heli_kit|heli_missile|plane_kit_(jet|stunt|heavy)|heli_kit_(scout|gunship|rescue))$/;
+const FRAME_LOCK_RE = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|cool_[a-z0-9_]*|nuke[0-9]*|stab|railgun|pro(?:nuke|stab|railgun|remote|meteor|rod|blackhole|sweep|freeze|thunder|carpet|tsunami|quake|volcano|stars|tornado)|lapaix|fakelapaix|gm_(star|seal|holy)(_[1-5])?|plane_kit|plane_bomb|heli_kit|heli_missile|plane_kit_(jet|stunt|heavy)|heli_kit_(scout|gunship|rescue))$/;
 const FRAMES = new Map();   // 'x,y,z' → { k, id, am, at, r, by, byName, lock }
 function framePub(key, f) { return [key, f.k, f.id, f.r | 0, f.lock ? 1 : 0]; }
 function frameList() { const out = []; FRAMES.forEach((f, key) => { const b = fxBlocks.get(key); if (b && FRAME_RE.test(b.kind)) out.push(framePub(key, f)); else FRAMES.delete(key); }); return out; }
@@ -3345,13 +3347,21 @@ setInterval(() => {
 // ==========================================
 // ☄️ ★ver.61：/proorbital（PRO nuke・stab・railgun）。Owner だけが出せる・あげられる。撃った時だけ、決まった強さまでのダメージを通す
 // ==========================================
-const PRO61 = Object.assign(Object.create(null), { pronuke: { one: 650, all: 650, r: 78, ms: 9000 }, prostab: { one: 160, all: 830, r: 15, ms: 6000 }, prorailgun: { one: 400, all: 1200, r: 15, ms: 6000 } });
+const PRO61 = Object.assign(Object.create(null), {   // one＝1回の上限・all＝1発で1人に入る合計の上限・r＝届く距離(m)・ms＝撃ってから終わるまで
+  pronuke: { one: 650, all: 650, r: 78, ms: 9000 }, prostab: { one: 160, all: 830, r: 15, ms: 6000 }, prorailgun: { one: 400, all: 1200, r: 15, ms: 6000 },
+  // ★ver.62
+  prometeor: { one: 190, all: 420, r: 50, ms: 9000 }, prorod: { one: 610, all: 610, r: 40, ms: 6000 }, problackhole: { one: 310, all: 800, r: 48, ms: 9500 }, prosweep: { one: 195, all: 430, r: 62, ms: 8000 },
+  profreeze: { one: 225, all: 225, r: 26, ms: 5000 }, prothunder: { one: 145, all: 480, r: 46, ms: 14500 }, procarpet: { one: 120, all: 520, r: 74, ms: 9000 }, protsunami: { one: 55, all: 260, r: 96, ms: 10500 },
+  proquake: { one: 125, all: 350, r: 62, ms: 9500 }, provolcano: { one: 245, all: 700, r: 52, ms: 15000 }, prostars: { one: 265, all: 560, r: 58, ms: 11000 }, protornado: { one: 20, all: 330, r: 72, ms: 14500 }
+});
+const FX_QUIET = Object.assign(Object.create(null), { usp: 1, vss: 1 });   // 消音の銃
+const PRO_KEEP_MS = 16000, PRO_REMOTE_USES = 5;   // 爆撃を覚えておく時間／軌道リモコンを人にあげた時に使える回数
 const proHave = new Map(), proShots = new Map();   // sid → { 武器: 数 }／sid → [{ w, x, z, at, hit: Map }]
 function proGive(sid, w) { const h = proHave.get(sid) || {}; h[w] = Math.min(20, (h[w] | 0) + 1); proHave.set(sid, h); }
 function proTake(sid, p, w, d) {   // 撃ってよいか（持っている数を減らす）。よければ、その爆撃を覚える
   const x = Number(d.aimX), z = Number(d.aimZ), y = Number(d.aimY); if (![x, y, z].every(Number.isFinite) || Math.hypot(x - p.x, z - p.z) > 900) return false;
-  const h = proHave.get(sid); if (h && h[w] > 0) h[w]--; else if (!p.owner) return false;
-  const L = (proShots.get(sid) || []).filter((q) => Date.now() - q.at < 9000); if (L.length >= 8) return false;
+  const h = proHave.get(sid), L = (proShots.get(sid) || []).filter((q) => Date.now() - q.at < PRO_KEEP_MS); if (L.length >= 12) return false;
+  if (h && h[w] > 0) h[w]--; else if (!p.owner) { if (h && h.proremote > 0) h.proremote--; else return false; }   // ★ver.62：軌道リモコンをもらった人は、残りの回数だけ
   L.push({ w: w, x: x, y: y, z: z, at: Date.now(), hit: new Map() }); proShots.set(sid, L); return true;
 }
 function proHit(sid, tsid, t, w, dmg) {   // 本当にその爆撃の中にいる人だけ・1回と合計の上限まで
@@ -3882,7 +3892,7 @@ io.on('connection', (socket) => {
     if (pa) { const sw = String(d.weaponId || ''); if (!FX_MELEE_RE.test(sw) || FX_FAR_KAMI_RE.test(sw)) pa.farAt = t; }   // ★ver.48
     if (pa && /^nuke[0-9]*$/.test(String(d.weaponId || ''))) pa.nukeShot = { at: t, w: String(d.weaponId) };   // ★ver.58：nuke を撃った（大きいダメージの確認に使う）
     socket.to(GAME_ROOM).emit('remoteShotFired', Object.assign({}, d, { id: socket.id }));
-    if (FKM) FKM.heard(d);   // ★ver.44：偽物にも銃声が聞こえる   // ★撃った人のID（神器の「撃つ動き」を、その人の人形に出すため）
+    if (FKM && !(FX_QUIET[String(d.weaponId || '')] && Math.random() < 0.85)) FKM.heard(d);   // ★ver.62：消音の銃は、ほとんど聞こえない   // ★ver.44：偽物にも銃声が聞こえる   // ★撃った人のID（神器の「撃つ動き」を、その人の人形に出すため）
   });
 
   on('hitPlayer', (d) => {
@@ -3916,7 +3926,7 @@ io.on('connection', (socket) => {
     const payload = { damage: dmg, attackerName: attacker.name + (viaT ? 'のタレット' : ''), attackerId: socket.id };
     if (typeof d.kbX === 'number' && typeof d.kbZ === 'number') {
       payload.kbX = num(d.kbX, -1.5, 1.5, 0); payload.kbZ = num(d.kbZ, -1.5, 1.5, 0);
-      payload.kbForce = num(d.kbForce, 0, 30, 6); payload.kbVertical = !!d.kbVertical;
+      payload.kbForce = num(d.kbForce, 0, pro61 > 0 ? 80 : 30, 6); payload.kbVertical = !!d.kbVertical;   // ★ver.62：軌道兵器は、高く打ち上げられる
     }
     if (d.stunMs) payload.stunMs = num(d.stunMs, 0, 6000, 0);
     if (d.weaponId === 'godrifle') {   // ★ゴッドライフル：防具無視（pierce）と鈍足（slowMs）
@@ -4119,7 +4129,7 @@ io.on('connection', (socket) => {
     if (!me || !(me.health > 0) || fxInSafeTower(me) || mineSafe(me) || !fxBucket(me, 'hitB', 40, 30, 1)) return;   // ★ver.52：鉱山の中からは Bot も撃てない
     if (fxWeaponBlock(me, d.weaponId, 'hitBot')) return;   // ★ver.32
     if (crLocked(socket.id)) return;   // ★ver.61
-    if (PRO61[String(d.weaponId || '')] && !(proShots.get(socket.id) || []).some((q) => q.w === String(d.weaponId) && Date.now() - q.at < 9000)) return;   // ★ver.61
+    if (PRO61[String(d.weaponId || '')] && !(proShots.get(socket.id) || []).some((q) => q.w === String(d.weaponId) && Date.now() - q.at < PRO61[q.w].ms + 500)) return;   // ★ver.61
     if (FX_GM_ULT_HIT_RE.test(String(d.weaponId || '')) && !me.gmUlt) return;   // ★ver.52
     const bot = bots.find(b => b.id === d.botId);
     if (!bot || bot.health <= 0) return;
@@ -5014,10 +5024,12 @@ on('fxInvis', async (d) => {
   });
   on('fxProOrb', (d) => {   // ★ver.61：☄️ /proorbital（Owner だけ）
     const me = players[socket.id]; if (!me || !me.owner || !d || d.op !== 'give' || !fxRate(me, 'pro61', 3, 8)) return;
-    const w = { nuke: 'pronuke', stab: 'prostab', railgun: 'prorailgun' }[String(d.t || '')], to = String(d.to || '').trim(); if (!w || !to) return;
+    const t61 = String(d.t || '').slice(0, 20), all = t61 === 'all', w = all ? 'all' : t61 === 'remote' ? 'proremote' : PRO61['pro' + t61] ? 'pro' + t61 : '', to = String(d.to || '').trim(); if (!w || !to) return;   // ★ver.62：15種類・リモコン・全部
     const say = (t) => socket.emit('fxProOrb', { op: 'msg', text: t }), lo = to.toLowerCase(), sid = to === '@s' ? socket.id : Object.keys(players).find((s) => String(players[s].name).toLowerCase() === lo);
     if (!sid) { if (FKM && FKM.byName(to)) return say('☄️ ' + to + ' に渡しました'); return say('「' + to.slice(0, 24) + '」という人は、いま このワールドにいません'); }
-    proGive(sid, w); io.to(sid).emit('fxProOrb', { op: 'got', w: w, by: me.name, sid: socket.id }); say(sid === socket.id ? '☄️ 手に入れました（攻撃ボタンで発動）' : '☄️ ' + players[sid].name + ' に渡しました');
+    if (all) { const L = Object.keys(PRO61); L.forEach((k) => proGive(sid, k)); io.to(sid).emit('fxProOrb', { op: 'all', L: L, by: me.name, sid: socket.id }); }
+    else { const own = !!players[sid].owner; if (w === 'proremote') { if (!own) { const hv = proHave.get(sid) || {}; hv.proremote = PRO_REMOTE_USES; proHave.set(sid, hv); } } else proGive(sid, w); io.to(sid).emit('fxProOrb', Object.assign({ op: 'got', w: w, by: me.name, sid: socket.id }, w === 'proremote' ? { uses: own ? 0 : PRO_REMOTE_USES } : {})); }
+    say(sid === socket.id ? '☄️ 手に入れました（攻撃ボタンで発動）' : '☄️ ' + players[sid].name + ' に渡しました');
     console.log('[proorbital] ' + me.name + ' → ' + players[sid].name + ' : ' + w);
   });
   on('fxRod', (d) => {
@@ -5364,7 +5376,7 @@ on('fxInvis', async (d) => {
   // ---- チャット ----
   on('chatMessage', (d) => {
     const p = players[socket.id];
-    const text = String((d && d.text) || '').slice(0, 200);
+    const raw62 = String((d && d.text) || ''), text = raw62.slice(0, raw62.indexOf('https://') >= 0 ? 300 : 200);   // ★ver.62：URLが途中で切れないように
     if (!p || !text.trim()) return;
     const no = (why) => socket.emit('fxChatNo', { why: why });
     const m = muteOf(p);   // ★ver.50：ミュート中（/tell はできる）
@@ -5540,7 +5552,7 @@ on('fxInvis', async (d) => {
   on('whisper', (d) => {
     const me = players[socket.id];
     if (!me || !d || !fxRate(me, 'whisper', 0.05, 15)) return;
-    const text = String(d.text || '').slice(0, 200);
+    const raw62 = String(d.text || ''), text = raw62.slice(0, raw62.indexOf('https://') >= 0 ? 300 : 200);   // ★ver.62
     if (!text) return;
     const tn = String(d.targetName || '').trim().toLowerCase();
     let tsid = null;
