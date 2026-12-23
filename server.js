@@ -1,6 +1,7 @@
 
+
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -342,6 +343,174 @@ function fxfGet(req, res) {
 }
 function fxfSaveKey(mutes) { const m = mutes.get('x:file'); if (m && /^(admin|off)$/.test(m.reason)) FXF.on = m.reason; }   // /media の設定は、ミュートの記録といっしょに GAS に残す
 
+// ==========================================
+// 👥 ★ver.64：チーム（/team の作り直し）。前の「4.5秒ごとに GAS へ聞く」はやめて、ぜんぶサーバーで持つ。全ワールド共通
+//   ・保存：サーバー保存のキー「teams」（GAS は変えなくてよい）。前のチームは、その人が入った時に1回だけ引きつぐ
+//   ・メンバーの deviceid は、画面には絶対に送らない（チームの中だけの短い番号 i を使う）
+//   ・味方どうしの攻撃は当たらない（チームの設定で変えられる。決闘中は当たる）
+//   ・偽物プレイヤーへのさそいは、返事をしない人と同じ（1分で時間切れ）
+// ==========================================
+const TM_MAX = 8, TM_TEAMS = 500, TM_INV_MS = 60000, TM_REQ_MS = 10 * 60000, TM_FLAG_MS = 10 * 60000;
+const TM = { T: new Map(), of: new Map(), imp: new Set(), inv: [], req: [], W: new Set(), loaded: false, dirty: false, saving: false, set: null, t: null, tagT: null, seq: 0 };
+const tmLow = (s) => String(s == null ? '' : s).trim().toLowerCase();
+const tmKeyOf = (p) => tmLow(p && p.id);
+const tmText = (s, n) => Array.from(String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f<>\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, '').replace(/\s+/g, ' ').trim()).slice(0, n).join('');
+const tmTeam = (key) => { const id = key && TM.of.get(key); return (id && TM.T.get(id)) || null; };
+const tmMem = (t, key) => t.mem.find((m) => m.k === key) || null;
+const tmCan = (t, key) => t.lead === key || !!(tmMem(t, key) || {}).sub;
+const tmInt = (v, max, d) => { const n = Math.floor(Number(v)); return n >= 0 && n <= max ? n : d; };
+const tmRand = (used) => { let s; do s = Math.random().toString(36).slice(2, 7); while (s.length < 5 || used(s)); return s; };
+const tmName = (p) => String((p && (p.nickReal || p.name)) || 'プレイヤー').slice(0, 24);
+function tmOnline() { const m = new Map(); TM.W.forEach((w) => { for (const sid in w.players) { const p = w.players[sid]; if (p && p.id) m.set(tmKeyOf(p), { w: w, sid: sid, p: p }); } }); return m; }
+const tmReqs = (t) => { const now = Date.now(); TM.req = TM.req.filter((r) => r.until > now); return TM.req.filter((r) => r.t === t.id); };
+function tmView(t, key, on) {   // その人に見せる形（deviceid は入れない）
+  const me = on.get(key), now = Date.now(), f = t.flag && t.flag.until > now && me && t.flag.w === me.w ? t.flag : null;
+  return {
+    id: t.id, name: t.name, tag: t.tag, c: t.c, e: t.e, rule: t.rule, ff: t.ff ? 1 : 0, note: t.note, kills: t.kills, made: t.made,
+    me: (tmMem(t, key) || {}).i || '', boss: t.lead === key ? 1 : 0, can: tmCan(t, key) ? 1 : 0, max: TM_MAX,
+    mem: t.mem.map((m) => { const o = on.get(m.k), v = !!(o && !o.p.invis), here = v && me && o.w === me.w; return { i: m.i, n: v ? String(o.p.name || m.n).slice(0, 24) : m.n, k: m.kills, lead: t.lead === m.k ? 1 : 0, sub: m.sub ? 1 : 0, on: v ? 1 : 0, sid: here ? o.sid : '', w: v && !here ? o.w.name : '' }; }),
+    req: tmCan(t, key) ? tmReqs(t).map((r) => ({ i: r.i, n: r.n })) : [],
+    flag: f ? { x: f.x, y: f.y, z: f.z, n: f.n, ms: f.until - now } : null
+  };
+}
+const tmSend = (o, ev, d) => { try { o.w.io.to(o.sid).emit(ev, d); } catch (e) {} };
+function tmPush(t) { t.pushAt = Date.now(); clearTimeout(t.pushT); t.pushT = null; const on = tmOnline(); t.mem.forEach((m) => { const o = on.get(m.k); if (o) tmSend(o, 'fxTeamMe', { t: tmView(t, m.k, on) }); }); }
+function tmPushSoon(t) { if (t.pushT) return; t.pushT = setTimeout(() => { t.pushT = null; if (TM.T.has(t.id)) tmPush(t); }, Math.max(150, 1500 - (Date.now() - (t.pushAt || 0)))); }
+function tmNote(t, msg, but, kind) { const on = tmOnline(); t.mem.forEach((m) => { if (m.k === but) return; const o = on.get(m.k); if (o) tmSend(o, 'fxTeamNote', { msg: msg, k: kind || '' }); }); }
+function tmTell(key, msg, kind) { const o = tmOnline().get(key); if (o) tmSend(o, 'fxTeamNote', { msg: msg, k: kind || '' }); }
+function tmTags(w) { const o = {}; for (const sid in w.players) { const p = w.players[sid]; if (!p || p.invis || p.nickReal) continue; const t = tmTeam(tmKeyOf(p)); if (t) o[sid] = [t.tag, t.c, t.e, t.id]; } return o; }
+function tmTagsSoon() { if (TM.tagT) return; TM.tagT = setTimeout(() => { TM.tagT = null; TM.W.forEach((w) => { const d = tmTags(w), s = JSON.stringify(d); if (s === w.tagS) return; w.tagS = s; try { w.io.emit('fxTeamTags', { m: d }); } catch (e) {} }); }, 400); }
+function tmList() {
+  const on = tmOnline(), L = [];
+  TM.T.forEach((t) => { let n = 0; t.mem.forEach((m) => { const o = on.get(m.k); if (o && !o.p.invis) n++; }); L.push({ id: t.id, name: t.name, tag: t.tag, c: t.c, e: t.e, n: t.mem.length, on: n, rule: t.rule, k: t.kills, note: t.note }); });
+  L.sort((a, b) => (b.on > 0) - (a.on > 0) || b.k - a.k || b.n - a.n); return L.slice(0, 80);
+}
+function tmDirty(slow) { TM.dirty = true; if (TM.t && !slow) { clearTimeout(TM.t); TM.t = null; } if (!TM.t) TM.t = setTimeout(() => { TM.t = null; tmFlush().catch(() => {}); }, slow ? 180000 : 6000); }
+async function tmFlush() {
+  if (!TM.dirty || !TM.loaded || !TM.set || TM.saving) return true;
+  TM.saving = true; TM.dirty = false; let ok = false;
+  try { ok = await TM.set('teams', tmDump()); } catch (e) { ok = false; }
+  TM.saving = false; if (!ok) { TM.dirty = true; if (!TM.t) TM.t = setTimeout(() => { TM.t = null; tmFlush().catch(() => {}); }, 60000); }
+  return ok;
+}
+function tmDump() { return JSON.stringify({ v: 1, t: Array.from(TM.T.values()).map((t) => [t.id, t.name, t.tag, t.c, t.e, t.rule, t.ff ? 1 : 0, t.note, t.kills, t.made, t.lead, t.mem.map((m) => [m.k, m.i, m.n, m.sub ? 1 : 0, m.kills, m.at]), t.old || '']), imp: Array.from(TM.imp).slice(-4000) }); }
+function tmRestore(str) {
+  let n = 0;
+  try {
+    const d = JSON.parse(str || '{}');
+    (Array.isArray(d.imp) ? d.imp : []).forEach((k) => TM.imp.add(String(k)));
+    (Array.isArray(d.t) ? d.t : []).forEach((q) => {
+      if (!Array.isArray(q) || TM.T.has(q[0])) return;
+      const mem = (q[11] || []).filter((m) => m && m[0] && !TM.of.has(m[0])).map((m) => ({ k: String(m[0]), i: String(m[1]), n: String(m[2]).slice(0, 24), sub: !!m[3], kills: Number(m[4]) || 0, at: Number(m[5]) || 0 }));
+      if (!mem.length) return;
+      const t = { id: String(q[0]), name: tmText(q[1], 16) || 'チーム', tag: tmText(q[2], 4) || 'T', c: tmInt(q[3], 11, 0), e: tmInt(q[4], 15, 0), rule: /^(open|ask|invite)$/.test(q[5]) ? q[5] : 'ask', ff: !!q[6], note: tmText(q[7], 60), kills: Number(q[8]) || 0, made: Number(q[9]) || Date.now(), lead: String(q[10]), mem: mem, flag: null, old: String(q[12] || '') };
+      if (!tmMem(t, t.lead)) t.lead = mem[0].k;
+      TM.T.set(t.id, t); mem.forEach((m) => TM.of.set(m.k, t.id)); n++;
+    });
+  } catch (e) { console.warn('[チーム] 読みこみ', e && e.message); }
+  TM.loaded = true; if (TM.dirty) tmDirty(); TM.T.forEach((t) => tmPushSoon(t)); tmTagsSoon();
+  return n;
+}
+function tmCheck(d, t) {   // 名前・札・色・印を点検する（t＝いまのチーム。作る時は null）
+  const o = { why: '' };
+  o.name = d.name === undefined && t ? t.name : tmText(d.name, 16); if (!o.name) { o.why = 'チームの名前を入れてください'; return o; }
+  const clash = (f, v) => { for (const x of TM.T.values()) if (x !== t && tmLow(x[f]) === tmLow(v)) return true; return false; };
+  if (clash('name', o.name)) { o.why = '「' + o.name + '」は、もう使われています'; return o; }
+  o.tag = d.tag === undefined && t ? t.tag : tmText(d.tag, 4).replace(/[\s\[\]]/g, '');
+  if (!o.tag) { const b = Array.from(o.name.replace(/[\s\[\]]/g, '')).slice(0, 3).join('') || 'T'; o.tag = b; for (let i = 2; clash('tag', o.tag) && i < 100; i++) o.tag = Array.from(b).slice(0, i > 9 ? 2 : 3).join('') + i; }
+  if (clash('tag', o.tag)) { o.why = '札の「' + o.tag + '」は、ほかのチームが使っています'; return o; }
+  o.c = tmInt(d.c, 11, t ? t.c : 0); o.e = tmInt(d.e, 15, t ? t.e : 0); o.rule = /^(open|ask|invite)$/.test(d.rule) ? d.rule : (t ? t.rule : 'ask');
+  return o;
+}
+function tmAdd(t, key, name) { if (TM.of.has(key) || t.mem.length >= TM_MAX) return false; t.mem.push({ k: key, i: tmRand((s) => t.mem.some((m) => m.i === s)), n: name, sub: false, kills: 0, at: Date.now() }); TM.of.set(key, t.id); TM.inv = TM.inv.filter((v) => v.k !== key); TM.req = TM.req.filter((r) => r.k !== key); tmDirty(); tmTagsSoon(); return true; }
+function tmDel(t) { t.mem.forEach((m) => TM.of.delete(m.k)); TM.T.delete(t.id); clearTimeout(t.pushT); TM.inv = TM.inv.filter((v) => v.t !== t.id); TM.req = TM.req.filter((r) => r.t !== t.id); tmDirty(); tmTagsSoon(); }
+function tmOut(t, key) {   // 1人抜ける。リーダーが抜けたら、副リーダー → 長くいる人の順に引きつぐ
+  t.mem = t.mem.filter((m) => m.k !== key); TM.of.delete(key); tmDirty(); tmTagsSoon();
+  if (!t.mem.length) { tmDel(t); return; }
+  if (t.lead === key) { const n = t.mem.find((m) => m.sub) || t.mem[0]; t.lead = n.k; n.sub = false; tmNote(t, n.n + ' が新しいリーダーになりました'); }
+  tmPush(t);
+}
+function tmJoined(t, key, name) { tmPush(t); tmNote(t, name + ' がチームに入りました', key, 'in'); }
+function tmGoneMe(key) { const on = tmOnline(), o = on.get(key); if (o) tmSend(o, 'fxTeamMe', { t: null }); }
+function tmKill(kp, vp) { const k = tmKeyOf(kp), t = tmTeam(k); if (!t || (vp && tmTeam(tmKeyOf(vp)) === t)) return; const m = tmMem(t, k); if (!m) return; m.kills++; t.kills++; tmDirty(true); tmPushSoon(t); }
+function tmAlly(a, b) { const t = tmTeam(tmKeyOf(a)); return t && !t.ff && tmMem(t, tmKeyOf(b)) ? t : null; }   // 攻撃が当たらない味方か
+function tmHello(w, sid, quiet) {   // ゲームに入った時（quiet＝画面から聞かれただけ）
+  const p = w.players[sid]; if (!p) return; const key = tmKeyOf(p), t = tmTeam(key);
+  try { w.io.to(sid).emit('fxTeamTags', { m: tmTags(w) }); } catch (e) {}
+  if (t) { const m = tmMem(t, key), n = tmName(p); if (m.n !== n) { m.n = n; tmDirty(true); } tmPush(t); if (!p.invis && !quiet) tmNote(t, p.name + ' が来ました', key, 'on'); }
+  else { try { w.io.to(sid).emit('fxTeamMe', { t: null }); } catch (e) {} if (!quiet) tmImport(w, sid, p, key).catch(() => {}); }
+  tmTagsSoon();
+}
+function tmBye(key) { const t = tmTeam(key); if (t) tmPushSoon(t); tmTagsSoon(); }
+async function tmImport(w, sid, p, key) {   // 前のチーム（GAS）を、1人1回だけ引きつぐ
+  if (!GAS_URL || !TM.loaded || TM.imp.has(key)) return;
+  const j = await fxGasPost({ action: 'fpsTeam', teamAction: 'get', id: p.id }, 15000); if (!j || j.status !== 'success') return;
+  if (TM.imp.has(key)) return; TM.imp.add(key); tmDirty(true);
+  const o = j.team; if (!o || !o.teamId || tmTeam(key)) return;
+  let t = null; TM.T.forEach((x) => { if (x.old === String(o.teamId)) t = x; });
+  if (!t) { const c = tmCheck({ name: o.name, c: Math.floor(Math.random() * 12), e: Math.floor(Math.random() * 16), rule: 'ask' }, null); if (c.why) { const c2 = tmCheck({ name: tmText(o.name, 13) + Math.floor(Math.random() * 90 + 10), rule: 'ask' }, null); if (c2.why) return; c.name = c2.name; c.tag = c2.tag; c.c = c2.c; c.e = c2.e; c.rule = 'ask'; } t = { id: 't' + tmRand((s) => TM.T.has('t' + s)), name: c.name, tag: c.tag, c: c.c, e: c.e, rule: 'ask', ff: false, note: '', kills: 0, made: Date.now(), lead: key, mem: [], flag: null, old: String(o.teamId) }; TM.T.set(t.id, t); }
+  if (!tmAdd(t, key, tmName(p))) return; if (o.isLeader) t.lead = key; tmJoined(t, key, tmName(p)); tmTell(key, '前のチーム「' + t.name + '」を、新しいチームに引きつぎました');
+}
+function tmAct(w, sid, p, d) {   // ボタンを押した時の本体。返り＝{ ok, msg }
+  const key = tmKeyOf(p), a = String(d.a || ''), now = Date.now(), t = tmTeam(key), nm = tmName(p);
+  const ok = (msg, x) => Object.assign({ ok: 1, msg: msg || '' }, x || {}), no = (msg) => ({ ok: 0, msg: msg });
+  if (a === 'list') return ok('', { list: tmList() });
+  if (a === 'create') {
+    if (t) return no('もうチームに入っています。新しく作る時は、先に抜けてください');
+    if (TM.T.size >= TM_TEAMS) return no('チームの数がいっぱいです');
+    const c = tmCheck(d, null); if (c.why) return no(c.why);
+    const T = { id: 't' + tmRand((s) => TM.T.has('t' + s)), name: c.name, tag: c.tag, c: c.c, e: c.e, rule: c.rule, ff: false, note: '', kills: 0, made: now, lead: key, mem: [], flag: null, old: '' };
+    TM.T.set(T.id, T); tmAdd(T, key, nm); TM.imp.add(key); tmPush(T); return ok('チーム「' + T.name + '」を作りました');
+  }
+  if (a === 'join' || a === 'accept') {
+    const T = TM.T.get(String(d.id || '')); if (!T) return no('そのチームは、もうありません');
+    if (t) return no(t === T ? 'もう入っています' : 'ほかのチームに入っています。先に抜けてください');
+    if (T.mem.length >= TM_MAX) return no('「' + T.name + '」は満員です（' + TM_MAX + '人）');
+    const iv = TM.inv.find((v) => v.k === key && v.t === T.id && v.until > now);
+    if (iv || (a === 'join' && T.rule === 'open')) { if (!tmAdd(T, key, nm)) return no('入れませんでした'); TM.imp.add(key); tmJoined(T, key, String(p.name || nm)); return ok('「' + T.name + '」に入りました'); }
+    if (a === 'accept') return no('さそいの時間が切れました。もう一度さそってもらってください');
+    if (T.rule === 'invite') return no('「' + T.name + '」は、さそわれた人だけが入れます');
+    const R = tmReqs(T); if (R.some((r) => r.k === key)) return no('もうおねがいしています。返事を待ってください'); if (R.length >= 20) return no('おねがいがいっぱいです。少し待ってください');
+    TM.req.push({ i: tmRand((s) => TM.req.some((r) => r.i === s)), t: T.id, k: key, n: String(p.name || nm).slice(0, 24), until: now + TM_REQ_MS });
+    tmPush(T); const on = tmOnline(); T.mem.forEach((m) => { if (tmCan(T, m.k)) { const o = on.get(m.k); if (o) tmSend(o, 'fxTeamNote', { msg: String(p.name || nm) + ' が、チームに入りたいそうです', k: 'req' }); } });
+    return ok('「' + T.name + '」に、入りたいと伝えました');
+  }
+  if (a === 'decline') { const iv = TM.inv.find((v) => v.k === key && v.t === String(d.id || '')); if (iv) { TM.inv = TM.inv.filter((v) => v !== iv); tmTell(iv.by, String(p.name || nm) + ' は、今回は入らないそうです'); } return ok(''); }
+  if (!t) return no('チームに入っていません');
+  const me = tmMem(t, key), boss = t.lead === key, can = tmCan(t, key), who = t.mem.find((m) => m.i === String(d.i || '')) || null;
+  if (a === 'invite') {
+    if (!can && t.rule !== 'open') return no('さそえるのは、リーダーと副リーダーだけです');
+    const ts = String(d.sid || ''), q = w.players[ts] && !w.players[ts].invis ? w.players[ts] : null, F = !q && w.fk ? w.fk() : null, f = F ? F.target(ts) : null;
+    if ((!q && !f) || ts === sid) return no('その人は、いまこのワールドにいません');
+    const tk = q ? tmKeyOf(q) : 'fk:' + ts, tn = String((q || f).name || '').slice(0, 24); if (q && tmMem(t, tk)) return no(tn + ' は、もうチームにいます'); if (q && tmTeam(tk)) return no(tn + ' は、ほかのチームに入っています');
+    const P = TM.inv.filter((v) => v.t === t.id && v.until > now); if (P.some((v) => v.k === tk)) return no(tn + ' の返事を待っています'); if (t.mem.length + P.length >= TM_MAX) return no('これ以上はさそえません（' + TM_MAX + '人まで）');
+    const iv = { t: t.id, k: tk, by: key, until: now + TM_INV_MS }; TM.inv.push(iv);
+    if (q) w.io.to(ts).emit('fxTeamInv', { id: t.id, name: t.name, tag: t.tag, c: t.c, e: t.e, n: t.mem.length, max: TM_MAX, by: String(p.name || nm).slice(0, 24), ms: TM_INV_MS });
+    setTimeout(() => { if (TM.inv.indexOf(iv) < 0) return; TM.inv = TM.inv.filter((v) => v !== iv); tmTell(key, tn + ' から、返事がありませんでした'); }, TM_INV_MS + 300);
+    return ok(tn + ' をさそいました');
+  }
+  if (a === 'reqOk' || a === 'reqNo') {
+    if (!can) return no('リーダーと副リーダーだけができます'); const r = tmReqs(t).find((x) => x.i === String(d.i || '')); if (!r) return no('そのおねがいは、もうありません');
+    TM.req = TM.req.filter((x) => x !== r); if (a === 'reqNo') { tmPush(t); tmTell(r.k, '「' + t.name + '」には、今回は入れませんでした'); return ok(''); }
+    if (tmTeam(r.k)) { tmPush(t); return no(r.n + ' は、ほかのチームに入りました'); } if (!tmAdd(t, r.k, r.n)) { tmPush(t); return no('満員です（' + TM_MAX + '人）'); }
+    TM.imp.add(r.k); tmJoined(t, r.k, r.n); tmTell(r.k, '「' + t.name + '」に入りました', 'in'); return ok(r.n + ' が入りました');
+  }
+  if (a === 'leave') { const n = t.name; tmNote(t, String(p.name || nm) + ' がチームを抜けました', key); tmOut(t, key); return ok('「' + n + '」を抜けました', { gone: 1 }); }
+  if (a === 'kick') { if (!who || who === me) return no('その人は、チームにいません'); if (!can || who.k === t.lead || (who.sub && !boss)) return no('その人は、外せません'); const k = who.k, n = who.n; tmOut(t, k); tmGoneMe(k); tmTell(k, '「' + t.name + '」から外れました'); tmNote(t, n + ' がチームから外れました', key); return ok(n + ' を外しました'); }
+  if (a === 'lead') { if (!boss) return no('リーダーだけができます'); if (!who || who === me) return no('その人は、チームにいません'); t.lead = who.k; who.sub = false; me.sub = true; tmDirty(); tmPush(t); tmNote(t, who.n + ' が新しいリーダーになりました', key); return ok(who.n + ' をリーダーにしました'); }
+  if (a === 'sub') { if (!boss) return no('リーダーだけができます'); if (!who || who === me) return no('その人は、チームにいません'); who.sub = !who.sub; tmDirty(); tmPush(t); tmTell(who.k, who.sub ? '副リーダーになりました' : '副リーダーではなくなりました'); return ok(who.n + (who.sub ? ' を副リーダーにしました' : ' の副リーダーを外しました')); }
+  if (a === 'set') {
+    if (!boss) return no('リーダーだけが変えられます'); const c = tmCheck(d, t); if (c.why) return no(c.why);
+    t.name = c.name; t.tag = c.tag; t.c = c.c; t.e = c.e; t.rule = c.rule; if (d.ff !== undefined) t.ff = !!Number(d.ff); if (d.note !== undefined) t.note = tmText(d.note, 60);
+    tmDirty(); tmTagsSoon(); tmPush(t); return ok('保存しました');
+  }
+  if (a === 'flag') { if (!can) return no('旗を立てられるのは、リーダーと副リーダーです'); const x = Number(d.x), y = Number(d.y), z = Number(d.z); if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z) || Math.hypot(x - p.x, z - p.z) > 400) return no('そこには立てられません'); t.flag = { w: w, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, z: Math.round(z * 10) / 10, n: String(p.name || nm), until: now + TM_FLAG_MS }; tmPush(t); tmNote(t, String(p.name || nm) + ' が、集合の旗を立てました', key, 'flag'); return ok('集合の旗を立てました（10分）'); }
+  if (a === 'flagOff') { if (!can) return no('リーダーと副リーダーだけができます'); t.flag = null; tmPush(t); return ok('旗を片づけました'); }
+  if (a === 'disband') { if (!boss) return no('リーダーだけができます'); const n = t.name, ks = t.mem.map((m) => m.k); tmNote(t, 'チーム「' + n + '」は解散しました', key); tmDel(t); ks.forEach(tmGoneMe); return ok('「' + n + '」を解散しました', { gone: 1 }); }
+  return no('できませんでした');
+}
+function tmAdm(id) { const t = TM.T.get(String(id || '')); if (!t) return { ok: 0, msg: 'そのチームは、もうありません' }; const n = t.name, ks = t.mem.map((m) => m.k); tmNote(t, 'チーム「' + n + '」は、Owner が解散しました'); tmDel(t); ks.forEach(tmGoneMe); return { ok: 1, msg: '「' + n + '」を解散しました', list: tmList() }; }
+
 // ★ver.22：ここから下は「ワールド1つぶんの中身」。ワールドごとに別々に作られます（メイン＋個人サーバー）
 function createWorld(io, WCFG) {
 const IS_MAIN = !!WCFG.main;
@@ -349,6 +518,7 @@ const _iv = [];   // このワールドの定期処理（ワールドを閉じ�
 const setInterval = function (fn, ms) { const h = global.setInterval(fn, ms); _iv.push(h); return h; };
 const pubInfo = function () { return IS_MAIN ? { main: true, id: 'main', name: 'メインワールド' } : { id: WCFG.id, name: WCFG.name, ownerName: WCFG.ownerName, dropOnDeath: WCFG.dropOnDeath, pvp: WCFG.pvp, blocks: WCFG.blocks, botCount: WCFG.botCount, half: WCFG.half, spawnMode: WCFG.spawnMode, spawnY: WCFG.spawnY, maxPlayers: WCFG.maxPlayers }; };
 const players = {};
+const TMWREF = { io: io, players: players, name: IS_MAIN ? 'メインワールド' : String(WCFG.name || '個人サーバー'), fk: () => { try { return FKM; } catch (e) { return null; } }, tagS: '' }; TM.W.add(TMWREF);   // ★ver.64：👥 チームは全ワールド共通
 // ---------- ★ver.14：通信量を減らす道具 ----------
 const GAME_ROOM = 'fpsGame';            // ゲームに入っている人だけの「部屋」。位置の知らせは、この部屋の人にだけ送る（チャット用の接続には送らない）
 const BCAST_KEEPALIVE_MS = 3500;        // 前回と同じ内容の時は、この間隔(ms)に1回だけ送る（動いている間は、0.1秒ごとのまま）
@@ -1310,6 +1480,7 @@ const FKM = IS_MAIN ? (function () {
     const lh = f.lastHitBy && Date.now() - f.lastHitBy.at < 15000 ? f.lastHitBy : null;   // 落ちて死んでも、15秒以内に攻撃した人が倒したことになる
     io.emit('killFeed', { victimId: NOSTEAL.test(held(f)) ? f.pid + '_' : f.pid, victimName: f.name, killerId: lh ? lh.sid : null, killerName: lh ? lh.name : null, weaponId: lh ? lh.w : '' });
     if (lh && lh.sid && F.has(lh.sid)) onScore(F.get(lh.sid), 'f');
+    if (lh && lh.sid && players[lh.sid]) tmKill(players[lh.sid], null);   // ★ver.64
     notify(f.did, '💥 偽物「' + f.name + '」が倒されました' + (lh && lh.name ? '（' + lh.name + '）' : ''));
   }
   function onScore(f, kind) {   // 倒した → ときどきチャットで GG など（人の時は半分くらい、Bot の時はたまに）
@@ -2658,11 +2829,12 @@ async function saveLoad() {   // 起動した時：保存してある物を読�
   if (!IS_MAIN || SAVE.ready || SAVE.loading || !GAS_URL) return;
   SAVE.loading = true;
   try {
-    const data = await srvGet(['landBlocks', 'mutes', 'mine', 'gdig', 'gdsp']);
+    const data = await srvGet(['landBlocks', 'mutes', 'mine', 'gdig', 'gdsp', 'teams']);
     try { const ms = JSON.parse(data.mutes || '[]'); if (Array.isArray(ms)) ms.forEach((e) => { if (Array.isArray(e) && e[1] && e[1].until > Date.now()) mutes.set(String(e[0]), e[1]); }); fxfSaveKey(mutes); } catch (e) {}   // ★ver.63：/media の設定も
     const n = landBlocksRestore(data.landBlocks);
     const nm = mineRestore(data.mine);   // ★ver.52
     try { const ng = gdRestore(data.gdig, data.gdsp); console.log('[保存] 地面採掘ゾーン：取り出し済み ' + ng + ' 個・使用済みID ' + GDS.spent.size + ' 個'); } catch (e) { GDS.loaded = true; console.warn('[保存] 地面採掘', e && e.message); }   // ★ver.58
+    TM.set = srvSet; const nt64 = tmRestore(data.teams); console.log('[保存] チーム ' + nt64 + ' 個');   // ★ver.64
     SAVE.ready = true; SAVE.why = '';
     if (MINEP.dirty) mineSaveSoon();
     console.log('[保存] 読みこみ：土地のブロック ' + n + ' 個・ミュート ' + mutes.size + ' 件・つるはし ' + nm + ' 人');
@@ -2689,6 +2861,7 @@ if (IS_MAIN) {
     const jobs = [];
     if (SAVE.ready && SAVE.dirty) jobs.push(saveFlush());
     if (SAVE.ready) jobs.push(srvSet('mutes', muteDump()).catch(() => false));
+    if (SAVE.ready && TM.dirty) jobs.push(tmFlush().catch(() => false));   // ★ver.64
     if (SAVE.ready && MINEP.loaded && MINEP.dirty) jobs.push(srvSet('mine', mineDump()).catch(() => false));   // ★ver.52
     if (SAVE.ready && GDS.loaded && (GDS.dirty || GDS.spDirty)) jobs.push(gdFlush().catch(() => false));   // ★ver.58
     Promise.race([Promise.all(jobs), new Promise((r) => setTimeout(r, 9000))]).finally(() => process.exit(0));
@@ -3940,6 +4113,7 @@ io.on('connection', (socket) => {
       socket.emit('crateUpdate', onlineCrates);
       if (DG) { socket.emit('fxDgInfo', dgInfoPub()); socket.emit('fxDgState', dgStatePub()); }   // ★ver.51：試練の塔の形・宝箱
       socket.emit('fxMineInfo', minePubInfo());   // ★ver.52：鉱山の形
+      try { tmHello(TMWREF, socket.id); } catch (e) { console.error('[team]', e); }   // ★ver.64
       if (LAND_ON) landSendTo(socket.id);   // ★ver.49：土地
       socket.emit('playersUpdate', publicPlayers());
       socket.emit('botsUpdate', publicBots());
@@ -4011,6 +4185,7 @@ io.on('connection', (socket) => {
     const target = players[tsid] || (FKM ? FKM.target(tsid) : null);   // ★ver.43：偽物プレイヤーにも当たる
     if (!target || tsid === socket.id) { fxViolation(socket, attacker, 'ゲームにいない相手・自分への hitPlayer'); return; }
     if (duelActive(socket.id) !== duelActive(tsid)) return;   // 決闘場の中と外では、ダメージを出せない
+    if (players[tsid] && !duelActive(socket.id) && tmAlly(attacker, target)) { if (fxRate(attacker, 'tmFF', 0.4, 1)) socket.emit('fxTeamFF', { id: tsid }); return; }   // ★ver.64：👥 味方
     if (LAND_ON && lands.size) { const La = landAt(attacker.x, attacker.z), Lt = target.y < NETHER_Y ? landAt(target.x, target.z) : null; if ((La && !La.set.pvp) || (Lt && !Lt.set.pvp)) return; }   // ★ver.49：「中での攻撃なし」の土地
     if (!fxHitReachOk(attacker, target, String(d.weaponId || ''))) { fxViolation(socket, attacker, '届かない距離へのヒット'); return; }
     if (fxMultiHit(attacker, tsid, Date.now(), String(d.weaponId || '')) > FX_MULTI_MAX) { fxViolation(socket, attacker, '一瞬で何人にも当てている（killaura？）'); return; }
@@ -4072,6 +4247,7 @@ io.on('connection', (socket) => {
     victim.lastDeath = { at: Date.now(), killerId: killerId, weaponId: String(victim.weaponId || ''), used: false };
     victim.lastHitBy = null;
     io.emit('killFeed', { victimId: socket.id, victimName: victim.name, killerId: killerId || (fkK ? fkK.pid : null), killerName: killerName, weaponId: killWeapon });
+    if (killerId) tmKill(players[killerId], victim);   // ★ver.64：👥 チームのキル
     if (fkK && FKM) FKM.scored(fkK.pid);   // ★ver.44：偽物が倒した → ときどき GG など
     duelOnDeath(socket.id);
     crGone(socket.id, 'dead');   // ★ver.61：🧤
@@ -4889,7 +5065,7 @@ on('fxInvis', async (d) => {
     const me = players[socket.id];
     if (!o || o.kind !== 'mine' || !me) return;
     if (d.why === 'bot') { if (o.ownerSid !== socket.id) return; }
-    else if (d.why === 'step') { if (o.ownerSid === socket.id || Math.hypot(me.x - o.x, me.z - o.z) > 7) return; }
+    else if (d.why === 'step') { if (o.ownerSid === socket.id || Math.hypot(me.x - o.x, me.z - o.z) > 7) return; if (players[o.ownerSid] && tmAlly(players[o.ownerSid], me)) return; }
     else if (d.why === 'chain') { if (Math.hypot(me.x - o.x, me.z - o.z) > 60) return; }
     else return;
     delete fxPlaced[o.id];
@@ -5531,6 +5707,26 @@ on('fxInvis', async (d) => {
     if (op === 'on' || op === 'admin' || op === 'off') { FXF.on = op === 'on' ? 'all' : op; if (op === 'on') mutes.delete('x:file'); else mutes.set('x:file', { name: '（画像の設定）', until: Date.now() + 3650 * 86400000, reason: op, by: '' }); muteSaveSoon(); }
     say('画像・ファイル：' + (FXF.on === 'all' ? 'みんなが送れます' : FXF.on === 'admin' ? 'Owner と Admin だけが送れます' : 'だれも送れません（Owner だけOK）') + '　／　/media on・admin・off・clear');
   });
+  // ---- 👥 ★ver.64：チーム ----
+  on('fxTeam', async (d) => {
+    const p = players[socket.id]; if (!p || !d || typeof d !== 'object') return;
+    const a = String(d.a || '').slice(0, 12), q = Math.floor(Number(d.q)) || 0, res = (r) => socket.emit('fxTeamRes', Object.assign({ q: q, a: a }, r));
+    if (a === 'ping') {   // 目印（仲間だけに見える）
+      const t = tmTeam(tmKeyOf(p)), x = Number(d.x), y = Number(d.y), z = Number(d.z), k = tmInt(d.k, 5, 0); if (!t || !Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z) || Math.hypot(x - p.x, y - p.y, z - p.z) > 500 || !fxRate(p, 'tmPing', 0.8, 4)) return;
+      const m = tmMem(t, tmKeyOf(p)); for (const s in players) if (tmMem(t, tmKeyOf(players[s]))) io.to(s).emit('fxTeamPing', { i: m.i, n: String(p.name || '').slice(0, 24), k: k, x: round2(x), y: round2(y), z: round2(z) });
+      return;
+    }
+    if (a === 'chat') {   // チームだけのチャット（ほかのワールドの仲間にも届く）
+      const t = tmTeam(tmKeyOf(p)), tx = tmText(d.t, 200); if (!t) return res({ ok: 0, msg: 'チームに入っていません' }); if (!tx) return;
+      const m = muteOf(p); if (m) return res({ ok: 0, msg: 'ミュート中です（あと ' + muteLeft(m.until - Date.now()) + '）' }); if (!fxRate(p, 'tmChat', 1, 6)) return res({ ok: 0, msg: '少しゆっくり送ってください' });
+      const on = tmOnline(), me = tmMem(t, tmKeyOf(p)); t.mem.forEach((x) => { const o = on.get(x.k); if (o) tmSend(o, 'fxTeamMsg', { n: String(p.name || '').slice(0, 24), t: tx, i: me.i, c: t.c, tag: t.tag }); });
+      return;
+    }
+    if (!fxRate(p, 'team', 2, 12)) return res({ ok: 0, msg: '少し待ってから、もう一度押してください' });
+    if (a === 'adm') { if (!(await fxOwnerFast(false))) return res({ ok: 0, msg: 'Owner だけが使えます' }); const r = tmAdm(d.id); console.log('[チーム] ' + p.name + ' が解散させた：' + r.msg); return res(r); }
+    if (a === 'hi') { tmHello(TMWREF, socket.id, true); return; }
+    const r = tmAct(TMWREF, socket.id, p, d); if (r.gone) socket.emit('fxTeamMe', { t: null }); res(r);
+  });
   on('fxCbInv', (d) => {   // ★ver.51：戦闘中の持ち物（戦闘中に抜けた時に、その場に落とすため）
     const p = players[socket.id];
     if (!p || !d || !Array.isArray(d.list) || !fxRate(p, 'cbInv', 2, 4)) return;
@@ -5540,7 +5736,7 @@ on('fxInvis', async (d) => {
   on('fxNick', async (d) => {   // ★ver.51：Owner だけ：/nick 名前（ほかの人から見える名前を、入り直すまで変える）・/nickoff
     const me = players[socket.id];
     if (!me || !d || !fxRate(me, 'nick', 1, 5)) return;
-    const reply = (ok, msg) => socket.emit('fxNickRes', { ok: !!ok, msg: String(msg).slice(0, 200), name: me.name, nick: !!me.nickReal });
+    const reply = (ok, msg) => { tmBye(tmKeyOf(me)); return socket.emit('fxNickRes', { ok: !!ok, msg: String(msg).slice(0, 200), name: me.name, nick: !!me.nickReal }); };
     if (!(await fxOwnerFast(false))) { reply(false, 'Owner だけが使えます'); return; }
     if (d.off) {
       if (!me.nickReal) { reply(false, 'いまは /nick していません'); return; }
@@ -5812,7 +6008,9 @@ on('fxInvis', async (d) => {
     { const ps = fxCarSeat.get(socket.id); if (ps) { fxCarSeat.delete(socket.id); io.to(ps).emit('carKick', {}); } for (const [o, p2] of fxCarSeat) if (p2 === socket.id) { fxCarSeat.delete(o); io.to(o).emit('carPs', { ps: '' }); } }   // ★ver.37：助手席の後片付け
     try { cbOnLeave(socket.id); } catch (e) { console.error('[combat]', e); }   // ★ver.51：戦闘中に抜けた → 持ち物がその場に落ちる
     try { duelLeft(socket.id); } catch (e) { console.error('[duel]', e); }
+    const tk64 = players[socket.id] ? tmKeyOf(players[socket.id]) : '';
     delete players[socket.id];
+    if (tk64) { try { tmBye(tk64); } catch (e) { console.error('[team]', e); } }   // ★ver.64
     io.emit('playerLeft', { id: socket.id });
     if (Object.keys(players).length === 0) { fxBlocksResetAll(); fxDrops.clear(); fxPlaneLast.clear(); fxPlaneSids.clear(); fxHeli.clear(); fxHeliOf.clear(); fxrResetAll();}   // ★誰もいなくなったら、ブロックも壊れた建物も、飛行機の記憶も、はじめに戻す
     for (const id of Object.keys(fxPlaced)) {
@@ -6084,7 +6282,7 @@ io.on('connection', (socket) => {
 
 
     return {
-    destroy: function () { _iv.forEach(function (h) { clearInterval(h); }); },   // このワールドの定期処理を止める
+    destroy: function () { TM.W.delete(TMWREF); _iv.forEach(function (h) { clearInterval(h); }); },   // このワールドの定期処理を止める
     count: function () { return Object.keys(players).length; },
     banRef: function () { return myBanRef; }   // ★ver.27
   };
