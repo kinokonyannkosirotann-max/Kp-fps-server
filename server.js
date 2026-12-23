@@ -1,6 +1,6 @@
 
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -93,9 +93,7 @@ app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼
 const SERVER_VERSION = 21;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
-
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbz8ZO9YJVvd79S-OWim8Vmh9LJk7eH167lNDyXndRF7h2xdpT6E8Q67LfLKzI0-5Ng/exec';   // ★★ここに、GAS 空のままだと、/kick も BAN杖も、だれも使えません（安全側）
-
 const FX_BAN_SHOW_MS = 3500;          // BANの演出：相手の上にテレポートしてから、落ちてくるまで待つ時間(ms)
 const fxOwnerCache = new Map();   // 'ID' → { owner, at }（同じ人を何度もGASに聞かないための記憶。30秒）
 const fxPlaneSids = new Set();         // 飛行機を出している人（ほかの人に、飛行機の形を見せるため）
@@ -236,6 +234,113 @@ async function fxCheatFlush() {
   if (fxCheatQ.length + back.length <= 200) fxCheatQ.unshift(...back);
 }
 setInterval(() => { fxCheatFlush().catch(() => {}); }, 5000);
+
+// ==========================================
+// 📎 ★ver.63：チャットの画像・ファイル
+//   ・中身は、このサーバーのメモリに 10分だけ置く（GAS にも、ほかのどこにも保存しない）。いっぱいになったら、古い物から消える
+//   ・流れ：fxFileAsk（送っていい？）→ fxFileGo（1回だけ使える送り先）→ POST /fxfile/送り先 → みんなに fxFileMsg
+//   ・ゲームの通信とは別の道（HTTP）で送るので、送っている間も位置などが止まらない
+//   ・クールダウン：画像15秒・GIF30秒・ファイル60秒。ミュート中は送れない。Owner・Admin は だれの物でも消せる。3人が通報したら自動で消える
+// ==========================================
+const FXF_KEEP_MS = 10 * 60000, FXF_POOL = 48 * 1048576;   // 置いておく時間／全部の合計（Render の無料プランのメモリは 512MB）
+const FXF_LIM = { img: { max: 900 * 1024, cd: 15000, n: '画像' }, gif: { max: 3 * 1048576, cd: 30000, n: 'GIF' }, file: { max: 5 * 1048576, cd: 60000, n: 'ファイル' } };
+const FXF_EXT_RE = /^(txt|md|csv|json|pdf|zip|mp3|m4a|wav|ogg|mp4|mov|webm|docx|xlsx|pptx|mcworld|mcpack|mcaddon)$/;
+const FXF_BAD_IN_ZIP = /\.(exe|scr|com|pif|bat|cmd|ps1|vbs|vbe|js|jse|wsf|wsh|hta|msi|msp|jar|apk|ipa|lnk|url|reg|dll|sys|cpl|app|dmg|pkg|command|sh|html?|svg|zip|rar|7z|tar|gz|iso|img)$/i;
+const FXF_BAD_IN_MC = /\.(exe|scr|com|pif|bat|cmd|ps1|vbs|vbe|wsf|wsh|hta|msi|msp|jar|apk|lnk|reg|dll|cpl|command|sh)$/i;   // マイクラのアドオンは、中に js や zip が入るのがふつう
+const FXF = { on: 'all', items: new Map(), ups: new Map(), cd: new Map(), ip: new Map(), used: 0 };   // on：all＝みんな／admin＝Owner・Adminだけ／off＝だれも送れない
+function fxfDrop(id, why) { const it = FXF.items.get(id); if (!it) return false; FXF.items.delete(id); FXF.used -= it.size; if (why) { try { it.cast('fxFileGone', { id: id, why: why }); } catch (e) {} } return true; }
+function fxfSweep() {
+  const now = Date.now();
+  FXF.items.forEach((it, id) => { if (it.until <= now) fxfDrop(id, 'time'); });
+  FXF.ups.forEach((u, k) => { if (u.until <= now && !u.busy) FXF.ups.delete(k); });
+  FXF.cd.forEach((c, k) => { if (c.until <= now) FXF.cd.delete(k); });
+  FXF.ip.forEach((r, k) => { if (now - r.at > 120000) FXF.ip.delete(k); });
+}
+setInterval(fxfSweep, 20000);
+function fxfName(s, ext) { s = String(s || '').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u206f\\\/:*?"<>|]/g, '').trim(); s = s.replace(/\.[^.]{0,12}$/, '').slice(0, 48).trim() || 'file'; return s + '.' + ext; }
+function fxfAsk(key, d) {   // 送ってよいか → { ok, up } か { ok:false, why, wait }
+  const now = Date.now(), k = String(d.k || ''), L = Object.prototype.hasOwnProperty.call(FXF_LIM, k) ? FXF_LIM[k] : null; if (!L) return { ok: false, why: 'その種類は送れません' };
+  const c = FXF.cd.get(key); if (c && c.until > now) return { ok: false, why: 'cd', wait: c.until - now };
+  const n = Math.floor(Number(d.n)), t = k === 'file' ? 0 : Math.floor(Number(d.t)); if (!(n > 0) || !(t >= 0)) return { ok: false, why: 'ファイルが空っぽです' };
+  if (n > L.max) return { ok: false, perm: true, why: L.n + 'は ' + (L.max >= 1048576 ? (L.max / 1048576) + 'MB' : Math.round(L.max / 1024) + 'KB') + ' までです' };
+  if (k !== 'file' && (t < 60 || t > 90 * 1024)) return { ok: false, why: '画像を小さくできませんでした' };
+  let ext = k === 'file' ? String(d.ext || '').toLowerCase() : ''; if (k === 'file' && !FXF_EXT_RE.test(ext)) return { ok: false, perm: true, why: 'この種類のファイルは送れません（.' + ext.replace(/[^a-z0-9]/g, '').slice(0, 10) + '）' };
+  let mine = 0; FXF.ups.forEach((u) => { if (u.key === key && u.until > now) mine++; }); if (mine) return { ok: false, why: '前の送信が終わるまで、待ってください' };
+  if (FXF.ups.size >= 6) return { ok: false, why: 'いま、ほかの人が送っています。少し待ってください', wait: 4000 };
+  const up = crypto.randomBytes(18).toString('base64url');
+  FXF.ups.set(up, { key: key, k: k, n: n, t: t, ext: ext, name: String(d.name || ''), until: now + 60000, busy: false });
+  return { ok: true, up: up };
+}
+function fxfDims(b) {   // 画像の種類と、大きさを中身から読む（うその大きさ・ちがう中身は受け取らない）
+  if (b.length > 24 && b.readUInt32BE(0) === 0x89504E47 && b.toString('latin1', 12, 16) === 'IHDR') return { m: 'image/png', w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+  if (b.length > 12 && /^GIF8[79]a$/.test(b.toString('latin1', 0, 6))) return { m: 'image/gif', w: b.readUInt16LE(6), h: b.readUInt16LE(8) };
+  if (b.length > 20 && b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) {
+    let i = 2; while (i + 9 < b.length) { if (b[i] !== 0xFF) { i++; continue; } const c = b[i + 1]; if (c === 0xFF) { i++; continue; } if (c === 0x01 || (c >= 0xD0 && c <= 0xD9)) { i += 2; continue; } if (c >= 0xC0 && c <= 0xCF && c !== 0xC4 && c !== 0xC8 && c !== 0xCC) return { m: 'image/jpeg', w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) }; const L = b.readUInt16BE(i + 2); if (L < 2) return null; i += 2 + L; }
+  }
+  return null;
+}
+function fxfZipBad(b, mc) {   // zip の中の一覧を見て、あぶない物（プログラムなど）が入っていたら、その名前を返す
+  let n = 0; for (let i = b.length - 22; i >= Math.max(0, b.length - 66000); i--) if (b.readUInt32LE(i) === 0x06054b50) { let p = b.readUInt32LE(i + 16); const cnt = b.readUInt16LE(i + 10); for (; n < cnt && n < 20000; n++) { if (p + 46 > b.length || b.readUInt32LE(p) !== 0x02014b50) return '？'; const a = b.readUInt16LE(p + 28), x = b.readUInt16LE(p + 30), c = b.readUInt16LE(p + 32), nm = b.toString('utf8', p + 46, p + 46 + a); if (b.readUInt16LE(p + 8) & 1) return 'かぎつきの zip'; if ((mc ? FXF_BAD_IN_MC : FXF_BAD_IN_ZIP).test(nm)) return nm.split(/[\\\/]/).pop().slice(-40); p += 46 + a + x + c; } return ''; }
+  return '？';
+}
+function fxfFileBad(b, ext) {   // 名前と中身が合っているか。'' ＝ OK
+  const h = b.toString('latin1', 0, 12), no = '中身と種類（.' + ext + '）が合っていません';
+  if (/^MZ|^\x7fELF|^#!/.test(h) || /^(\xfe\xed\xfa|\xcf\xfa\xed\xfe|\xce\xfa\xed\xfe|\xca\xfe\xba\xbe)/.test(h)) return 'プログラムのファイルは送れません';
+  switch (ext) {
+    case 'txt': case 'md': case 'csv': case 'json': { const s = b.subarray(0, 8192); if (s.includes(0) && !/^\xff\xfe|^\xfe\xff/.test(h)) return no; return ''; }
+    case 'pdf': return b.subarray(0, 1024).includes('%PDF') ? '' : no;
+    case 'mp3': return /^ID3/.test(h) || (b[0] === 0xFF && (b[1] & 0xE0) === 0xE0) ? '' : no;
+    case 'm4a': case 'mp4': case 'mov': return /^(ftyp|moov|mdat|wide|free|skip)$/.test(h.slice(4, 8)) ? '' : no;
+    case 'wav': return /^RIFF/.test(h) ? '' : no;
+    case 'ogg': return /^OggS/.test(h) ? '' : no;
+    case 'webm': return /^\x1a\x45\xdf\xa3/.test(h) ? '' : no;
+    default: { if (!/^PK\x03\x04/.test(h)) return no; const office = /^(docx|xlsx|pptx)$/.test(ext), z = office ? '' : fxfZipBad(b, /^mc/.test(ext)); return z ? 'zip の中に、送れない物が入っています（' + z + '）' : ''; }
+  }
+}
+function fxfPost(req, res) {
+  const no = function (code, why) { try { if (!res.headersSent) res.status(code).json({ ok: false, why: why, perm: code === 413 || code === 415 }); } catch (e) {} };
+  const tok = String(req.params.up || ''), u = FXF.ups.get(tok);
+  if (!originOk(req.headers.origin) || ipBanned(ipKey(ipOf(req)))) return no(403, '送れません');
+  if (!u || u.busy || u.until < Date.now()) return no(410, '時間切れです。もう一度送ってください');
+  const want = u.t + u.n, len = Number(req.headers['content-length']); if (len !== want) { FXF.ups.delete(tok); return no(413, '大きさが合いません'); }
+  u.busy = true; const parts = []; let got = 0, done = false;
+  const end = function (code, why) { if (done) return; done = true; clearTimeout(tm); FXF.ups.delete(tok); if (code) { no(code, why); if (!req.complete) { try { req.destroy(); } catch (e) {} } } };
+  const tm = setTimeout(function () { end(408, '通信がおそくて、送れませんでした'); }, 90000);
+  req.on('data', function (c) { if (done) return; got += c.length; if (got > want) return end(413, '大きさが合いません'); parts.push(c); });
+  req.on('error', function () { end(400, '通信が切れました'); }); req.on('aborted', function () { end(400, '通信が切れました'); });
+  req.on('end', function () {
+    if (done) return; if (got !== want) return end(400, '通信が切れました');
+    let buf, th = null; try { const all = Buffer.concat(parts); parts.length = 0; th = u.t ? all.subarray(0, u.t) : null; buf = all.subarray(u.t); } catch (e) { return end(500, 'サーバーのメモリが足りません'); }
+    let mime = 'application/octet-stream', w = 0, h = 0, ext = u.ext, tm2 = '';
+    if (u.k === 'file') { const bad = fxfFileBad(buf, ext); if (bad) return end(415, bad); }
+    else {
+      const a = fxfDims(buf), t = fxfDims(th); if (!a || !t || t.m === 'image/gif' || (u.k === 'gif') !== (a.m === 'image/gif')) return end(415, '画像の形がおかしいので、送れません');
+      if (!(a.w > 0 && a.h > 0 && a.w <= 4096 && a.h <= 4096 && a.w * a.h <= 9e6) || !(t.w > 0 && t.h > 0 && t.w <= 640 && t.h <= 640)) return end(415, '画像が大きすぎます');
+      mime = a.m; tm2 = t.m; w = a.w; h = a.h; ext = a.m === 'image/gif' ? 'gif' : a.m === 'image/png' ? 'png' : 'jpg';
+    }
+    fxfSweep(); while (FXF.used + want > FXF_POOL && FXF.items.size) fxfDrop(FXF.items.keys().next().value, 'full');
+    const id = crypto.randomBytes(16).toString('base64url'), now = Date.now();
+    FXF.items.set(id, { key: u.key, by: u.by, cast: u.cast, buf: buf, th: th, mime: mime, tmime: tm2, name: fxfName(u.name, ext), size: want, until: now + FXF_KEEP_MS, rep: new Set() }); FXF.used += want;
+    FXF.cd.set(u.key, { until: now + FXF_LIM[u.k].cd });
+    done = true; clearTimeout(tm); FXF.ups.delete(tok);
+    try { u.cast('fxFileMsg', { id: id, k: u.k, name: u.by, sid: u.sid, w: w, h: h, n: u.n, ext: ext, fn: FXF.items.get(id).name, left: FXF_KEEP_MS }); } catch (e) {}
+    console.log('[ファイル] ' + u.by + '：' + FXF_LIM[u.k].n + ' ' + Math.round(want / 1024) + 'KB（合計 ' + (FXF.used / 1048576).toFixed(1) + 'MB・' + FXF.items.size + '個）');
+    try { res.json({ ok: true, id: id, cd: FXF_LIM[u.k].cd }); } catch (e) {}
+  });
+}
+function fxfGet(req, res) {
+  if (!originOk(req.headers.origin)) return res.status(403).end();
+  const ipk = ipKey(ipOf(req)), now = Date.now(), it = FXF.items.get(String(req.params.id || '')), small = req.params.part === 't';
+  const r = FXF.ip.get(ipk) || { t: 0, b: 0, at: now }; if (now - r.at > 60000) { r.t = 0; r.b = 0; r.at = now; } FXF.ip.set(ipk, r);
+  if (++r.t > 240 || r.b > 80 * 1048576) return res.status(429).end();   // 1分に 240回・80MB まで（いたずら防止）
+  if (!it || it.until <= now || ipBanned(ipk)) return res.status(404).end();
+  const b = small && it.th ? it.th : it.buf; r.b += b.length;
+  res.setHeader('Content-Type', small && it.th ? it.tmime : it.mime); res.setHeader('Content-Length', b.length); res.setHeader('Cache-Control', 'private, max-age=600');
+  res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox"); res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+  res.setHeader('Content-Disposition', (it.th ? 'inline' : 'attachment') + "; filename*=UTF-8''" + encodeURIComponent(it.name).replace(/['()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase()));
+  res.end(b);
+}
+function fxfSaveKey(mutes) { const m = mutes.get('x:file'); if (m && /^(admin|off)$/.test(m.reason)) FXF.on = m.reason; }   // /media の設定は、ミュートの記録といっしょに GAS に残す
 
 // ★ver.22：ここから下は「ワールド1つぶんの中身」。ワールドごとに別々に作られます（メイン＋個人サーバー）
 function createWorld(io, WCFG) {
@@ -2554,7 +2659,7 @@ async function saveLoad() {   // 起動した時：保存してある物を読�
   SAVE.loading = true;
   try {
     const data = await srvGet(['landBlocks', 'mutes', 'mine', 'gdig', 'gdsp']);
-    try { const ms = JSON.parse(data.mutes || '[]'); if (Array.isArray(ms)) ms.forEach((e) => { if (Array.isArray(e) && e[1] && e[1].until > Date.now()) mutes.set(String(e[0]), e[1]); }); } catch (e) {}
+    try { const ms = JSON.parse(data.mutes || '[]'); if (Array.isArray(ms)) ms.forEach((e) => { if (Array.isArray(e) && e[1] && e[1].until > Date.now()) mutes.set(String(e[0]), e[1]); }); fxfSaveKey(mutes); } catch (e) {}   // ★ver.63：/media の設定も
     const n = landBlocksRestore(data.landBlocks);
     const nm = mineRestore(data.mine);   // ★ver.52
     try { const ng = gdRestore(data.gdig, data.gdsp); console.log('[保存] 地面採掘ゾーン：取り出し済み ' + ng + ' 個・使用済みID ' + GDS.spent.size + ' 個'); } catch (e) { GDS.loaded = true; console.warn('[保存] 地面採掘', e && e.message); }   // ★ver.58
@@ -5393,6 +5498,39 @@ on('fxInvis', async (d) => {
     if (!fxRate(p, 'chat', 0.05, 15)) return;
     socket.broadcast.emit('chatBroadcast', { name: p.name || '???', text: text });
   });
+  // ---- 📎 ★ver.63：チャットの画像・ファイル ----
+  const fxfKey = (p) => 'i:' + String(p.id || socket.id).trim().toLowerCase();
+  const fxfState = (p) => { const c = FXF.cd.get(fxfKey(p)), lim = {}; for (const k in FXF_LIM) lim[k] = { max: FXF_LIM[k].max, cd: FXF_LIM[k].cd }; return { v: 63, on: FXF.on, wait: c ? Math.max(0, c.until - Date.now()) : 0, lim: lim, keep: FXF_KEEP_MS }; };
+  on('fxFileHi', () => { const p = players[socket.id]; if (!p || !fxRate(p, 'fileHi', 0.5, 5)) return; socket.emit('fxFileSt', fxfState(p)); });
+  on('fxFileAsk', async (d) => {
+    const p = players[socket.id]; if (!p || !d || typeof d !== 'object' || !fxRate(p, 'fileAsk', 0.5, 4)) return;
+    const q = Math.floor(Number(d.q)) || 0, no = (why, wait, perm) => socket.emit('fxFileGo', { ok: false, q: q, why: String(why).slice(0, 160), wait: wait || 0, perm: !!perm });
+    const m = muteOf(p); if (m) { no('ミュート中なので、送れません（あと ' + muteLeft(m.until - Date.now()) + '）'); return; }
+    if (FXF.on === 'off' && !p.owner) { no('いまは、画像・ファイルを送れません（Owner が止めています）'); return; }
+    if (FXF.on === 'admin' && !(await fxOwnerFast(true))) { no('いまは、Owner と Admin だけが送れます'); return; }
+    if (!players[socket.id]) return;
+    const r = fxfAsk(fxfKey(p), d); if (!r.ok) { no(r.why, r.wait, r.perm); return; }
+    const u = FXF.ups.get(r.up); u.by = String(p.name || '???').slice(0, 24); u.sid = socket.id; u.cast = (ev, x) => io.emit(ev, x);
+    socket.emit('fxFileGo', { ok: true, q: q, up: r.up });
+  });
+  on('fxFileDel', async (d) => {   // 送った本人・Owner・Admin が消す
+    const p = players[socket.id], id = String((d && d.id) || ''), it = FXF.items.get(id); if (!p || !it || !fxRate(p, 'fileDel', 1, 6)) return;
+    const mine = it.key === fxfKey(p); if (!mine && !(await fxOwnerFast(true))) return;
+    if (fxfDrop(id, mine ? 'self' : 'admin') && !mine) console.log('[ファイル] ' + p.name + ' が ' + it.by + ' の物を消した（' + it.name + '）');
+  });
+  on('fxFileRep', (d) => {   // 通報：3人ぶんたまったら自動で消す。Owner・Admin には、すぐ知らせる
+    const p = players[socket.id], id = String((d && d.id) || ''), it = FXF.items.get(id); if (!p || !it || it.key === fxfKey(p) || !fxRate(p, 'fileRep', 0.2, 4) || it.rep.has(fxfKey(p))) return;
+    it.rep.add(fxfKey(p)); const n = it.rep.size; console.warn('[ファイル 通報] ' + it.by + ' の ' + it.name + '（' + n + '人目：' + p.name + '）');
+    for (const sid in players) { const o = players[sid]; if (o && (o.owner || o.admin)) io.to(sid).emit('fxFileRepd', { id: id, by: it.by, n: n, gone: n >= 3 }); }
+    if (n >= 3) { fxfDrop(id, 'rep'); FXF.cd.set(it.key, { until: Date.now() + 10 * 60000 }); }
+  });
+  on('fxFileSet', async (d) => {   // Owner だけ：/media on ・ /media admin ・ /media off ・ /media clear
+    const p = players[socket.id], op = String((d && d.op) || ''); if (!p || !fxRate(p, 'fileSet', 1, 4)) return;
+    const say = (t) => socket.emit('fxFileSetRes', { msg: t, st: fxfState(p) }); if (!(await fxOwnerFast(false))) { say('Owner だけが使えます'); return; }
+    if (op === 'clear') { const n = FXF.items.size; Array.from(FXF.items.keys()).forEach((k) => fxfDrop(k, 'admin')); say('画像・ファイルを ' + n + ' 個 消しました'); return; }
+    if (op === 'on' || op === 'admin' || op === 'off') { FXF.on = op === 'on' ? 'all' : op; if (op === 'on') mutes.delete('x:file'); else mutes.set('x:file', { name: '（画像の設定）', until: Date.now() + 3650 * 86400000, reason: op, by: '' }); muteSaveSoon(); }
+    say('画像・ファイル：' + (FXF.on === 'all' ? 'みんなが送れます' : FXF.on === 'admin' ? 'Owner と Admin だけが送れます' : 'だれも送れません（Owner だけOK）') + '　／　/media on・admin・off・clear');
+  });
   on('fxCbInv', (d) => {   // ★ver.51：戦闘中の持ち物（戦闘中に抜けた時に、その場に落とすため）
     const p = players[socket.id];
     if (!p || !d || !Array.isArray(d.list) || !fxRate(p, 'cbInv', 2, 4)) return;
@@ -5513,7 +5651,7 @@ on('fxInvis', async (d) => {
     if (!(await fxOwnerFast(false))) { reply(false, 'Owner だけが使えます'); return; }
     if (d.list) {
       const now = Date.now(), seen = new Set(), list = [];
-      mutes.forEach((m) => { if (m.until > now && !seen.has(m)) { seen.add(m); list.push({ name: m.name, left: m.until - now, reason: m.reason || '', by: m.by || '' }); } });
+      mutes.forEach((m, k) => { if (k !== 'x:file' && m.until > now && !seen.has(m)) { seen.add(m); list.push({ name: m.name, left: m.until - now, reason: m.reason || '', by: m.by || '' }); } });
       reply(true, list.length ? '🔇 ミュート中：' + list.length + ' 人' : '🔇 ミュート中の人はいません', list); return;
     }
     const name = String(d.name || '').trim().slice(0, 24), low = name.toLowerCase();
@@ -6037,6 +6175,7 @@ app.use(function (req, res, next) {   // このサイトからの呼び出しだ
   if (req.method === 'OPTIONS') return res.sendStatus(204);
   next();
 });
+app.post('/fxfile/:up', fxfPost); app.get('/fxfile/:id/:part', fxfGet);   // ★ver.63：画像・ファイル
 app.use(express.json({ limit: '4kb' }));
 app.get('/worlds', function (req, res) {
   const list = [{ id: 'main', name: 'メインワールド', main: 1, players: mainWorld.count() + fkTotal(), max: 0 }];
