@@ -1,6 +1,6 @@
 
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -43,6 +43,7 @@ const ALLOW_LOCAL = false;                                                   // 
 const LOCAL_RE = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 function originOk(o) { if (typeof o !== 'string' || !o) return false; if (ALLOWED_ORIGIN_RE.test(o)) return true; return ALLOW_LOCAL && LOCAL_RE.test(o); }
 const crypto = require('crypto');
+const zlib = require('zlib');   // ★ver.68：マップアートの PNG を作る
 const IP_XFF_FROM_RIGHT = 1;   // ★ x-forwarded-for の「右から何番目」を本人のIPとみなすか（まず Render のログで確認：下の [ip確認] の行を見る）
 const IP_DEBUG_LOG = true;     // ★true の間、IP BAN の動きを Render のログに出す（原因が分かって落ち着いたら false に）
 let lastIpBlockLogAt = 0;
@@ -93,7 +94,6 @@ app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼
 const SERVER_VERSION = 21;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
-
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbw3n49VgdzNR2--V4g8qD3V15dw0oEfJVWfaNBmHrbrYoVt9Bm2h0nJY_km1Zd-FDw/exec';   // ★★ここに、GAS 空のままだと、/kick も BAN杖も、だれも使えません（安全側）
 const FX_BAN_SHOW_MS = 3500;          // BANの演出：相手の上にテレポートしてから、落ちてくるまで待つ時間(ms)
 const fxOwnerCache = new Map();   // 'ID' → { owner, at }（同じ人を何度もGASに聞かないための記憶。30秒）
@@ -207,7 +207,7 @@ const TRADE_SECRET = 'Kinoko2013D';   // ★★GAS の「FX38_SECRET」と同じ
 //   （ブックマークレットなどで、勝手に作った武器を使う人への対策）。Owner が一度つながるまでは、台帳がないので何も止めない。false にすると、チェックを全部やめる
 const FX_WEAPON_GUARD = true;
 let fxWeaponIds = null;
-const FX_WEAPON_EXTRA = new Set(['prod_sen', 'prod_hoshi', 'prod_toki', 'prod_kori', 'prod_yoen', 'prod_umi', 'prod_yami', 'prod_masu', 'prod_sai', 'prod_hana', 'prox_ryu', 'prox_tsuki', 'prox_ken', 'prox_roku', 'prox_kobu', 'prox_santa', 'aa_sam', 'aa_swarm', 'aa_ciws', 'aa_flak', 'aa_gravity', 'aa_chain', 'aa_sky', 'aa_gale', 'aa_remote', 'kami_pm_jigen', 'kami_pm_gouka', 'kami_pm_void', 'kami_pm_claw', 'kami_pm_twin', 'kami_pm_reaper', 'kami_pm_raijin', 'kami_pm_giga', 'jet_gun', 'jet_laser', 'jet_rocket', 'jet_bomb', 'tank_gun', 'tank_mg', 'vh_ram', 'pistol', 'bow', 'plane_gun', 'plane_bomb', 'heli_missile', 'kb_stick', 'banrod', 'turret', 'mine', 'fist', 'punch', 'melee', 'pet_peck', 'pet_shot', 'pet_skill', 'pet_arms', 'item_fx83_map', 'item_fx83_feather', 'item_fx93_grab', 'pronuke', 'prostab', 'prorailgun', 'proremote', 'prometeor', 'prorod', 'problackhole', 'prosweep', 'profreeze', 'prothunder', 'procarpet', 'protsunami', 'proquake', 'provolcano', 'prostars', 'protornado', 'uzi', 'usp', 'aug', 'svd', 'vss', 'mg42', 'm1887', 'frypan']);   // ★ver.38：ペットの攻撃の名前も通す   // 台帳に入っていなくても、いつも通す名前（飛行機・ヘリ・BAN杖など、決まった名前）
+const FX_WEAPON_EXTRA = new Set(['xmas_cane', 'xmas_snow', 'xmas_bell', 'xmas_rudolph', 'xmas_gift', 'xmas_tree', 'prod_sen', 'prod_hoshi', 'prod_toki', 'prod_kori', 'prod_yoen', 'prod_umi', 'prod_yami', 'prod_masu', 'prod_sai', 'prod_hana', 'prox_ryu', 'prox_tsuki', 'prox_ken', 'prox_roku', 'prox_kobu', 'prox_santa', 'aa_sam', 'aa_swarm', 'aa_ciws', 'aa_flak', 'aa_gravity', 'aa_chain', 'aa_sky', 'aa_gale', 'aa_remote', 'kami_pm_jigen', 'kami_pm_gouka', 'kami_pm_void', 'kami_pm_claw', 'kami_pm_twin', 'kami_pm_reaper', 'kami_pm_raijin', 'kami_pm_giga', 'jet_gun', 'jet_laser', 'jet_rocket', 'jet_bomb', 'tank_gun', 'tank_mg', 'vh_ram', 'pistol', 'bow', 'plane_gun', 'plane_bomb', 'heli_missile', 'kb_stick', 'banrod', 'turret', 'mine', 'fist', 'punch', 'melee', 'pet_peck', 'pet_shot', 'pet_skill', 'pet_arms', 'item_fx83_map', 'item_fx83_feather', 'item_fx93_grab', 'pronuke', 'prostab', 'prorailgun', 'proremote', 'prometeor', 'prorod', 'problackhole', 'prosweep', 'profreeze', 'prothunder', 'procarpet', 'protsunami', 'proquake', 'provolcano', 'prostars', 'protornado', 'uzi', 'usp', 'aug', 'svd', 'vss', 'mg42', 'm1887', 'frypan']);   // ★ver.38：ペットの攻撃の名前も通す   // 台帳に入っていなくても、いつも通す名前（飛行機・ヘリ・BAN杖など、決まった名前）
 const FX_ITEMFLAG_WEAPONS = new Set(['plane_gun', 'plane_bomb', 'heli_missile']);   // ★ver.33：不正アイテムの疑いがある人が、ダメージを出せなくなる武器
 const FX_ITEMFLAG_MS = 30 * 60 * 1000;                                              // その「疑い」が続く時間（つなぎ直すと、消えます。でも、またズルをすればすぐ付きます）
 // 🗒️ ★ver.33：不正ログ。ログに出すのと同時に、GAS を通して、スプレッドシートの「不正ログ」タブに保存します（GAS を入れていなくても、ゲームは普通に動きます）
@@ -582,6 +582,123 @@ async function afkPump() {   // GAS に「この人に、この時間ぶん」�
 }
 setInterval(() => { if (AFKQ.L.length) afkPump().catch(() => {}); }, 5000);
 
+// ==========================================
+// 🔢 ★ver.68：番号つきアイテムの台帳（南京錠・かぎ・マップアート）
+//   ・番号は、このサーバーだけが決める → 台帳にある番号だけが「本物」。「〇〇.好きな文字」のような作り物は、形がちがう・台帳に無いので通らない
+//   ・前からの南京錠・かぎ（台帳ができる前に買った物）は、正しい形なら 1人12個まで・45日のあいだ登録できる（番号は100万通りあるので、人の番号は当てられない）
+//   ・外れの番号を5回使った人は、30分のあいだ止める（手当たりしだいに番号をためす不正よけ）
+// ==========================================
+const UID = { reg: new Set(), cl: {}, since: 0, ready: false, dirty: false, t: null, set: null, trust: false };   // trust：自分が保存した物をもどしている間（うたがわない）
+const UID_LOCK_RE = /^(?:item_)?fx87_(lk|ky)(\d{6})$/, UID_MAP_RE = /^(?:item_)?mapart_([a-z0-9]{10})$/, UID_ANY = /^(?:item_)?(?:fx87_(?:lk|ky)|mapart_)/;
+function uidOk(id) {   // 番号つきでない物は、いつも true
+  id = String(id == null ? '' : id); if (!UID_ANY.test(id)) return true;
+  let m = UID_LOCK_RE.exec(id); if (m) return UID.reg.has(m[2]) || !UID.ready || UID.trust;
+  m = UID_MAP_RE.exec(id); return !!m && (UID.trust || MA.items.has(m[1]) || (!MA.listed && Date.now() < MA.strictAt));
+}
+function uidNum(num) { if (/^\d{6}$/.test(String(num)) && !UID.reg.has(String(num))) { UID.reg.add(String(num)); uidSoon(); } }
+function uidScan(text) { String(text || '').replace(/fx87_(?:lk|ky)(\d{6})/g, (a, n) => { UID.reg.add(n); return a; }); }   // 土地のチェスト・額縁に入っている番号
+function uidNew() { for (let i = 0; i < 200; i++) { const n = String(crypto.randomInt(0, 1000000)).padStart(6, '0'); if (!UID.reg.has(n)) { UID.reg.add(n); uidSoon(); return n; } } return ''; }
+function uidBlocked(p) { return !!p && (p.uBlk || 0) > Date.now(); }
+function uidMiss(p, id, tag) { if (!p) return; p.uMis = (p.uMis || 0) + 1; if (p.uMis >= 5) { p.uMis = 0; p.uBlk = Date.now() + 30 * 60000; fxCheatLog(p, '存在しない番号のかぎ', String(id).slice(0, 40) + '／' + tag, ''); } }
+function uidClaim(p, key, num) {   // 前からの持ち物：正しい形なら、かぎられた数だけ台帳に入れる
+  if (UID.reg.has(num) || !UID.ready) return true; if (Date.now() > UID.since + 45 * 86400000) return false;
+  const c = UID.cl[key] | 0; if (c >= 12) return false; UID.cl[key] = c + 1; UID.reg.add(num); uidSoon(); console.log('[番号] 前からの かぎを登録：' + (p && p.name) + '（' + (c + 1) + '個目）'); return true;
+}
+function uidSoon() { UID.dirty = true; if (!UID.t) UID.t = setTimeout(() => { UID.t = null; uidFlush().catch(() => {}); }, 9000); }
+async function uidFlush() { if (!UID.dirty || !UID.ready || !UID.set) return true; UID.dirty = false; const ok = await UID.set('uids', JSON.stringify({ v: 1, since: UID.since, n: Array.from(UID.reg).join(''), cl: UID.cl })).catch(() => false); if (!ok) { UID.dirty = true; if (!UID.t) UID.t = setTimeout(() => { UID.t = null; uidFlush().catch(() => {}); }, 60000); } return ok; }
+function uidRestore(json) {
+  let d = null; try { d = JSON.parse(json || '{}'); } catch (e) { d = {}; } const s = String((d && d.n) || ''); for (let i = 0; i + 6 <= s.length; i += 6) { const n = s.slice(i, i + 6); if (/^\d{6}$/.test(n)) UID.reg.add(n); }
+  UID.since = Number(d && d.since) || Date.now(); const c = (d && d.cl) || {}; Object.keys(c).slice(0, 5000).forEach((k) => { UID.cl[k] = c[k] | 0; }); UID.ready = true; if (!(d && d.since)) uidSoon(); return UID.reg.size;
+}
+
+// ==========================================
+// 🖼️ ★ver.68：マップアート（チャットに送られた画像 → 額縁に飾れる絵）
+//   ・画面側で 1マス128×128 の点に直して、色の番号だけを送ってもらう → サーバーが PNG を作る（もらったファイルを、そのまま配らない）
+//   ・土地の額縁・チェストに入れた／手持ち保存した → GAS の「マップアート」シートに保存（ずっと残る）。それ以外は、サーバーが再起動すると消える
+//   ・作れるのは、今チャットに出ている画像だけ。/media が off・admin の時は、それに合わせる。Owner・Admin は消せる。3人が通報したら、かくす
+// ==========================================
+const MA = { items: new Map(), ups: new Map(), cd: new Map(), q: [], ldN: 0, busy: false, listed: false, strictAt: Date.now() + 240000, gas: 0, why: '', used: 0, POOL: 40 * 1048576, SIDE: 4, TILES: 12, PX: 128, CD: 15000, PER: 60 };   // SIDE・TILES＝いちばん大きいマスの数  PER＝1人がずっと残せる数
+const MA_CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function maChunk(t, d) { const b = Buffer.alloc(12 + d.length); b.writeUInt32BE(d.length, 0); b.write(t, 4, 'latin1'); d.copy(b, 8); let c = 0xFFFFFFFF; for (let i = 4; i < 8 + d.length; i++) c = MA_CRC[(c ^ b[i]) & 255] ^ (c >>> 8); b.writeUInt32BE((c ^ 0xFFFFFFFF) >>> 0, 8 + d.length); return b; }
+function maPng(w, h, pal, idx) {   // 色の表（r,g,b…）と、点ごとの色の番号 → PNG
+  const n = pal.length / 3, bits = n <= 2 ? 1 : n <= 4 ? 2 : n <= 16 ? 4 : 8, per = 8 / bits, row = Math.ceil(w / per), raw = Buffer.alloc((row + 1) * h); let o = 0, i = 0;
+  for (let y = 0; y < h; y++) { o++; for (let x = 0; x < w; x += per) { let v = 0; for (let k = 0; k < per; k++) v = (v << bits) | (x + k < w ? idx[i++] : 0); raw[o++] = v; } }
+  const hd = Buffer.alloc(13); hd.writeUInt32BE(w, 0); hd.writeUInt32BE(h, 4); hd[8] = bits; hd[9] = 3;
+  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]), maChunk('IHDR', hd), maChunk('PLTE', pal), maChunk('IDAT', zlib.deflateSync(raw, { level: 9 })), maChunk('IEND', Buffer.alloc(0))]);
+}
+const maMeta = (m) => [m.id, m.w, m.h, m.nm, m.by, m.hide ? 1 : 0];
+function maName(s) { return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u206f<>"'&]/g, '').trim().slice(0, 16) || 'マップアート'; }
+function maRoom() { if (MA.used <= MA.POOL) return; const L = Array.from(MA.items.values()).filter((m) => m.png).sort((a, b) => a.use - b.use); for (const m of L) { if (MA.used <= MA.POOL * 0.85) break; MA.used -= m.png.length; m.png = null; if (!m.keep) MA.items.delete(m.id); } }   // 使われていない順に、メモリから下ろす
+function maAsk(key, p, d) {   // 作ってよいか
+  const src = FXF.items.get(String(d.src || '')), w = Math.floor(Number(d.w)), h = Math.floor(Number(d.h)), n = Math.floor(Number(d.n)), now = Date.now();
+  if (!src || !src.th || !/^image\//.test(src.mime) || src.until <= now) return { ok: false, why: 'その画像は、もう消えています（チャットに出てから10分以内の画像だけ使えます）' };
+  if (!(w >= 1 && h >= 1 && w <= MA.SIDE && h <= MA.SIDE && w * h <= MA.TILES) || !(n >= 2 && n <= 256)) return { ok: false, why: 'その大きさでは作れません' };
+  if ((MA.cd.get(key) || 0) > now) return { ok: false, why: '続けては作れません（あと ' + Math.ceil((MA.cd.get(key) - now) / 1000) + '秒）' };
+  MA.ups.forEach((u, k) => { if (u.until < now || u.key === key) MA.ups.delete(k); }); if (MA.ups.size > 12) return { ok: false, why: 'いま混んでいます。少し待ってください' };
+  const up = crypto.randomBytes(18).toString('base64url'); MA.ups.set(up, { key: key, by: String(p.name || '？').slice(0, 24), w: w, h: h, n: n, nm: maName(d.nm), until: now + 60000, busy: false }); return { ok: true, up: up };
+}
+function maPost(req, res) {
+  const no = (c, why) => { try { if (!res.headersSent) res.status(c).json({ ok: false, why: why }); } catch (e) {} }, tok = String(req.params.up || ''), u = MA.ups.get(tok);
+  if (!originOk(req.headers.origin) || ipBanned(ipKey(ipOf(req)))) return no(403, '送れません'); if (!u || u.busy || u.until < Date.now()) return no(410, '時間切れです。もう一度どうぞ');
+  const W = u.w * MA.PX, H = u.h * MA.PX, want = u.n * 3 + W * H; if (Number(req.headers['content-length']) !== want) { MA.ups.delete(tok); return no(413, '大きさが合いません'); }
+  u.busy = true; const parts = []; let got = 0, done = false; const end = (c, why) => { if (done) return; done = true; clearTimeout(tm); MA.ups.delete(tok); no(c, why); if (!req.complete) { try { req.destroy(); } catch (e) {} } }, tm = setTimeout(() => end(408, '通信がおそくて、作れませんでした'), 60000);
+  req.on('data', (c) => { if (done) return; got += c.length; if (got > want) return end(413, '大きさが合いません'); parts.push(c); }); req.on('error', () => end(400, '通信が切れました')); req.on('aborted', () => end(400, '通信が切れました'));
+  req.on('end', () => {
+    if (done) return; if (got !== want) return end(400, '通信が切れました'); const all = Buffer.concat(parts), pal = Buffer.from(all.subarray(0, u.n * 3)), idx = all.subarray(u.n * 3); for (let i = 0; i < idx.length; i++) if (idx[i] >= u.n) return end(415, '中身がおかしいです');
+    let png = null; try { png = maPng(W, H, pal, idx); } catch (e) { return end(500, '作れませんでした'); } if (png.length > 230000) return end(413, '絵が細かすぎます。小さいマスにするか「マップ風」にしてください');
+    done = true; clearTimeout(tm); MA.ups.delete(tok); let id = ''; do { id = ''; const r = crypto.randomBytes(10); for (let i = 0; i < 10; i++) id += 'abcdefghijklmnopqrstuvwxyz0123456789'[r[i] % 36]; } while (MA.items.has(id));
+    const now = Date.now(); MA.items.set(id, { id: id, w: u.w, h: u.h, nm: u.nm, by: u.by, k: u.key, at: now, png: png, keep: false, use: now, hide: false, rep: new Set() }); MA.used += png.length; MA.cd.set(u.key, now + MA.CD); maRoom();
+    console.log('[🖼️マップアート] ' + u.by + ' が「' + u.nm + '」を作った（' + u.w + '×' + u.h + '・' + Math.round(png.length / 1024) + 'KB）'); try { res.json({ ok: true, m: maMeta(MA.items.get(id)) }); } catch (e) {}
+  });
+}
+async function maLoadPng(m) { if (m.png) return m.png; if (!m.keep) return null; if (m.ld) return m.ld; m.ld = (async () => { while (MA.ldN >= 3) await new Promise((r) => setTimeout(r, 200)); MA.ldN++; let j = null; try { j = await fxGasPost({ action: 'fpsMapGet', secret: TRADE_SECRET, id: m.id }, 25000); } finally { MA.ldN--; } const b = j && j.status === 'success' && j.data ? Buffer.from(String(j.data), 'base64') : null; if (b && b.length > 60 && b.readUInt32BE(0) === 0x89504E47) { m.png = b; MA.used += b.length; maRoom(); return b; } return null; })().catch(() => null).then((b) => { m.ld = null; return b; }); return m.ld; }
+async function maGet(req, res) {
+  const ipk = ipKey(ipOf(req)), rk = 'map:' + ipk, now = Date.now(), r = FXF.ip.get(rk) || { t: 0, b: 0, at: now }; if (now - r.at > 60000) { r.t = 0; r.b = 0; r.at = now; } FXF.ip.set(rk, r); if (++r.t > 400 || r.b > 60 * 1048576) return res.status(429).end();
+  const m = MA.items.get(String(req.params.id || '')); if (!originOk(req.headers.origin) || ipBanned(ipk) || !m || m.hide) return res.status(404).end(); m.use = now; const b = await maLoadPng(m); if (!b) return res.status(404).end(); r.b += b.length;
+  res.setHeader('Content-Type', 'image/png'); res.setHeader('Content-Length', b.length); res.setHeader('Cache-Control', 'private, max-age=604800, immutable'); res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin'); res.end(b);
+}
+function maKeep(id) { const m = MA.items.get(String(id || '')); if (!m || m.keep || m.kq) return; let n = 0; MA.items.forEach((o) => { if (o.k === m.k && (o.keep || o.kq)) n++; }); if (n >= MA.PER) { m.full = true; return; } m.kq = true; MA.q.push(m.id); maPump(); }   // ずっと残す（GAS へ）
+async function maPump() {
+  if (MA.busy || !MA.q.length || !GAS_URL) return; MA.busy = true;
+  try { while (MA.q.length) { const m = MA.items.get(MA.q[0]); if (!m || !m.png) { MA.q.shift(); if (m) m.kq = false; continue; } const j = await fxGasPost({ action: 'fpsMapPut', secret: TRADE_SECRET, id: m.id, w: m.w, h: m.h, nm: m.nm, by: m.by, k: m.k, at: m.at, data: m.png.toString('base64') }, 30000); if (!j || j.status !== 'success') { MA.why = String((j && j.msg) || 'GAS に gas_fx100.gs がまだありません').slice(0, 120); if (/おかしい|いっぱい/.test(MA.why)) { MA.q.shift(); m.kq = false; m.full = true; continue; } console.warn('[🖼️マップアート] 保存できません：' + MA.why); setTimeout(() => { maPump().catch(() => {}); }, 90000); break; } m.keep = true; m.kq = false; MA.why = ''; MA.q.shift(); } }
+  finally { MA.busy = false; }
+}
+async function maList() {   // 起動した時：残してある絵の一覧（中身は、見られた時に読む）
+  if (!GAS_URL) { MA.listed = true; return; } const j = await fxGasPost({ action: 'fpsMapList', secret: TRADE_SECRET }, 25000); if (!j || j.status !== 'success' || !Array.isArray(j.list)) { MA.why = String((j && j.msg) || 'GAS に gas_fx100.gs がまだありません').slice(0, 120); return; }
+  j.list.forEach((r) => { const id = String(r[0] || ''), w = r[1] | 0, h = r[2] | 0; if (!/^[a-z0-9]{10}$/.test(id) || MA.items.has(id) || !(w > 0 && h > 0)) return; MA.items.set(id, { id: id, w: w, h: h, nm: maName(r[3]), by: String(r[4] || '？').slice(0, 24), k: String(r[5] || ''), at: Number(r[6]) || 0, png: null, keep: true, use: 0, hide: !!r[7], rep: new Set() }); }); MA.listed = true; MA.gas = 1; console.log('[🖼️マップアート] 残してある絵 ' + j.list.length + ' 枚'); maPump();
+}
+async function maDel(id) { const m = MA.items.get(id); if (!m) return false; MA.items.delete(id); if (m.png) MA.used -= m.png.length; if (m.keep) fxGasPost({ action: 'fpsMapDel', secret: TRADE_SECRET, id: id }, 20000).catch(() => {}); return true; }
+
+// ==========================================
+// ⭐ ★ver.68：武器の使い込み度
+//   ・撃つ・当てると、その武器のポイントがたまる（サーバーが数えるので、画面側では増やせない）。記録は「人」につく：落としても・やられても消えない
+//   ・Lv100まで。10Lvごとに武器ランク、2ランクごと（Lv20・40・60・80・100）に「段」が上がり、見た目・名前・少しだけ能力が変わる
+//   ・段のある武器を落とすと、その段のまま落ちる → 拾った人は、手ばなすまで その段で使える（記録は増えない）
+// ==========================================
+const MS = { m: new Map(), mode: '', kv: null, t: null, set: null, W: new Set() };   // m：アカウント → { w:{武器:ポイント}, ok:読みこみ済み, dirty, at }
+const MS_DMG = 0.01;   // 1段ごとの、ダメージの増え方（5段で +5%）
+const MS_NO = /^(item_|banrod|godrifle|jet_|tank_|vh_|plane_|heli_|aa_|pro|pet_|kami_pm_|turret|nuke|stab$|railgun|lapaix|fakelapaix|grapple|binoculars|shield$|armor_|trap_|fist|punch|rod_|fx\d|gm_|c4|tnt|grenade|molotov|flashbang|smoke|flare|lava_bomb|warp)/;   // 使い込み度が無い物（1回きりの物・道具・乗り物・特別な兵器）
+const msOk = (w) => !!w && w.length <= 30 && /^[a-z0-9_]+$/.test(w) && !MS_NO.test(w);
+const msNeed = (l) => (12 + 4 * l) * (l >= 50 ? 2.4 : 1);   // Lv l → l+1 に要るポイント（50から上がりにくい）
+const MS_CUM = (() => { const a = [0, 0]; for (let l = 1; l < 100; l++) a[l + 1] = a[l] + msNeed(l); return a; })();
+function msLv(x) { x = Number(x) || 0; let l = 1; while (l < 100 && x >= MS_CUM[l + 1]) l++; return l; }
+const msStage = (l) => Math.min(5, Math.floor(l / 20));
+function msRec(key) { let r = MS.m.get(key); if (!r) MS.m.set(key, r = { w: {}, ok: false, dirty: false, at: Date.now(), ld: null }); r.at = Date.now(); return r; }
+async function msLoad(key) {   // 入った時に読む（読めるまでに撃った分は、足す）
+  const r = msRec(key); if (r.ok || r.ld) return r.ld; r.ld = (async () => {
+    let d = null; for (let i = 0; i < 3 && !d; i++) { if (MS.mode === 'gas') { const j = await fxGasPost({ action: 'fpsMastGet', secret: TRADE_SECRET, key: key }, 20000); if (j && j.status === 'success') { try { d = JSON.parse(j.data || '{}') || {}; } catch (e) { d = {}; } } } else if (MS.mode === 'kv') d = (MS.kv && MS.kv[key]) || {}; else if (MS.mode === 'mem') d = {}; if (!d) await new Promise((q) => setTimeout(q, 4000)); }
+    if (d) { Object.keys(d).slice(0, 400).forEach((k) => { if (msOk(k) && d[k] > 0) r.w[k] = Math.min(MS_CUM[100], (r.w[k] || 0) + Number(d[k])); }); r.ok = true; }
+  })().catch(() => {}).then(() => { r.ld = null; }); return r.ld;
+}
+function msAdd(key, w, x) { if (!key || !(x > 0)) return 0; const r = msRec(key), a = r.w[w] || 0, b = Math.min(MS_CUM[100], a + x); if (b === a) return a; r.w[w] = b; r.dirty = true; if (!MS.t) MS.t = setTimeout(() => { MS.t = null; msFlush().catch(() => {}); }, 100000); return b; }
+async function msFlush() {
+  const L = []; MS.m.forEach((r, k) => { if (r.dirty && r.ok) L.push([k, r]); else if (!r.dirty && Date.now() - r.at > 45 * 60000) MS.m.delete(k); }); if (!L.length || !MS.mode || MS.mode === 'mem') return true; const pack = (r) => { const o = {}; Object.keys(r.w).forEach((k) => { if (r.w[k] >= 1) o[k] = Math.round(r.w[k]); }); return o; }; let ok = true;
+  if (MS.mode === 'gas') { for (let i = 0; i < L.length; i += 30) { const c = L.slice(i, i + 30); c.forEach((e) => { e[1].dirty = false; }); const j = await fxGasPost({ action: 'fpsMastSet', secret: TRADE_SECRET, rows: c.map((e) => [e[0], JSON.stringify(pack(e[1]))]) }, 25000); if (!j || j.status !== 'success') { ok = false; c.forEach((e) => { e[1].dirty = true; }); } } }
+  else { L.forEach((e) => { e[1].dirty = false; MS.kv[e[0]] = pack(e[1]); }); ok = !!(MS.set && await MS.set('mastery', JSON.stringify(MS.kv)).catch(() => false)); if (!ok) L.forEach((e) => { e[1].dirty = true; }); }
+  if (!ok && !MS.t) MS.t = setTimeout(() => { MS.t = null; msFlush().catch(() => {}); }, 60000); return ok;
+}
+async function msStart(kvJson) { const j = await fxGasPost({ action: 'fpsMastGet', secret: TRADE_SECRET, key: '__probe' }, 20000).catch(() => null); if (j && j.status === 'success') MS.mode = 'gas'; else { MS.mode = 'kv'; try { MS.kv = JSON.parse(kvJson || '{}') || {}; } catch (e) { MS.kv = {}; } } console.log('[⭐使い込み度] 保存先：' + (MS.mode === 'gas' ? 'シート「武器の使い込み」' : 'サーバー保存（gas_fx100.gs を貼ると、もっと速く保存できます）')); }
+
 // ★ver.22：ここから下は「ワールド1つぶんの中身」。ワールドごとに別々に作られます（メイン＋個人サーバー）
 function createWorld(io, WCFG) {
 const IS_MAIN = !!WCFG.main;
@@ -593,7 +710,7 @@ const TMWREF = { io: io, players: players, name: IS_MAIN ? 'メインワール�
 // ---------- ★ver.14：通信量を減らす道具 ----------
 const GAME_ROOM = 'fpsGame';            // ゲームに入っている人だけの「部屋」。位置の知らせは、この部屋の人にだけ送る（チャット用の接続には送らない）
 const BCAST_KEEPALIVE_MS = 3500;        // 前回と同じ内容の時は、この間隔(ms)に1回だけ送る（動いている間は、0.1秒ごとのまま）
-const HIDE_KEYS = { velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, farAt: 1, brkFrom: 1, landIn: 1, chatSp: 1, nickReal: 1, cbUntil: 1, cbSent: 1, cbInv: 1, cbJoin: 1, dgS: 1, dgOut: 1, dgNear: 1, dgGot: 1, lookSid: 1, gmUlt: 1, mineK: 1, rod: 1, blasts: 1, nukeShot: 1 };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
+const HIDE_KEYS = { velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, farAt: 1, brkFrom: 1, landIn: 1, chatSp: 1, nickReal: 1, cbUntil: 1, cbSent: 1, cbInv: 1, cbJoin: 1, dgS: 1, dgOut: 1, dgNear: 1, dgGot: 1, lookSid: 1, gmUlt: 1, mineK: 1, rod: 1, blasts: 1, nukeShot: 1, uMis: 1, uBlk: 1, uOnce: 1, kits: 1, lent: 1, msS: 1, msH: 1, msP: 1, msAt: 1, wlW: 1, wlAt: 1 };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
 const round2 = (v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v);      // 1cm 単位
 const round3 = (v) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 : v);    // 向きは 0.001 単位
 function publicPlayers() {   // みんなに送る形（中身は players と同じで、内部用の項目を外し、数字を丸めたもの）
@@ -2039,6 +2156,16 @@ const FKM = IS_MAIN ? (function () {
   function proxy(f) { return { x: f.x, y: originOf(f), z: f.z, health: f.health, velX: f.vx + f.mx2, velZ: f.vz + f.mz2 }; }
   let btAt = 0, btList = [];
 
+  function fkWlOf(f, w) {   // ★ver.68：⭐ 武器の段。人と同じくらいの割合で（始まったばかりの時は、だれも高くない）
+    if (!msOk(w)) return 0; const L = f.wls || (f.wls = {}); if (L[w] === undefined) L[w] = Math.random(); const day = Math.max(0, (Date.now() - (UID.since || Date.now())) / 86400000), g = 1 - Math.exp(-day / (f.pro ? 5 : 11)), r = L[w] / Math.max(0.0001, g);
+    return r < 0.02 ? 5 : r < 0.05 ? 4 : r < 0.12 ? 3 : r < 0.26 ? 2 : r < 0.5 ? 1 : 0;
+  }
+  function fkWl(f) { return fkWlOf(f, held(f)); }
+  function fkAc(f) {   // ★ver.68：🤸 走っていてしゃがんだ時に、ときどきすべる（見た目だけ）
+    const t = Date.now(), run = f.onGround && Math.hypot(f.vx || 0, f.vz || 0) + Math.hypot(f.mx2 || 0, f.mz2 || 0) > 6.5 || !!(f.mv && f.mv.dash);
+    if (f.crouching && !f.acC && run && t - (f.acAt || 0) > 5000 && Math.random() < 0.3) { f.acAt = t; f.acN = ((f.acN | 0) + 1) & 3; f.acV = 1 + 64 * f.acN; } f.acC = f.crouching;
+    if (f.acV && (t - f.acAt > 620 || !f.onGround || !(f.health > 0))) f.acV = 0; return f.acV | 0;
+  }
   function fkAd(f) {   // ★ver.61：ズームしてかまえているか（本物と同じように、遠くの相手を銃でねらっている時だけ）
     const w = WW(f, f.cur); if (!w || !(f.health > 0) || w.isMelee || w.isThrowable || w.isItem || w.fireMode === 'charge' || kindOf(w, f.cur) || Date.now() - f.lastShot > 900 || f.isGliding || f.cr) return 0;
     const tg = f.ai.tgt ? TGM.get(f.ai.tgt) : null, d = tg ? Math.hypot(tg.x - f.x, tg.z - f.z) : 0; return d > (w.hasScope ? 12 : f.pro ? 22 : 34) ? 1 : 0;
@@ -2090,7 +2217,7 @@ const FKM = IS_MAIN ? (function () {
       else if (o.op === 'off') { f.vy = 7.5; f.mx2 = -Math.sin(f.yaw) * 5; f.mz2 = -Math.cos(f.yaw) * 5; }
     },
     pub(out) {   // 本物のプレイヤーと同じ項目・同じ順番
-      for (const f of F.values()) out[f.pid] = { name: f.name, x: round2(f.x), y: round2(originOf(f)), z: round2(f.z), yaw: round3(f.yaw), pitch: round3(f.pitch), weaponId: held(f), health: round2(Math.max(0, f.health)), armor: f.armor, costume: '', bcol: fkBcol(f), crouching: f.crouching, pr: 0, ad: fkAd(f), isGliding: f.isGliding, isParachuting: !!f.isParachuting, roll: f.isGliding && f.gl && Math.abs(f.gl.bank) > 0.002 ? round2(clamp(f.gl.bank * G39.BODY, -1.5708, 1.5708)) : 0, hs: 0 };
+      for (const f of F.values()) out[f.pid] = { name: f.name, x: round2(f.x), y: round2(originOf(f)), z: round2(f.z), yaw: round3(f.yaw), pitch: round3(f.pitch), weaponId: held(f), health: round2(Math.max(0, f.health)), armor: f.armor, costume: '', bcol: fkBcol(f), crouching: f.crouching, pr: 0, ad: fkAd(f), isGliding: f.isGliding, isParachuting: !!f.isParachuting, roll: f.isGliding && f.gl && Math.abs(f.gl.bank) > 0.002 ? round2(clamp(f.gl.bank * G39.BODY, -1.5708, 1.5708)) : 0, hs: 0, ac: fkAc(f), wl: fkWl(f) };
     },
     count: () => F.size,
     has: (pid) => F.has(String(pid || '')),
@@ -2252,7 +2379,7 @@ function guard(name, fn) {   // 1つの通信でエラーが出ても、サー�
 // ==========================================
 const FX_HIT_SAFE_R = 10.5, FX_HIT_SAFE_Y = 88;   // 出現の塔（半径9・てっぺん約92m）の上からは、ダメージを出せない（クライアントの「塔を出るまで攻撃できない」と同じ）
 const FX_HIT_ORBITAL_RE = /^(nuke[0-9]*|stab|railgun|godrifle|gm_star|gm_seal|gm_holy)$/;   // ★ver.52：とても強い魔導書も、別の入れ物で数える
-const FX_FX84_RE = /^(gm_(fire|frost|thunder|heal|ward|gale|blink|mine|star|seal|holy)|item_(ore_[a-z]+|fk_coin|gm_[a-z]+_[1-5]|fx19_b_[a-z0-9_]{1,14}|fx87_[a-z0-9_]{1,24}|fx88_(rod|tnt)|fx89_[a-z0-9_]{1,30}))$/;   // ★ver.53：fx84 の建築ブロック（item_fx19_b_〜）も通す   // ★ver.52：魔導書の魔法・鉱山のアイテム（台帳になくても通す）
+const FX_FX84_RE = /^(gm_(fire|frost|thunder|heal|ward|gale|blink|mine|star|seal|holy)|item_(ore_[a-z]+|fk_coin|gm_[a-z]+_[1-5]|fx19_b_[a-z0-9_]{1,14}|fx87_(?!lk|ky)[a-z0-9_]{1,24}|fx88_(rod|tnt)|fx89_[a-z0-9_]{1,30}))$/;   // ★ver.53：fx84 の建築ブロック（item_fx19_b_〜）も通す   // ★ver.52：魔導書の魔法・鉱山のアイテム（台帳になくても通す）
 const FX_GM_ULT_HIT_RE = /^gm_(star|seal|holy)$/;   // ★ver.52：とても強い魔導書（/grimoire で Owner と確かめた人だけ）
 //   // 大きなダメージが出てよい武器（別の入れ物で数える）
 const FX_ACTION_WINDOW_MS = 45000;   // 「撃った／振った」知らせから、この時間の間だけヒットを受け付ける（0 にすると、この確認をしない）
@@ -2290,12 +2417,12 @@ function fxViolation(socket, p, why) {   // おかしな知らせを数えて、
   }
 }
   const FX_RESTRICTED_RE = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|nuke[0-9]*|stab|railgun|pro(nuke|stab|railgun|remote|meteor|rod|blackhole|sweep|freeze|thunder|carpet|tsunami|quake|volcano|stars|tornado)|pro[dx]_[a-z]+|aa_[a-z]+)$/;   // Owner 以外は、持ち出し・トレード・出品ができない物
-const FX_MELEE_RE = /(knife|sword|mace|axe|hammer|spear|scythe|dagger|chain|stick|staff|nuboko|frypan)/i;       // 近接武器
+const FX_MELEE_RE = /(knife|sword|mace|axe|hammer|spear|scythe|dagger|chain|stick|staff|nuboko|frypan|xmas_tree)/i;       // 近接武器
 const FX_MELEE_REACH = 16;       // 近接武器が当てられる最大の距離(m)。ふつうは4mほど。通信の遅れの分を、多めに見ている
 const FX_RANGED_REACH = 630;     // 遠距離武器の最大の距離(m)
 const FX_MULTI_WINDOW_MS = 400;  // この時間(ms)の間に…
 const FX_MULTI_MAX = 4;          // …この人数より多くに当てたら、killaura とみなす（爆発・オービタルは数えない）
-const FX_AREA_RE = /(tank_gun|vh_ram|nuke|stab|railgun|rocket|grenade|tnt|molotov|m79|flare|flash|lava|wither|thunder|blaze|mine|turret|bomb|gm_)/i;   // ★ver.52：魔導書の魔法（範囲）も
+const FX_AREA_RE = /(xmas_gift|tank_gun|vh_ram|nuke|stab|railgun|rocket|grenade|tnt|molotov|m79|flare|flash|lava|wither|thunder|blaze|mine|turret|bomb|gm_)/i;   // ★ver.52：魔導書の魔法（範囲）も
 const FX_FAR_KAMI_RE = /^kami_(spear|staff|chain|sword)$/;   // ★ver.45：名前に spear などが入っていても、遠くまで届く神器（槍 75m・流星 55m・鎖 26m・斬撃波 30m）
 const FX_FAR_GRACE_MS = 4000;   // ★ver.48：遠くへ飛ぶ物（槍・流星・矢・弾）を撃ってから この時間は、近接に持ちかえても遠距離あつかい（飛んでいる槍・流星が当たった時の「届かない距離」の誤判定を防ぐ）
 const FX_SHIELD_MUL = Object.assign(Object.create(null), { kami_nuboko: 20 });   // ★ver.48：シールド（防弾ベストなど）を、ふつうの何倍で削るか
@@ -2787,12 +2914,12 @@ function fxProtDropOk(socket, p, it, src) {   // 守るアイテムを「落と�
 }
 const fxDrops = new Map();                // 番号 → 落とし物
 let fxDropSeq = 0;
-function fxDropPublic(r) { return { did: r.did, k: r.k, id: r.id, n: r.n, am: r.am, at: r.at, x: r.x, y: r.y, z: r.z, s: r.s, src: r.src, rare: r.rare }; }
+function fxDropPublic(r) { return { did: r.did, k: r.k, id: r.id, n: r.n, am: r.am, at: r.at, x: r.x, y: r.y, z: r.z, s: r.s, src: r.src, rare: r.rare, wl: r.wl | 0 }; }
 function fxDropClean(d, src, sid) {   // クライアントから来た落とし物を点検して、正しい形にする（変なものは null）
   if (!d || typeof d !== 'object') return null;
   const k = String(d.k || ''), id = String(d.id || '');
   if (k !== 'w' && k !== 'i' && k !== 'a' && k !== 'm') return null;
-  if (!FX_DROP_ID_RE.test(id)) return null;
+  if (!FX_DROP_ID_RE.test(id) || !uidOk(id)) return null;   // ★ver.68：🔢
     if (FX_DROP_DENY_RE.test(id)) return null;
   const x = Number(d.x), y = Number(d.y), z = Number(d.z);
   if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) return null;
@@ -2911,7 +3038,7 @@ function landBlocksDump() {
     let i = oi.get(blk.owner); if (i === undefined) { i = owners.length; owners.push([blk.owner, blk.ownerName || '']); oi.set(blk.owner, i); }
     b.push([blk.x, blk.y, blk.z, blk.kind, i]);
   });
-  fxBoxes.forEach((x, key) => { const blk = fxBlocks.get(key); if (blk && x.items.length && landAt(blk.x + 0.5, blk.z + 0.5)) c[key] = x.items.map((it) => [it.k, it.id, it.n, it.am, it.at]); });
+  fxBoxes.forEach((x, key) => { const blk = fxBlocks.get(key); if (blk && x.items.length && landAt(blk.x + 0.5, blk.z + 0.5)) c[key] = x.items.map((it) => (it.wl ? [it.k, it.id, it.n, it.am, it.at, it.wl] : [it.k, it.id, it.n, it.am, it.at])); });
   const h = [];   // ★ver.56：土地で掘った穴 [x, z, lo, hi]
   digCols.forEach((col, idx) => { if (idx < DIG_N * DIG_N) return; const ix = idx % DIG_N - DIG_HALF, iz = Math.floor(idx / DIG_N) - DIG_HALF; if (landAt(ix + 0.5, iz + 0.5) && (col.lo || col.hi)) h.push([ix, iz, col.lo >>> 0, col.hi >>> 0]); });
   const L = mechLocksOf((key) => { const q = fxParseKey(key); return !!q && !!landAt(q[0] + 0.5, q[2] + 0.5); });   // ★ver.57：南京錠
@@ -2921,6 +3048,7 @@ function landBlocksDump() {
 }
 function landBlocksRestore(json) {
   let d = null; try { d = JSON.parse(json || '{}'); } catch (e) { return 0; }
+  uidScan(json);   // ★ver.68：🔢 土地のチェスト・額縁にある番号
   const own = Array.isArray(d.o) ? d.o : []; let n = 0;
   (Array.isArray(d.b) ? d.b : []).forEach((e) => {
     if (!Array.isArray(e) || e.length < 4) return;
@@ -2934,7 +3062,7 @@ function landBlocksRestore(json) {
   const cs = (d.c && typeof d.c === 'object') ? d.c : {};
   Object.keys(cs).forEach((key) => {
     const blk = fxBlocks.get(key); if (!blk || blk.kind !== BOX_KIND || !Array.isArray(cs[key])) return;
-    const items = cs[key].map((a) => boxItemClean(Array.isArray(a) ? { k: a[0], id: a[1], n: a[2], am: a[3], at: a[4] } : a)).filter(Boolean).slice(0, BOX_SLOTS);
+    const items = cs[key].map((a) => { const o = boxItemClean(Array.isArray(a) ? { k: a[0], id: a[1], n: a[2], am: a[3], at: a[4] } : a); if (o && o.k === 'w' && Array.isArray(a) && a[5]) o.wl = Math.max(0, Math.min(5, a[5] | 0)); return o; }).filter(Boolean).slice(0, BOX_SLOTS);
     if (items.length) { const x = fxBoxes.get(key) || { items: [], view: new Set() }; if (!x.items.length) x.items = items; fxBoxes.set(key, x); }
   });
   const hq = [];   // ★ver.56：土地の穴をもどす（期限が切れた土地の分は、もどさない）
@@ -2945,7 +3073,7 @@ function landBlocksRestore(json) {
     digCols.set(digIdx(ix, iz), { lo: lo, hi: hi, t: Date.now() }); hq.push(ix, iz, lo, hi);
   });
   if (hq.length) { console.log('[保存] 土地の穴 ' + (hq.length / 4) + ' 列をもどしました'); if (Object.keys(players).length) digBroadcast(hq); }
-  (Array.isArray(d.L) ? d.L : []).forEach((e) => { if (!Array.isArray(e) || e.length < 2) return; const key = String(e[0]), num = String(e[1]), q = fxParseKey(key), bb = fxBlocks.get(key); if (q && /^\d{6}$/.test(num) && bb && mkDoor(bb.kind) && landAt(q[0] + 0.5, q[2] + 0.5)) MECH.locks.set(key, num); });   // ★ver.57
+  (Array.isArray(d.L) ? d.L : []).forEach((e) => { if (!Array.isArray(e) || e.length < 2) return; const key = String(e[0]), num = String(e[1]), q = fxParseKey(key), bb = fxBlocks.get(key); if (q && /^\d{6}$/.test(num) && bb && mkDoor(bb.kind) && landAt(q[0] + 0.5, q[2] + 0.5)) { MECH.locks.set(key, num); uidNum(num); } });   // ★ver.57
   if (MECH.locks.size && Object.keys(players).length) io.emit('fxLockList', { keys: Array.from(MECH.locks.keys()) });
   if (n && Object.keys(players).length) io.to(GAME_ROOM).emit('fxBlockList', fxBlockSnapshot());
   try { const nf = framesRestore(d.F); if (nf) console.log('[保存] 額縁の中身 ' + nf + ' 個をもどしました'); } catch (e) { console.warn('[保存] 額縁', e && e.message); }   // ★ver.58
@@ -2956,9 +3084,11 @@ async function saveLoad() {   // 起動した時：保存してある物を読�
   if (!IS_MAIN || SAVE.ready || SAVE.loading || !GAS_URL) return;
   SAVE.loading = true;
   try {
-    const data = await srvGet(['landBlocks', 'mutes', 'mine', 'gdig', 'gdsp', 'teams', 'garage']);
+    const data = await srvGet(['landBlocks', 'mutes', 'mine', 'gdig', 'gdsp', 'teams', 'garage', 'uids', 'mastery']);
     try { const ms = JSON.parse(data.mutes || '[]'); if (Array.isArray(ms)) ms.forEach((e) => { if (Array.isArray(e) && e[1] && e[1].until > Date.now()) mutes.set(String(e[0]), e[1]); }); fxfSaveKey(mutes); } catch (e) {}   // ★ver.63：/media の設定も
-    const n = landBlocksRestore(data.landBlocks);
+    UID.set = srvSet; const nu68 = uidRestore(data.uids); UID.trust = true;   // ★ver.68：🔢
+    let n = 0; try { n = landBlocksRestore(data.landBlocks); } finally { UID.trust = false; }
+    console.log('[保存] 番号つきアイテム ' + nu68 + ' 個'); MS.set = srvSet; msStart(data.mastery).then(() => { Object.keys(players).forEach((s) => msHello(s)); }).catch(() => {}); maList().catch(() => {});   // ★ver.68：⭐🖼️
     const nm = mineRestore(data.mine);   // ★ver.52
     try { const ng = gdRestore(data.gdig, data.gdsp); console.log('[保存] 地面採掘ゾーン：取り出し済み ' + ng + ' 個・使用済みID ' + GDS.spent.size + ' 個'); } catch (e) { GDS.loaded = true; console.warn('[保存] 地面採掘', e && e.message); }   // ★ver.58
     TM.set = srvSet; const nt64 = tmRestore(data.teams); console.log('[保存] チーム ' + nt64 + ' 個');   // ★ver.64
@@ -2991,6 +3121,7 @@ if (IS_MAIN) {
     if (SAVE.ready) jobs.push(srvSet('mutes', muteDump()).catch(() => false));
     if (SAVE.ready && TM.dirty) jobs.push(tmFlush().catch(() => false));   // ★ver.64
     if (SAVE.ready && VH.dirty) jobs.push(vhFlush().catch(() => false));   // ★ver.65
+    if (UID.dirty) jobs.push(uidFlush().catch(() => false)); jobs.push(msFlush().catch(() => false));   // ★ver.68
     if (SAVE.ready && MINEP.loaded && MINEP.dirty) jobs.push(srvSet('mine', mineDump()).catch(() => false));   // ★ver.52
     if (SAVE.ready && GDS.loaded && (GDS.dirty || GDS.spDirty)) jobs.push(gdFlush().catch(() => false));   // ★ver.58
     Promise.race([Promise.all(jobs), new Promise((r) => setTimeout(r, 9000))]).finally(() => process.exit(0));
@@ -3294,14 +3425,14 @@ function cbInvClean(list) {   // クライアントから来た持ち物の一�
   for (let i = 0; i < list.length && out.length < 80; i++) {
     const d = list[i]; if (!d || typeof d !== 'object') continue;
     const k = String(d.k || ''), id = String(d.id || '');
-    if (!/^[wia]$/.test(k) || !FX_DROP_ID_RE.test(id) || FX_DROP_DENY_RE.test(id) || FX_PROT_RE.test(id)) continue;
+    if (!/^[wia]$/.test(k) || !FX_DROP_ID_RE.test(id) || !uidOk(id) || FX_DROP_DENY_RE.test(id) || FX_PROT_RE.test(id)) continue;
     out.push({ k: k, id: id, n: Math.round(num(d.n, 1, 999, 1)), am: Math.round(num(d.am, 0, 9999, 0)), at: d.at === 'omni' ? 'omni' : '' });
   }
   return out;
 }
 function fxDropsAt(items, cx, cy, cz, src, sid, rare) {   // サーバーが落とし物を出す（まわりに、うずまきに並べる）
   const recs = [], now = Date.now();
-  items.forEach((it) => { let n = Math.max(1, it.n | 0); do { const m = Math.min(99, n); n -= m; recs.push({ did: 0, k: it.k, id: it.id, n: m, am: it.am | 0, at: it.at === 'omni' ? 'omni' : '', s: sid || '', src: src, rare: rare ? 1 : 0, born: now }); } while (n > 0 && recs.length < 120); });
+  items.forEach((it) => { let n = Math.max(1, it.n | 0); do { const m = Math.min(99, n); n -= m; recs.push({ did: 0, k: it.k, id: it.id, n: m, am: it.am | 0, at: it.at === 'omni' ? 'omni' : '', s: sid || '', src: src, rare: rare ? 1 : 0, born: now, wl: it.wl | 0 }); } while (n > 0 && recs.length < 120); });
   if (!recs.length) return;
   recs.forEach((r, i) => { const a = i * 2.399963, rad = Math.min(2.6, 0.7 + 0.3 * Math.sqrt(i + 1)); r.x = Math.round((cx + Math.cos(a) * rad) * 100) / 100; r.y = Math.round(cy * 100) / 100; r.z = Math.round((cz + Math.sin(a) * rad) * 100) / 100; });
   fxDropMakeRoom(recs.length);
@@ -3313,7 +3444,7 @@ function cbOnLeave(sid) {
   if (!(p.cbUntil - 1000 > Date.now())) return;   // 画面の数字が 0 になっていたら、もう戦闘中ではない（通信の遅れの分、1秒おまけ）
   if (duelActive(sid) || (!IS_MAIN && !WCFG.dropOnDeath)) return;
   if (Date.now() - (p.cbJoin || 0) < CB_GRACE_MS) return;   // 入ってすぐの保護（やられた時と同じ）
-  const list = Array.isArray(p.cbInv) ? p.cbInv : [];
+  const list = Array.isArray(p.cbInv) ? p.cbInv : []; list.forEach((it) => { if (it.k === 'w') it.wl = msStageOf(p, it.id); });   // ★ver.68：⭐
   if (list.length) fxDropsAt(list, p.x, p.y - 0.15, p.z, 'death', sid, false);
   io.to(GAME_ROOM).emit('fxCbLog', { name: p.name, n: list.length });
   console.log('[戦闘中に退出] ' + p.name + '（' + list.length + ' 種類を落とした）');
@@ -3619,12 +3750,12 @@ function pisMovable(b) { return !!b && b.kind !== BOX_KIND && b.kind !== 'b_obsi
 const FRAME_RE = /^b_drf_(px|nx|py|ny|pz|nz)$/;
 const FRAME_LOCK_RE = /^(item_)?(banrod|godrifle|kami_[a-z0-9_]*|cool_[a-z0-9_]*|nuke[0-9]*|stab|railgun|pro(?:nuke|stab|railgun|remote|meteor|rod|blackhole|sweep|freeze|thunder|carpet|tsunami|quake|volcano|stars|tornado)|pro[dx]_[a-z]+|aa_[a-z]+|lapaix|fakelapaix|gm_(star|seal|holy)(_[1-5])?|plane_kit|plane_bomb|heli_kit|heli_missile|plane_kit_(jet|stunt|heavy)|heli_kit_(scout|gunship|rescue))$/;
 const FRAMES = new Map();   // 'x,y,z' → { k, id, am, at, r, by, byName, lock }
-function framePub(key, f) { return [key, f.k, f.id, f.r | 0, f.lock ? 1 : 0]; }
+function framePub(key, f) { return [key, f.k, f.id, f.r | 0, f.lock ? 1 : 0, f.wl | 0]; }
 function frameList() { const out = []; FRAMES.forEach((f, key) => { const b = fxBlocks.get(key); if (b && FRAME_RE.test(b.kind)) out.push(framePub(key, f)); else FRAMES.delete(key); }); return out; }
 function frameInLand(key) { const q = fxParseKey(key); return !!(LAND_ON && q && landAt(q[0] + 0.5, q[2] + 0.5)); }
 function frameSet(key, f) {
   if (f) FRAMES.set(key, f); else FRAMES.delete(key);
-  io.to(GAME_ROOM).emit('fxFrameSet', f ? { key: key, k: f.k, id: f.id, r: f.r | 0, lock: f.lock ? 1 : 0 } : { key: key, k: '', id: '' });
+  io.to(GAME_ROOM).emit('fxFrameSet', f ? { key: key, k: f.k, id: f.id, r: f.r | 0, lock: f.lock ? 1 : 0, wl: f.wl | 0 } : { key: key, k: '', id: '' });
   if (frameInLand(key)) saveDirty();
 }
 function frameCan(f, p, sid) { return !f || !f.lock || f.by === fxOwnerKey(p, sid) || !!p.owner; }
@@ -3638,14 +3769,14 @@ function frameSpill(key, b) {   // 額縁が無くなった（壊れた・消え
   }
   fxDropsAt([{ k: f.k, id: f.id, n: 1, am: f.am | 0, at: f.at || '' }], b.x + 0.5, b.y + 0.3, b.z + 0.5, 'trash', '', false);
 }
-function framesDump() { const F = []; FRAMES.forEach((f, key) => { if (frameInLand(key)) F.push([key, f.k, f.id, f.am | 0, f.at || '', f.r | 0, f.by, f.byName || '', f.lock ? 1 : 0]); }); return F; }
+function framesDump() { const F = []; FRAMES.forEach((f, key) => { if (frameInLand(key)) F.push([key, f.k, f.id, f.am | 0, f.at || '', f.r | 0, f.by, f.byName || '', f.lock ? 1 : 0, f.wl | 0]); }); return F; }
 function framesRestore(F) {
   let n = 0;
   (Array.isArray(F) ? F : []).forEach((e) => {
     if (!Array.isArray(e) || e.length < 3) return;
     const key = String(e[0]), b = fxBlocks.get(key), k = e[1] === 'w' ? 'w' : 'i', id = String(e[2] || '');
     if (!b || !FRAME_RE.test(b.kind) || !FX_DROP_ID_RE.test(id) || FRAMES.has(key) || !frameInLand(key)) return;
-    FRAMES.set(key, { k: k, id: id, am: Math.max(0, Number(e[3]) | 0), at: String(e[4] || '').slice(0, 60), r: (Number(e[5]) | 0) & 7, by: String(e[6] || ''), byName: String(e[7] || '').slice(0, 24), lock: !!e[8] }); n++;
+    FRAMES.set(key, { k: k, id: id, am: Math.max(0, Number(e[3]) | 0), at: String(e[4] || '').slice(0, 60), r: (Number(e[5]) | 0) & 7, by: String(e[6] || ''), byName: String(e[7] || '').slice(0, 24), lock: !!e[8], wl: Math.max(0, Math.min(5, Number(e[9]) | 0)) }); n++;
   });
   if (n && Object.keys(players).length) io.to(GAME_ROOM).emit('fxFrameList', { list: frameList() });
   return n;
@@ -3855,6 +3986,27 @@ function domKeep(id, o, t, flat) {   // 中に入った者は、外に出られ�
 }
 function domClock(s) { const n = Math.floor(s / 4.4), p = s - n * 4.4; return { on: s > 1 && p > 3.3, r: n * 3.3 + Math.min(p, 3.3) }; }   // 時計の領域：4.4秒ごとに、1.1秒だけ時が止まる
 function domDanger(o, i, j) { const m = (a, n) => ((a % n) + n) % n, k = o.k, p = o.pt; return p === 0 ? m(i + j, 2) === k : p === 1 ? m(i, 2) === k : p === 2 ? m(j, 2) === k : p === 3 ? m(Math.max(Math.abs(i), Math.abs(j)), 2) === k : p === 4 ? m(i * 3 + j * 5 + k, 7) > 1 : m(i + k, 3) !== 0 || m(j, 3) !== 0; }   // マス目の領域：爆発するマス
+// ---- ⭐ ★ver.68：使い込み度（数えるのはメインワールドだけ。段の見た目・能力は、どのワールドでも） ----
+function msStageOf(p, w) { if (!p || !msOk(w)) return 0; const r = MS.m.get(landKey(p)); return Math.max(r ? msStage(msLv(r.w[w] || 0)) : 0, (p.lent && p.lent[w]) | 0); }
+function msShow(p) { const now = Date.now(); if (p.wlW !== p.weaponId || !(now - (p.wlAt || 0) < 700)) { p.wlW = p.weaponId; p.wlAt = now; p.wl = msStageOf(p, p.weaponId); } return p.wl | 0; }
+function msLend(p, w, s) { if (!p || !(s > 0) || !msOk(w)) return; const L = p.lent || (p.lent = {}); if (Object.keys(L).length < 60) L[w] = Math.max(L[w] | 0, Math.min(5, s | 0)); }   // 拾った武器：手ばなすまで、前の持ち主の段で使える
+function msHello(sid) {
+  const p = players[sid], key = p && landKey(p); if (!key) return; Promise.resolve(msLoad(key)).then(() => { const q = players[sid]; if (!q || landKey(q) !== key) return; const w = {}, r = msRec(key); Object.keys(r.w).forEach((k) => { w[k] = Math.round(r.w[k]); }); io.to(sid).emit('fxMast', { op: 'all', w: w, lent: q.lent || {}, on: IS_MAIN ? 1 : 0, ok: r.ok ? 1 : 0 }); });
+}
+function msGain(sid, w, x) {
+  const p = players[sid]; if (!IS_MAIN || !p || !(x > 0) || !msOk(w) || !landKey(p) || !fxBucket(p, 'msx', 300, 4.5, x)) return;
+  const key = landKey(p), a = msRec(key).w[w] || 0, la = msLv(a), b = msAdd(key, w, x), lb = msLv(b), now = Date.now(); if (b === a) return;
+  if (lb !== la || now - (p.msAt || 0) > 900) { p.msAt = now; p.msP = ''; io.to(sid).emit('fxMast', { op: 'up', w: w, x: Math.round(b * 10) / 10 }); } else p.msP = w;
+  if (msStage(lb) > msStage(la)) { p.wlAt = 0; io.to(GAME_ROOM).emit('fxMastUp', { id: sid, name: p.name, w: w, l: lb }); console.log('[⭐使い込み度] ' + p.name + '：' + w + ' が Lv' + lb); }
+}
+function msShot(sid, w) {   // 撃つ・振る：かかった時間の分だけ（連射の速さで差が出ない）。20秒当てていない時は少しだけ、10分当てていなければ 0
+  const p = players[sid]; if (!IS_MAIN || !p || !msOk(w) || fxInSafeTower(p)) return; const now = Date.now(), dt = p.msS && p.msS.w === w ? Math.min(1500, now - p.msS.at) : 250, h = now - (p.msH || 0); p.msS = { w: w, at: now }; msGain(sid, w, dt / 500 * (h < 20000 ? 1 : h < 600000 ? 0.15 : 0));
+}
+function msHit(sid, w, dmg) { const p = players[sid]; if (!IS_MAIN || !p || !(dmg > 0) || !msOk(w)) return; p.msH = Date.now(); msGain(sid, w, Math.min(60, dmg * 0.25)); }
+setInterval(() => { for (const sid in players) { const p = players[sid]; if (p.msP) { const w = p.msP; p.msP = ''; p.msAt = Date.now(); const r = MS.m.get(landKey(p)); if (r) io.to(sid).emit('fxMast', { op: 'up', w: w, x: Math.round((r.w[w] || 0) * 10) / 10 }); } } }, 1500);
+if (IS_MAIN) setInterval(() => { for (const sid in players) { const k = landKey(players[sid]), r = k && MS.m.get(k); if (r) { r.at = Date.now(); if (!r.ok && !r.ld && MS.mode) msHello(sid); } } if (!MA.listed && GAS_URL && MA.why) maList().catch(() => {}); }, 90000);
+
+const cbTime = (p) => Math.max(0, ((p && p.cbUntil) || 0) - Date.now());   // 戦闘中の残り(ms)
 // ---- ★ver.66：⚔️ /promelee の武器（もらった人と Owner だけ。サーバーが動いている間、入り直しても使える） ----
 const PM66 = ['jigen', 'gouka', 'void', 'claw', 'twin', 'reaper', 'raijin', 'giga'], pmOwn = new Map(), pmRe = /^kami_pm_([a-z]+)$/;
 function pmOk(p, wid) { const m = pmRe.exec(wid); if (!m) return true; if (!p) return false; if (p.owner) return true; const S = pmOwn.get(String(p.id || p.name || '')); return !!(S && S.has(m[1])); }
@@ -3963,7 +4115,7 @@ function boxTell(key, x) { x.view.forEach((sid) => { if (players[sid]) io.to(sid
 function boxItemClean(it) {
   if (!it || typeof it !== 'object') return null;
   const k = String(it.k || ''), id = String(it.id || '');
-  if (!/^[wia]$/.test(k) || !FX_DROP_ID_RE.test(id) || FX_DROP_DENY_RE.test(id) || FX_PROT_RE.test(id) || BOX_DENY_RE.test(id)) return null;
+  if (!/^[wia]$/.test(k) || !FX_DROP_ID_RE.test(id) || !uidOk(id) || FX_DROP_DENY_RE.test(id) || FX_PROT_RE.test(id) || BOX_DENY_RE.test(id)) return null;
   return { k: k, id: id, n: k === 'i' ? Math.round(num(it.n, 1, 999, 1)) : 1, am: Math.round(num(it.am, 0, 9999, 0)), at: it.at === 'omni' ? 'omni' : '' };
 }
 function boxSpill(key) {   // チェストが無くなる：中身をその場に落とし物として出す
@@ -4039,7 +4191,7 @@ let trdSeq = 0;
 function trdCleanItem(e) {
   if (!e || typeof e !== 'object') return null;
   const k = e.k; if (k !== 'w' && k !== 'i' && k !== 'a') return null;
-  const id = String(e.id || ''); if (!/^[A-Za-z0-9_\-]{1,64}$/.test(id) || id === 'banrod') return null;
+  const id = String(e.id || ''); if (!/^[A-Za-z0-9_\-]{1,64}$/.test(id) || id === 'banrod' || !uidOk(id)) return null;
   const at = String(e.at || '');
   return { k: k, id: id, n: k === 'i' ? Math.max(1, Math.min(9999, Math.floor(Number(e.n)) || 1)) : 1, am: k === 'w' ? Math.max(0, Math.min(99999, Math.floor(Number(e.am)) || 0)) : 0, at: (k === 'w' && /^[A-Za-z0-9_\-]{1,40}$/.test(at)) ? at : '' };
 }
@@ -4091,6 +4243,7 @@ async function trdFinish(tr) {
   }
   if (tr.dead) return;
   trdDrop(tr);
+  [[a, b, ob.items], [b, a, oa.items]].forEach((q) => (q[2] || []).forEach((it) => { if (it.k === 'w') { msLend(players[q[0]], it.id, msStageOf(players[q[1]], it.id)); if (players[q[1]] && players[q[1]].lent) delete players[q[1]].lent[it.id]; } }));   // ★ver.68：⭐
   io.to(a).emit('trdDone', { tid: tr.id, get: ob.items, kpGet: ob.kp, kpGive: oa.kp, point: pa });
   io.to(b).emit('trdDone', { tid: tr.id, get: oa.items, kpGet: oa.kp, kpGive: ob.kp, point: pb });
   console.log('トレード成立:', trdName(a), '⇄', trdName(b), '／', oa.items.length + '品+' + oa.kp + 'KP', '⇄', ob.items.length + '品+' + ob.kp + 'KP');
@@ -4143,7 +4296,7 @@ io.on('connection', (socket) => {
   };
 
   // 「新しいサーバーです」と知らせる（クライアントは、これが届いた時だけ、新しい機能を使います）
-  socket.emit('fxServerInfo', { v: SERVER_VERSION, nChests: FX_NCHEST_COUNT, blocks: true, blockMax: 0, restoreMs: FX_MAP_RESTORE_MS, drops: true, dig: DIG_ON, digV: 2, digHalf: DIG_HALF, digRestoreMs: DIG_RESTORE_MS });   // blocks＝ブロック対応／drops＝ドロップアイテム対応
+  socket.emit('fxServerInfo', { v: SERVER_VERSION, nChests: FX_NCHEST_COUNT, blocks: true, blockMax: 0, restoreMs: FX_MAP_RESTORE_MS, drops: true, dig: DIG_ON, digV: 2, digHalf: DIG_HALF, digRestoreMs: DIG_RESTORE_MS, x100: 1, xm: IS_MAIN ? 1 : 0 });   // blocks＝ブロック対応／drops＝ドロップアイテム対応
   socket.emit('fxWorldInfo', pubInfo());
 
     async function fxOwnerRefresh(fresh) {   // いまこの接続の人が Owner かを、GASで確かめて、本人に知らせる（Admin かどうかも一緒に覚える）
@@ -4200,6 +4353,9 @@ io.on('connection', (socket) => {
     if (p.fxItemFlagUntil > Date.now() && FX_ITEMFLAG_WEAPONS.has(wid) && !p.owner) {
       fxCheatLog(p, 'ダメージ無効（不正アイテム）', wid + '／' + tag, WCFG.name);
       return true;
+    }
+    if (UID_ANY.test(wid)) {   // ★ver.68：🔢 番号つきの物は、台帳にある番号だけ。「〇〇.好きな文字」は、いつも止めて記録する
+      if (uidOk(wid)) return false; if (!UID_LOCK_RE.test(wid) && !UID_MAP_RE.test(wid) && fxRate(p, 'uidFake', 0.02, 2)) fxCheatLog(p, '作り物のアイテム', wid + '／' + tag, WCFG.name); return true;
     }
     if (!FX_WEAPON_GUARD || !fxWeaponIds) return false;
     if (fxWeaponIds.has(wid) || FX_WEAPON_EXTRA.has(wid) || FX_HIT_ORBITAL_RE.test(wid) || FX_FX84_RE.test(wid)) return false;
@@ -4325,6 +4481,7 @@ io.on('connection', (socket) => {
       if (AFKZ.on && IS_MAIN) socket.emit('fxAfk', { op: 'info', x: AFKZ.x, z: AFKZ.z, h: AFKZ.h, n: AFKS.size });   // ★ver.65
       vhLast.forEach((v, s) => { if (s !== socket.id && players[s]) socket.emit('vhRemote', v.pay); });
       try { tmHello(TMWREF, socket.id); } catch (e) { console.error('[team]', e); }   // ★ver.64
+      msHello(socket.id);   // ★ver.68：⭐
       if (LAND_ON) landSendTo(socket.id);   // ★ver.49：土地
       socket.emit('playersUpdate', publicPlayers());
       socket.emit('botsUpdate', publicBots());
@@ -4365,6 +4522,7 @@ io.on('connection', (socket) => {
     p.isGliding = !!d.isGliding; p.isParachuting = !!d.isParachuting;
     p.roll = p.isGliding ? num(d.roll, -1.6, 1.6, 0) : 0;   // ★エリトラで傾いている角度（他の人の画面でも体が傾く）
     p.hs = d.hs ? 1 : 0;                              // ★ホームボタンのシールド中（他の人の画面でも、まわりにバリアが見える）
+    { const a68 = Number(d.ac); p.ac = Number.isInteger(a68) && a68 > 0 && a68 < 256 ? a68 : 0; } msShow(p);   // ★ver.68：🤸 アクロバットの動き（見た目だけ）・⭐ 武器の段
     if (CRA.has(socket.id)) crMoved(socket.id, x61, y61, z61);   // ★ver.61：🧤
   });
 
@@ -4380,6 +4538,7 @@ io.on('connection', (socket) => {
     if (crLocked(socket.id)) return;   // ★ver.61：🧤 動けない間は撃てない
     if (PRO61[String(d.weaponId || '')] && (!pa || !proTake(socket.id, pa, String(d.weaponId), d))) return;   // ★ver.61：☄️ もらった人・Owner だけ
     if (!pmOk(pa, String(d.weaponId || ''))) return;   // ★ver.66
+    if (pa) msShot(socket.id, String(d.weaponId || ''));   // ★ver.68：⭐
     if (pa) { const sw = String(d.weaponId || ''); if (PRO61[sw] || !FX_MELEE_RE.test(sw) || FX_FAR_KAMI_RE.test(sw)) pa.farAt = t; }   // ★ver.48
     if (pa && /^nuke[0-9]*$/.test(String(d.weaponId || ''))) pa.nukeShot = { at: t, w: String(d.weaponId) };   // ★ver.58：nuke を撃った（大きいダメージの確認に使う）
     socket.to(GAME_ROOM).emit('remoteShotFired', Object.assign({}, d, { id: socket.id }));
@@ -4418,7 +4577,8 @@ io.on('connection', (socket) => {
     const dmg = pro61 > 0 ? pro61 : vh65 > 0 ? vh65 : num(d.damage, 0, cap58, 0);   // ★ver.38：ペットの攻撃は 90 まで
     if (pro61 < 0 && !fxBucket(attacker, 'hitN', 60, 40, 1)) { fxViolation(socket, attacker, 'ヒットの数が多すぎる'); return; }
     if (pro61 < 0 && dmg > 0 && !big58 && !(orbital ? fxBucket(attacker, 'dmgO', 4000, 150, dmg) : fxBucket(attacker, 'dmgN', 900, 500, dmg))) { fxViolation(socket, attacker, 'ダメージの合計が多すぎる'); return; }
-    const payload = { damage: dmg, attackerName: attacker.name + (viaT ? 'のタレット' : ''), attackerId: socket.id };
+    const s68 = viaT || pro61 >= 0 || vh65 ? 0 : msStageOf(attacker, wid58); if (!viaT && dmg > 0 && target.health > 0) msHit(socket.id, wid58, dmg);   // ★ver.68：⭐ 使い込んだ武器は、少しだけ強い
+    const payload = { damage: s68 ? round2(dmg * (1 + MS_DMG * s68)) : dmg, attackerName: attacker.name + (viaT ? 'のタレット' : ''), attackerId: socket.id };
     if (vhLast.has(tsid)) payload.w = wid58;   // ★ver.65：乗り物に乗っている人にだけ、武器の種類も（装甲の計算）
     if (typeof d.kbX === 'number' && typeof d.kbZ === 'number') {
       payload.kbX = num(d.kbX, -1.5, 1.5, 0); payload.kbZ = num(d.kbZ, -1.5, 1.5, 0);
@@ -4481,6 +4641,7 @@ io.on('connection', (socket) => {
     const wid = String(d.weaponId || '').slice(0, 30);
     if (!wid || wid !== ld.weaponId) return;                         // 倒された時に持っていた武器だけ
     ld.used = true;                                                  // 1回の死亡につき1回だけ
+    msLend(players[socket.id], wid, msStageOf(victim, wid));   // ★ver.68：⭐
     const thief = players[socket.id];
     io.to(d.victimId).emit('weaponTaken', { weaponId: wid, thiefName: thief ? thief.name : '誰か' });
   });
@@ -4491,11 +4652,47 @@ io.on('connection', (socket) => {
     if (!p || !d || !Array.isArray(d.list) || !fxRate(p, 'dropSpawn', 3, 8)) return;
     const src = (d.src === 'death' || d.src === 'crate') ? d.src : 'trash';
     const recs = [];
-    for (let i = 0; i < d.list.length && i < FX_DROP_PER_EVENT; i++) { if (!fxProtDropOk(socket, p, d.list[i], src)) continue; const r = fxDropClean(d.list[i], src, socket.id); if (r) recs.push(r); }
+    for (let i = 0; i < d.list.length && i < FX_DROP_PER_EVENT; i++) { if (!fxProtDropOk(socket, p, d.list[i], src)) continue; const r = fxDropClean(d.list[i], src, socket.id); if (r) { if (r.k === 'w') { r.wl = msStageOf(p, r.id); if (p.lent) delete p.lent[r.id]; } recs.push(r); } }   // ★ver.68：⭐
     if (!recs.length) return;
     fxDropMakeRoom(recs.length);
     const pub = recs.map((r) => { r.did = ++fxDropSeq; fxDrops.set(r.did, r); return fxDropPublic(r); });
     io.to(GAME_ROOM).emit('fxDropAdd', { list: pub });
+  });
+  // ==========================================
+  // ★ver.68：🔢 番号つきアイテム・🖼️ マップアート・⭐ 使い込み度・🛩️ 機体をしまう
+  // ==========================================
+  on('fxUid', async (d) => {   // 「この番号の物は本物？」→ 本物なら中身（名前・大きさ）を返す。にせものは、画面から消してもらう
+    const p = players[socket.id]; if (!p || !d || !Array.isArray(d.ids) || !fxRate(p, 'uid', 1, 6)) return; const ids = Array.from(new Set(d.ids.slice(0, 80).map((x) => String(x || '').replace(/^item_/, '').slice(0, 40)))).filter((x) => UID_ANY.test(x));
+    for (let i = 0; i < 24 && IS_MAIN && GAS_URL && (!UID.ready || (!MA.listed && !MA.why)); i++) await new Promise((r) => setTimeout(r, 500)); const q = players[socket.id]; if (!q) return;   // 起動したばかりの時は、台帳が読めるまで待つ
+    const ok = [], bad = [], key = landKey(q), blk = uidBlocked(q);
+    ids.forEach((id) => { let m = UID_LOCK_RE.exec(id); if (m) { if (blk) return; if (uidOk(id) || (d.own && uidClaim(q, key, m[2]))) ok.push([id, 0]); else { bad.push(id); if (!d.own || !q.uOnce) { if (d.own) q.uOnce = 1; uidMiss(q, id, '持ち物'); } } return; } m = UID_MAP_RE.exec(id); const a = m && MA.items.get(m[1]); if (a) ok.push([id, maMeta(a)]); else if (!m || MA.listed) bad.push(id); else ok.push([id, [m[1], 1, 1, 'マップアート', '？', 0]]); });
+    socket.emit('fxUid', { op: 'info', ok: ok, bad: bad });
+  });
+  on('fxLockNew', () => {   // 南京錠と鍵のセットを買う：番号はサーバーが決める
+    const p = players[socket.id]; if (!p || !fxRate(p, 'lockNew', 0.5, 3)) return; const n = uidBlocked(p) ? '' : uidNew(); socket.emit('fxLockNew', { num: n });
+  });
+  on('fxMapAsk', async (d) => {
+    const p = players[socket.id]; if (!p || !d || typeof d !== 'object' || !fxRate(p, 'mapAsk', 0.5, 4)) return; const q = Math.floor(Number(d.q)) || 0, no = (why) => socket.emit('fxMapGo', { ok: false, q: q, why: why });
+    if (muteOf(p)) return no('ミュート中なので、作れません'); if (FXF.on === 'off' && !p.owner) return no('いまは、画像が止められています'); if (FXF.on === 'admin' && !(await fxOwnerFast(true))) return no('いまは、Owner と Admin だけが作れます'); if (!players[socket.id]) return;
+    const r = maAsk(landKey(p) || socket.id, p, d); socket.emit('fxMapGo', Object.assign({ q: q }, r));
+  });
+  on('fxMapKeep', (d) => { const p = players[socket.id]; if (!p || !d || !Array.isArray(d.ids) || !fxRate(p, 'mapKeep', 0.5, 4)) return; d.ids.slice(0, 40).forEach((x) => { const m = UID_MAP_RE.exec(String(x || '')); if (m) maKeep(m[1]); }); if (d.ids.some((x) => { const m = UID_MAP_RE.exec(String(x || '')), a = m && MA.items.get(m[1]); return a && a.full; }) && fxRate(p, 'mapFull', 0.02, 1)) socket.emit('fxMapMsg', { why: 'full' }); if (MA.why && p.owner && fxRate(p, 'mapWhy', 0.01, 1)) socket.emit('fxMapMsg', { why: MA.why }); });
+  on('fxMapDel', async (d) => {   // Owner・Admin：絵を消す
+    const p = players[socket.id], m = MA.items.get(String((d && d.id) || '')); if (!p || !m || !fxRate(p, 'mapDel', 1, 4)) return; const me = landKey(p) && m.k === landKey(p); if (!me && !(await fxOwnerFast(true))) return; await maDel(m.id); io.emit('fxMapGone', { id: m.id }); FRAMES.forEach((f, key) => { if (f.id === 'mapart_' + m.id) frameSet(key, null); }); console.log('[🖼️マップアート] ' + p.name + ' が「' + m.nm + '」（' + m.by + '）を消した'); socket.emit('fxMapMsg', { t: '「' + m.nm + '」を消しました' });
+  });
+  on('fxMapRep', (d) => {   // 通報：3人で、かくす
+    const p = players[socket.id], m = MA.items.get(String((d && d.id) || '')); if (!p || !m || m.hide || !fxRate(p, 'mapRep', 0.2, 3)) return; const k = landKey(p) || socket.id; if (m.k === k || m.rep.has(k)) return; m.rep.add(k); const n = m.rep.size; console.warn('[マップアート 通報] 「' + m.nm + '」（' + m.by + '）' + n + '人目：' + p.name);
+    for (const sid in players) { const o = players[sid]; if (o && (o.owner || o.admin)) io.to(sid).emit('fxMapMsg', { t: 'マップアートの通報：「' + m.nm + '」（作った人：' + m.by + '）' + n + '人目' + (n >= 3 ? '。自動でかくしました' : '') + '。額縁を見て「絵の情報」から消せます' }); } if (n >= 3) { m.hide = true; io.emit('fxMapGone', { id: m.id, hide: 1 }); }
+  });
+  on('fxMast', () => { const p = players[socket.id]; if (p && fxRate(p, 'mast', 0.3, 3)) msHello(socket.id); });
+  on('fxKit', (d) => {   // 🛩️ 組み立てた飛行機・ヘリを、手持ちにもどす（back）・アイテムとして落とす（drop）
+    const p = players[socket.id], op = String((d && d.op) || ''), id = String((d && d.id) || ''); if (!p || !/^(plane_kit|heli_kit)(_[a-z]{3,8})?$/.test(id) || !FX_PROT_RE.test(id) || !fxRate(p, 'kit', 0.5, 5)) return; const K = p.kits || (p.kits = {}), no = (why) => socket.emit('fxKit', { ok: false, op: op, id: id, why: why }), now = Date.now();
+    if (op === 'use') { K[id] = (now - (K.at || 0) < 1500 ? K[id] | 0 : 1); if (!K[id]) K[id] = 1; K.at = now; return; }
+    if (op !== 'back' && op !== 'drop') return; if (!K[id]) return no('コマンドで出した機体は、アイテムにできません'); if (cbTime(p) > 0) return no('戦闘中は、しまえません（あと ' + Math.ceil(cbTime(p) / 1000) + '秒）'); if (!(p.health > 0)) return no('');
+    const x = Number(d.x), y = Number(d.y), z = Number(d.z); if (![x, y, z].every(Number.isFinite) || Math.hypot(p.x - x, p.z - z) > 14) return no('遠すぎます。機体のそばで、もう一度'); const pn = id[0] === 'p', v = { jet: 1, stunt: 2, heavy: 3, scout: 1, gunship: 2, rescue: 3 }[id.split('_')[2]] | 0, H = pn ? null : fxHeli.get(socket.id), S = pn ? fxPlaneLast.get(socket.id) : H && H.pay;   // サーバーが見ている機体と、合っているか
+    if (!S || (S.v | 0) !== v || Math.hypot(S.x - x, S.z - z) > 14) return no('機体が見つかりません。少し待ってから、もう一度'); if (pn ? S.rd : H.seats.some(Boolean)) return no('だれかが乗っています');
+    K[id] = 0; if (pn) { fxPlaneLast.delete(socket.id); if (fxPlaneSids.delete(socket.id)) socket.to(GAME_ROOM).emit('plGone', { sid: socket.id, boom: 0 }); } socket.emit('fxKit', { ok: true, op: op, id: id }); console.log('[🛩️] ' + p.name + ' が ' + id + ' を' + (op === 'back' ? 'しまった' : '落とした'));
+    if (op === 'drop') { fxDropMakeRoom(1); const r = { did: ++fxDropSeq, k: 'i', id: id, n: 1, am: 0, at: '', x: round2(x), y: round2(y), z: round2(z), s: socket.id, src: 'trash', rare: 1, born: now }; fxDrops.set(r.did, r); io.to(GAME_ROOM).emit('fxDropAdd', { list: [fxDropPublic(r)] }); }
   });
   on('fxDropPick', (d) => {   // ★拾う（先に届いた1人だけが拾える）
     const p = players[socket.id];
@@ -4507,7 +4704,8 @@ io.on('connection', (socket) => {
     if (FX_PROT_RE.test(String(r.id || ''))) p.gotProt = { id: String(r.id).replace(/^item_/, ''), at: Date.now(), used: false };   // ★守るアイテムを拾った：入りきらなくて足元に戻す時だけ、すぐ落とせるように覚える
     fxDrops.delete(did);
     io.to(GAME_ROOM).emit('fxDropGone', { ids: [did] });
-    socket.emit('fxDropGot', { did: did, k: r.k, id: r.id, n: r.n, am: r.am, at: r.at });
+    if (r.k === 'w' && r.wl) { msLend(p, r.id, r.wl); p.wlAt = 0; }   // ★ver.68：⭐
+    socket.emit('fxDropGot', { did: did, k: r.k, id: r.id, n: r.n, am: r.am, at: r.at, wl: r.wl | 0, s: r.s === socket.id ? 1 : 0 });
     if (r.src === 'death' && r.k === 'w' && r.s !== socket.id && players[r.s]) {   // 倒された人が落とした武器を、ほかの人が拾った → 落とした人に知らせる
       io.to(r.s).emit('weaponTaken', { weaponId: r.id, thiefName: p.name, fx21: true });
     }
@@ -4605,6 +4803,7 @@ io.on('connection', (socket) => {
     if (typeof x === 'string') { boxNo(key, x, back); return; }
     const it = boxItemClean(back);
     if (!it) { boxNo(key, 'それはチェストに入れられません', back); return; }
+    if (it.k === 'w') { it.wl = msStageOf(p, it.id); if (p.lent) delete p.lent[it.id]; } else { const m68 = UID_MAP_RE.exec(it.id), q68 = m68 && fxParseKey(key); if (q68 && LAND_ON && landAt(q68[0] + 0.5, q68[2] + 0.5)) maKeep(m68[1]); }   // ★ver.68：⭐🖼️
     const same = it.k === 'i' ? x.items.find((o) => o.k === 'i' && o.id === it.id && o.n + it.n <= 999) : null;
     if (same) same.n += it.n;
     else { if (x.items.length >= BOX_SLOTS) { boxNo(key, 'チェストがいっぱいです', back); return; } x.items.push(it); }
@@ -4618,8 +4817,8 @@ io.on('connection', (socket) => {
     if (typeof x === 'string') { boxNo(key, x); return; }
     const i = Math.floor(Number(d && d.i)), it = x.items[i];
     if (!it || (d.id && it.id !== String(d.id))) { boxNo(key, 'もうありません（だれかが先に取りました）'); socket.emit('fxBoxView', boxPub(key, x)); return; }
-    x.items.splice(i, 1);
-    socket.emit('fxBoxGot', { key: key, it: { k: it.k, id: it.id, n: it.n, am: it.am, at: it.at } });
+    x.items.splice(i, 1); if (it.k === 'w' && it.wl) { msLend(p, it.id, it.wl); p.wlAt = 0; }   // ★ver.68：⭐
+    socket.emit('fxBoxGot', { key: key, it: { k: it.k, id: it.id, n: it.n, am: it.am, at: it.at, wl: it.wl | 0 } });
     boxTell(key, x);
   });
 
@@ -4638,6 +4837,7 @@ io.on('connection', (socket) => {
     if (!fxHitReachOk(me, bot, String(d.weaponId || ''))) { fxViolation(socket, me, '届かない距離のBotへのヒット'); return; }
 const wb65 = String(d.weaponId || ''); let dmgIn = num(d.damage, 0, 550, 0); const hpBefore = bot.health;
     if (VHW[wb65]) { const v65 = vhLast.get(socket.id); if (!v65 || Date.now() - v65.rideAt > 12000) return; dmgIn = Math.min(dmgIn, VHW[wb65].one); }   // ★ver.65
+    { const s68 = msStageOf(me, wb65); if (s68) dmgIn *= 1 + MS_DMG * s68; msHit(socket.id, wb65, Math.min(dmgIn, hpBefore)); }   // ★ver.68：⭐
     bot.health -= dmgIn;
     if (bot.boss) { bot.dmgBy[socket.id] = (bot.dmgBy[socket.id] || 0) + Math.min(dmgIn, hpBefore); bot.lastHitSid = socket.id; }
     if (d.stunMs && !bot.boss) bot.stunnedUntil = Date.now() + num(d.stunMs, 0, 6000, 0);
@@ -5410,7 +5610,9 @@ on('fxInvis', async (d) => {
     const out = mechOut(), dr = mkDoor(b.kind), cu = mkCur(b.kind);
     if (dr) {
       const ly = dr.top ? b.y - 1 : b.y, num = MECH.locks.get(fxKeyOf(b.x, ly, b.z));
-      if (num) { const keys = Array.isArray(d.keys) ? d.keys.slice(0, 60).map(String) : []; if (keys.indexOf(num) < 0) { res(false, '🔒 鍵がかかっています（合う鍵を持っていません）', { locked: true }); return; } }
+      if (num) { const keys = Array.isArray(d.keys) ? d.keys.slice(0, 60).map(String) : [], bad68 = UID.ready ? keys.find((k) => !UID.reg.has(k)) : undefined;
+        if (uidBlocked(p)) { res(false, '🔒 番号のちがうかぎを使いすぎました。しばらくしてから、もう一度', { locked: true }); return; } if (bad68 !== undefined) uidMiss(p, bad68, 'ドア');   // ★ver.68：🔢
+        if (keys.indexOf(num) < 0) { res(false, '🔒 鍵がかかっています（合う鍵を持っていません）', { locked: true }); return; } }
       const open = !dr.open;
       [[ly, false], [ly + 1, true]].forEach((e) => { const bb = fxBlocks.get(fxKeyOf(b.x, e[0], b.z)), m = bb && mkDoor(bb.kind); if (m && m.ax === dr.ax && m.top === e[1]) { bb.kind = doorKind(open, e[1], dr.ax); out.add.push(bb); } });
       mechTouch(out, b.x, b.z); mechFlush(out); res(true, open ? 'open' : 'close', { door: true }); return;
@@ -5437,7 +5639,8 @@ on('fxInvis', async (d) => {
     if (!p || !c || !d || !fxRate(p, 'lock', 3, 5)) return;
     const op = d.op === 'take' ? 'take' : 'set', num = String(d.num || '');
     const res = (ok, why) => socket.emit('fxLockRes', { ok: !!ok, why: String(why || ''), op: op, num: num });
-    if (!/^\d{6}$/.test(num)) { res(false, '番号が正しくありません'); return; }
+    if (!/^\d{6}$/.test(num) || uidBlocked(p)) { res(false, '番号が正しくありません'); return; }
+    if (UID.ready && !UID.reg.has(num)) { uidMiss(p, num, op === 'set' ? '付ける' : '外す'); res(false, 'その番号の南京錠・かぎは、ありません'); return; }   // ★ver.68：🔢
     if (p.y >= NETHER_Y || !fxNear(p, c[0] + 0.5, c[1] + 0.5, c[2] + 0.5, FX_BLOCK_REACH)) { res(false, '遠すぎます。近づいてください'); return; }
     const b = fxBlocks.get(fxKeyOf(c[0], c[1], c[2])), dr = b && mkDoor(b.kind);
     if (!dr) { res(false, '南京錠はドアにだけ付けられます'); return; }
@@ -5520,8 +5723,9 @@ on('fxInvis', async (d) => {
       if (!k || !FX_DROP_ID_RE.test(id) || /^fx19_b_drf/.test(id)) return res(false, 'それは飾れません');
       if (k === 'w' && fxWeaponBlock(p, id, 'frame')) return res(false, 'それは飾れません');
       if (/^fx89_/.test(id) && !gdParse(id)) return res(false, 'その宝石は本物ではないみたいです');
+      if (!uidOk(id)) return res(false, 'その番号の物は、ありません');   // ★ver.68：🔢
       const lock = FRAME_LOCK_RE.test(id);
-      frameSet(key, { k: k, id: id, am: Math.max(0, Math.min(99999, Number(d.am) | 0)), at: String(d.at || '').slice(0, 60), r: 0, by: fxOwnerKey(p, socket.id), byName: String(p.name || '').slice(0, 24), lock: lock });
+      frameSet(key, { k: k, id: id, am: Math.max(0, Math.min(99999, Number(d.am) | 0)), at: String(d.at || '').slice(0, 60), r: 0, by: fxOwnerKey(p, socket.id), byName: String(p.name || '').slice(0, 24), lock: lock, wl: k === 'w' ? msStageOf(p, id) : 0 }); if (k === 'w' && p.lent) delete p.lent[id]; if (L) { const m68 = UID_MAP_RE.exec(id); if (m68) maKeep(m68[1]); }   // ★ver.68：🖼️ 土地に飾った絵は、ずっと残す
       console.log('[🖼️額縁] ' + p.name + ' が ' + id + ' を飾った（' + key + '）' + (lock ? '・本人だけ取り出せる' : ''));
       return res(true, '', { k: k, id: id });
     }
@@ -5530,7 +5734,7 @@ on('fxInvis', async (d) => {
       if (!frameCan(f, p, socket.id)) return res(false, 'これは、飾った ' + (f.byName || '人') + ' さんしか取り出せません');
       frameSet(key, null);
       console.log('[🖼️額縁] ' + p.name + ' が ' + f.id + ' を取り出した（飾った人：' + (f.byName || '？') + '）');
-      return res(true, '', { k: f.k, id: f.id, am: f.am | 0, at: f.at || '' });
+      if (f.k === 'w') msLend(p, f.id, f.wl); return res(true, '', { k: f.k, id: f.id, am: f.am | 0, at: f.at || '', wl: f.wl | 0 });
     }
     if (op === 'rot') { if (f) { f.r = ((f.r | 0) + 1) & 7; frameSet(key, f); } return; }
   });
@@ -6662,6 +6866,7 @@ app.use(function (req, res, next) {   // このサイトからの呼び出しだ
   if (req.method === 'OPTIONS') return res.sendStatus(204);
   next();
 });
+app.post('/fxmap/:up', maPost); app.get('/fxmap/:id', maGet);   // ★ver.68：🖼️ マップアート
 app.post('/fxfile/:up', fxfPost); app.get('/fxfile/:id/:part', fxfGet);   // ★ver.63：画像・ファイル
 app.use(express.json({ limit: '4kb' }));
 app.get('/worlds', function (req, res) {
