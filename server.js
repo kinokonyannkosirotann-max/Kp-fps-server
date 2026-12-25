@@ -1,5 +1,6 @@
+
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -2402,6 +2403,7 @@ function fxHasArmedTurret(sid) {   // ★銃を付けた台座を、いま置い
   for (const id in fxPlaced) { const o = fxPlaced[id]; if (o.ownerSid === sid && o.kind === 'turret' && o.gun) return true; }
   return false;
 }
+const fxKickAt = new Map(), FX_WHYNO = ['許可のない保護アイテム', 'ゲームにいない相手', '届かない距離への', '一瞬で何人にも', '撃っても振っても', 'ヒットの数', 'ダメージの合計', '届かない距離のBot'];   // ★ver.71：理由の番号（V1〜V8。画面には番号だけ出す。くわしくは「不正ログ」）
 function fxViolation(socket, p, why) {   // おかしな知らせを数えて、多すぎたら切る（ログに名前が残る）
   const now = Date.now();
   if (!p.vio || now - p.vio.at > 10000) p.vio = { n: 0, at: now };
@@ -2409,10 +2411,13 @@ function fxViolation(socket, p, why) {   // おかしな知らせを数えて、
   if (p.vio.n === 1 || p.vio.n % 5 === 0) console.warn('[不正？] ' + p.name + ' : ' + why + ' (' + p.vio.n + ')');
   fxCheatLog(p, '不正の疑い', why, WCFG.name);   // ★ver.33
   if (p.vio.n >= FX_VIOLATION_KICK) {
+    if (p.owner || p.admin) { if (p.vio.n === FX_VIOLATION_KICK) fxCheatLog(p, '切断しない（Owner・Admin）', why, WCFG.name); return; }   // ★ver.71：GAS で確かめた Owner・Admin は、自動では切らない
+    if (p.vio.n > FX_VIOLATION_KICK) return;
+    const k71 = String(p.id), again = now - (fxKickAt.get(k71) || 0) < 3600000, no71 = FX_WHYNO.findIndex((x) => String(why).indexOf(x) === 0) + 1; fxKickAt.set(k71, now); if (fxKickAt.size > 500) fxKickAt.delete(fxKickAt.keys().next().value);   // ★ver.71：1時間で1回目は、すぐ入り直せる。2回目からは10分待ち
     console.warn('[不正？] 切断しました: ' + p.name);
     fxCheatLog(p, '切断（不正の疑い）', why, WCFG.name);   // ★ver.33
-    fxTempBan.set(String(p.id), now + FX_TEMPBAN_MS);
-    try { socket.emit('youWereKicked', {}); } catch (e) {}
+    if (again) fxTempBan.set(k71, now + FX_TEMPBAN_MS);
+    try { socket.emit('youWereKicked', { why: 'auto', wait: again ? 10 : 0, msg: '自動の不正チェックにかかって切断されました（記号 V' + no71 + '）' }); } catch (e) {}
     setTimeout(() => { try { socket.disconnect(true); } catch (e) {} }, 200);
   }
 }
@@ -3406,6 +3411,50 @@ function dgChestLoot() {
 }
 
 // ==========================================
+// 🔌 ★ver.71：急に落ちた人を、combat 死にしない
+//   ・自分で抜けた（✕終了・ページを閉じた）→ 今までどおり、戦闘中なら持ち物がその場に落ちる
+//   ・回線が切れた・サーバーに切られた → 落とさない。10分のうちに同じ画面でつなぎ直せば、同じ場所・同じ体力・戦闘中の残り時間も続きから
+//   ・画面ごと閉じてしまった時は、戻ってきた時に、その時の持ち物の一覧を渡す（保存チェストに足りない物だけ返る）
+//   ・わざと回線を切って逃げるのをくり返す人は、1時間に3回まで。4回目からは、1分もどらなければ今までどおり落ちる
+// ==========================================
+const OUT = { pg: new Map(), back: new Map(), gone: new Map(), cuts: new Map() }, OUT_MS = 600000, OUT_MAX = 3, OUT_WAIT = 60000;   // pg：接続 → 画面の番号　back：アカウント → 落ちた時のようす　gone：抜けた接続 → 時刻　cuts：アカウント → 戦闘中に切れた時刻
+const outCap = (m, n) => { while (m.size > n) m.delete(m.keys().next().value); };
+function outPg(d) { const s = String((d && d.pg) || ''); return /^[a-f0-9]{24}$/.test(s) ? s : ''; }
+function outSame(k, pg) {   // 同じ画面からのつなぎ直しなら、その時の名前
+  if (!pg) return null; const b = OUT.back.get(k); if (b && b.pg === pg && Date.now() - b.at < OUT_MS) return { n: b.name };
+  for (const s in players) { const o = OUT.pg.get(s); if (players[s].id === k && o && o.pg === pg) return { n: players[s].name }; } return null;
+}
+function outBusy(k, pg) { for (const s in players) { const p = players[s], o = OUT.pg.get(s); if (p.id === k && o && o.pg !== pg && Date.now() - (p.lastUpdateT || p.cbJoin || 0) < 6000) return true; } return false; }   // ほかの画面で、いま遊んでいる
+function outDup(sid) {   // ほかの端末から入ったので、この接続を切る。戦闘中に何回もくり返す人は、抜けたのと同じ（1 を返す）
+  const p = players[sid], o = OUT.pg.get(sid), now = Date.now(); if (!p || !(p.cbUntil - 1000 > now) || !cbOn() || now - (p.cbJoin || 0) < CB_GRACE_MS) return 0;
+  const k = String(p.id), c = (OUT.cuts.get(k) || []).filter((t) => now - t < 3600000); c.push(now); OUT.cuts.delete(k); OUT.cuts.set(k, c); outCap(OUT.cuts, 300); if (c.length <= OUT_MAX) return 0; if (o) o.bye = now; return 1;
+}
+function outKeep(sid, reason) {   // 落ちた人を預かったら true（false なら、自分で抜けた）
+  const p = players[sid], o = OUT.pg.get(sid), now = Date.now(); OUT.pg.delete(sid); if (!p) return true; OUT.gone.set(sid, now); outCap(OUT.gone, 400);
+  const r = String(reason || ''); if (r === 'client namespace disconnect' || (o && o.bye && now - o.bye < 15000)) return false;
+  const k = String(p.id), left = p.cbUntil - 1000 > now && cbOn() && !duelActive(sid) ? p.cbUntil - now : 0;
+  const b = { at: now, pg: o ? o.pg : '', name: p.nickReal || p.name, join: p.cbJoin || now, x: p.x, y: p.y, z: p.z, hp: p.health, left: left, inv: left && Array.isArray(p.cbInv) ? p.cbInv.slice() : null };
+  if (left && !/^(server|forced)/.test(r)) {
+    const c = (OUT.cuts.get(k) || []).filter((t) => now - t < 3600000); c.push(now); OUT.cuts.delete(k); OUT.cuts.set(k, c); outCap(OUT.cuts, 300);
+    if (c.length > OUT_MAX && now - b.join >= CB_GRACE_MS && (IS_MAIN || WCFG.dropOnDeath)) setTimeout(() => {   // 何回もくり返す人：もどらなければ、抜けたのと同じ
+      if (OUT.back.get(k) !== b || !b.inv) return; const L = b.inv; b.inv = null; b.left = 0; if (L.length) fxDropsAt(L, b.x, b.y - 0.15, b.z, 'death', sid, false); io.to(GAME_ROOM).emit('fxCbLog', { name: b.name, n: L.length });
+    }, OUT_WAIT);
+  }
+  OUT.back.delete(k); OUT.back.set(k, b); outCap(OUT.back, 300);
+  if (left && !Object.keys(players).some((x) => x !== sid && players[x].id === p.id)) { io.to(GAME_ROOM).emit('fxCbOut', { name: p.name }); console.log('[戦闘中に切断] ' + p.name + '（' + r + '）持ち物は預かりました'); }
+  return true;
+}
+function outBack(k, sid, pg) {   // もどってきた
+  const b = OUT.back.get(k), p = players[sid], now = Date.now(); if (!b || !p) return; OUT.back.delete(k); if (now - b.at > OUT_MS) return;
+  if (pg && b.pg === pg) { p.cbJoin = b.join; p.x = b.x; p.y = b.y; p.z = b.z; p.health = b.hp; if (b.left > 0) { p.cbUntil = now + b.left; p.cbInv = b.inv; p.cbSent = now; io.to(sid).emit('fxCombat', { ms: b.left, inv: 1 }); } }   // 同じ画面：続きから
+  else if (b.inv && b.inv.length) io.to(sid).emit('fxCbBack', { list: b.inv });
+}
+function outMinus(p, list) {   // 自分で落とした物は、預かる一覧からすぐに消す（増やせないように）
+  if (!p.cbInv || !p.cbInv.length) return;
+  list.slice(0, 200).forEach((d) => { if (!d) return; const i = p.cbInv.findIndex((q) => q.id === String(d.id || '') && (q.k === 'i') === (String(d.k || '') === 'i')); if (i < 0) return; const q = p.cbInv[i]; if (q.k === 'i' && q.n > (d.n | 0)) p.cbInv[i] = Object.assign({}, q, { n: q.n - Math.max(1, d.n | 0) }); else p.cbInv.splice(i, 1); });
+}
+
+// ==========================================
 // ⚔️ ★ver.51：戦闘中（Combat）
 //   ほかのプレイヤー（と pro の偽物）に攻撃された・攻撃した → 15秒の「戦闘中」。15秒のうちにまた攻撃されたら、15秒からやり直し
 //   戦闘中に抜けると、持ち物がその場に落ちる（入ってすぐの5分の保護中・決闘中・PvP なしの個人サーバーは落ちない）
@@ -3439,7 +3488,7 @@ function fxDropsAt(items, cx, cy, cz, src, sid, rare) {   // サーバーが落�
   const pub = recs.map((r) => { r.did = ++fxDropSeq; fxDrops.set(r.did, r); return fxDropPublic(r); });
   io.to(GAME_ROOM).emit('fxDropAdd', { list: pub });
 }
-function cbOnLeave(sid) {
+function cbOnLeave(sid) {   // ★ver.71：自分で抜けた時だけ（回線切れ・kick は、上の outKeep が預かる）
   const p = players[sid]; if (!p || !cbOn()) return;
   if (!(p.cbUntil - 1000 > Date.now())) return;   // 画面の数字が 0 になっていたら、もう戦闘中ではない（通信の遅れの分、1秒おまけ）
   if (duelActive(sid) || (!IS_MAIN && !WCFG.dropOnDeath)) return;
@@ -4418,7 +4467,7 @@ io.on('connection', (socket) => {
     if (!rawName) { deny('noname', '名前の読み込みが終わっていません。少し待ってから、もう一度入ってください'); return; }
 
         if (!IS_MAIN) {
-      if (Object.keys(players).length >= WCFG.maxPlayers) { deny('full', 'このサーバーは満員です（' + WCFG.maxPlayers + '人）'); return; }
+      if (Object.keys(players).filter((s) => players[s].id !== rawId).length >= WCFG.maxPlayers) { deny('full', 'このサーバーは満員です（' + WCFG.maxPlayers + '人）'); return; }
       if (WCFG.pass && String((d && d.pass) || '') !== WCFG.pass) { deny('pass', '合言葉が違います'); return; }
     }
     
@@ -4427,11 +4476,12 @@ io.on('connection', (socket) => {
     if (IP_DEBUG_LOG) console.log('[入室確認] ' + rawName.slice(0, 12) + ' key=' + ipk0.slice(0, 8));
     const tb = fxTempBan.get(rawId);
     if (tb && tb > Date.now()) { deny('banned', '不正の疑いで、しばらく入れません（あと約' + Math.ceil((tb - Date.now()) / 60000) + '分）'); return; }
+    const pg71 = outPg(d), re71 = !!(d && d.re), same71 = outSame(rawId, pg71);   // ★ver.71：同じ画面からのつなぎ直しは、さっき本人確認がすんでいる
     joining = true;
     (async () => {
       let name = rawName.slice(0, 24);
       let info = null;
-      const tk = GAS_URL ? fxTokCheck(d && d.tok, rawId) : null;   // ★ver.47：入場パスがあれば、GAS を待たずに入る（確認は、入ったあとに裏で）
+      const tk = GAS_URL ? (fxTokCheck(d && d.tok, rawId) || same71) : null;   // ★ver.47：入場パスがあれば、GAS を待たずに入る（確認は、入ったあとに裏で）
       if (tk) name = tk.n.slice(0, 24);
       else if (GAS_URL) {
         const slow = setTimeout(() => { try { socket.emit('fxJoinWait', { msg: '本人確認に時間がかかっています（Google の返事待ち）…' }); } catch (e) {} }, 4000);
@@ -4447,6 +4497,7 @@ io.on('connection', (socket) => {
       } else if (FX_BAD_NAMES.indexOf(name.toLowerCase()) >= 0) { deny('noname', '名前が読み込まれていません'); return; }
       if (players[socket.id] || !socket.connected) { joining = false; return; }
       joining = false;
+      if (re71 && outBusy(rawId, pg71)) { deny('dup', 'ほかの端末（タブ）で同じアカウントが遊んでいるので、こちらはつなぎ直しませんでした'); return; }   // ★ver.71：置きっぱなしの画面が、遊んでいるほうを追い出さない
       const dups = Object.keys(players).filter((s) => players[s].id === rawId && s !== socket.id);   // ★同じアカウントで前から入っている接続（あとで切る）
       players[socket.id] = {
         id: rawId,
@@ -4457,8 +4508,9 @@ io.on('connection', (socket) => {
         velX: 0, velZ: 0, lastUpdateT: 0, lastGodHitAt: 0, cbJoin: Date.now()
       };
       console.log('参加:', name);
-            dups.forEach((s) => { io.to(s).emit('youWereKicked', {}); const old = io.sockets.sockets.get(s); if (old) old.disconnect(true); });   // ★前にいた人を、新しい人を入れたあとで切る
-      socket.join(GAME_ROOM);
+            OUT.pg.set(socket.id, { pg: pg71, bye: 0 });   // ★ver.71
+      dups.forEach((s) => { const o71 = OUT.pg.get(s); if (!(o71 && pg71 && o71.pg === pg71)) io.to(s).emit('youWereKicked', { why: 'dup', drop: outDup(s), msg: '同じアカウントで、ほかの端末（タブ）から入ったので、こちらは終わりました' }); const old = io.sockets.sockets.get(s); if (old) old.disconnect(true); });   // ★前にいた人を、新しい人を入れたあとで切る
+      socket.join(GAME_ROOM); outBack(rawId, socket.id, pg71);   // ★ver.71：🔌 落ちた時の続き
       if (tk) {   // ★ver.47：パスで入った人は、裏で GAS に確かめる（登録が消えた・BAN なら、ここで切る）
         fxIdentity(rawId, false).then((inf) => {
           const q = players[socket.id];
@@ -4555,7 +4607,8 @@ io.on('connection', (socket) => {
     if (FX_GM_ULT_HIT_RE.test(String(d.weaponId || '')) && !attacker.gmUlt) return;   // ★ver.52
     const tsid = String(d.targetId || '');
     const target = players[tsid] || (FKM ? FKM.target(tsid) : null);   // ★ver.43：偽物プレイヤーにも当たる
-    if (!target || tsid === socket.id) { fxViolation(socket, attacker, 'ゲームにいない相手・自分への hitPlayer'); return; }
+    if (tsid === socket.id || (!target && Date.now() - (OUT.gone.get(tsid) || 0) < 15000)) return;   // ★ver.71：自分・抜けたばかりの人への当たりは、数えない（効果もない）
+    if (!target) { fxViolation(socket, attacker, 'ゲームにいない相手への hitPlayer'); return; }
     if (duelActive(socket.id) !== duelActive(tsid)) return;   // 決闘場の中と外では、ダメージを出せない
     if (players[tsid] && !duelActive(socket.id) && tmAlly(attacker, target)) { if (fxRate(attacker, 'tmFF', 0.4, 1)) socket.emit('fxTeamFF', { id: tsid }); return; }   // ★ver.64：👥 味方
     if (DOMS.length && (domPeace(attacker) || domPeace(target) || (!d.viaTurret && !PRO61[String(d.weaponId || '')] && domSplit(attacker, target)))) return;   // ★ver.67：🌀
@@ -4566,7 +4619,7 @@ io.on('connection', (socket) => {
     if (mineSafe(attacker) || mineSafe(target)) return;   // ★ver.52：鉱山の中（戦闘中ではない人）は、攻撃できない・されない
     const now = Date.now();
     const viaT = !!d.viaTurret && fxHasArmedTurret(socket.id);   // ★本当に「銃つきの台座」を持っている人の、台座の弾だけ
-    if (!viaT && FX_ACTION_WINDOW_MS > 0 && now - (attacker.lastAct || 0) > FX_ACTION_WINDOW_MS) { fxViolation(socket, attacker, '撃っても振ってもいないのにダメージ'); return; }
+    if (!viaT && !(/^pet_/.test(String(d.weaponId || '')) && fxPetLast.has(socket.id)) && FX_ACTION_WINDOW_MS > 0 && now - (attacker.lastAct || 0) > FX_ACTION_WINDOW_MS) { fxViolation(socket, attacker, '撃っても振ってもいないのにダメージ'); return; }
     const orbital = FX_HIT_ORBITAL_RE.test(String(d.weaponId || '').slice(0, 30));
     const wid58 = String(d.weaponId || '').slice(0, 30), bigW = /^nuke[0-9]*$/.test(wid58) || wid58 === 'plane_bomb';   // ★ver.58：nuke と飛行機の爆弾は、確かめられた爆撃の時だけ 250 より大きく
     let cap58 = /^pet_/.test(wid58) ? 90 : (bigW ? 250 : 550), big58 = false;
@@ -4651,7 +4704,7 @@ io.on('connection', (socket) => {
     const p = players[socket.id];
     if (!p || !d || !Array.isArray(d.list) || !fxRate(p, 'dropSpawn', 3, 8)) return;
     const src = (d.src === 'death' || d.src === 'crate') ? d.src : 'trash';
-    const recs = [];
+    const recs = []; outMinus(p, d.list);   // ★ver.71：落とした物は、預かる一覧からすぐ消す
     for (let i = 0; i < d.list.length && i < FX_DROP_PER_EVENT; i++) { if (!fxProtDropOk(socket, p, d.list[i], src)) continue; const r = fxDropClean(d.list[i], src, socket.id); if (r) { if (r.k === 'w') { r.wl = msStageOf(p, r.id); if (p.lent) delete p.lent[r.id]; } recs.push(r); } }   // ★ver.68：⭐
     if (!recs.length) return;
     fxDropMakeRoom(recs.length);
@@ -4881,7 +4934,7 @@ const wb65 = String(d.weaponId || ''); let dmgIn = num(d.damage, 0, 550, 0); con
       if (!(await fxOwnerRefresh(true))) return;
       const targetSid = Object.keys(players).find(sid => players[sid].name.toLowerCase() === targetName);
       if (!targetSid || targetSid === socket.id) return;
-      io.to(targetSid).emit('youWereKicked', {});
+      io.to(targetSid).emit('youWereKicked', { why: 'owner', msg: '運営に退出させられました' });
       const s = io.sockets.sockets.get(targetSid);
       if (s) s.disconnect(true);
     })().catch((e) => console.error('[kick]', e && e.message));
@@ -6485,8 +6538,9 @@ on('fxInvis', async (d) => {
     });
   });
 
-  on('disconnect', () => {
-    console.log('退出:', players[socket.id] ? players[socket.id].name : socket.id);
+  on('fxBye', () => { const o = OUT.pg.get(socket.id); if (o) o.bye = Date.now(); });   // ★ver.71：ページを閉じた（自分で抜けた）
+  on('disconnect', (reason) => {
+    if (players[socket.id]) console.log('退出: ' + players[socket.id].name + '（' + String(reason || '') + '）');   // ★ver.71：抜けた理由も残す
     try { trdLeft(socket.id); } catch (e) { console.error('[trade]', e); }   // ★トレード中なら、取りやめにする
     fxPlaneLast.delete(socket.id);   // ★飛行機の記憶も消す
     try { vhGoneOf(socket.id, false); const sa = AFKS.get(socket.id); if (sa) { AFKS.delete(socket.id); afkPay(socket.id, sa); } } catch (e) { console.error('[vh]', e); }   // ★ver.65
@@ -6498,7 +6552,7 @@ on('fxInvis', async (d) => {
     if (fxPetLast.delete(socket.id)) io.to(GAME_ROOM).emit('petGone', { sid: socket.id });   // ★ver.38：ペットも消す
     if (fxCarLast.delete(socket.id)) io.to(GAME_ROOM).emit('carGone', { sid: socket.id });   // ★ver.36
     { const ps = fxCarSeat.get(socket.id); if (ps) { fxCarSeat.delete(socket.id); io.to(ps).emit('carKick', {}); } for (const [o, p2] of fxCarSeat) if (p2 === socket.id) { fxCarSeat.delete(o); io.to(o).emit('carPs', { ps: '' }); } }   // ★ver.37：助手席の後片付け
-    try { cbOnLeave(socket.id); } catch (e) { console.error('[combat]', e); }   // ★ver.51：戦闘中に抜けた → 持ち物がその場に落ちる
+    try { if (!outKeep(socket.id, reason)) cbOnLeave(socket.id); } catch (e) { console.error('[combat]', e); }   // ★ver.51：戦闘中に抜けた → 持ち物がその場に落ちる（★ver.71：自分で抜けた時だけ）
     try { duelLeft(socket.id); } catch (e) { console.error('[duel]', e); }
     const tk64 = players[socket.id] ? tmKeyOf(players[socket.id]) : '';
     delete players[socket.id];
@@ -7029,7 +7083,7 @@ setTimeout(function () { worldsLoadAll(true).catch(function (e) { console.error(
 setInterval(function () { worldsLoadAll(false).catch(function () {}); }, 10 * 60 * 1000);
 
 function ipKickAll(key) {   // そのIPのつなぎ（メイン＋個人サーバー）を、すべて切る
-  const kick = (m) => { try { m.forEach((s) => { if (s.request && ipKey(ipOf(s.request)) === key) { try { s.emit('youWereKicked', {}); } catch (e) {} setTimeout(() => { try { s.disconnect(true); } catch (e) {} }, 100); } }); } catch (e) {} };
+  const kick = (m) => { try { m.forEach((s) => { if (s.request && ipKey(ipOf(s.request)) === key) { try { s.emit('youWereKicked', { why: 'ban', msg: 'このネットワークからは入れません' }); } catch (e) {} setTimeout(() => { try { s.disconnect(true); } catch (e) {} }, 100); } }); } catch (e) {} };
   kick(io.sockets.sockets);
   worlds.forEach((w) => kick(w.nsp.sockets));
 }
