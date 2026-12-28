@@ -1,6 +1,5 @@
-
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -94,7 +93,7 @@ app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼
 const SERVER_VERSION = 21;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbw3n49VgdzNR2--V4g8qD3V15dw0oEfJVWfaNBmHrbrYoVt9Bm2h0nJY_km1Zd-FDw/exec';   // ★★ここに、GAS 空のままだと、/kick も BAN杖も、だれも使えません（安全側）
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbzUXhbFqmopW3FMIRSUjvtDIgdMN4R3zmZ97R7lAaD4Y234ZchDOLLJXJioSVXwlFQ/exec';   // ★★ここに、GAS 空のままだと、/kick も BAN杖も、だれも使えません（安全側）
 const FX_BAN_SHOW_MS = 3500;          // BANの演出：相手の上にテレポートしてから、落ちてくるまで待つ時間(ms)
 const fxOwnerCache = new Map();   // 'ID' → { owner, at }（同じ人を何度もGASに聞かないための記憶。30秒）
 const fxPlaneSids = new Set();         // 飛行機を出している人（ほかの人に、飛行機の形を見せるため）
@@ -4623,6 +4622,7 @@ io.on('connection', (socket) => {
         weaponId: 'pistol', health: 100, armor: '0,0,0,0', costume: '', bcol: '', crouching: false,
         velX: 0, velZ: 0, lastUpdateT: 0, lastGodHitAt: 0, cbJoin: Date.now()
       };
+      invSeen(rawId, ipKey(ipOf(socket.request)));   // ★ver.73：🎟️ 招待コード用の回線の印
       console.log('参加:', name);
             OUT.pg.set(socket.id, { pg: pg71, bye: 0 });   // ★ver.71
       dups.forEach((s) => { const o71 = OUT.pg.get(s); if (!(o71 && pg71 && o71.pg === pg71)) io.to(s).emit('youWereKicked', { why: 'dup', drop: outDup(s), msg: '同じアカウントで、ほかの端末（タブ）から入ったので、こちらは終わりました' }); const old = io.sockets.sockets.get(s); if (old) old.disconnect(true); });   // ★前にいた人を、新しい人を入れたあとで切る
@@ -7211,6 +7211,48 @@ app.post('/world/boot', async function (req, res) {   // 作った／設定を�
     res.json({ ok: true, deleted: true });
   } catch (e) { console.error('[world/boot]', e && e.message); res.json({ ok: false, msg: 'エラーが出ました' }); }
 });
+// ============================================================
+// 🎟️ ★ver.73：招待コード（KP の画面 → ここ → GAS の invMy／invUse／invPlay。gas_invite.gs が必要）
+//   ・IP を見られるのはサーバーだけなので、必ずここを通す。生の IP は、どこにも残さない（塩つきの「印」だけを GAS へ）
+//   ・招待した人の回線：招待の画面を開いた時と、銃ゲーに入った時の印を GAS に覚えてもらう → 同じ印の人は、そのコードを使えない
+//   ・招待された人が遊んだ分は、ここで数える（1分に1回だけ。5分たまったら GAS へ）
+// ============================================================
+const INV = { ip: new Map(), use: new Map(), play: new Map(), seen: new Map(), who: new Map() };
+const invRate = (m, k, n, ms) => { const t = Date.now(); let r = m.get(k); if (!r || t - r.at > ms) { r = { at: t, n: 0 }; m.set(k, r); } return ++r.n <= n; };
+const invMark = (s) => crypto.createHash('sha256').update((process.env.IPBAN_SALT || TRADE_SECRET || 'kp') + '|inv|' + s).digest('hex').slice(0, 32);
+const invKey = (id) => String(id || '').trim().toLowerCase();
+function invSeen(id, ipk) { const k = invKey(id); if (!k || !ipk) return; let s = INV.seen.get(k); if (!s) { if (INV.seen.size > 3000) INV.seen.delete(INV.seen.keys().next().value); s = new Set(); INV.seen.set(k, s); } s.delete(ipk); s.add(ipk); if (s.size > 12) s.delete(s.values().next().value); }
+const INV_OUT = ['status', 'why', 'msg', 'code', 'until', 'left', 'now', 'need', 'host', 'guest', 'days', 'max', 'newDays', 'list', 'got', 'mk', 'can', 'from', 'point', 'give', 'by', 'm', 'end', 'same', 'paid'];   // 画面に返してよい物だけ
+app.post('/invite', async function (req, res) {
+  const no = (why, msg, c) => res.status(c || 200).json({ status: 'error', why: why, msg: msg });
+  try {
+    if (!originOk(req.headers.origin)) return no('origin', 'forbidden', 403);
+    const b = req.body || {}, op = String(b.op || ''), id = String(b.id || '').trim(), raw = ipOf(req), ipk = ipKey(raw), dev = /^[a-z0-9]{16,64}$/.test(String(b.dev || '')) ? invMark(String(b.dev)) : '', t = Date.now();
+    if (!/^(my|make|use|play|who)$/.test(op) || id.length < 8 || id.length > 100) return no('bad', 'KP を開き直してから、もう一度ためしてください');
+    if (!raw || ipBanned(ipk)) return no('ip', 'この回線からは使えません');
+    if (!invRate(INV.ip, ipk, 40, 60000)) return no('busy', '送信が多すぎます。1分ほど待ってください');
+    const gas = async (o) => {
+      const j = await fxGasPost(Object.assign({ secret: TRADE_SECRET, id: id, dev: dev }, o), 28000); if (!j) return { status: 'error', why: 'busy', msg: '混み合っています。少し待ってから、もう一度ためしてください' };
+      if (j.need === undefined && !j.why) { console.warn('[招待] GAS の返事がちがいます。gas_invite.gs を貼って、新しいバージョンでデプロイしてください'); return { status: 'error', why: 'none0', msg: '招待コードは、まだ準備中です' }; }
+      const r = {}; INV_OUT.forEach((k) => { if (j[k] !== undefined) r[k] = j[k]; }); return r;
+    };
+    if (op === 'who') {   // だれの招待券か（名前だけ。10分覚える）
+      const c = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12), w = INV.who.get(c); if (c.length !== 8) return no('none', 'そのコードはありません'); if (w && t - w.at < 600000) return res.json(w.j);
+      const j = await gas({ action: 'invWho', code: c }); if (j.why !== 'busy') { if (INV.who.size > 500) INV.who.delete(INV.who.keys().next().value); INV.who.set(c, { at: t, j: j }); } return res.json(j);
+    }
+    if (op === 'play') {
+      const k = invKey(id); let r = INV.play.get(k); if (!r) { if (INV.play.size > 5000) INV.play.delete(INV.play.keys().next().value); r = { n: 0, at: 0, end: 0, ips: new Set(), busy: false }; INV.play.set(k, r); }
+      if (r.end) return res.json({ status: 'success', end: 1 }); if (r.busy || t - r.at < 55000) return res.json({ status: 'success', wait: 1 });
+      r.at = t; r.n++; r.ips.add(ipk); if (r.n < 5) return res.json({ status: 'success', n: r.n });
+      r.busy = true; let j; try { j = await gas({ action: 'invPlay', add: Math.min(10, r.n), ip: Array.from(r.ips).slice(0, 8).join(',') }); } finally { r.busy = false; }
+      if (j.status === 'success') { r.n = 0; r.ips.clear(); if (j.end) r.end = 1; } else if (j.why !== 'busy') r.end = 1; return res.json(j);
+    }
+    if (op === 'use') { if (!invRate(INV.use, ipk, 8, 600000)) return no('busy', 'まちがいが続いたので、10分ほど待ってください'); INV.play.delete(invKey(id)); INV.who.delete(String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '')); return res.json(await gas({ action: 'invUse', code: String(b.code || '').slice(0, 20), ip: ipk })); }
+    invSeen(id, ipk); return res.json(await gas({ action: 'invMy', make: op === 'make' ? 1 : 0, ip: ipk, more: Array.from(INV.seen.get(invKey(id)) || []).join(',') }));
+  } catch (e) { console.error('[招待]', e && e.message); try { no('busy', 'エラーが出ました。少し待ってから、もう一度どうぞ'); } catch (x) {} }
+});
+setInterval(() => { const t = Date.now(); INV.ip.forEach((r, k) => { if (t - r.at > 120000) INV.ip.delete(k); }); INV.use.forEach((r, k) => { if (t - r.at > 1200000) INV.use.delete(k); }); INV.play.forEach((r, k) => { if (t - r.at > 3600000 && !r.busy) INV.play.delete(k); }); }, 600000);
+
 setTimeout(function () { worldsLoadAll(true).catch(function (e) { console.error('[world]', e && e.message); }); }, 2000);
 setInterval(function () { worldsLoadAll(false).catch(function () {}); }, 10 * 60 * 1000);
 
