@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -206,7 +206,7 @@ const TRADE_SECRET = 'Kinoko2013D';   // ★★GAS の「FX38_SECRET」と同じ
 //   （ブックマークレットなどで、勝手に作った武器を使う人への対策）。Owner が一度つながるまでは、台帳がないので何も止めない。false にすると、チェックを全部やめる
 const FX_WEAPON_GUARD = true;
 let fxWeaponIds = null;
-const FX_WEAPON_EXTRA = new Set(['xmas_cane', 'xmas_snow', 'xmas_bell', 'xmas_rudolph', 'xmas_gift', 'xmas_tree', 'prod_sen', 'prod_hoshi', 'prod_toki', 'prod_kori', 'prod_yoen', 'prod_umi', 'prod_yami', 'prod_masu', 'prod_sai', 'prod_hana', 'prox_ryu', 'prox_tsuki', 'prox_ken', 'prox_roku', 'prox_kobu', 'prox_santa', 'aa_sam', 'aa_swarm', 'aa_ciws', 'aa_flak', 'aa_gravity', 'aa_chain', 'aa_sky', 'aa_gale', 'aa_remote', 'kami_pm_jigen', 'kami_pm_gouka', 'kami_pm_void', 'kami_pm_claw', 'kami_pm_twin', 'kami_pm_reaper', 'kami_pm_raijin', 'kami_pm_giga', 'jet_gun', 'jet_laser', 'jet_rocket', 'jet_bomb', 'tank_gun', 'tank_mg', 'vh_ram', 'pistol', 'bow', 'plane_gun', 'plane_bomb', 'heli_missile', 'kb_stick', 'banrod', 'turret', 'mine', 'fist', 'punch', 'melee', 'pet_peck', 'pet_shot', 'pet_skill', 'pet_arms', 'item_fx83_map', 'item_fx83_feather', 'item_fx93_grab', 'pronuke', 'prostab', 'prorailgun', 'proremote', 'prometeor', 'prorod', 'problackhole', 'prosweep', 'profreeze', 'prothunder', 'procarpet', 'protsunami', 'proquake', 'provolcano', 'prostars', 'protornado', 'uzi', 'usp', 'aug', 'svd', 'vss', 'mg42', 'm1887', 'frypan']);   // ★ver.38：ペットの攻撃の名前も通す   // 台帳に入っていなくても、いつも通す名前（飛行機・ヘリ・BAN杖など、決まった名前）
+const FX_WEAPON_EXTRA = new Set(['sky_anchor', 'sky_steam', 'sky_gear', 'sky_tesla', 'sky_harpoon', 'sky_parasol', 'sky_cutlass', 'sky_signal', 'xmas_cane', 'xmas_snow', 'xmas_bell', 'xmas_rudolph', 'xmas_gift', 'xmas_tree', 'prod_sen', 'prod_hoshi', 'prod_toki', 'prod_kori', 'prod_yoen', 'prod_umi', 'prod_yami', 'prod_masu', 'prod_sai', 'prod_hana', 'prox_ryu', 'prox_tsuki', 'prox_ken', 'prox_roku', 'prox_kobu', 'prox_santa', 'aa_sam', 'aa_swarm', 'aa_ciws', 'aa_flak', 'aa_gravity', 'aa_chain', 'aa_sky', 'aa_gale', 'aa_remote', 'kami_pm_jigen', 'kami_pm_gouka', 'kami_pm_void', 'kami_pm_claw', 'kami_pm_twin', 'kami_pm_reaper', 'kami_pm_raijin', 'kami_pm_giga', 'jet_gun', 'jet_laser', 'jet_rocket', 'jet_bomb', 'tank_gun', 'tank_mg', 'vh_ram', 'pistol', 'bow', 'plane_gun', 'plane_bomb', 'heli_missile', 'kb_stick', 'banrod', 'turret', 'mine', 'fist', 'punch', 'melee', 'pet_peck', 'pet_shot', 'pet_skill', 'pet_arms', 'item_fx83_map', 'item_fx83_feather', 'item_fx93_grab', 'pronuke', 'prostab', 'prorailgun', 'proremote', 'prometeor', 'prorod', 'problackhole', 'prosweep', 'profreeze', 'prothunder', 'procarpet', 'protsunami', 'proquake', 'provolcano', 'prostars', 'protornado', 'uzi', 'usp', 'aug', 'svd', 'vss', 'mg42', 'm1887', 'frypan']);   // ★ver.38：ペットの攻撃の名前も通す   // 台帳に入っていなくても、いつも通す名前（飛行機・ヘリ・BAN杖など、決まった名前）
 const FX_ITEMFLAG_WEAPONS = new Set(['plane_gun', 'plane_bomb', 'heli_missile']);   // ★ver.33：不正アイテムの疑いがある人が、ダメージを出せなくなる武器
 const FX_ITEMFLAG_MS = 30 * 60 * 1000;                                              // その「疑い」が続く時間（つなぎ直すと、消えます。でも、またズルをすればすぐ付きます）
 // 🗒️ ★ver.33：不正ログ。ログに出すのと同時に、GAS を通して、スプレッドシートの「不正ログ」タブに保存します（GAS を入れていなくても、ゲームは普通に動きます）
@@ -518,9 +518,10 @@ function tmAdm(id) { const t = TM.T.get(String(id || '')); if (!t) return { ok: 
 //   ・持っていない機体の位置・攻撃は、受け付けない
 // ==========================================
 const VH_JETS = ['f22', 'su57', 'j20', 'rafale', 'gripen', 'f2', 'harrier', 'tornado', 'a10', 'zero'], VH_TANKS = ['type10', 'leo2', 'abrams', 'leclerc'], VH_HID = ['x00', 'raitei'];
-const VH_ALL = VH_JETS.concat(VH_TANKS, VH_HID), VH_KIND = {}; VH_JETS.concat('x00').forEach((k) => { VH_KIND[k] = 'jet'; }); VH_TANKS.concat('raitei').forEach((k) => { VH_KIND[k] = 'tank'; });
-const VH_NAME = { f22: 'F-22 ラプター', su57: 'Su-57', j20: 'J-20', rafale: 'ラファール', gripen: 'グリペン', f2: 'F-2', harrier: 'ハリアー', tornado: 'トーネード', a10: 'A-10', zero: '零戦', type10: '10式戦車', leo2: 'レオパルト2', abrams: 'M1エイブラムス', leclerc: 'ルクレール', x00: 'X-00 黒曜', raitei: '雷帝' };
-const VH_WEIGHT = { gripen: 12, f2: 11, harrier: 11, tornado: 11, a10: 10, rafale: 10, zero: 9, j20: 7, su57: 7, f22: 5, leclerc: 11, type10: 10, leo2: 9, abrams: 9 };   // 出やすさ（数字が大きいほど出やすい）
+const VH_ODD = ['b2', 'sr71', 'f117', 'x29', 'avro', 'bv141', 'xf5u', 'ekrano', 'osprey'];   // ★ver.75：珍しい形の飛行機（全部そろうと「こくじら号」）
+const VH_ALL = VH_JETS.concat(VH_ODD, VH_TANKS, VH_HID, 'kujira'), VH_KIND = {}; VH_JETS.concat(VH_ODD, 'x00', 'kujira').forEach((k) => { VH_KIND[k] = 'jet'; }); VH_TANKS.concat('raitei').forEach((k) => { VH_KIND[k] = 'tank'; });
+const VH_NAME = { f22: 'F-22 ラプター', su57: 'Su-57', j20: 'J-20', rafale: 'ラファール', gripen: 'グリペン', f2: 'F-2', harrier: 'ハリアー', tornado: 'トーネード', a10: 'A-10', zero: '零戦', type10: '10式戦車', leo2: 'レオパルト2', abrams: 'M1エイブラムス', leclerc: 'ルクレール', x00: 'X-00 黒曜', raitei: '雷帝', b2: 'B-2 スピリット', sr71: 'SR-71 ブラックバード', f117: 'F-117 ナイトホーク', x29: 'X-29', avro: 'アブロカー', bv141: 'BV 141', xf5u: 'フライング・パンケーキ', ekrano: 'エクラノプラン', osprey: 'V-22 オスプレイ', kujira: 'こくじら号' };
+const VH_WEIGHT = { gripen: 12, f2: 11, harrier: 11, tornado: 11, a10: 10, rafale: 10, zero: 9, j20: 7, su57: 7, f22: 5, leclerc: 11, type10: 10, leo2: 9, abrams: 9, b2: 2.5, sr71: 2.5, f117: 3.5, x29: 4, avro: 3, bv141: 4, xf5u: 4, ekrano: 2.5, osprey: 3.5 };   // 出やすさ（数字が大きいほど出やすい）
 const VH_RATE = { rare: 0.02, nether: 0.05, tower: 0.10, hawaii: 0.004 };   // 1回の抽選で、どれか1つが出る確率（レアな箱は2%。ふつうの飛行機キットは4.2%）
 const VH_PITY = 0.0003, VH_PITY_MAX = 0.035;   // レアな箱：はずれるたびに少しずつ上がる・その上限
 const VH_LV_MAX = 5, VH_DOWN_CD = 60000, VH_BACK_CD = 8000;   // ★の上限／こわれた後・しまった後に、また呼べるまで
@@ -530,7 +531,7 @@ const vhKey = (p) => String((p && p.id) == null ? '' : p.id).trim().toLowerCase(
 function vhRec(key, make) { let r = VH.G.get(key); if (!r && make && key) VH.G.set(key, r = { o: {}, c: {}, ms: 0, k: 0, nm: '', cd: {} }); return r || null; }
 function vhView(r) { const now = Date.now(), cd = {}; if (r) for (const k in r.cd) if (r.cd[k] > now) cd[k] = r.cd[k] - now; return r ? { o: r.o, c: r.c, k: r.k, cd: cd } : { o: {}, c: {}, k: 0, cd: {} }; }   // 本人に見せる形
 function vhDirty() { VH.dirty = true; if (!VH.t) VH.t = setTimeout(() => { VH.t = null; vhFlush().catch(() => {}); }, 9000); }
-function vhDump() { return JSON.stringify({ v: 1, g: Array.from(VH.G).filter((e) => Object.keys(e[1].o).length || e[1].ms > 20).map((e) => [e[0], e[1].nm, e[1].o, e[1].c, e[1].ms, e[1].k]) }); }
+function vhDump() { return JSON.stringify({ v: 1, g: Array.from(VH.G).filter((e) => Object.keys(e[1].o).length || e[1].ms > 20 || e[1].gr > 0).map((e) => [e[0], e[1].nm, e[1].o, e[1].c, e[1].ms, e[1].k, e[1].gr | 0]) }); }
 async function vhFlush() {
   if (!VH.dirty || !VH.loaded || !VH.set || VH.saving) return true;
   VH.saving = true; VH.dirty = false; let ok = false; try { ok = await VH.set('garage', vhDump()); } catch (e) { ok = false; }
@@ -543,7 +544,7 @@ function vhRestore(str) {   // 起動してから読むまでに手に入れた�
   try {
     const d = JSON.parse(str || '{}');
     (Array.isArray(d.g) ? d.g : []).forEach((q) => {
-      if (!Array.isArray(q) || !q[0]) return; const r = vhRec(String(q[0]), true), o = q[2] || {}, c = q[3] || {}; r.nm = r.nm || String(q[1] || '').slice(0, 24); r.ms += Number(q[4]) || 0; r.k += Number(q[5]) || 0;
+      if (!Array.isArray(q) || !q[0]) return; const r = vhRec(String(q[0]), true), o = q[2] || {}, c = q[3] || {}; r.nm = r.nm || String(q[1] || '').slice(0, 24); r.ms += Number(q[4]) || 0; r.k += Number(q[5]) || 0; r.gr = (r.gr | 0) + Math.max(0, Math.min(99999, Math.floor(Number(q[6]) || 0)));
       for (const k in o) if (VH_KIND[k]) { r.o[k] = Math.min(VH_LV_MAX, (r.o[k] | 0) + Math.max(1, o[k] | 0)); }
       for (const k in c) if (VH_KIND[k] && !r.c[k]) r.c[k] = vhCfg(c[k]);
       n++;
@@ -554,11 +555,11 @@ function vhRestore(str) {   // 起動してから読むまでに手に入れた�
 function vhGain(key, name, id) {   // 1つ手に入れた。{ id, lv, nw } の並び（そろった時は、かくし機体も）
   const r = vhRec(key, true), out = []; r.nm = String(name || r.nm).slice(0, 24);
   const add = (k, hid) => { const was = r.o[k] | 0; if (was >= VH_LV_MAX || (hid && was)) return; r.o[k] = was + 1; if (!r.c[k]) r.c[k] = vhCfg(null); out.push({ id: k, lv: was + 1, nw: was ? 0 : 1, hid: hid ? 1 : 0 }); };
-  add(id); if (VH_JETS.every((k) => r.o[k])) add('x00', true); if (VH_TANKS.every((k) => r.o[k])) add('raitei', true);
+  add(id); if (VH_JETS.every((k) => r.o[k])) add('x00', true); if (VH_TANKS.every((k) => r.o[k])) add('raitei', true); if (VH_ODD.every((k) => r.o[k])) add('kujira', true);
   if (out.length) vhDirty(); return out;
 }
 function vhPick(r) {   // どれが出るか（まだ持っていない物は 2倍出やすい。★5の物は出ない）
-  const L = VH_JETS.concat(VH_TANKS).filter((k) => ((r && r.o[k]) | 0) < VH_LV_MAX).map((k) => [k, VH_WEIGHT[k] * (r && r.o[k] ? 1 : 2)]); let sum = L.reduce((a, q) => a + q[1], 0), x = Math.random() * sum;
+  const L = VH_JETS.concat(VH_TANKS, VH_ODD).filter((k) => ((r && r.o[k]) | 0) < VH_LV_MAX).map((k) => [k, VH_WEIGHT[k] * (r && r.o[k] ? 1 : 2)]); let sum = L.reduce((a, q) => a + q[1], 0), x = Math.random() * sum;
   for (const q of L) { x -= q[1]; if (x <= 0) return q[0]; } return L.length ? L[L.length - 1][0] : '';
 }
 const vh3 = (a, lim) => { if (!Array.isArray(a) || a.length < 3) return null; const o = [Number(a[0]), Number(a[1]), Number(a[2])]; return o.every((v) => Number.isFinite(v) && Math.abs(v) <= (lim || 6000)) ? o.map((v) => Math.round(v * 100) / 100) : null; };
@@ -699,6 +700,181 @@ async function msFlush() {
 async function msStart(kvJson) { const j = await fxGasPost({ action: 'fpsMastGet', secret: TRADE_SECRET, key: '__probe' }, 20000).catch(() => null); if (j && j.status === 'success') MS.mode = 'gas'; else { MS.mode = 'kv'; try { MS.kv = JSON.parse(kvJson || '{}') || {}; } catch (e) { MS.kv = {}; } } console.log('[⭐使い込み度] 保存先：' + (MS.mode === 'gas' ? 'シート「武器の使い込み」' : 'サーバー保存（gas_fx100.gs を貼ると、もっと速く保存できます）')); }
 
 // ★ver.22：ここから下は「ワールド1つぶんの中身」。ワールドごとに別々に作られます（メイン＋個人サーバー）
+// ---- 🐋 ★ver.75：空くじら号の設計図（main.js の fx104 と同じ物。部屋・床・かべ・宝箱の場所） ----
+const asPlan = function (draw) {   // 🐋 空くじら号の設計図（server.js と fx104 で、同じ物を使う）。船の中の座標：x＝前が＋、y＝船底が0、z＝右が＋。draw がある時は、形もかく
+  const N0 = () => {}, G = draw || { q: N0, box: N0, cyl: N0, ball: N0, gear: N0, lamp: N0, sign: N0, pane: N0, cloth: N0 };
+  const D1 = 2, D2 = 10, D3 = 18, D4 = 26, TP = 35, W = 13, H1 = 34.4;
+  const S = { D: [D1, D2, D3, D4, TP], B: [], ramp: [], lad: [], ch: [], plate: [], valve: [], vent: [], home: [], spin: [], glass: [] };
+  // f：1＝見通せない・Bot がぶつかる　2＝上に乗れる　4＝横に通れない
+  const put = (x0, x1, y0, y1, z0, z1, f) => { S.B.push([x0, x1, y0, y1, z0, z1, f === undefined ? 7 : f]); };
+  const box = (st, x0, x1, y0, y1, z0, z1, f, fc) => { G.box(st, x0, x1, y0, y1, z0, z1, fc); if (f !== 0) put(x0, x1, y0, y1, z0, z1, f); };
+  const cut = (a0, a1, b0, b1, H) => {   // 四角から、穴をぬいた残り
+    H = (H || []).filter((h) => h[1] > a0 && h[0] < a1 && h[3] > b0 && h[2] < b1); const ys = [b0, b1]; H.forEach((h) => { ys.push(Math.max(b0, h[2]), Math.min(b1, h[3])); }); ys.sort((p, q) => p - q); const out = [];
+    for (let i = 0; i < ys.length - 1; i++) {
+      const y0 = ys[i], y1 = ys[i + 1]; if (y1 - y0 < 1e-6) continue; let L = [[a0, a1]];
+      H.forEach((h) => { if (h[2] >= y1 - 1e-6 || h[3] <= y0 + 1e-6) return; const M = []; L.forEach((s) => { if (h[0] >= s[1] || h[1] <= s[0]) { M.push(s); return; } if (h[0] > s[0]) M.push([s[0], h[0]]); if (h[1] < s[1]) M.push([h[1], s[1]]); }); L = M; });
+      L.forEach((s) => { const e = out.find((r) => r[0] === s[0] && r[1] === s[1] && Math.abs(r[3] - y0) < 1e-6); if (e) e[3] = y1; else out.push([s[0], s[1], y0, y1]); });
+    }
+    return out;
+  };
+  const TR = (r) => [r, 'wood', 0xc9973f];   // 出入り口のふち（しんちゅう）
+  // かべ：ax＝'x'（x が同じ所）か 'z'。p〜p+t の厚み。a0〜a1＝横のはし。sn・sp＝手前・むこうの面の見た目
+  const wall = (ax, p, t, a0, a1, y0, y1, H, sn, sp, f) => {
+    cut(a0, a1, y0, y1, H).forEach((r) => {
+      if (ax === 'x') { put(p, p + t, r[2], r[3], r[0], r[1], f); if (sn) G.q(sn, [[p, r[2], r[0]], [p, r[2], r[1]], [p, r[3], r[1]], [p, r[3], r[0]]], [-1, 0, 0]); if (sp) G.q(sp, [[p + t, r[2], r[0]], [p + t, r[2], r[1]], [p + t, r[3], r[1]], [p + t, r[3], r[0]]], [1, 0, 0]); }
+      else { put(r[0], r[1], r[2], r[3], p, p + t, f); if (sn) G.q(sn, [[r[0], r[2], p], [r[1], r[2], p], [r[1], r[3], p], [r[0], r[3], p]], [0, 0, -1]); if (sp) G.q(sp, [[r[0], r[2], p + t], [r[1], r[2], p + t], [r[1], r[3], p + t], [r[0], r[3], p + t]], [0, 0, 1]); }
+    });
+    const st = TR((sn || sp || ['e'])[0]), e = 0.09;
+    (H || []).forEach((h) => { if (S.D.indexOf(h[2]) >= 0 && y0 <= h[2] && t > 0.45) { if (ax === 'x') box(st, p, p + t, h[2] - 0.5, h[2], h[0], h[1], 7); else box(st, h[0], h[1], h[2] - 0.5, h[2], p, p + t, 7); }   // しきい（すきまをふさぐ）
+      const y = Math.max(h[2], y0), u = Math.min(h[3], y1), bx = (a, b, c, d) => { if (ax === 'x') G.box(st, p - e, p + t + e, c, d, a, b); else G.box(st, a, b, c, d, p - e, p + t + e); }; bx(h[0] - 0.18, h[0] + 0.05, y, u); bx(h[1] - 0.05, h[1] + 0.18, y, u); bx(h[0] - 0.18, h[1] + 0.18, u - 0.04, u + 0.2); });
+  };
+  const floor = (y, t, x0, x1, z0, z1, H, st, sb, f) => {   // ゆか：上の面が y
+    cut(x0, x1, z0, z1, H).forEach((r) => { put(r[0], r[1], y - t, y, r[2], r[3], f); if (st) G.q(st, [[r[0], y, r[3]], [r[1], y, r[3]], [r[1], y, r[2]], [r[0], y, r[2]]], [0, 1, 0]); if (sb) G.q(sb, [[r[0], y - t, r[2]], [r[1], y - t, r[2]], [r[1], y - t, r[3]], [r[0], y - t, r[3]]], [0, -1, 0]); });
+    (H || []).forEach((h) => { const s = TR((st || sb)[0]), e = 0.12; if (h[0] > x0) G.box(s, h[0] - e, h[0], y - t - 0.02, y + 0.04, h[2], h[3]); if (h[1] < x1) G.box(s, h[1], h[1] + e, y - t - 0.02, y + 0.04, h[2], h[3]); if (h[2] > z0) G.box(s, h[0] - e, h[1] + e, y - t - 0.02, y + 0.04, h[2] - e, h[2]); if (h[3] < z1) G.box(s, h[0] - e, h[1] + e, y - t - 0.02, y + 0.04, h[3], h[3] + e); });
+  };
+  const rail = (r, x0, z0, x1, z1, y) => {   // 手すり（見通せる）
+    const ax = Math.abs(x1 - x0) > Math.abs(z1 - z0), L = ax ? x1 - x0 : z1 - z0, n = Math.max(1, Math.round(Math.abs(L) / 2)), b = [r, 'wood', 0xb88a3a], w = [r, 'wood', 0x5d3a22]; if (ax) put(x0, x1, y, y + 1.05, z0 - 0.07, z0 + 0.07, 6); else put(x0 - 0.07, x0 + 0.07, y, y + 1.05, z0, z1, 6);
+    if (ax) { G.box(b, x0, x1, y + 0.98, y + 1.08, z0 - 0.07, z0 + 0.07); G.box(w, x0, x1, y + 0.46, y + 0.52, z0 - 0.03, z0 + 0.03); } else { G.box(b, x0 - 0.07, x0 + 0.07, y + 0.98, y + 1.08, z0, z1); G.box(w, x0 - 0.03, x0 + 0.03, y + 0.46, y + 0.52, z0, z1); }
+    for (let i = 0; i <= n; i++) { const x = ax ? x0 + L * i / n : x0, z = ax ? z0 : z0 + L * i / n; G.box(w, x - 0.06, x + 0.06, y, y + 1.0, z - 0.06, z + 0.06); }
+  };
+  const ramp = (r, x0, x1, yA, yB, z0, z1, c) => {   // 階段（当たり判定は坂）。x0 で yA、x1 で yB
+    S.ramp.push([x0, x1, yA, yB, z0, z1]); const n = Math.round(Math.abs(yB - yA) / 0.32), dx = (x1 - x0) / n, dy = (yB - yA) / n; for (let i = 0; i < n; i++) { const a = x0 + dx * i, b = a + dx, y = yA + dy * (i + 1); G.box([r, 'wood', i % 2 ? c : c], Math.min(a, b), Math.max(a, b), y - 0.34, y, z0, z1); G.box([r, 'cloth', 0x9b2a3c], Math.min(a, b) - 0.01, Math.max(a, b) + 0.01, y - 0.02, y + 0.03, z0 + 0.7, z1 - 0.7); }
+    [z0, z1].forEach((z) => { G.beam && G.beam([r, 'wood', 0x5d3a22], [x0, yA + 0.05, z], [x1, yB + 0.05, z], 0.16, 0.5); G.beam && G.beam([r, 'wood', 0xb88a3a], [x0, yA + 1.05, z], [x1, yB + 1.05, z], 0.12, 0.1); for (let i = 0; i <= 5; i++) { const x = x0 + (x1 - x0) * i / 5, y = yA + (yB - yA) * i / 5; G.box([r, 'wood', 0x5d3a22], x - 0.06, x + 0.06, y, y + 1.05, z - 0.06, z + 0.06); } });
+  };
+  const ladder = (r, x, z, y0, y1, out) => { S.lad.push([x, z, y0, y1, out[0], out[1]]); const al = Math.abs(out[0]) > 0.5, st = [r, 'metal', 0xc08a3c]; for (const s of [-0.42, 0.42]) { if (al) G.box(st, x - 0.05, x + 0.05, y0, y1 + 1, z + s - 0.05, z + s + 0.05); else G.box(st, x + s - 0.05, x + s + 0.05, y0, y1 + 1, z - 0.05, z + 0.05); } for (let y = y0 + 0.3; y < y1 + 0.2; y += 0.4) { if (al) G.box(st, x - 0.03, x + 0.03, y, y + 0.06, z - 0.42, z + 0.42); else G.box(st, x - 0.42, x + 0.42, y, y + 0.06, z - 0.03, z + 0.03); } };
+  const ch = (x, z, y, yaw, g) => { S.ch.push([x, y, z, yaw, g || 0]); };   // 宝箱：g 0＝ふつう 1＝いい物 2＝すごい物
+
+  // ---------- 色 ----------
+  const HF = ['h', 'plank', 0x8a5a38], HW = ['h', 'panel', 0x2f5f58], HC = ['h', 'plank', 0x6d4a30], SF = ['s', 'plate', 0x5b646c], SW = ['s', 'plate', 0x7b6a58], CF = ['c', 'plate', 0x646b70], CW = ['c', 'plank', 0x7c5638], FF = ['f', 'plank', 0x94643f], FW = ['f', 'panel', 0x7b3f45], FC = ['f', 'plank', 0x7a5437], OW = ['e', 'plank', 0x8d5a34], WD = (r, c) => [r, 'wood', c || 0x7a4c2b], MT = (r, c) => [r, 'metal', c || 0x59636d], BR = (r) => [r, 'metal', 0xc9973f], CL = (r, c) => [r, 'cloth', c];
+
+  // ---------- 床 ----------
+  floor(D1, 1.4, -54, -30, -W, W, [], SF, null); floor(D1, 1.4, -30, 22, -W, W, [[-22, -12, -5, 5], [11.1, 13.7, -7.4, -4.6]], CF, null); floor(D1, 1.4, 22, 54, -W, W, [], ['f', 'plate', 0x4c545c], null);
+  G.q(['e', 'plank', 0x6b4226], [[-54.6, 0.6, -13.6], [-22, 0.6, -13.6], [-22, 0.6, 13.6], [-54.6, 0.6, 13.6]], [0, -1, 0]); G.q(['e', 'plank', 0x6b4226], [[-12, 0.6, -13.6], [54.6, 0.6, -13.6], [54.6, 0.6, 13.6], [-12, 0.6, 13.6]], [0, -1, 0]); G.q(['e', 'plank', 0x6b4226], [[-22, 0.6, -13.6], [-12, 0.6, -13.6], [-12, 0.6, -5], [-22, 0.6, -5]], [0, -1, 0]); G.q(['e', 'plank', 0x6b4226], [[-22, 0.6, 5], [-12, 0.6, 5], [-12, 0.6, 13.6], [-22, 0.6, 13.6]], [0, -1, 0]);
+  floor(D2, 0.6, -54, -30, -W, W, [[-53.9, -51.3, 10, 12.6]], ['s', 'plate', 0x6d757c], ['s', 'plate', 0x50585f]); floor(D2, 0.6, -30, 22, -W, W, [[-21, -7.4, 8.4, 12.6]], HF, ['c', 'plank', 0x5a3d28]); floor(D2, 0.6, 22, 54, -W, W, [], FF, ['f', 'plate', 0x444c54]);
+  floor(D3, 0.5, -30, 22, 9, W, [], HF, HC); floor(D3, 0.5, -30, 22, -W, -9, [], HF, HC); floor(D3, 0.5, 17, 22, -9, 9, [], HF, HC); floor(D3, 0.5, -30, -26, -9, 9, [], HF, HC); floor(D3, 0.5, -9, -6, -9, 9, [], HF, HC); floor(D3, 0.6, 22, 54, -W, W, [], FF, FC);
+  floor(D4, 0.5, -30, 22, 9, W, [[-22.4, -8, 9.4, 12.9]], HF, HC); floor(D4, 0.5, -30, 22, -W, -9, [[-29.7, -27.4, -12.2, -9.8]], HF, HC); floor(D4, 0.5, -30, -25, -9, 9, [], HF, HC); floor(D4, 0.5, 5, 8, -9, 9, [], HF, HC); floor(D4, 0.6, 22, 54, -W, W, [], FF, FC); floor(D4, 0.6, -54, -30, -W, W, [], ['s', 'plank', 0x5e3b2a], ['s', 'plate', 0x59626a]);
+  floor(TP, 0.6, -54, -30, -15, 15, [], ['e', 'plank', 0xa9754a], ['s', 'plank', 0x4b3426]); floor(TP, 0.6, -30, 22, -15, 15, [[-14, 2, -6, 6]], ['e', 'plank', 0xa9754a], ['h', 'plank', 0x5a3c28]); floor(TP, 0.6, 22, 56, -15, 15, [[51.3, 53.9, -10.2, -7.8]], ['e', 'plank', 0xa9754a], ['f', 'plank', 0x5a3c28]); floor(TP, 0.6, -56, -54, -15, 15, [], ['e', 'plank', 0xa9754a], null);
+  // ---------- 外のかべ（中の面と、外の面） ----------
+  const SD = [[-17, -11, D2, 14.8], [4, 10, D2, 14.8]], LW = [[47.2, 53, 11.3, 15.6]];
+  [[13, 1], [-13.6, -1]].forEach((q) => { const s = q[1], i = (st, sp) => s > 0 ? [st, sp] : [sp, st];
+    [[-54, -30, SW, []], [-30, 22, HW, SD], [22, 54, FW, LW]].forEach((r) => { const a = i(r[2], OW); wall('z', q[0], 0.6, r[0], r[1], r[0] === -30 ? D2 - 0.6 : D1, H1, r[3], a[0], a[1]); }); const c = i(CW, OW); wall('z', q[0], 0.6, -30, 22, D1, D2 - 0.6, [], c[0], c[1]); });
+  wall('x', -54.6, 0.6, -13.6, 13.6, D1 - 1.4, H1, [[-9, 9, D2, 21]], OW, SW); wall('x', 54, 0.6, -13.6, 13.6, D1 - 1.4, H1, [[-9, 9, 19.6, 24.4]], FW, OW);
+  // ガラス（通れないけど、むこうが見える）
+  const glass = (x0, x1, y0, y1, z0, z1) => { put(x0, x1, y0, y1, z0, z1, 4); S.glass.push([x0, x1, y0, y1, z0, z1]); }; glass(54.2, 54.4, 19.6, 24.4, -9, 9); glass(47.2, 53, 11.3, 15.6, 13.2, 13.4); glass(47.2, 53, 11.3, 15.6, -13.4, -13.2); for (let z = -9; z <= 9; z += 3) G.box(BR('f'), 54.05, 54.6, 19.6, 24.4, z - 0.09, z + 0.09); G.box(BR('f'), 54.05, 54.6, 21.9, 22.1, -9, 9);
+  // ---------- 中のしきり ----------
+  wall('x', -30.25, 0.5, -W, W, D1, D2 - 0.6, [[-2.5, 2.5, D1, 6.8]], SW, CW); wall('x', -30.25, 0.5, -W, W, D2, D4 - 0.6, [[-4, 4, D2, 16.4]], SW, HW); wall('x', -30.25, 0.5, -W, W, D4, H1, [[-2.5, 2.5, D4, 31]], ['s', 'panel', 0x4d2a3c], HW);
+  wall('x', 21.8, 0.4, -W, W, D1, D2 - 0.6, [[-1.5, 1.5, D1, 6]], CW, ['f', 'plate', 0x59616a]); wall('x', 21.8, 0.4, -W, W, D2, D3 - 0.6, [[-1.6, 1.6, D2, 14.4]], HW, FW); wall('x', 21.8, 0.4, -W, W, D3, D4 - 0.6, [[-2, 2, D3, 22.6]], HW, FW); wall('x', 21.8, 0.4, -W, W, D4, H1, [[9.7, 12.3, D4, 30.4], [-12.3, -9.7, D4, 30.4]], HW, FW);
+  wall('x', -2.2, 0.4, -W, W, D1, D2 - 0.6, [[-2, 2, D1, 6.4]], CW, CW); wall('x', 40, 0.4, -W, W, D1, D2 - 0.6, [], ['f', 'plate', 0x59616a], null);
+  [1.9, -2.2].forEach((z) => { wall('z', z, 0.3, 22.2, 46, D2, D3 - 0.6, [[25, 27, D2, 13.6], [33, 35, D2, 13.6], [41, 43, D2, 13.6]], z > 0 ? FW : ['f', 'panel', 0x3d5a78], z > 0 ? ['f', 'panel', 0x3d5a78] : FW); }); [30, 38].forEach((x) => { wall('x', x, 0.3, 2.2, W, D2, D3 - 0.6, [], ['f', 'panel', 0x3d5a78], ['f', 'panel', 0x3d5a78]); wall('x', x, 0.3, -W, -2.2, D2, D3 - 0.6, [], ['f', 'panel', 0x3d5a78], ['f', 'panel', 0x3d5a78]); });
+  wall('x', 46, 0.3, -W, W, D2, D3 - 0.6, [[-1.6, 1.6, D2, 14.4]], FW, ['f', 'panel', 0x2f5f58]); wall('x', 38, 0.3, -W, W, D3, D4 - 0.6, [[-2, 2, D3, 22.4]], FW, ['f', 'plank', 0x5b3b2b]); wall('x', 46, 0.3, -W, W, D3, D4 - 0.6, [[-2, 2, D3, 22.4]], ['f', 'plank', 0x5b3b2b], ['f', 'panel', 0x2b4f5e]);
+  wall('z', -0.2, 0.4, 22.2, 44, D4, H1, [], ['f', 'panel', 0x6d2338], ['f', 'panel', 0x3e5f3f]); wall('x', 44, 0.3, -W, W, D4, H1, [[5, 7.4, D4, 30], [-7.4, -5, D4, 30]], FW, ['f', 'panel', 0x2b4f5e]);
+  // 宝物庫（船長の間の奥）
+  wall('x', -47, 0.5, -6, 6, D4, H1, [[-1.5, 1.5, D4, 30.4]], ['s', 'plate', 0x8c7440], ['s', 'plate', 0x6a4b32]); wall('z', 6, 0.4, -54, -46.5, D4, H1, [], ['s', 'plate', 0x8c7440], ['s', 'panel', 0x4d2a3c]); wall('z', -6.4, 0.4, -54, -46.5, D4, H1, [], ['s', 'panel', 0x4d2a3c], ['s', 'plate', 0x8c7440]);
+
+  // ---------- 階段・はしご・手すり ----------
+  ramp('c', -26, -8, D1, D2, 8.6, 12.4, 0x6f4a30); ramp('h', 2, 17, D2, D3, 4.4, 8, 0x7a4c2b); ramp('h', 2, 17, D2, D3, -8, -4.4, 0x7a4c2b); ramp('h', -8, -23, D3, D4, 9.8, 12.6, 0x7a4c2b);
+  ladder('s', -53.4, 11.3, D1, D2, [1, 0]); ladder('h', -29.2, -11, D3, D4, [1, 0]); ladder('f', 53.4, -9, D4, TP, [-1, 0]);
+  rail('h', -26, 9, -9, 9, D3); rail('h', -6, 9, 17, 9, D3); rail('h', -26, -9, -9, -9, D3); rail('h', -6, -9, 17, -9, D3); rail('h', -26, -9, -26, 9, D3); rail('h', 17, -4.2, 17, 4.2, D3); rail('h', -9, -9, -9, 9, D3); rail('h', -6, -9, -6, 9, D3);
+  rail('h', -25, 9, 5, 9, D4); rail('h', 8, 9, 21.8, 9, D4); rail('h', -25, -9, 5, -9, D4); rail('h', 8, -9, 21.8, -9, D4); rail('h', -25, -9, -25, 9, D4); rail('h', 5, -9, 5, 9, D4); rail('h', 8, -9, 8, 9, D4); rail('h', -22.4, 9.4, -8, 9.4, D4); rail('h', -21, 8.4, -7.4, 8.4, D2);
+  // 外の通路（船の横）・甲板
+  [1, -1].forEach((s) => { const a = s > 0 ? 13.6 : -17.6, b = s > 0 ? 17.6 : -13.6; floor(D2, 0.45, -28, 20, a, b, [], ['e', 'plank', 0xa9754a], ['e', 'plank', 0x6b4226]); const z = 17.45 * s; rail('e', -28, z, -17.5, z, D2); rail('e', -10.5, z, 3.5, z, D2); rail('e', 10.5, z, 20, z, D2); rail('e', -28, a, -28, b, D2); rail('e', 20, a, 20, b, D2); for (let x = -26; x <= 18; x += 5.5) G.beam && G.beam(WD('e', 0x4a2d1a), [x, 6.4, 13.6 * s], [x, D2 - 0.4, 17.2 * s], 0.3, 0.3);
+    const y = 14.8 * s; rail('e', -56, y, -34, y, TP); rail('e', -28, y, -8, y, TP); rail('e', -2, y, 26, y, TP); rail('e', 32, y, 56, y, TP); }); rail('e', -55.8, -14.8, -55.8, 14.8, TP); rail('e', 55.8, -14.8, 55.8, 14.8, TP);
+
+  // ---------- あかり（r,x,y,z,色,強さ,とどく距離,形 0＝なし 1＝つり下げ 2＝かべ・台） ----------
+  const lp = (r, x, y, z, c, i, d, k) => G.lamp(r, x, y, z, c, i, d, k); const W1 = 0xffc37a, W2 = 0xffe2b0, FR = 0xff8a3a, BL = 0x8fd8ff;
+  [[-22, 0], [-3, 0], [13, 0]].forEach((q) => { lp('h', q[0], 28.6, q[1], W2, 1.15, 17, 3); }); [-24, -13, 1, 12].forEach((x) => [12.2, -12.2].forEach((z) => { lp('h', x, D2 + 3.2, z, W1, 0.75, 9, 2); lp('h', x, D3 + 3.2, z, W1, 0.7, 8, 2); lp('h', x, D4 + 3.2, z, W1, 0.7, 8, 2); }));
+  [[-23, 0], [-8, 0], [-8, 9], [-24, -10]].forEach((q) => lp('c', q[0], 8.4, q[1], W1, 0.95, 10, 1)); [2, 10, 18].forEach((x) => { lp('c', x, 7.6, 0, W1, 0.7, 7, 1); lp('c', x, 7.2, 8.5, FR, 0.55, 7, 0); lp('c', x, 7.2, -8.5, BL, 0.5, 7, 0); });
+  [[-49, 9], [-49, -9], [-36, 9], [-36, -9]].forEach((q) => { lp('s', q[0], 8.2, q[1], FR, 0.9, 10, 1); }); lp('s', -38.2, 4, 0, 0xff5a1e, 1.5, 9, 0); [[-48, 0], [-36, 0]].forEach((q) => lp('s', q[0], 23, q[1], W2, 1.1, 15, 1)); [[-35, 10], [-35, -10], [-44, 11], [-44, -11]].forEach((q) => lp('s', q[0], D4 + 3.4, q[1], 0xff9a4a, 0.95, 10, 2)); lp('s', -39, 33, 0, W2, 0.9, 13, 3); lp('s', -50.5, 32, 0, 0xffe08a, 1.5, 9, 1);
+  [26, 34, 42].forEach((x) => { lp('f', x, D2 + 4.6, 0, W1, 0.8, 7, 1); [7.6, -7.6].forEach((z) => lp('f', x, D2 + 5, z, W2, 0.95, 9, 1)); }); lp('f', 50, D2 + 5.4, 0, W2, 0.9, 11, 1); lp('f', 30, D3 + 5.4, 5, W2, 1, 11, 3); lp('f', 30, D3 + 5.4, -7, W1, 0.9, 10, 1); lp('f', 42, D3 + 5, 6, W1, 0.9, 9, 1); lp('f', 42, D3 + 5, -6, W1, 0.9, 9, 1); lp('f', 49, D3 + 6, 0, BL, 0.75, 12, 1);
+  lp('f', 28, D4 + 5.6, 6.5, W2, 0.95, 11, 1); lp('f', 38, D4 + 5.6, 6.5, W2, 0.95, 11, 1); lp('f', 27, D4 + 5.6, -6.5, W1, 1, 11, 3); lp('f', 38, D4 + 5.6, -6.5, W1, 0.95, 11, 1); lp('f', 49, D4 + 5.4, 0, W2, 0.9, 12, 1); [[27, 8], [27, -8], [36, 0]].forEach((q) => lp('f', q[0], 7, q[1], 0x9dff8a, 0.8, 11, 1));
+
+  // ---------- 貨物室 ----------
+  { const cr = (x, z, y, s, c) => { box(['c', 'crate', c || 0xa57a46], x - s / 2, x + s / 2, y, y + s, z - s / 2, z + s / 2); }, r = 'c';
+    cr(-25.5, -9.5, D1, 2.2); cr(-25.7, -9.3, D1 + 2.2, 1.6, 0x8a6236); cr(-23, -10.6, D1, 1.7, 0xb58a52); cr(-7, -9.4, D1, 2.4); cr(-5.2, -7.3, D1, 1.6, 0x8a6236); cr(-8.4, -5.2 - 1.9, D1, 1.5, 0xb58a52); cr(-4.4, 5.2, D1, 2.2, 0x8a6236); cr(-6.8, 4.9, D1, 1.6); cr(-27.6, 5.6, D1, 2);
+    [[-20, -10.8], [-18.6, -11.4], [-17.3, -10.7], [-3.6, 9.6]].forEach((q) => { G.cyl(['c', 'wood', 0x8b5a30], [q[0], D1, q[1]], [q[0], D1 + 1.5, q[1]], 0.6, 0.6, 12, 3); G.cyl(MT('c'), [q[0], D1 + 0.32, q[1]], [q[0], D1 + 0.44, q[1]], 0.64, 0.64, 12, 0); G.cyl(MT('c'), [q[0], D1 + 1.06, q[1]], [q[0], D1 + 1.18, q[1]], 0.64, 0.64, 12, 0); put(q[0] - 0.55, q[0] + 0.55, D1, D1 + 1.5, q[1] - 0.55, q[1] + 0.55); });
+    // ハッチのまわり：クレーン
+    [-22.7, -11.3].forEach((x) => { box(MT(r, 0xb4683c), x - 0.25, x + 0.25, D1, 9.2, -5.8, -5.3); box(MT(r, 0xb4683c), x - 0.25, x + 0.25, D1, 9.2, 5.3, 5.8); G.box(MT(r, 0xb4683c), x - 0.3, x + 0.3, 8.7, 9.3, -5.8, 5.8); }); G.box(MT(r, 0xb4683c), -22.7, -11.3, 8.7, 9.3, -0.4, 0.4); G.cyl(BR(r), [-17, 8.6, -0.9], [-17, 8.6, 0.9], 0.75, 0.75, 14, 3);
+    for (let x = -22; x < -12; x += 1.25) { G.box(['c', 'glow', x % 2.5 ? 0xffc83a : 0x20242a], x, x + 1.25, D1 + 0.01, D1 + 0.05, -5.7, -5.12); G.box(['c', 'glow', x % 2.5 ? 0x20242a : 0xffc83a], x, x + 1.25, D1 + 0.01, D1 + 0.05, 5.12, 5.7); }
+    G.sign('c', -29.7, 6.9, 0, 5, 1, '機関室', 'x+'); G.sign('c', -2.25, 6.9, 0, 5, 1, '倉庫・ろうや', 'x-'); }
+  // 倉庫・ろうや（まん中が通路。両わきに小部屋）。右の まん中＝いかりの鎖の部屋
+  [2.4, -2.4].forEach((z) => { [[-1.8, 1], [3, 9], [11, 17], [19, 21.8]].forEach((q) => { put(q[0], q[1], D1, 8.6, z - 0.08, z + 0.08, 4); for (let x = q[0]; x <= q[1]; x += 0.5) G.box(MT('c', 0x3c434a), x - 0.05, x + 0.05, D1, 8.6, z - 0.05, z + 0.05, 51); G.box(MT('c', 0x3c434a), q[0], q[1], 5, 5.15, z - 0.08, z + 0.08); }); [6, 14].forEach((x) => { wall('x', x - 0.15, 0.3, z > 0 ? 2.4 : -W, z > 0 ? W : -2.4, D1, D2 - 0.6, [], CW, CW); }); });
+  box(CL('c', 0xb9a988), 3.6, 5.6, D1, D1 + 0.55, 10.4, 12.7); box(CL('c', 0xb9a988), 14.6, 16.6, D1, D1 + 0.55, 10.4, 12.7); [[1, -9], [0.2, -7.6], [18, -8.6], [16.2, -11.6]].forEach((q) => box(['c', 'crate', 0x9a7040], q[0] - 0.8, q[0] + 0.8, D1, D1 + 1.5, q[1] - 0.8, q[1] + 0.8)); box(['c', 'crate', 0xb58a52], 17.4, 19, D1, D1 + 1.4, 8, 9.6);
+  box(MT('c', 0x6d4a35), 9, 10.2, D1, D1 + 2.4, -10.4, -7.6); G.cyl(BR('c'), [9.6, D1 + 2.9, -10.8], [9.6, D1 + 2.9, -7.2], 1, 1, 14, 3); G.sign('c', 12.5, 7.2, -12.9, 5, 1, 'いかりの鎖', 'z+'); G.box(BR('c'), 11.2, 13.8, 8.7, 9.1, -6.4, -5.6);
+  // ---------- 機関室 ----------
+  { const r = 's'; G.cyl(MT(r, 0x8a5a3c), [-50, 5.3, 0], [-38.4, 5.3, 0], 2.7, 2.7, 22, 3); [-48.6, -45, -41.4, -38.7].forEach((x) => G.cyl(BR(r), [x - 0.16, 5.3, 0], [x + 0.16, 5.3, 0], 2.84, 2.84, 22, 3)); put(-50, -38.4, 2.6, 8, -2.6, 2.6); box(MT(r, 0x3d444b), -49, -46.6, D1, 3, -2, 2); box(MT(r, 0x3d444b), -42.4, -40, D1, 3, -2, 2);
+    G.cyl(['s', 'glow', 0xff7a2a], [-38.36, 4.6, 0], [-38.3, 4.6, 0], 1.1, 1.1, 14, 2); G.cyl(MT(r, 0x23282e), [-38.4, 4.6, 0], [-38.2, 4.6, 0], 1.35, 1.35, 14, 0); for (let i = -2; i <= 2; i++) G.box(MT(r, 0x23282e), -38.28, -38.18, 3.4, 5.8, i * 0.42 - 0.05, i * 0.42 + 0.05);
+    [-46, -42].forEach((x) => { G.cyl(MT(r, 0xb4683c), [x, 7.8, 0], [x, 9.4, 0], 0.5, 0.5, 12, 0); }); [[8.6, 0xb4683c], [-8.6, 0x4f7f78]].forEach((q) => { G.cyl(MT(r, q[1]), [-53.5, 8.4, q[0]], [-30.5, 8.4, q[0]], 0.32, 0.32, 10, 0); G.cyl(MT(r, q[1]), [-53.5, 7.4, q[0] * 1.1], [-30.5, 7.4, q[0] * 1.1], 0.2, 0.2, 8, 0); [-50, -40, -33].forEach((x) => { G.cyl(MT(r, q[1]), [x, D1, q[0] * 1.42], [x, 8.4, q[0] * 1.42], 0.24, 0.24, 8, 0); G.cyl(BR(r), [x, 5.2, q[0] * 1.42], [x, 5.5, q[0] * 1.42], 0.34, 0.34, 8, 3); }); });
+    S.spin.push([-46, 6, 12.7, 'z', 2.6, 0.4, 16, 0.5, 0xb88a3a], [-42.1, 7.1, 12.7, 'z', 1.6, 0.4, 10, -0.81, 0x8f6a34], [-39.6, 4.7, 12.7, 'z', 1.9, 0.4, 12, 0.68, 0xa9793a], [-46, 6, -12.7, 'z', 2.2, 0.4, 14, -0.6, 0x8f6a34], [-41.8, 5.6, -12.7, 'z', 2.2, 0.4, 14, 0.6, 0xb88a3a]);
+    box(MT(r, 0x4b5560), -35, -32.4, D1, D1 + 1.2, -12.6, -11.2); G.box(['s', 'glow', 0x7dffb0], -34.6, -33.9, D1 + 1.22, D1 + 1.26, -12.2, -11.6); G.box(['s', 'glow', 0xff5a4a], -33.6, -32.9, D1 + 1.22, D1 + 1.26, -12.2, -11.6); [[-34, 6.6], [-35.4, 7.4], [-34.4, 8.4]].forEach((q) => { G.ball(MT(r, 0x22262b), q[0], D1 + 0.4, q[1], 0.8, 1, 0.7, 1); }); G.sign('s', -30.3, 7.2, 0, 5, 1, '貨物室', 'x-'); }
+  // ---------- 格納庫 ----------
+  { const r = 's'; for (let x = -53; x <= -31; x += 4.4) { [13, -13].forEach((z) => G.box(MT(r, 0x59636d), x - 0.22, x + 0.22, D2, 25.2, z > 0 ? z - 0.5 : z, z > 0 ? z : z + 0.5)); G.box(MT(r, 0x59636d), x - 0.22, x + 0.22, 24.6, 25.3, -13, 13); }
+    for (let i = 0; i < 9; i++) G.box(['s', 'glow', i % 2 ? 0x20242a : 0xffc83a], -53.8, -53, D2 + 0.01, D2 + 0.05, -9 + i * 2, -7 + i * 2); G.box(['s', 'glow', 0xf4f1e6], -50, -33, D2 + 0.01, D2 + 0.04, -0.14, 0.14);
+    // かざってある小さい複葉機
+    const p = (x, y, z) => [x - 40.5, y + D2, z + 6.6]; G.cyl(CL(r, 0xc8372d), p(-3.4, 1.7, 0), p(1.8, 1.9, 0), 0.22, 0.72, 12, 1); G.cyl(CL(r, 0xe8e0cc), p(1.8, 1.9, 0), p(2.9, 1.9, 0), 0.72, 0.6, 12, 3); [[0.7, 1.35], [0.9, 3.1]].forEach((q) => { G.box(CL(r, 0xc8372d), -40.5 + q[0] - 0.8, -40.5 + q[0] + 0.8, D2 + q[1], D2 + q[1] + 0.13, 6.6 - 4.2, 6.6 + 4.2); }); [-2.6, 2.6].forEach((z) => { G.box(WD(r), -40.5 + 0.2, -40.5 + 0.32, D2 + 1.4, D2 + 3.1, 6.6 + z - 0.06, 6.6 + z + 0.06); G.box(WD(r), -40.5 + 1.3, -40.5 + 1.42, D2 + 1.4, D2 + 3.1, 6.6 + z - 0.06, 6.6 + z + 0.06); }); G.box(CL(r, 0xe8e0cc), -44.1, -43.2, D2 + 1.8, D2 + 1.9, 5.2, 8); G.box(CL(r, 0xc8372d), -44.2, -43.3, D2 + 1.8, D2 + 3, 6.54, 6.66); [-0.9, 0.9].forEach((z) => G.cyl(MT(r, 0x23282e), p(1.1, 0.5, z - 0.1), p(1.1, 0.5, z + 0.1), 0.5, 0.5, 12, 3)); put(-44.2, -37.5, D2, D2 + 2.6, 5.7, 7.5); G.box(WD(r, 0x5a371f), -37.62, -37.5, D2 + 0.7, D2 + 3.1, 6.45, 6.75);
+    // 台・ドラムかん・工具だな
+    [[-34, -10.6], [-35.4, -11.4], [-34.2, -9.2]].forEach((q, i) => { G.cyl(MT(r, [0xb5402f, 0x3a6d8f, 0xb5402f][i]), [q[0], D2, q[1]], [q[0], D2 + 1.7, q[1]], 0.62, 0.62, 12, 3); put(q[0] - 0.55, q[0] + 0.55, D2, D2 + 1.7, q[1] - 0.55, q[1] + 0.55); }); box(MT(r, 0x6d4a35), -47, -42, D2, D2 + 1.1, -12.7, -11.4); G.box(MT(r, 0x39424a), -47, -42, D2 + 1.7, D2 + 3.6, -12.95, -12.8); for (let i = 0; i < 7; i++) G.box(MT(r, i % 2 ? 0xc9973f : 0xc3ccd4), -46.6 + i * 0.66, -46.5 + i * 0.66, D2 + 2, D2 + 3.2, -12.8, -12.72);
+    G.sign('s', -30.3, 17.2, 0, 6, 1.1, '大ホール', 'x-'); }
+  // ---------- 大ホール ----------
+  { const r = 'h', col = (x, z) => { G.cyl(['h', 'wood', 0xe5d6b4], [x, D2, z], [x, H1, z], 0.42, 0.42, 12, 0); [D2, D3 - 0.9, D3, D4 - 0.9, D4, H1 - 0.8].forEach((y) => G.cyl(BR('h'), [x, y, z], [x, y + 0.4, z], 0.56, 0.56, 12, 2)); put(x - 0.4, x + 0.4, D2, H1, z - 0.4, z + 0.4); };
+    [-26, -9, 5, 17].forEach((x) => { col(x, 9.05); col(x, -9.05); });
+    // じゅうたん・丸いかざり
+    G.box(CL(r, 0x8e2436), -29.5, 21.5, D2 + 0.005, D2 + 0.03, -2.6, 2.6, 4); G.box(CL(r, 0xd8a844), -29.5, 21.5, D2 + 0.005, D2 + 0.035, -2.75, -2.5, 4); G.box(CL(r, 0xd8a844), -29.5, 21.5, D2 + 0.005, D2 + 0.035, 2.5, 2.75, 4); [13, 10].forEach((x) => { void x; });
+    [[11, 1.5], [-11, 1.5]].forEach((q) => { G.box(CL(r, 0x8e2436), -29.5, 21.5, D3 + 0.005, D3 + 0.03, q[0] - q[1], q[0] + q[1], 4); G.box(CL(r, 0x8e2436), q[0] > 0 ? -7.8 : -27.2, 21.5, D4 + 0.005, D4 + 0.03, q[0] - q[1], q[0] + q[1], 4); });
+    // テーブルと いす
+    [[-21, -6.2], [-14, -6.4], [-3, 6.2], [-3, -6.2], [-24.5, 5.6]].forEach((q) => { G.cyl(CL(r, 0xf3ead6), [q[0], D2 + 0.95, q[1]], [q[0], D2 + 1.02, q[1]], 1.25, 1.25, 16, 3); G.cyl(CL(r, 0xe2d5ba), [q[0], D2 + 0.5, q[1]], [q[0], D2 + 0.95, q[1]], 1.34, 1.26, 16, 0); G.cyl(WD(r), [q[0], D2, q[1]], [q[0], D2 + 0.6, q[1]], 0.16, 0.16, 8, 0); G.ball(['h', 'glow', 0xffd98a], q[0], D2 + 1.2, q[1], 0.1, 1, 1.5, 1); put(q[0] - 1, q[0] + 1, D2, D2 + 1.02, q[1] - 1, q[1] + 1); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.6, x = q[0] + Math.cos(a) * 1.9, z = q[1] + Math.sin(a) * 1.9; G.box(CL(r, 0x7a2434), x - 0.3, x + 0.3, D2 + 0.42, D2 + 0.54, z - 0.3, z + 0.3); G.box(WD(r), x - 0.26, x + 0.26, D2, D2 + 0.42, z - 0.26, z + 0.26, 51); G.box(WD(r), x + Math.cos(a) * 0.28 - 0.28, x + Math.cos(a) * 0.28 + 0.28, D2 + 0.5, D2 + 1.25, z + Math.sin(a) * 0.28 - 0.06, z + Math.sin(a) * 0.28 + 0.06); } });
+    // ステージとオルガン（後ろがわ）・はた
+    box(WD(r, 0x5d3a22), -29.7, -26.5, D2, D2 + 0.7, -12.8, -6.6); box(WD(r, 0x4a2d1a), -29.6, -28.3, D2 + 0.7, D2 + 3.2, -11.8, -8); for (let i = 0; i < 11; i++) { const h = 3 + Math.abs(i - 5) * -0.28 + 1.4; G.cyl(BR(r), [-29.2, D2 + 3.2, -11.5 + i * 0.32], [-29.2, D2 + 3.2 + h, -11.5 + i * 0.32], 0.12, 0.12, 8, 2); } G.box(['h', 'glow', 0xf6f0e0], -28.35, -28, D2 + 1.6, D2 + 1.68, -11, -8.8);
+    [[-18, 1], [-1, 1], [14, 1], [-18, -1], [-1, -1], [14, -1]].forEach((q, i) => { const z = 8.75 * q[1]; G.cloth(r, [0x9b2a3c, 0x2f6f8a, 0xc9973f][i % 3], q[0], D4 - 0.6, z, 1.7, 5.2, i % 2); });
+    G.sign('h', 21.75, 15.6, 0, 5, 1, '客室・展望室', 'x-'); G.sign('h', 21.75, 23.6, 0, 6, 1, '食堂・操舵室', 'x-'); G.sign('h', -29.7, 32.2, 0, 6, 1.1, '船長の間', 'x+'); G.sign('h', -29.7, 17.2, 0, 5, 1, '格納庫', 'x+'); G.sign('h', 21.75, 31.2, 11, 3.6, 0.9, '図書室', 'x-'); G.sign('h', 21.75, 31.2, -11, 3.6, 0.9, '船長室', 'x-');
+    // 歯車の じどうはんばい機・ガラポン（階段の下）
+    box(MT(r, 0x8e2f2a), 20.4, 21.7, D2, D2 + 3, 9.6, 12.2); G.box(BR(r), 20.34, 20.5, D2 + 0.1, D2 + 2.95, 9.5, 9.7); G.box(BR(r), 20.34, 20.5, D2 + 0.1, D2 + 2.95, 12.1, 12.3); G.box(['h', 'glow', 0xffe9b0], 20.36, 20.4, D2 + 1.3, D2 + 2.6, 9.9, 11.9); for (let i = 0; i < 8; i++) G.box(['h', 'glow', [0xe0523f, 0x3f8fd0, 0x4fae5c, 0xe6a52e][i % 4]], 20.3, 20.37, D2 + 1.4 + (i >> 2) * 0.6, D2 + 1.8 + (i >> 2) * 0.6, 10 + (i % 4) * 0.48, 10.34 + (i % 4) * 0.48); G.box(MT(r, 0x1d2126), 20.34, 20.42, D2 + 0.4, D2 + 0.9, 10.2, 11.6); G.sign('h', 20.3, 13.5, 10.9, 3, 0.7, '歯車の店', 'x-');
+    box(WD(r, 0x7a4c2b), 20.6, 21.7, D2, D2 + 1.1, -12, -10); // ガラポン：8角形の箱・まるい窓・中の玉・手で回す取っ手・玉の出る皿
+    { const y = D2 + 2.12, z = -11, C4 = [0xf2c23e, 0xe0523f, 0x3f8fd0, 0xf7f3ea]; G.cyl(['h', 'wood', 0xd8a844], [20.8, y, z], [21.55, y, z], 1.02, 1.02, 8, 3); G.cyl(MT(r, 0xa87420), [20.72, y, z], [20.84, y, z], 0.86, 0.86, 20, 1); G.cyl(['h', 'glow', 0xcfe6ec], [20.7, y, z], [20.73, y, z], 0.76, 0.76, 20, 1);
+      for (let i = 0; i < 26; i++) { const a = i * 2.39996, q = Math.sqrt((i + 0.5) / 26) * 0.62; G.ball(['h', 'glow', C4[(i * 7) % 4]], 20.69, y - 0.05 + Math.sin(a) * q * 0.94, z + Math.cos(a) * q, 0.098, 0.45, 1, 1); } G.cyl(BR(r), [20.42, y, z], [20.72, y, z], 0.13, 0.13, 10, 3); G.beam && G.beam(BR(r), [20.47, y, z], [20.47, y - 0.42, z + 0.86], 0.09, 0.09); G.cyl(MT(r, 0xe0523f), [20.14, y - 0.42, z + 0.86], [20.5, y - 0.42, z + 0.86], 0.1, 0.1, 10, 3);
+      G.box(WD(r, 0x5d3a22), 20.5, 20.62, D2 + 0.12, D2 + 1, -11.86, -10.14); G.box(BR(r), 20.46, 20.64, D2 + 1, D2 + 1.12, -12.02, -9.98); G.box(CL(r, 0xf7f3ea), 20.1, 20.62, D2 + 0.86, D2 + 0.92, -11.4, -10.6); [-11.42, -10.62].forEach((k) => G.box(BR(r), 20.08, 20.62, D2 + 0.86, D2 + 0.98, k, k + 0.05)); G.box(BR(r), 20.06, 20.11, D2 + 0.86, D2 + 0.98, -11.42, -10.57); [[-11.2, 0xf2c23e], [-10.95, 0x3f8fd0]].forEach((q) => G.ball(['h', 'glow', q[1]], 20.34, D2 + 1, q[0], 0.09, 1, 1, 1)); } G.sign('h', 20.3, 13.5, -11, 3, 0.7, '飛行機ガラポン', 'x-'); S.shop = [19.4, D2, 10.9]; S.gara = [19.6, D2, -11]; }
+  // ---------- 客室・展望室 ----------
+  [26, 34, 42].forEach((x, i) => [1, -1].forEach((s) => { const c = [0x3f7fb0, 0xb0503f, 0x5b8f4a, 0x8a5fb0, 0xc08a2e, 0x3f9a8f][i * 2 + (s > 0 ? 0 : 1)], z = (a, b) => s > 0 ? [a, b] : [-b, -a], q = z(9.6, 12.9), k = z(10.2, 12.6); box(WD('f'), x - 3.6, x - 1.4, D2, D2 + 0.45, q[0], q[1]); G.box(CL('f', 0xf3ead6), x - 3.55, x - 1.45, D2 + 0.45, D2 + 0.72, q[0] + 0.05, q[1] - 0.05); G.box(CL('f', c), x - 3.56, x - 1.44, D2 + 0.6, D2 + 0.76, s > 0 ? q[0] : q[0] + 1, s > 0 ? q[1] - 1 : q[1]); G.box(CL('f', 0xffffff), x - 3.1, x - 1.9, D2 + 0.7, D2 + 0.9, s > 0 ? 12.1 : -12.7, s > 0 ? 12.7 : -12.1);
+    const t = z(12, 12.9); box(WD('f', 0x5d3a22), x + 0.6, x + 2.6, D2, D2 + 0.95, t[0], t[1]); G.ball(['f', 'glow', 0xffe2a8], x + 2.2, D2 + 1.25, 12.4 * s, 0.2); G.box(CL('f', c), x - 3, x + 3, D2 + 0.005, D2 + 0.025, s > 0 ? 4 : -9, s > 0 ? 9 : -4, 4); G.pane('f', x, D2 + 4, 13 * s, 1.1, s > 0 ? 'z-' : 'z+'); void k; }));
+  G.box(CL('f', 0x2f6f8a), 22.2, 46, D2 + 0.005, D2 + 0.03, -1.3, 1.3, 4); [7.6, -7.6].forEach((z) => { box(CL('f', 0x2f6f5a), 47.4, 48.4, D2, D2 + 0.55, z - 2.4, z + 2.4); box(CL('f', 0x2f6f5a), 47.1, 47.5, D2, D2 + 1.2, z - 2.4, z + 2.4); box(WD('f'), 50, 51.2, D2, D2 + 0.5, z - 0.9, z + 0.9); }); G.cyl(BR('f'), [52.4, D2 + 1.4, 0], [53.4, D2 + 1.9, 0], 0.16, 0.26, 12, 3); G.cyl(WD('f'), [52.4, D2, 0], [52.4, D2 + 1.4, 0], 0.08, 0.08, 6, 0);
+  // ---------- 食堂・武器庫・操舵室 ----------
+  { const r = 'f'; box(WD(r), 24.6, 35.6, D3 + 0.86, D3 + 0.98, 5.4, 8.2); [[25, 5.8], [35.2, 5.8], [25, 7.8], [35.2, 7.8]].forEach((q) => G.box(WD(r, 0x5d3a22), q[0] - 0.1, q[0] + 0.1, D3, D3 + 0.86, q[1] - 0.1, q[1] + 0.1)); G.box(CL(r, 0xf3ead6), 24.5, 35.7, D3 + 0.98, D3 + 1.0, 6.1, 7.5); for (let i = 0; i < 6; i++) { const x = 25.8 + i * 1.72; [4.8, 8.8].forEach((z) => { G.box(CL(r, 0x7a2434), x - 0.3, x + 0.3, D3 + 0.42, D3 + 0.54, z - 0.3, z + 0.3); G.box(WD(r), x - 0.26, x + 0.26, D3, D3 + 0.42, z - 0.26, z + 0.26, 51); const b = z < 6 ? z - 0.3 : z + 0.3; G.box(WD(r), x - 0.3, x + 0.3, D3 + 0.5, D3 + 1.35, b - 0.05, b + 0.05); }); G.cyl(['f', 'glow', 0xfbf6ea], [x, D3 + 1.0, 5.9], [x, D3 + 1.03, 5.9], 0.24, 0.24, 10, 2); G.cyl(['f', 'glow', 0xfbf6ea], [x, D3 + 1.0, 7.7], [x, D3 + 1.03, 7.7], 0.24, 0.24, 10, 2); }
+    box(MT(r, 0x8d99a6), 25, 36, D3, D3 + 1.1, -12.9, -11.4); box(MT(r, 0x8d99a6), 27, 34, D3, D3 + 1.05, -8.2, -7); [27, 29, 31.4].forEach((x, i) => { G.cyl(MT(r, 0x23282e), [x, D3 + 1.1, -12.1], [x, D3 + 1.6, -12.1], 0.42, 0.42, 12, 2); if (i === 1) G.cyl(['f', 'glow', 0xe07a2a], [x, D3 + 1.58, -12.1], [x, D3 + 1.61, -12.1], 0.36, 0.36, 12, 2); }); G.box(MT(r, 0x6d7780), 28, 33, D3 + 4, D3 + 5.6, -12.9, -11.6);
+    for (let i = 0; i < 7; i++) { const x = 39.4 + i * 0.95; G.box(MT(r, 0x3a424a), x - 0.05, x + 0.05, D3 + 1, D3 + 3, 12.7, 12.86); G.box(WD(r, 0x8a5a38), x - 0.09, x + 0.09, D3 + 0.8, D3 + 1.5, 12.66, 12.9); } box(WD(r, 0x4a2d1a), 38.8, 45.4, D3, D3 + 0.7, 12.2, 12.95); box(['f', 'crate', 0x5f7446], 39.4, 41, D3, D3 + 1, -12.6, -10.8); box(['f', 'crate', 0x5f7446], 41.4, 43, D3, D3 + 1, -12.6, -10.8); box(['f', 'crate', 0x5f7446], 40.2, 41.8, D3 + 1, D3 + 2, -12.6, -10.8);
+    box(WD(r, 0x4a2d1a), 51.6, 53.4, D3, D3 + 1.15, -8, -2.4); box(WD(r, 0x4a2d1a), 51.6, 53.4, D3, D3 + 1.15, 2.4, 8); for (let i = 0; i < 10; i++) { const z = i < 5 ? -7.4 + i : 3 + (i - 5); G.cyl(BR(r), [52.2, D3 + 1.15, z], [52.2, D3 + 1.2, z], 0.34, 0.34, 12, 2); G.cyl(['f', 'glow', [0x9fe8ff, 0xffe08a, 0xff9a8a][i % 3]], [52.2, D3 + 1.2, z], [52.2, D3 + 1.22, z], 0.27, 0.27, 12, 2); } G.cyl(WD(r, 0x5d3a22), [50.6, D3, 0], [50.6, D3 + 1.2, 0], 0.22, 0.16, 8, 0); S.spin.push([50.2, D3 + 1.7, 0, 'x', 1.0, 0.12, -8, 0.12, 0xb88a3a]); put(50.2, 51, D3, D3 + 1.6, -0.3, 0.3); G.box(CL(r, 0x26485a), 46.4, 54, D3 + 0.005, D3 + 0.03, -3.4, 3.4, 4); }
+  // ---------- 図書室・船長室・海図室 ----------
+  { const r = 'f', bk = (x0, x1, z0, z1) => { box(WD(r, 0x5d3a22), x0, x1, D4, D4 + 4.4, z0, z1); const al = x1 - x0 > z1 - z0, L = al ? x1 - x0 : z1 - z0, C = [0x9b2a3c, 0x2f6f8a, 0xc9973f, 0x4f7a43, 0x6b4a86, 0xd9cfb4]; for (let s = 0; s < 4; s++) for (let i = 0; i < L / 0.42 - 0.6; i++) { const o = 0.22 + i * 0.42, h = 0.56 + ((i * 7 + s * 5) % 5) * 0.06, y = D4 + 0.35 + s * 1.02, c = C[(i * 3 + s * 2 + (x0 | 0)) % 6]; if ((i * 5 + s * 3) % 11 === 0) continue; if (al) { G.box([r, 'wood', c], x0 + o, x0 + o + 0.32, y, y + h, z0 - 0.03, z0 + 0.02); G.box([r, 'wood', c], x0 + o, x0 + o + 0.32, y, y + h, z1 - 0.02, z1 + 0.03); } else { G.box([r, 'wood', c], x0 - 0.03, x0 + 0.02, y, y + h, z0 + o, z0 + o + 0.32); G.box([r, 'wood', c], x1 - 0.02, x1 + 0.03, y, y + h, z0 + o, z0 + o + 0.32); } } };
+    bk(26, 33, 12.2, 12.9); bk(35, 41, 12.2, 12.9); bk(27, 28, 3, 9); bk(32, 33, 3, 9); bk(37, 38, 3, 9); box(WD(r), 40, 42.4, D4 + 0.8, D4 + 0.95, 5, 7.4); G.box(WD(r), 41, 41.4, D4, D4 + 0.8, 6, 6.4); G.ball(['f', 'glow', 0xa8ffd0], 41.2, D4 + 1.25, 6.2, 0.22);
+    box(WD(r, 0x5a2f1c), 33, 35.2, D4, D4 + 1.1, -9, -4.4); G.box(CL(r, 0x24563f), 33.2, 35, D4 + 1.1, D4 + 1.13, -8.6, -4.8); box(CL(r, 0x7a2434), 36.4, 37.4, D4, D4 + 1.5, -7.4, -6); G.ball(MT(r, 0x3f7fb0), 34.6, D4 + 1.6, -8.2, 0.4); box(WD(r), 23, 25.2, D4, D4 + 0.5, -6, -2.2); G.box(CL(r, 0x9b2a3c), 23.05, 25.15, D4 + 0.5, D4 + 0.8, -5.9, -2.3); G.box(CL(r, 0x6d2338), 26, 42, D4 + 0.005, D4 + 0.03, -11, -2.4, 4);
+    box(MT(r, 0x3b444f), 26.2, 28.2, D4, D4 + 2.4, -12.9, -11.5); S.safe = [27.2, D4, -11.3]; G.cyl(BR(r), [27.2, D4 + 1.3, -11.5], [27.2, D4 + 1.3, -11.36], 0.42, 0.42, 14, 2); G.box(['f', 'glow', 0xff5a4a], 26.6, 26.7, D4 + 2, D4 + 2.1, -11.5, -11.46); G.sign('f', 27.2, D4 + 3.2, -12.9, 3, 0.7, '金庫', 'z+');
+    box(WD(r), 47, 50.4, D4 + 0.85, D4 + 1, -2, 2); [[47.3, -1.7], [50.1, -1.7], [47.3, 1.7], [50.1, 1.7]].forEach((q) => G.box(WD(r, 0x5d3a22), q[0] - 0.12, q[0] + 0.12, D4, D4 + 0.85, q[1] - 0.12, q[1] + 0.12)); G.box(CL(r, 0xe9dcb8), 47.3, 50.1, D4 + 1, D4 + 1.02, -1.6, 1.6); G.ball(MT(r, 0x3f7fb0), 46.2, D4 + 1.5, 10.6, 0.9); G.cyl(BR(r), [46.2, D4, 10.6], [46.2, D4 + 0.7, 10.6], 0.5, 0.2, 10, 0); put(45.5, 46.9, D4, D4 + 2.3, 9.9, 11.3); }
+  // ---------- 船長の間・宝物庫 ----------
+  { const r = 's'; G.box(CL(r, 0x7a1f30), -46, -30.3, D4 + 0.005, D4 + 0.03, -3, 3, 4); G.box(CL(r, 0xd8a844), -46, -30.3, D4 + 0.005, D4 + 0.035, -3.2, -2.9, 4); G.box(CL(r, 0xd8a844), -46, -30.3, D4 + 0.005, D4 + 0.035, 2.9, 3.2, 4);
+    [[-33, 9], [-33, -9], [-43, 9], [-43, -9]].forEach((q) => { G.cyl(['s', 'wood', 0x5a3448], [q[0], D4, q[1]], [q[0], H1, q[1]], 0.6, 0.6, 12, 0); G.cyl(BR(r), [q[0], D4, q[1]], [q[0], D4 + 0.6, q[1]], 0.8, 0.8, 12, 2); G.cyl(BR(r), [q[0], H1 - 0.6, q[1]], [q[0], H1, q[1]], 0.8, 0.8, 12, 0); put(q[0] - 0.55, q[0] + 0.55, D4, H1, q[1] - 0.55, q[1] + 0.55); }); [[-38, 12.6, 1], [-38, -12.6, -1]].forEach((q, i) => G.cloth(r, 0x7a1f30, q[0], H1 - 0.5, q[1], 3, 6, i));
+    [-3.6, 0, 3.6].forEach((z) => { box(['s', 'panel', 0xe5d6b4], -51.6, -50.4, D4, D4 + 0.9, z - 0.6, z + 0.6); G.box(CL(r, 0x7a1f30), -51.7, -50.3, D4 + 0.9, D4 + 0.98, z - 0.7, z + 0.7); }); S.ped = [[-51, D4 + 1, -3.6], [-51, D4 + 1, 0], [-51, D4 + 1, 3.6]]; [[-53, 5], [-52.6, -5.2], [-48.2, 5.2]].forEach((q) => { for (let i = 0; i < 9; i++) { const a = i * 2.4, d = 0.12 * i; G.cyl(['s', 'metal', 0xffcf4a], [q[0] + Math.cos(a) * d, D4 + 0.02 + (9 - i) * 0.05, q[1] + Math.sin(a) * d], [q[0] + Math.cos(a) * d, D4 + 0.08 + (9 - i) * 0.05, q[1] + Math.sin(a) * d], 0.3, 0.3, 8, 2); } }); G.sign('s', -46.45, 31.4, 0, 4, 0.9, '宝物庫', 'x+'); }
+  // ---------- 隠し倉庫 ----------
+  [[26, 10.6], [28.4, 11], [26.4, -10.8], [29, -11]].forEach((q) => box(['f', 'crate', 0x4f7a43], q[0] - 0.9, q[0] + 0.9, D1, D1 + 1.7, q[1] - 0.9, q[1] + 0.9)); [[31, 7], [33.4, -7]].forEach((q) => { G.cyl(MT('f', 0x3f7f78), [q[0], D1, q[1]], [q[0], D1 + 4, q[1]], 1.3, 1.3, 14, 3); put(q[0] - 1.2, q[0] + 1.2, D1, D1 + 4, q[1] - 1.2, q[1] + 1.2); G.cyl(['f', 'glow', 0x8affc0], [q[0], D1 + 1.6, q[1]], [q[0], D1 + 2.4, q[1]], 1.33, 1.33, 14, 0); });
+  // ---------- 甲板の上 ----------
+  { const r = 'e'; [[-44, 1], [-22, 1], [12, 1], [40, 1], [-44, -1], [-22, -1], [12, -1], [40, -1]].forEach((q) => { const x = q[0], s = q[1]; box(WD(r, 0x5d3a22), x - 0.7, x + 0.7, TP, TP + 0.7, s > 0 ? 11.2 : -13.4, s > 0 ? 13.4 : -11.2); G.cyl(MT(r, 0x2c3238), [x, TP + 1, 11 * s], [x, TP + 1.15, 15.6 * s], 0.42, 0.3, 12, 3); });
+    box(WD(r, 0x7a4c2b), 34, 44, TP, TP + 3.4, -4, 4); G.box(['e', 'wood', 0x9b2a3c], 33.6, 44.4, TP + 3.4, TP + 3.7, -4.4, 4.4); G.box(['e', 'glow', 0xffd98a], 33.94, 34, TP + 1.4, TP + 2.5, -2.6, -1); G.box(['e', 'glow', 0xffd98a], 33.94, 34, TP + 1.4, TP + 2.5, 1, 2.6); G.cyl(BR(r), [38, TP + 3.7, 0], [38, TP + 5.2, 0], 0.12, 0.12, 8, 0); G.cyl(BR(r), [38, TP + 4.4, 0], [38, TP + 5.1, 0], 0.55, 0.26, 12, 2); box(['e', 'crate', 0xa57a46], -39, -37, TP, TP + 2, -8, -6); box(['e', 'crate', 0x8a6236], -36.6, -35, TP, TP + 1.6, -7.6, -6); box(['e', 'crate', 0xa57a46], 20, 22, TP, TP + 2, 6, 8); box(['e', 'crate', 0xa57a46], 22.2, 23.8, TP, TP + 1.6, 6.4, 8);
+    [[-14, 2, -6.6, -6], [-14, 2, 6, 6.6]].forEach((q) => box(BR(r), q[0] - 0.6, q[1] + 0.6, TP, TP + 0.5, q[2], q[3])); box(BR(r), -14.6, -14, TP, TP + 0.5, -6.6, 6.6); box(BR(r), 2, 2.6, TP, TP + 0.5, -6.6, 6.6); [[-50, 0], [-28, 11], [-28, -11], [8, 11], [8, -11], [30, 11], [30, -11], [52, 4]].forEach((q) => lp('e', q[0], TP + 2.6, q[1], W1, 0.8, 10, 4)); }
+
+  // ---------- 宝箱・数字の札・バルブ・上昇じょうき ----------
+  [[-74, -58, 7.5, 63], [-58, -38, 11.5, 62], [-38, -14, 15.4, 61], [-14, 44, 17.2, 61], [44, 64, 15.2, 60.6], [64, 75, 10, 60]].forEach((q) => { const r = q[2], y = q[3]; put(q[0], q[1], y - r * 0.4, y + r * 0.4, -r * 0.9, r * 0.9); put(q[0], q[1], y + r * 0.4, y + r * 0.78, -r * 0.62, r * 0.62); put(q[0], q[1], y - r * 0.78, y - r * 0.4, -r * 0.62, r * 0.62); put(q[0], q[1], y + r * 0.78, y + r, -r * 0.3, r * 0.3); });
+  put(-10.5, -1.5, 77.6, 79.2, -3.4, 3.4); [[54.6, 60, 10.6, 17], [60, 65, 6.6, 17.4], [65, 68.5, 2.6, 18]].forEach((q) => put(q[0], q[1], 3, q[3], -q[2], q[2])); [17.5, -19.5].forEach((z) => put(-54, -44, 11.4, 15.4, z, z + 2));
+  const PI = Math.PI; ch(-28, -11.8, D1, PI / 2); ch(-9.6, -11.8, D1, 0); ch(-4, 12, D1, PI); ch(-52, -11.4, D1, PI / 2, 1); ch(-32, 11.4, D1, -PI / 2); ch(2, -11.6, D1, 0); ch(2, 6, D1, PI); ch(20, 11.6, D1, PI); ch(20, -11.6, D1, 0); ch(8, -11.8, D1, 0);
+  ch(36.6, 10.6, D1, PI, 1); ch(36.6, -10.6, D1, 0, 1); ch(38.6, 0, D1, -PI / 2, 2);
+  ch(-32, -7.4, D2, -PI / 2); ch(-51, -11.6, D2, 0); ch(-28.4, 11.8, D2, PI); ch(15, -11.8, D2, 0); ch(12, 11.8, D2, PI); ch(28.6, 11.4, D2, PI); ch(36.6, 11.4, D2, PI); ch(44.6, -11.4, D2, 0); ch(28.6, -11.4, D2, 0); ch(52.4, 11, D2, PI);
+  ch(-14, -12.2, D3, 0); ch(20.4, 12, D3, PI); ch(23.4, -6, D3, PI / 2); ch(44.6, 9, D3, -PI / 2, 1); ch(47.6, -11.8, D3, 0);
+  ch(6.5, 0, D4, PI / 2, 1); ch(-4, -12.2, D4, 0); ch(42.6, 11.6, D4, PI); ch(41.6, -11.6, D4, 0, 1); ch(45.6, -11.6, D4, 0); ch(-52.4, 10.6, D4, PI / 2, 1); ch(-52.4, -10.6, D4, PI / 2, 1); ch(-50, 11.6, TP, PI); ch(28, -12, TP, 0); ch(-6, 0, 79.2, 0, 2);
+  S.plate = [[-30.32, 5.4, 9, 'x-'], [-2.26, 5, -8, 'x-'], [-53.95, 14, -11, 'x+'], [-29.7, 13.4, 9, 'x+'], [21.75, 21.4, -10, 'x-'], [26, 14.4, 12.94, 'z-'], [34, 14.2, -12.94, 'z+'], [37.94, 21, 8, 'x-'], [45.94, 21.4, -8, 'x-'], [33, 29.6, 12.1, 'z-'], [43.94, 29.4, -9.6, 'x-'], [-37, 29.6, -12.9, 'z+'], [10, 12.5, -13.7, 'z-'], [36.9, 13.4, 2.28, 'z+']];
+  S.valve = [[-36, 4, 12.9, 'z-'], [-4.2, 4, -12.9, 'z+'], [21.7, 4, 9, 'x-']]; S.vent = [[-16, D2, 0, 30], [12, D2, 0, 27.5]];
+  S.secret = [21.7, 22.3, D1, 6.05, -1.5, 1.5]; S.vault = [-47.1, -46.4, D4, 30.45, -1.5, 1.5];
+  S.home = [['h', -20, 24, 3], ['h', -6, 29, -4], ['h', 9, 23, 5], ['h', -14, 19, -5], ['h', 3, 15.5, 3], ['t', -34, 42, 6], ['t', 8, 42, -8], ['t', 44, 42, 7], ['g', -46, 19, -5], ['g', -36, 21, 4], ['c', -19, 7, -8], ['c', -9, 7, 6], ['b', -40, 31.5, 7], ['b', -40, 31.5, -7]]; S.boss = ['b', -41, 28.5, 0];
+  S.zone = { h: [-29.4, 21.4, D2, 33.8, -12.6, 12.6], t: [-54, 54, TP, 43.4, -21, 21], g: [-53.6, -30.4, D2, 24.6, -12.4, 12.4], c: [-29.6, -2.4, D1, 9.1, -12.6, 12.6], b: [-46.2, -30.6, D4, 33.8, -12.4, 12.4] };
+  S.near = [-96, 82, -14, 92, -34, 34]; S.in = [-56, 56, 0, 44, -18.2, 18.2]; S.chain = [[12.5, -6, 1], [-44, -9, 0], [-44, 9, 0], [44, -9, 0], [44, 9, 0]]; S.hatch = [-17, 0]; S.whale = { x0: -92, x1: 80, y: 61, r: 17.5 };
+  return S;
+};
+
 function createWorld(io, WCFG) {
 const IS_MAIN = !!WCFG.main;
 const _iv = [];   // このワールドの定期処理（ワールドを閉じる時に止めるため）
@@ -709,7 +885,7 @@ const TMWREF = { io: io, players: players, name: IS_MAIN ? 'メインワール�
 // ---------- ★ver.14：通信量を減らす道具 ----------
 const GAME_ROOM = 'fpsGame';            // ゲームに入っている人だけの「部屋」。位置の知らせは、この部屋の人にだけ送る（チャット用の接続には送らない）
 const BCAST_KEEPALIVE_MS = 3500;        // 前回と同じ内容の時は、この間隔(ms)に1回だけ送る（動いている間は、0.1秒ごとのまま）
-const HIDE_KEYS = { velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, farAt: 1, brkFrom: 1, landIn: 1, chatSp: 1, nickReal: 1, cbUntil: 1, cbSent: 1, cbInv: 1, cbJoin: 1, dgS: 1, dgOut: 1, dgNear: 1, dgGot: 1, lookSid: 1, gmUlt: 1, mineK: 1, rod: 1, blasts: 1, nukeShot: 1, uMis: 1, uBlk: 1, uOnce: 1, kits: 1, lent: 1, msS: 1, msH: 1, msP: 1, msAt: 1, wlW: 1, wlAt: 1 };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
+const HIDE_KEYS = { asNear: 1, asChAt: 1, asGaAt: 1, velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, farAt: 1, brkFrom: 1, landIn: 1, chatSp: 1, nickReal: 1, cbUntil: 1, cbSent: 1, cbInv: 1, cbJoin: 1, dgS: 1, dgOut: 1, dgNear: 1, dgGot: 1, lookSid: 1, gmUlt: 1, mineK: 1, rod: 1, blasts: 1, nukeShot: 1, uMis: 1, uBlk: 1, uOnce: 1, kits: 1, lent: 1, msS: 1, msH: 1, msP: 1, msAt: 1, wlW: 1, wlAt: 1 };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
 const round2 = (v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v);      // 1cm 単位
 const round3 = (v) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 : v);    // 向きは 0.001 単位
 function publicPlayers() {   // みんなに送る形（中身は players と同じで、内部用の項目を外し、数字を丸めたもの）
@@ -948,7 +1124,7 @@ const FKM = IS_MAIN ? (function () {
       add({ id: f.pid, k: 'f', did: f.did, x: f.x, y: f.y - (f.crouching ? 1.1 : 1.7), z: f.z, oy: oy, safe: fxInSafeTower({ x: f.x, y: oy, z: f.z }), vx: f.vx + f.mx2, vz: f.vz + f.mz2, hp: f.health });
     }
     for (const b of bots) {
-      if (b.boss || b.dg || !(b.health > 0)) continue;
+      if (b.boss || b.dg || b.as || !(b.health > 0)) continue;
       const oy = b.y > 500 ? b.y : b.y + hillH(b.x, b.z);
       add({ id: 'bot:' + b.id, k: 'b', bot: b, x: b.x, y: oy - 1.3, z: b.z, oy: oy, safe: false, vx: 0, vz: 0, hp: b.health });
     }
@@ -2312,7 +2488,7 @@ const FKM = IS_MAIN ? (function () {
   };
 })() : null;
 if (FKM) globalThis.__FKM = FKM;
-function publicBots() { return bots.filter(b => b.health > 0 && !b.dg).map(b => { const o = { id: b.id, x: round2(b.x), y: round2(b.y), z: round2(b.z), weaponId: b.weaponId }; if (b.boss) { o.boss = 1; o.hp = Math.round(b.health); o.maxHp = b.maxHp; o.name = BOSS_NAME; } else if (b.q) { o.yw = round2(b.q.yaw); o.pt = round2(b.q.pitch); o.s = b.q.st; o.mw = b.q.kit[0]; } return o; }); }   // ★ver.70：yw・pt＝向き s＝1ねらい中 2入れかえ中 mw＝奪える銃
+function publicBots() { return bots.filter(b => b.health > 0 && !b.dg && !b.as).map(b => { const o = { id: b.id, x: round2(b.x), y: round2(b.y), z: round2(b.z), weaponId: b.weaponId }; if (b.boss) { o.boss = 1; o.hp = Math.round(b.health); o.maxHp = b.maxHp; o.name = BOSS_NAME; } else if (b.q) { o.yw = round2(b.q.yaw); o.pt = round2(b.q.pitch); o.s = b.q.st; o.mw = b.q.kit[0]; } return o; }); }   // ★ver.70：yw・pt＝向き s＝1ねらい中 2入れかえ中 mw＝奪える銃
 const BOT_COUNT = IS_MAIN ? 4 : WCFG.botCount;              //オンラインのbotの数
 const BOT_BULLET_MUL = 1.7;      // ★クライアントの FX18_SPEED_ALL（全体の弾の速さの倍率）と同じ数字にしてください（見た目と当たる速さがそろいます）
 // ★Botの武器（確率で決まります）。数字を変えると、強さ・出やすさを調整できます
@@ -2428,7 +2604,7 @@ const FX_MELEE_REACH = 16;       // 近接武器が当てられる最大の距�
 const FX_RANGED_REACH = 630;     // 遠距離武器の最大の距離(m)
 const FX_MULTI_WINDOW_MS = 400;  // この時間(ms)の間に…
 const FX_MULTI_MAX = 4;          // …この人数より多くに当てたら、killaura とみなす（爆発・オービタルは数えない）
-const FX_AREA_RE = /(xmas_gift|tank_gun|vh_ram|nuke|stab|railgun|rocket|grenade|tnt|molotov|m79|flare|flash|lava|wither|thunder|blaze|mine|turret|bomb|gm_)/i;   // ★ver.52：魔導書の魔法（範囲）も
+const FX_AREA_RE = /(sky_(steam|gear|tesla|signal)|xmas_gift|tank_gun|vh_ram|nuke|stab|railgun|rocket|grenade|tnt|molotov|m79|flare|flash|lava|wither|thunder|blaze|mine|turret|bomb|gm_)/i;   // ★ver.52：魔導書の魔法（範囲）も
 const FX_FAR_KAMI_RE = /^kami_(spear|staff|chain|sword)$/;   // ★ver.45：名前に spear などが入っていても、遠くまで届く神器（槍 75m・流星 55m・鎖 26m・斬撃波 30m）
 const FX_FAR_GRACE_MS = 4000;   // ★ver.48：遠くへ飛ぶ物（槍・流星・矢・弾）を撃ってから この時間は、近接に持ちかえても遠距離あつかい（飛んでいる槍・流星が当たった時の「届かない距離」の誤判定を防ぐ）
 const FX_SHIELD_MUL = Object.assign(Object.create(null), { kami_nuboko: 20 });   // ★ver.48：シールド（防弾ベストなど）を、ふつうの何倍で削るか
@@ -2479,7 +2655,7 @@ function ckPos(sid, x, y, z, now) {   // 位置の知らせが届くたび：少
 }
 function ckAct(sid, now) { const c = ckOf(sid); c.ar = now; c.an = 0; }   // 投げた・置いた・火を付けた など（あとから当たる攻撃）
 function ckShot(sid, p, d, now) {   // 「撃った」知らせ
-  const w = String(d.weaponId || '').slice(0, 30), c = ckOf(sid), G = CK_GUN[w]; if (!G) { ckAct(sid, now); return; }
+  const w = String(d.weaponId || '').slice(0, 30), c = ckOf(sid), G = CK_GUN[w]; if (!G) { ckAct(sid, now); c.w75 = w; c.t75 = now; return; }
   const x = Number(d.originX), y = Number(d.originY), z = Number(d.originZ), a = Number(d.dirX), b = Number(d.dirY), e = Number(d.dirZ), l = Math.hypot(a, b, e); if (!Number.isFinite(x + y + z) || !(l > 0.2 && l < 5)) return;   // 向きの無い知らせは、撃った事にしない
   const r = 1000 / G[3] * (G[4] || 1), cap = 5 + r * 3.5, k = c.rt[w] || (c.rt[w] = { t: cap, at: now }); k.t = Math.min(cap, k.t + (now - k.at) / 1000 * r * 1.5); k.at = now; if (k.t < 1) { ckBad(sid, p, 'fast', w); return; } k.t--;   // 回線が途切れて まとめて届く分は、3.5秒分まで数える
   let near = Math.hypot(p.x - x, p.y - y, p.z - z); if (near > 60) for (let i = 0; i < c.pos.length; i++) near = Math.min(near, Math.hypot(c.pos[i][1] - x, c.pos[i][2] - y, c.pos[i][3] - z)); if (near > 60) { ckBad(sid, p, 'place', w); return; }
@@ -2542,13 +2718,14 @@ function ckHit(sid, me, tsid, tg, d, w, now) {   // 1＝通す　0＝通さな�
     return fly() || (ckArea(c, now) || now - c.born < 3000 ? 1 : ckBad(sid, me, D > 10 + g.more ? 'far' : 'noswing', w, D, tg.name));
   }
   // そのほか（神器・範囲・軌道・魔導書 など）：今までと同じ「45秒のうちに攻撃したか」と、大まかな距離
-  const mel = FX_MELEE_RE.test(w) && !FX_FAR_KAMI_RE.test(w) && !(me.farAt && now - me.farAt < FX_FAR_GRACE_MS), lim = pmRe.test(w) ? 50 : mel ? 18 : CK_FAR_RE.test(w) ? 2500 : 650;
+  const mel = FX_MELEE_RE.test(w) && !FX_FAR_KAMI_RE.test(w) && !(me.farAt && now - me.farAt < FX_FAR_GRACE_MS), lim = SK_LIM[w] ? SK_LIM[w][0] : pmRe.test(w) ? 50 : mel ? 18 : CK_FAR_RE.test(w) ? 2500 : 650;
   if (D > lim + g.more) return fly() || (ckArea(c, now) ? 1 : ckBad(sid, me, 'far', w, D, tg.name));
   if (FX_ACTION_WINDOW_MS > 0 && now - (me.lastAct || 0) > FX_ACTION_WINDOW_MS) return ckBad(sid, me, 'noact', w, D, tg.name);
   if (fxMultiHit(me, tsid, now, w) > FX_MULTI_MAX + 2) return ckBad(sid, me, 'many', w, D, tg.name);
   return 1;
 }
-function ckCap(w, dmg) { const G = CK_GUN[w], m = G ? Math.ceil(G[2] * 3 + 12) : CK_MELEE[w] || 0; return m && dmg > m ? m : 0; }   // その武器の強さより大きいダメージなら、上限を返す
+const SK_LIM = Object.assign(Object.create(null), { sky_anchor: [44, 550], sky_steam: [20, 46], sky_gear: [95, 52], sky_tesla: [95, 50], sky_harpoon: [130, 96], sky_parasol: [70, 24], sky_cutlass: [34, 96], sky_signal: [420, 90] });   // ★ver.75：飛行船の武器 → [届く距離, 1回のダメージの上限]
+function ckCap(w, dmg) { const G = CK_GUN[w], m = G ? Math.ceil(G[2] * 3 + 12) : CK_MELEE[w] || (SK_LIM[w] ? SK_LIM[w][1] : 0); return m && dmg > m ? m : 0; }   // その武器の強さより大きいダメージなら、上限を返す
 function ckBot(sid, me, bot, w, now) {   // Bot への当たり：近接の距離だけ見る（台座・地雷・投げた物も、持っている武器の名前で届くため）
   if (!FX_MELEE_RE.test(w) && w !== 'shield') return true; if (pmRe.test(w) || PRO61[w] || FX_FAR_KAMI_RE.test(w)) return true;
   const c = ckOf(sid), g = ckGap(c, [[now, bot.x, bot.y > 500 ? bot.y : bot.y + 0.85, bot.z]], now), D = Math.min(g.D, Math.hypot(me.x - bot.x, me.z - bot.z)); if (D <= 24 + g.more) return true;
@@ -2674,6 +2851,7 @@ function onBossDead(b) {
 setTimeout(spawnBoss, BOSS_FIRST_MS);
 function respawnBotLater(bot) {
   if (bot.boss) { onBossDead(bot); return; }
+  if (bot.as) { asDead(bot); return; }   // ★ver.75：飛行船
   if (bot.dg) { dgBotDead(bot); return; }   // ★ver.51：ダンジョンの Bot は、同じ場所に出なおす
   setTimeout(() => {
     const p = randomSpot();
@@ -2682,6 +2860,7 @@ function respawnBotLater(bot) {
   }, 6000);
 }
 function clampBotToWorld(bot) {
+  if (bot.as) { asClamp(bot); return; }   // ★ver.75
   if (bot.dg) { const D = bot.dg; if (dgBlocked2(D.f, bot.x, bot.z)) { bot.x = D.px !== undefined ? D.px : D.hx; bot.z = D.pz !== undefined ? D.pz : D.hz; } return; }   // ★ver.51
   const lim = WORLD_HALF - 3;
   bot.x = Math.max(-lim, Math.min(lim, bot.x));
@@ -3526,6 +3705,202 @@ function dgChestLoot() {
 }
 
 // ==========================================
+// 🐋 ★ver.75：大飛行船「空くじら号」（メインワールドだけ。main.js の fx104 が必要）
+//   ・1時間に1回（毎時0分）スポーン塔の真上に来て、25分とまる。Owner は /airship call（すぐ来る）・/airship go（帰る）
+//   ・空賊（飛んで、メイスだけで おそってくる）・船長・宝箱・宝物庫・金庫・隠し倉庫・つり荷・歯車のお店。中身は全部サーバーが決める
+//   ・歯車の数は、格納庫の記録（garage）と一緒に保存する（GAS は変えなくてよい）
+// ==========================================
+const AS_ON = IS_MAIN, AS_Y = 172;                 // 船底の高さ（m）
+const AS_EVERY = 60 * 60000, AS_AT = 0;            // 何分ごとに来るか・毎時何分に着くか
+const AS_COME = 70000, AS_STAY = 25 * 60000, AS_GO = 60000;   // 近づいてくる時間・とまっている時間・帰る時間
+const AS_HP = 140, AS_BOSS_HP = 1600, AS_BOSS_ADD = 600;       // 空賊の体力・船長の体力・2人目からの追加
+const AS_BACK_MS = 45000;                          // 空賊が、また出てくるまで
+const AS_VALVE_MS = 30000;                         // 3つのバルブを、この時間の間に回す
+const AS_COMMON = [['medkit', 2, 14], ['firework', 3, 14], ['energy_drink', 2, 10], ['armor_plate', 2, 10], ['parachute', 1, 7], ['elytra', 1, 5]];   // [アイテム, 数, 出やすさ]
+const AS_ITEMS = [['sky_balloon', 2, 12], ['sky_cloud', 2, 12], ['sky_tank', 2, 11], ['sky_ale', 1, 9], ['sky_signal', 1, 7]];
+const AS_GUNS = [['sky_steam', 1, 11], ['sky_parasol', 1, 11], ['sky_gear', 1, 9], ['sky_harpoon', 1, 9], ['sky_tesla', 1, 6], ['sky_cutlass', 1, 4], ['sky_anchor', 1, 4]];
+const AS_WEAPONS = ['ak47', 'vector', 'spas12', 'm14', 'awp', 'laser', 'thunder', 'm79', 'katana', 'grapple', 'boomerang', 'crossbow', 'mace'];
+const AS_SHOP = { sky_balloon: 2, sky_cloud: 3, sky_tank: 2, sky_ale: 2, sky_signal: 5, medkit: 2, sky_parasol: 18, sky_steam: 24, sky_harpoon: 28, sky_gear: 30, sky_tesla: 42, sky_anchor: 55, sky_wing: 24, sky_boots: 20 }, AS_GARA = 12;   // 歯車のねだん
+const SK = AS_ON ? asPlan() : null;
+const AS = { ph: 'away', t0: 0, until: 0, man: 0, id: 0, ch: [], pl: [], code: '', safe: [], lock: new Map(), key: null, vault: 0, ped: [], val: [0, 0, 0], sec: 0, told: 0, act: false, out: new Map(), dirty: false, lastJson: '', lastAt: 0, cloud: 0 };
+const asR = (a, b) => a + Math.random() * (b - a), asI = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), asPick = (L) => { let s = 0; L.forEach((q) => { s += q[2]; }); let x = Math.random() * s; for (const q of L) { x -= q[2]; if (x <= 0) return q; } return L[0]; };
+const AS_SOL = SK ? SK.B.filter((b) => b[6] & 1) : [];
+function asSolid(x, y, z, r, h) { for (let i = 0; i < AS_SOL.length; i++) { const b = AS_SOL[i]; if (x > b[0] - r && x < b[1] + r && z > b[4] - r && z < b[5] + r && y + h > b[2] && y - h < b[3]) return b; } return null; }   // 船の中の座標
+function asRamp(x, y, z) { for (const r of SK.ramp) { const a = Math.min(r[0], r[1]), b = Math.max(r[0], r[1]); if (x < a || x > b || z < r[4] || z > r[5]) continue; const h = r[2] + (r[3] - r[2]) * (x - r[0]) / (r[1] - r[0]); if (y < h && y > h - 1.6) return h; } return null; }
+function asSight(ax, ay, az, bx, by, bz) {   // 見通せるか
+  const d = [bx - ax, by - ay, bz - az], o = [ax, ay, az];
+  for (let i = 0; i < AS_SOL.length; i++) { const b = AS_SOL[i]; let t0 = 0, t1 = 1, ok = true; for (let k = 0; k < 3; k++) { const lo = b[k * 2], hi = b[k * 2 + 1]; if (Math.abs(d[k]) < 1e-9) { if (o[k] < lo || o[k] > hi) { ok = false; break; } } else { let a = (lo - o[k]) / d[k], c = (hi - o[k]) / d[k]; if (a > c) { const q = a; a = c; c = q; } if (a > t0) t0 = a; if (c < t1) t1 = c; if (t0 > t1) { ok = false; break; } } } if (ok) return false; }
+  return true;
+}
+const asIn = (p, m) => { const y = p.y - AS_Y, N = SK.in; m = m || 0; return p.x > N[0] - m && p.x < N[1] + m && y > N[2] - m && y < N[3] + m && p.z > N[4] - m && p.z < N[5] + m; };   // 船（甲板・横の通路もふくむ）の中か
+const asNearP = (p) => { const y = p.y - AS_Y, N = SK.near; return p.x > N[0] - 25 && p.x < N[1] + 25 && y > N[2] - 30 && y < N[3] + 40 && p.z > N[4] - 40 && p.z < N[5] + 40; };
+function asSay(t) { io.to(GAME_ROOM).emit('asFx', { k: 'say', t: t }); }
+function asNear(ev, d) { for (const s in players) if (players[s].asNear) io.to(s).emit(ev, d); }
+function asDock(now) { return Math.ceil((now + AS_COME - AS_AT * 60000) / AS_EVERY) * AS_EVERY + AS_AT * 60000; }   // 次に着く時刻
+function asPub() {
+  const now = Date.now(), K = AS.key;
+  return { v: 1, y: AS_Y, id: AS.id, ph: AS.ph, ms: Math.max(0, AS.until - now), tot: AS.until - AS.t0, nx: Math.max(0, asDock(now) - now), ch: AS.ch.join(''), pl: AS.pl, sf: AS.safe.length, val: AS.val.map((t) => t && now - t < AS_VALVE_MS ? Math.round((AS_VALVE_MS - (now - t)) / 100) / 10 : 0), sec: AS.sec, vt: AS.vault, ped: AS.ped.map((q) => [q.k, q.got ? 1 : 0]), key: K ? { by: K.by && players[K.by] ? K.by : '', n: K.by && players[K.by] ? players[K.by].name : '', x: round2(K.x), y: round2(K.y), z: round2(K.z) } : null, boss: AS.boss && AS.boss.health > 0 ? 1 : 0 };
+}
+function asTell(sid) { const d = asPub(); if (sid) io.to(sid).emit('asInfo', d); else io.to(GAME_ROOM).emit('asInfo', d); }
+function asGears(sid, n, why) { const p = players[sid]; if (!p) return 0; const r = vhRec(vhKey(p), true); if (!r) return 0; r.gr = Math.max(0, Math.min(99999, (r.gr | 0) + n)); if (n) vhDirty(); io.to(sid).emit('asMe', { g: r.gr, d: n, w: why || '' }); return r.gr; }
+const asWallet = (p) => { const r = vhRec(vhKey(p)); return r ? r.gr | 0 : 0; };
+// ---------- 戦利品 ----------
+const asWear = () => Math.random() < 0.5 ? 'sky_wing' : 'sky_boots';   // 持っているだけで効く物
+function asLoot(g) {   // 宝箱1つ分。g＝0 ふつう 1 いい物 2 すごい物
+  const L = [], it = (q, m) => { L.push({ k: 'i', id: q[0], n: Math.max(1, asI(1, q[1]) * (m || 1)) }); }, gun = () => { const w = asPick(AS_GUNS)[0]; L.push({ k: 'w', id: w, am: 0 }); };
+  if (g >= 2) { gun(); it(asPick(AS_ITEMS), 1); it(asPick(AS_ITEMS), 2); if (Math.random() < 0.4) L.push({ k: 'i', id: asWear(), n: 1 }); return L; }
+  it(asPick(Math.random() < (g ? 0.7 : 0.45) ? AS_ITEMS : AS_COMMON), 1); if (Math.random() < (g ? 0.75 : 0.4)) it(asPick(AS_COMMON), 1);
+  if (Math.random() < (g ? 0.42 : 0.12)) gun(); else if (Math.random() < (g ? 0.35 : 0.22)) L.push({ k: 'w', id: AS_WEAPONS[asI(0, AS_WEAPONS.length - 1)], am: 0 }); if (Math.random() < (g ? 0.09 : 0.025)) L.push({ k: 'i', id: asWear(), n: 1 });
+  if (Math.random() < (g ? 0.4 : 0.16)) L.push({ k: 'a', id: 'armor_' + (Math.random() < (g ? 0.35 : 0.12) ? 4 : Math.random() < 0.6 ? 3 : 2) + '_' + ['helmet', 'chest', 'legs', 'boots'][asI(0, 3)] });
+  return L;
+}
+function asDrop(L, x, y, z, sid) { if (L.length) fxDropsAt(L, x, y, z, 'crate', sid || '', false); }
+function asPlane(sid, sure) {   // 珍しい飛行機の抽選（sure：1 なら必ず）
+  const p = players[sid]; if (!p || !(Math.random() < sure)) return ''; const key = vhKey(p), r = vhRec(key, true), L = VH_ODD.filter((k) => (r.o[k] | 0) < VH_LV_MAX).map((k) => [k, 1, VH_WEIGHT[k] * (r.o[k] ? 1 : 3)]); if (!L.length) return '';
+  const id = asPick(L)[0], out = vhGain(key, p.nickReal || p.name, id); if (!out.length) return ''; io.to(sid).emit('fxVh', { op: 'get', list: out, g: vhView(vhRec(key)) }); out.forEach((q) => { if (q.nw && !p.invis) asSay(p.name + ' が、珍しい飛行機「' + (q.hid ? '？？？' : VH_NAME[q.id]) + '」を手に入れた！'); }); return id;
+}
+// ---------- 来る・帰る ----------
+function asSet(ph, ms) { AS.ph = ph; AS.t0 = Date.now(); AS.until = AS.t0 + ms; AS.dirty = true; }
+function asCome(left) { AS.id++; asSet('come', left || AS_COME); asSay('大飛行船「空くじら号」が近づいている！ あと ' + Math.round((left || AS_COME) / 1000) + '秒で、スポーン塔の上にとまる'); }
+function asStay(ms) {
+  if (!AS.id) AS.id = 1; asSet('stay', ms); AS.told = 0; AS.ch = SK.ch.map(() => 0); AS.safe = []; AS.lock.clear(); AS.key = null; AS.vault = 0; AS.val = [0, 0, 0]; AS.sec = 0; AS.out.clear();
+  const P = SK.plate.map((q, i) => i).sort(() => Math.random() - 0.5).slice(0, 4), dg = [0, 1, 2, 3].map(() => asI(0, 9)); AS.pl = P.map((q, i) => [q, i, dg[i]]); AS.code = dg.join('');
+  AS.ped = [{ k: asPick([['sky_anchor', 1, 4], ['sky_cutlass', 1, 4], ['sky_tesla', 1, 3]])[0] }, { k: 'plane' }, { k: 'sky_wing' }];
+  asBotsOff(); SK.home.forEach((h, i) => asBotNew('ask_' + i, h, false)); asBotNew('ask_b', SK.boss, true); [[-20, 16.4], [6, -16.4], [15, 16.4]].forEach((q, i) => { const b = { id: 'askc_' + i, x: q[0], y: AS_Y + 3.4, vy: 0, z: q[1], targetX: q[0], targetZ: q[1], health: 90, weaponId: 'mace', lastShot: 0, stunnedUntil: 0, slowUntil: 0, as: { cg: 1, z: 'x', hx: q[0], hy: 3.4, hz: q[1], max: 90, st: 'cg' } }; bots.push(b); });
+  asSay('大飛行船「空くじら号」が、スポーン塔の真上にとまった！ いかりの鎖をグラップルで上るか、つり足場をわたって乗りこもう（あと' + Math.round(ms / 60000) + '分）');
+}
+function asGo() { asBotsOff(); asSet('go', AS_GO); AS.key = null; asSay('「空くじら号」が出発した。船に乗っていた人は、パラシュートでおります'); }
+function asBotsOff() { AS.boss = null; for (let i = bots.length - 1; i >= 0; i--) if (bots[i].as) { bots[i].health = 0; bots.splice(i, 1); } }
+if (AS_ON) setInterval(() => {
+  const now = Date.now();
+  if (AS.ph === 'away') {
+    const last = asDock(now) - AS_EVERY; if (!AS.id && now - last >= 0 && now - last < AS_STAY - 300000) { AS.id = 1; asStay(AS_STAY - (now - last)); }   // サーバーが途中で起きた時：とまっている時間なら、すぐに出す
+    else { AS.id = AS.id || 1; const n = asDock(now) - now; if (n <= AS_COME) asCome(n); }
+  } else if (now >= AS.until) { if (AS.ph === 'come') asStay(AS_STAY); else if (AS.ph === 'stay') asGo(); else asSet('away', 0); }
+  else if (AS.ph === 'stay') { const L = AS.until - now; if (AS.told < 1 && L < 300000) { AS.told = 1; asSay('「空くじら号」は、あと5分で出発します'); } if (AS.told < 2 && L < 60000) { AS.told = 2; asSay('「空くじら号」は、あと1分で出発します！'); asNear('asFx', { k: 'bell' }); } }
+  const js = AS.ph + AS.ch.join('') + AS.sec + AS.vault + AS.safe.length + (AS.key ? AS.key.by || 'g' : '-') + AS.val.join() + AS.ped.map((q) => q.got || 0).join() + (AS.boss && AS.boss.health > 0 ? 1 : 0);
+  if (AS.dirty || js !== AS.lastJson || now - AS.lastAt > 60000) { AS.dirty = false; AS.lastJson = js; AS.lastAt = now; asTell(); }
+}, 1000);
+// ---------- 空賊 ----------
+function asBotNew(id, h, boss) {
+  const n = Object.keys(players).filter((s) => players[s].asNear).length, hp = boss ? Math.min(4600, AS_BOSS_HP + AS_BOSS_ADD * Math.max(0, n - 1)) : AS_HP;
+  const b = { id: id, x: h[1], y: AS_Y + h[2], vy: 0, z: h[3], targetX: h[1], targetZ: h[3], health: hp, weaponId: 'mace', lastShot: 0, stunnedUntil: 0, slowUntil: 0, as: { z: h[0], hx: h[1], hy: h[2], hz: h[3], boss: boss ? 1 : 0, max: hp, st: 'idle', t: 0, vx: 0, vy: 0, vz: 0, a: Math.random() * 6.28, d: Math.random() < 0.5 ? -1 : 1, look: 0, sid: '', cd: 0, h0: 0, n: 0, yaw: 0, hitAt: {}, bad: 0, call: 0 } };
+  bots.push(b); if (boss) AS.boss = b; return b;
+}
+function asDead(bot) {   // hitBot で体力が0になった時（respawnBotLater から）
+  const A = bot.as, sid = A.killer, p = players[sid], y = bot.y - AS_Y; A.st = 'dead'; if (!AS.id || AS.ph !== 'stay') return;
+  if (A.cg) {   // つり荷：地面に落ちて、中身がちらばる
+    const x = Math.max(-WORLD_HALF + 20, Math.min(WORLD_HALF - 20, bot.x + asR(-6, 6))), z = bot.z + (bot.z > 0 ? 1 : -1) * asR(4, 14), id = AS.id; io.to(GAME_ROOM).emit('asFx', { k: 'cg', i: bot.id, x: round2(x), z: round2(z), ms: 4200 });
+    setTimeout(() => { if (AS.id !== id) return; asDrop(asLoot(1).concat(asLoot(0)), x, ((FKM && FKM.hill(x, z)) || 0) + 0.4, z, ''); }, 4200); return;
+  }
+  if (A.boss) {
+    AS.key = { x: bot.x, y: AS_Y + SK.D[3] + 0.9, z: bot.z, by: '', at: Date.now(), free: Date.now() + 1200 }; const L = [{ k: 'w', id: Math.random() < 0.5 ? 'sky_cutlass' : 'sky_anchor', am: 0 }, { k: 'i', id: 'sky_signal', n: 2 }, { k: 'i', id: 'medkit', n: 3 }]; asDrop(L, bot.x, AS_Y + SK.D[3] + 0.3, bot.z, '');
+    for (const s in A.by || {}) if (players[s] && A.by[s] >= 80) asGears(s, 8, 'boss'); asSay('船長が ' + (p ? p.name : 'だれか') + ' にたおされた！ 「船長の鍵」を拾って、奥の宝物庫を開けよう'); return;
+  }
+  if (p && A.n < 5) asGears(sid, A.z === 'b' || A.z === 't' ? 2 : 1, 'bot'); A.n++;
+  if (Math.random() < (A.n > 3 ? 0.08 : 0.3)) asDrop([Math.random() < 0.16 ? { k: 'w', id: Math.random() < 0.55 ? 'mace' : asPick(AS_GUNS)[0], am: 0 } : { k: 'i', id: asPick(AS_ITEMS)[0], n: 1 }], bot.x, bot.y - 0.4, bot.z, '');
+  const id = AS.id; void y; setTimeout(() => { if (AS.id !== id || AS.ph !== 'stay' || AS.until - Date.now() < 40000 || A.z === 'b') return; bot.health = A.max; bot.x = A.hx; bot.y = AS_Y + A.hy; bot.z = A.hz; bot.stunnedUntil = bot.slowUntil = 0; Object.assign(A, { st: 'idle', vx: 0, vy: 0, vz: 0, sid: '', cd: Date.now() + 2500, killer: '' }); }, AS_BACK_MS + asR(0, 12000));
+}
+function asClamp(bot) {   // ノックバック：いっぺんに動かさず、速さに足す（かべにめりこまない・場所から出ない）
+  const A = bot.as; if (A.cg) { bot.x = A.hx; bot.z = A.hz; return; } const x = A.px === undefined ? A.hx : A.px, z = A.pz === undefined ? A.hz : A.pz, dx = bot.x - x, dz = bot.z - z, l = Math.hypot(dx, dz), k = A.boss ? 0.5 : 3.2; bot.x = x; bot.z = z; if (l > 0.01) { const m = Math.min(l, 6) / l * k; A.vx += dx * m; A.vz += dz * m; if (!A.boss && l > 1.2 && (A.st === 'aim' || A.st === 'dive')) { A.st = 'up'; A.t = Date.now(); A.cd = A.t + 1200; } }
+}
+function asHurt(sid, b, dmg, f, up, r) {   // 空賊のメイスが、人に当たった
+  const p = players[sid], A = b.as, now = Date.now(); if (!p || !(p.health > 0) || now - (A.hitAt[sid] || 0) < 350) return false; A.hitAt[sid] = now; let dx = p.x - b.x, dz = p.z - b.z; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+  io.to(sid).emit('asHit', { d: Math.round(dmg), x: round2(dx), z: round2(dz), f: f, v: up ? 1 : 0, n: A.boss ? '船長' : '空賊', r: r ? 1 : 0 }); return true;
+}
+function asTarget(b) {   // いちばん近い人（同じ場所にいる人だけ）
+  const A = b.as, Z = SK.zone[A.z], m = A.z === 't' ? 9 : 2.5; let best = '', bd = A.boss ? 34 : 30;
+  for (const s in players) { const p = players[s]; if (!p.asNear || !(p.health > 0) || p.invis || duelActive(s)) continue; const y = p.y - AS_Y; if (p.x < Z[0] - m || p.x > Z[1] + m || y < Z[2] - 1 || y > Z[3] + 3 || p.z < Z[4] - m || p.z > Z[5] + m) continue; const d = Math.hypot(p.x - b.x, p.y - b.y, p.z - b.z) - (s === A.sid ? 5 : 0); if (d < bd) { bd = d; best = s; } }
+  return best;
+}
+function asFree(sid, me) { let n = 0; for (const b of bots) if (b.as && b !== me && b.health > 0 && b.as.sid === sid && (b.as.st === 'aim' || b.as.st === 'dive')) n++; return n < 2 && Date.now() - (asAim.get(sid) || 0) > AS_GAP; }   // いっぺんに急降下してくるのは2人まで・間もあける
+const asAim = new Map(), AS_GAP = 2200;
+function asStep(b, dt) {   // 動く（ぶつかったら、その向きだけ止まる）。ぶつかった向きを返す
+  const A = b.as, Z = SK.zone[A.z], m = A.z === 't' ? 7 : 0, r = A.boss ? 0.75 : 0.5, h = A.boss ? 1.15 : 0.8, ht = A.boss ? 2.05 : 1.05; let hit = 0; const y0 = b.y - AS_Y, inn = !!asSolid(b.x, y0, b.z, r - 0.1, h - 0.1);
+  const x = Math.max(Z[0] - m, Math.min(Z[1] + m, b.x + A.vx * dt)); if (!inn && asSolid(x, y0, b.z, r, h)) { hit |= 1; A.vx *= -0.2; } else b.x = x; const z = Math.max(Z[4] - m, Math.min(Z[5] + m, b.z + A.vz * dt)); if (!inn && asSolid(b.x, y0, z, r, h)) { hit |= 2; A.vz *= -0.2; } else b.z = z;
+  let y = y0 + A.vy * dt; const f = asRamp(b.x, y - h, b.z); if (f !== null) { y = f + h; hit |= 4; } const q = inn ? null : asSolid(b.x, A.vy < 0 ? y : y + ht - h, b.z, r, h); if (q) { hit |= A.vy < 0 ? 4 : 8; y = A.vy < 0 ? q[3] + h + 0.01 : Math.max(y - 1, q[2] - ht - 0.01); } if (y < Z[2] + h) { if (A.z !== 't' || (Math.abs(b.x) < 56 && Math.abs(b.z) < 15)) { y = Z[2] + h; hit |= 4; } else if (y < Z[2] - 3) y = Z[2] - 3; } if (y > Z[3] - ht + 0.1) { y = Z[3] - ht + 0.1; hit |= 8; } b.y = AS_Y + y; A.px = b.x; A.pz = b.z; return hit;
+}
+function asSteer(A, x, y, z, sp, k) { const l = Math.hypot(x, y, z) || 1, s = Math.min(sp, l * 3); A.vx += (x / l * s - A.vx) * k; A.vy += (y / l * s - A.vy) * k; A.vz += (z / l * s - A.vz) * k; }
+function asRing(b, R, dmg, sid0) {   // 地面をたたいた衝撃波（とんでいる人には当たらない）
+  const y = b.y - AS_Y - (b.as.boss ? 1.15 : 0.8); asNear('asFx', { k: 'sm', i: b.id, x: round2(b.x), y: round2(AS_Y + y), z: round2(b.z), r: R });
+  for (const s in players) { const p = players[s]; if (!p.asNear || s === sid0 || !(p.health > 0)) continue; const d = Math.hypot(p.x - b.x, p.z - b.z), py = p.y - AS_Y - 1.7; if (d < R && py > y - 0.8 && py < y + 1.1) asHurt(s, b, dmg * (1 - d / R * 0.45), 10, true, 1); }
+}
+function asBot(b, now, dt) {
+  const A = b.as, Z = SK.zone[A.z], y = b.y - AS_Y, sl = now < (b.slowUntil || 0) ? 0.5 : 1, k = 1 - Math.pow(0.02, dt);
+  if (now < (b.stunnedUntil || 0)) { if (A.st !== 'stun') { A.st = 'stun'; A.t = now; } A.vx *= 0.85; A.vz *= 0.85; A.vy -= 20 * dt; asStep(b, dt); return; } if (A.st === 'stun') { A.st = 'up'; A.t = now; A.cd = now + 900; }
+  if (now > A.look && A.st !== 'dive' && A.st !== 'aim' && A.st !== 'spin') { A.look = now + 250 + Math.random() * 250; const s = asTarget(b); if (s !== A.sid) { A.sid = s; if (s && A.st === 'idle') { A.st = 'up'; A.t = now; A.cd = Math.max(A.cd, now + 700); asNear('asFx', { k: 'see', i: b.id }); } } }
+  const p = A.sid ? players[A.sid] : null, ok = !!p && p.health > 0 && p.asNear, ty = ok ? p.y - AS_Y - 0.6 : 0;
+  if (!ok && A.st !== 'idle' && A.st !== 'down') { A.st = 'idle'; A.t = now; A.sid = ''; }
+  if (ok) { const v = asV.get(A.sid); A.tv = v || [0, 0, 0]; A.yaw = Math.atan2(-(p.x - b.x), -(p.z - b.z)); }
+  if (A.st === 'idle') {
+    A.a += dt * 0.55 * A.d; const R = A.boss ? 2.5 : A.z === 't' ? 9 : 5, x = A.hx + Math.cos(A.a) * R, z = A.hz + Math.sin(A.a) * R * 0.6, yy = A.hy + Math.sin(A.a * 2.3) * 1.1; asSteer(A, x - b.x, yy - y, z - b.z, 6.5 * sl, k); if (asStep(b, dt) & 3) A.d *= -1; if (Math.hypot(A.vx, A.vz) > 0.6) A.yaw = Math.atan2(-A.vx, -A.vz); return;
+  }
+  if (A.st === 'up') {   // 相手の上へ回りこむ
+    const ph = b.health / A.max; if (A.boss) { if (ph < 0.55 && !A.call) { A.call = 1; asNear('asFx', { k: 'roar', i: b.id }); [0, 1].forEach((i) => { const h = SK.home[SK.home.length - 1 - i], e = bots.find((q) => q.id === 'ask_' + (SK.home.length - 1 - i)); if (e && !(e.health > 0)) { e.health = e.as.max; e.x = h[1]; e.y = AS_Y + h[2]; e.z = h[3]; Object.assign(e.as, { st: 'idle', vx: 0, vy: 0, vz: 0, sid: '', cd: now + 1500 }); } }); } if (now > A.cd && Math.random() < 0.05 && Math.hypot(p.x - b.x, p.z - b.z) < 9 && Math.abs(ty - y) < 6) { A.st = 'spin'; A.t = now; asNear('asFx', { k: 'spin', i: b.id }); return; } }
+    const top = Z[3] - (A.boss ? 2.2 : 1.3), R = 3.5 + (A.bad % 4) * 2, x = p.x + Math.cos(A.a) * R, z = p.z + Math.sin(A.a) * R, yy = Math.min(top, ty + (A.boss ? 8 : 9.5)); A.a += dt * 0.7 * A.d; asSteer(A, x - b.x, yy - y, z - b.z, (A.boss ? 11 : 13.5) * sl, k); const h = asStep(b, dt); if (h & 11) { A.bad += dt * 3; if (h & 3) A.vy += 5 * dt; if (A.bad > 4 && now - A.t > 1600) { A.a = Math.random() * 6.28; A.d *= -1; A.t = now; A.bad = 0; } }
+    const dh = b.y - AS_Y - ty, hd = Math.hypot(p.x - b.x, p.z - b.z); if (now > A.cd && dh > (top - ty < 5 ? 1.2 : 3.6) && hd < 15 && hd > 0.4 && asFree(A.sid, b) && asSight(b.x, b.y - AS_Y, b.z, p.x, ty, p.z)) { A.st = 'aim'; A.t = now; A.bad = 0; asAim.set(A.sid, now); asNear('asFx', { k: 'aim', i: b.id, s: A.sid }); }
+    return;
+  }
+  if (A.st === 'aim') { A.vx *= 0.7; A.vz *= 0.7; A.vy = A.vy * 0.6 + 0.8; asStep(b, dt); if (now - A.t > (A.boss ? 520 : 420)) { A.st = 'dive'; A.t = now; A.h0 = b.y; const T = Math.hypot(p.x - b.x, p.y - b.y, p.z - b.z) / 26, x = p.x + A.tv[0] * T * 0.6 - b.x, yy = ty - (b.y - AS_Y), z = p.z + A.tv[2] * T * 0.6 - b.z, l = Math.hypot(x, yy, z) || 1; A.dir = [x / l, yy / l, z / l]; } return; }
+  if (A.st === 'dive') {   // 急降下（少しだけ相手の方へ曲がる）
+    const sp = (A.boss ? 24 : 26) * sl, x = p.x - b.x, yy = ty - y, z = p.z - b.z, l = Math.hypot(x, yy, z) || 1, D = A.dir, u = Math.min(1, dt * 1.25); D[0] += (x / l - D[0]) * u; D[1] += (yy / l - D[1]) * u; D[2] += (z / l - D[2]) * u; const n = Math.hypot(D[0], D[1], D[2]) || 1; D[0] /= n; D[1] /= n; D[2] /= n; A.vx = D[0] * sp; A.vy = D[1] * sp; A.vz = D[2] * sp;
+    const fall = Math.max(0, A.h0 - b.y), rch = A.boss ? 3 : 2.3; let hit = 0; for (let i = 0; i < 2 && !hit; i++) { const q = Math.hypot(p.x - b.x, ty - (b.y - AS_Y), p.z - b.z); if (q < rch) { if (asHurt(A.sid, b, A.boss ? Math.min(42, 20 + fall * 1.4) : Math.min(28, 9 + fall * 1.2), A.boss ? 15 : 10, true)) { asNear('asFx', { k: 'hit', i: b.id }); if (A.boss) asRing(b, 6, 14, A.sid); } hit = 1; break; } hit = asStep(b, dt / 2) ? 2 : 0; }
+    if (hit === 1) { A.st = 'up'; A.t = now; A.vy = 12; A.vx *= -0.2; A.vz *= -0.2; A.cd = now + (A.boss ? 1700 : 3800) + Math.random() * 2200; } else if (hit === 2 || now - A.t > 1700) { A.st = 'down'; A.t = now; A.vx *= 0.1; A.vz *= 0.1; if (hit === 2) asRing(b, A.boss ? 7.5 : 3.4, A.boss ? 22 : 7); } return;
+  }
+  if (A.st === 'spin') { A.vx += ((p.x - b.x) / (Math.hypot(p.x - b.x, p.z - b.z) || 1) * 8.5 - A.vx) * k; A.vz += ((p.z - b.z) / (Math.hypot(p.x - b.x, p.z - b.z) || 1) * 8.5 - A.vz) * k; A.vy = Math.max(-6, Math.min(6, (ty - y) * 2.5)); asStep(b, dt); for (const s in players) { const q = players[s]; if (q.asNear && q.health > 0 && Math.hypot(q.x - b.x, q.z - b.z) < 3.6 && Math.abs(q.y - 0.6 - b.y) < 2) asHurt(s, b, 12, 9, false); } if (now - A.t > 2300) { A.st = 'down'; A.t = now; A.cd = now + 2200; } return; }
+  if (A.st === 'down') { A.vx *= 0.8; A.vz *= 0.8; A.vy -= 24 * dt; asStep(b, dt); if (now - A.t > (A.boss ? 1300 : 1000)) { A.st = ok ? 'up' : 'idle'; A.t = now; A.vy = 8; A.cd = now + (A.boss ? 900 : 2200) + Math.random() * 1600; } }
+}
+const asV = new Map();   // 人の速さ（急降下の、ねらいの先読みに使う）
+let asLast = Date.now(), asSlow = 0;
+if (AS_ON) setInterval(() => {   // 0.1秒ごと
+  const now = Date.now(), dt = Math.min(0.2, Math.max(0.03, (now - asLast) / 1000)); asLast = now;
+  if (now - asSlow > 450) {
+    asSlow = now; let act = 0; const on = AS.ph === 'stay';
+    asAim.forEach((t, k) => { if (now - t > 60000) asAim.delete(k); }); for (const s in players) { const p = players[s], lt = p.lookSid ? players[p.lookSid] : null; p.asNear = AS.ph !== 'away' && (asNearP(p) || !!(lt && asNearP(lt))); if (p.asNear) act++; if (!p.asNear) asV.delete(s); } AS.act = on && act > 0;
+    if (on && AS.key) { const K = AS.key, h = K.by ? players[K.by] : null; if (K.by) { if (h && h.health > 0 && asIn(h, 4)) { K.x = h.x; K.y = h.y - 1; K.z = h.z; K.off = 0; } else if (!h || !(h.health > 0) || (K.off = (K.off || 0) + 1) > 12) { const nm = h ? h.name : 'だれか'; if (!asIn(K, 2)) { K.x = -38; K.y = AS_Y + SK.D[3] + 0.9; K.z = 0; } K.by = ''; K.off = 0; K.free = now + 1500; AS.dirty = true; asSay(nm + ' が「船長の鍵」を落とした！'); } } else if (now > K.free && !AS.vault) for (const s in players) { const p = players[s]; if (p.health > 0 && !p.invis && Math.hypot(p.x - K.x, p.y - 1 - K.y, p.z - K.z) < 2.4) { K.by = s; AS.dirty = true; asSay(p.name + ' が「船長の鍵」を手に入れた！（倒すと、うばえる）'); break; } } }
+  }
+  if (!AS.act) return; for (const s in players) { const p = players[s]; if (!p.asNear) continue; const v = asV.get(s); if (v) { const x = (p.x - v[3]) / dt, y = (p.y - v[4]) / dt, z = (p.z - v[5]) / dt; if (Math.hypot(x, y, z) < 90) { v[0] += (x - v[0]) * 0.4; v[1] += (y - v[1]) * 0.4; v[2] += (z - v[2]) * 0.4; } v[3] = p.x; v[4] = p.y; v[5] = p.z; } else asV.set(s, [0, 0, 0, p.x, p.y, p.z]); }
+  const L = []; for (const b of bots) { if (!b.as || !(b.health > 0)) continue; if (!b.as.cg) { try { asBot(b, now, dt); } catch (e) { console.error('[空賊]', e && e.message); } if (!Number.isFinite(b.x + b.y + b.z)) { b.x = b.as.hx; b.y = AS_Y + b.as.hy; b.z = b.as.hz; b.as.vx = b.as.vy = b.as.vz = 0; } } const A = b.as; L.push([b.id, round2(b.x), round2(b.y), round2(b.z), round2(A.yaw || 0), AS_ST.indexOf(A.st), Math.max(1, Math.round(b.health / A.max * 100)), A.cg ? 0 : round2(A.vy)]); }
+  const js = JSON.stringify(L); if (js === AS.lastB && now - (AS.lastBt || 0) < 3000) return; AS.lastB = js; AS.lastBt = now; asNear('asB', L);
+}, 100);
+const AS_ST = ['idle', 'up', 'aim', 'dive', 'down', 'stun', 'spin', 'cg', 'dead'];
+// ---------- 使う・開ける・買う ----------
+function asUse(sid, d) {
+  const p = players[sid]; if (!AS_ON || !p || !d || typeof d !== 'object' || !(p.health > 0)) return; const now = Date.now(), no = (t) => io.to(sid).emit('asFx', { k: 'no', t: t }), at = (q, r) => Math.hypot(p.x - q[0], p.y - 1 - (AS_Y + q[1]), p.z - q[2]) < r; if (!fxRate(p, 'asUse', 5, 10)) return; const k = String(d.k || '');
+  if (k === 'info') { asTell(sid); asGears(sid, 0); return; }
+  if (AS.ph !== 'stay') { no('飛行船は、いま とまっていません'); return; }
+  if (k === 'c') {   // 宝箱
+    const i = d.i | 0, c = SK.ch[i]; if (!c || AS.ch[i] || !at(c, 4.6)) return; if ((i === 10 || i === 11 || i === 12) && !AS.sec) return; if (now - (p.asChAt || 0) < 700) return; p.asChAt = now;
+    const g = c[4], r = Math.random(), e = g >= 2 ? 0 : g ? 0.07 : 0.2, t = g >= 2 ? 0 : g ? 0.05 : 0.09, res = r < e ? 2 : r < e + t ? 3 : 1; AS.ch[i] = res; AS.dirty = true; asNear('asFx', { k: 'ch', i: i, r: res, s: sid });
+    if (res === 2) { no('空っぽだった…'); return; } if (res === 3) { if (Math.random() < 0.5) { io.to(sid).emit('asHit', { d: 9, x: 0, z: 0, f: 0, v: 2, n: 'わな', r: 0 }); no('わなだ！ 蒸気がふき出した！'); } else { no('わなだ！ けいほうが鳴って、空賊が集まってくる！'); asNear('asFx', { k: 'alarm', i: i }); for (const b of bots) if (b.as && !b.as.cg && b.health > 0 && b.as.st === 'idle' && Math.hypot(b.x - p.x, b.z - p.z) < 45) { b.as.look = 0; b.as.cd = now + 400; } } return; }
+    asGears(sid, g >= 2 ? asI(5, 7) : g ? asI(2, 4) : asI(1, 2), 'chest'); asDrop(asLoot(g), c[0] + Math.sin(c[3]) * 1.1, AS_Y + c[1] + 0.35, c[2] + Math.cos(c[3]) * 1.1, ''); asPlane(sid, g >= 2 ? 0.25 : g ? 0.05 : 0.012); return;
+  }
+  if (k === 'w') { const i = d.i | 0, v = SK.valve[i]; if (!v || AS.sec || !at(v, 4.6)) return; AS.val[i] = now; asNear('asFx', { k: 'vl', i: i }); if (AS.val.every((t) => t && now - t < AS_VALVE_MS)) { AS.sec = 1; asNear('asFx', { k: 'sec' }); asSay(p.name + ' が3つのバルブを回して、隠し倉庫のとびらが開いた！'); } AS.dirty = true; return; }
+  if (k === 'v') { if (AS.vault || !at([-46.4, SK.D[3] + 1, 0], 5)) return; if (!AS.key || AS.key.by !== sid) { no(AS.key ? '「船長の鍵」が必要です' : '船長をたおして、鍵を手に入れよう'); return; } AS.vault = 1; AS.key = null; AS.dirty = true; asNear('asFx', { k: 'vt' }); asSay(p.name + ' が宝物庫を開けた！（1人1つまで）'); return; }
+  if (k === 'p') { const i = d.i | 0, q = AS.ped[i], s = SK.ped[i]; if (!q || !AS.vault || q.got || !at(s, 4.4)) return; const me = vhKey(p); if (AS.ped.some((e) => e.got === me)) { no('宝物庫の宝は、1人1つまでです'); return; } q.got = me; AS.dirty = true; asNear('asFx', { k: 'pd', i: i }); if (q.k === 'plane') { if (!asPlane(sid, 1)) asGears(sid, 40, 'chest'); } else asGive(sid, q.k === 'sky_wing' ? 'i' : 'w', q.k, 1); asGears(sid, 6, 'chest'); return; }
+  if (k === 's') {   // 金庫
+    const me = vhKey(p); if (!at(SK.safe, 5)) return; if (AS.safe.indexOf(me) >= 0) { no('もう中身を受け取りました'); return; } if (AS.safe.length >= 3) { no('金庫は、もう空っぽです'); return; } if (now < (AS.lock.get(me) || 0)) { no('少し待ってから、もう一度どうぞ'); return; }
+    if (String(d.c || '') !== AS.code) { AS.lock.set(me, now + 3000); io.to(sid).emit('asFx', { k: 'sf', ok: 0 }); return; } AS.safe.push(me); AS.dirty = true; io.to(sid).emit('asFx', { k: 'sf', ok: 1 }); asNear('asFx', { k: 'sfo', s: sid }); const n = AS.safe.length; asGears(sid, [10, 7, 5][n - 1], 'chest'); if (n === 1) { asGive(sid, 'w', asPick(AS_GUNS)[0], 1); asPlane(sid, 0.2); } else asGive(sid, 'i', asPick(AS_ITEMS)[0], 2); asSay(p.name + ' が、船長室の金庫を開けた！' + (n < 3 ? '（あと' + (3 - n) + '人まで）' : '')); return;
+  }
+  if (k === 'b') {   // 歯車の店
+    const id = String(d.i || ''), pr = Object.prototype.hasOwnProperty.call(AS_SHOP, id) ? AS_SHOP[id] : 0; if (!pr || !at([SK.shop[0], SK.shop[1] + 1, SK.shop[2]], 6)) return; if (asWallet(p) < pr) { no('歯車が足りません（あと' + (pr - asWallet(p)) + 'こ）'); return; } asGears(sid, -pr, 'buy'); asGive(sid, /^sky_(balloon|cloud|tank|ale|signal|wing|boots)$|^medkit$/.test(id) ? 'i' : 'w', id, 1); return;
+  }
+  if (k === 'g') {   // 飛行機ガラポン
+    if (!at([SK.gara[0], SK.gara[1] + 1, SK.gara[2]], 6)) return; if (asWallet(p) < AS_GARA) { no('歯車が足りません（1回 ' + AS_GARA + 'こ）'); return; } if (now - (p.asGaAt || 0) < 2500) return; p.asGaAt = now; asGears(sid, -AS_GARA, 'buy'); const r = Math.random(), n = r < 0.13 ? 1 : r < 0.33 ? 2 : r < 0.7 ? 3 : 4; asNear('asFx', { k: 'ga', n: n, s: sid });
+    setTimeout(() => { if (!players[sid]) return; if (n === 1) { if (!asPlane(sid, 1)) asGears(sid, 30, 'chest'); } else if (n === 2) asGive(sid, 'w', asPick(AS_GUNS)[0], 1); else if (n === 3) asGive(sid, 'i', asPick(AS_ITEMS)[0], 2); else asGears(sid, 3, 'chest'); }, 1900); return;
+  }
+  if (k === 'sg') { const q = vh3([d.x, d.y, d.z], 900); if (!q || Math.hypot(q[0] - p.x, q[1] - p.y, q[2] - p.z) > 240) { no('遠すぎて届きませんでした'); return; } if (!fxRate(p, 'asSg', 0.12, 1)) return; p.lastAct = now; io.to(GAME_ROOM).emit('asFx', { k: 'sg', p: q, s: sid, r: Math.floor(Math.random() * 1e6) }); }
+}
+function asGive(sid, k, id, n) { io.to(sid).emit('asGive', { k: k, id: id, n: n }); }
+function asSky(sid, d) {   // 雲のびん・風船など（どこでも使える物）
+  const p = players[sid]; if (!p || !d || typeof d !== 'object' || !(p.health > 0)) return;
+  if (d.k === 'cl') { const q = vh3([d.x, d.y, d.z], 900); if (!q || Math.hypot(q[0] - p.x, q[1] - p.y, q[2] - p.z) > 9 || !fxRate(p, 'asCl', 0.5, 3)) return; io.to(GAME_ROOM).emit('asFx', { k: 'cl', i: ++AS.cloud, p: q, ms: 12000 }); }
+  else if (d.k === 'bl') { if (fxRate(p, 'asBl', 0.5, 3)) socket_to(sid, 'asFx', { k: 'bl', s: sid, ms: Math.round(num(d.ms, 0, 12000, 9000)) }); }
+  else if (d.k === 'an') { const q = vh3(d.p, 900); if (q && fxRate(p, 'asAn', 1, 3)) socket_to(sid, 'asFx', { k: 'an', s: sid, p: q }); }
+}
+function socket_to(sid, ev, d) { for (const s in players) if (s !== sid) io.to(s).emit(ev, d); }
+
+// ==========================================
 // 🔌 ★ver.71：急に落ちた人を、combat 死にしない
 //   ・自分で抜けた（✕終了・ページを閉じた）→ 今までどおり、戦闘中なら持ち物がその場に落ちる
 //   ・回線が切れた・サーバーに切られた → 落とさない。10分のうちに同じ画面でつなぎ直せば、同じ場所・同じ体力・戦闘中の残り時間も続きから
@@ -3984,7 +4359,7 @@ function tntPub(t) { return { id: t.id, sid: t.sid, x: t.x, y: t.y, z: t.z, age:
 setInterval(() => { const now = Date.now(); TNTS.forEach((t, id) => { if (now - t.at > 9000) { TNTS.delete(id); io.to(GAME_ROOM).emit('fxTnt', { op: 'gone', id: id }); } }); }, 2000);
 function rodPos(h) {
   if (h.k === 'p') return players[h.id] || (FKM && FKM.has(h.id) ? FKM.target(h.id) : null);
-  if (h.k === 'b') { const b = bots.find((x) => String(x.id) === h.id); return b && b.health > 0 ? b : null; }
+  if (h.k === 'b') { const b = bots.find((x) => String(x.id) === h.id); return b && b.health > 0 && !b.as ? b : null; }
   if (h.k === 'pet') return fxPetLast.get(h.id) || null;
   if (h.k === 't') return TNTS.get(h.id) || null;
   return null;
@@ -4653,6 +5028,7 @@ io.on('connection', (socket) => {
       if (LAND_ON) landSendTo(socket.id);   // ★ver.49：土地
       socket.emit('playersUpdate', publicPlayers());
       socket.emit('botsUpdate', publicBots());
+      if (AS_ON) setTimeout(() => { if (players[socket.id]) { asTell(socket.id); asGears(socket.id, 0); } }, 1500);   // ★ver.75：🐋
       if (fxDrops.size) socket.emit('fxDropList', { list: Array.from(fxDrops.values()).map(fxDropPublic) });
       fxPlaneLast.forEach((pay, psid) => { if (psid !== socket.id && players[psid]) socket.emit('plRemote', pay); });
       fxPetLast.forEach((pay, psid) => { if (psid !== socket.id && players[psid]) socket.emit('petRemote', pay); });   // ★ver.38：ペットも
@@ -4733,12 +5109,13 @@ io.on('connection', (socket) => {
     if (!(attacker.health > 0) || fxInSafeTower(attacker)) return;   // やられている人・出現の塔の上の人は、ダメージを出せない
     if (mineSafe(attacker) || mineSafe(target)) return;   // ★ver.52：鉱山の中（戦闘中ではない人）は、攻撃できない・されない
     const now = Date.now();
+    let ok75 = 0;   // ★ver.75：撃った弾の記録と合っている当たり
     const viaT = !!d.viaTurret && fxHasArmedTurret(socket.id);   // ★本当に「銃つきの台座」を持っている人の、台座の弾だけ
     { const w72 = String(d.weaponId || '').slice(0, 30), c72 = ckOf(socket.id), no72 = () => { ckBad(socket.id, attacker, 'noact', w72, -1, target.name); };   // ★ver.72：🛡️ その当たりを出せる攻撃を、本当にしていたか
       if (viaT) c72.tu = now; else if (d.viaTurret) { if (now - c72.tu > 30000) { no72(); return; } }   // 台座がこわれたすぐ後の弾は通す
       else if (/^pet_/.test(w72)) { if (!fxPetLast.has(socket.id)) { no72(); return; } }
       else if (!PRO61[w72] && !VHW[w72]) {
-        const r72 = ckHit(socket.id, attacker, tsid, target, d, w72, now); if (!r72) return; if (typeof r72 === 'string' && r72 !== w72) d = Object.assign({}, d, { weaponId: r72 });   // 飛んでいる間に持ちかえた → 撃った銃の当たりとして数える
+        const r72 = ckHit(socket.id, attacker, tsid, target, d, w72, now); if (!r72) return; if (typeof r72 === 'string') ok75 = 1; if (typeof r72 === 'string' && r72 !== w72) d = Object.assign({}, d, { weaponId: r72 });   // 飛んでいる間に持ちかえた → 撃った銃の当たりとして数える
         const m72 = ckCap(String(d.weaponId || ''), Number(d.damage)); if (m72) { ckBad(socket.id, attacker, 'big', String(d.weaponId || '') + ' ' + Math.round(Number(d.damage)), -1, target.name); d = Object.assign({}, d, { damage: m72 }); }
       } }
     const orbital = FX_HIT_ORBITAL_RE.test(String(d.weaponId || '').slice(0, 30));
@@ -4749,8 +5126,9 @@ io.on('connection', (socket) => {
     if (pro61 === 0) return;
     let vh65 = 0; if (VHW[wid58]) { vh65 = vhHit(socket.id, wid58, Number(d.damage)); if (!(vh65 > 0)) return; }   // ★ver.65：🛩️
     const dmg = pro61 > 0 ? pro61 : vh65 > 0 ? vh65 : num(d.damage, 0, cap58, 0);   // ★ver.38：ペットの攻撃は 90 まで
-    if (pro61 < 0 && !fxBucket(attacker, 'hitN', 90, 60, 1)) { ckBad(socket.id, attacker, 'num', wid58, -1, target.name); return; }
-    if (pro61 < 0 && dmg > 0 && !big58 && !(orbital ? fxBucket(attacker, 'dmgO', 4000, 150, dmg) : fxBucket(attacker, 'dmgN', 1200, 650, dmg))) { ckBad(socket.id, attacker, 'sum', wid58, -1, target.name); return; }
+    { const c75 = ckOf(socket.id); if (c75.w75 === wid58 && now - (c75.t75 || 0) < 2500) ok75 = 1; }   // ★ver.75：いま本当に撃っている武器の当たり
+    if (pro61 < 0 && !fxBucket(attacker, 'hitN', 90, 60, 1)) { if (!ok75) ckBad(socket.id, attacker, 'num', wid58, -1, target.name); return; }   // ★ver.75：全方位コアなどで、本当に撃った弾がたくさん当たっただけの時は、こえた分が効かないだけ（切断の点は足さない）
+    if (pro61 < 0 && dmg > 0 && !big58 && !(orbital ? fxBucket(attacker, 'dmgO', 4000, 150, dmg) : fxBucket(attacker, 'dmgN', 1200, 650, dmg))) { if (!ok75) ckBad(socket.id, attacker, 'sum', wid58, -1, target.name); return; }
     const s68 = viaT || pro61 >= 0 || vh65 ? 0 : msStageOf(attacker, wid58); if (!viaT && dmg > 0 && target.health > 0) msHit(socket.id, wid58, dmg);   // ★ver.68：⭐ 使い込んだ武器は、少しだけ強い
     const payload = { damage: s68 ? round2(dmg * (1 + MS_DMG * s68)) : dmg, attackerName: attacker.name + (viaT ? 'のタレット' : ''), attackerId: socket.id };
     if (vhLast.has(tsid)) payload.w = wid58;   // ★ver.65：乗り物に乗っている人にだけ、武器の種類も（装甲の計算）
@@ -5021,7 +5399,7 @@ io.on('connection', (socket) => {
 const wb65 = String(d.weaponId || ''); let dmgIn = num(d.damage, 0, 550, 0); const hpBefore = bot.health;
     if (VHW[wb65]) { const v65 = vhLast.get(socket.id); if (!v65 || Date.now() - v65.rideAt > 12000) return; dmgIn = Math.min(dmgIn, VHW[wb65].one); }   // ★ver.65
     { const s68 = msStageOf(me, wb65); if (s68) dmgIn *= 1 + MS_DMG * s68; msHit(socket.id, wb65, Math.min(dmgIn, hpBefore)); }   // ★ver.68：⭐
-    bot.health -= dmgIn;
+    bot.health -= dmgIn; if (bot.as) { const A75 = bot.as; (A75.by = A75.by || {})[socket.id] = (A75.by[socket.id] || 0) + Math.min(dmgIn, hpBefore); if (!A75.cg && !A75.sid && me.asNear) { A75.sid = socket.id; A75.look = 0; } }
     if (bot.boss) { bot.dmgBy[socket.id] = (bot.dmgBy[socket.id] || 0) + Math.min(dmgIn, hpBefore); bot.lastHitSid = socket.id; }
     if (d.stunMs && !bot.boss) bot.stunnedUntil = Date.now() + num(d.stunMs, 0, 6000, 0);
     const slowB = num(d.slowMs, 0, FX_SLOW_MAX_MS, 0);   // ★ゴッドライフルで撃たれたBotは、しばらく鈍足
@@ -5030,8 +5408,9 @@ const wb65 = String(d.weaponId || ''); let dmgIn = num(d.damage, 0, 550, 0); con
     socket.to(GAME_ROOM).emit('botHitFlash', { botId: bot.id }); // 本人は既にローカルで点滅済みなので、他の人にだけ知らせる
     if (bot.health <= 0) {
       const attacker = players[socket.id];
+      if (bot.as) bot.as.killer = socket.id;   // ★ver.75
       if (bot.dg) bot.dg.killer = attacker ? attacker.name : '';   // ★ver.51
-      io.emit('botKilled', { botId: bot.id, killerId: socket.id, killerName: attacker ? attacker.name : '???' });
+      if (!(bot.as && bot.as.cg)) io.emit('botKilled', { botId: bot.id, killerId: socket.id, killerName: attacker ? attacker.name : '???' });   // ★ver.75：つり荷は、Bot をたおした数に入れない
       respawnBotLater(bot);
     } else if (!bot.boss && typeof d.kbX === 'number' && typeof d.kbZ === 'number') {
       const f = num(d.kbForce, 0, BOT_KB_MAX, 2);
@@ -6669,11 +7048,15 @@ on('fxInvis', async (d) => {
     });
   });
 
+  if (AS_ON) {   // ★ver.75：🐋 大飛行船
+    on('asUse', (d) => asUse(socket.id, d)); on('asSky', (d) => asSky(socket.id, d));
+    on('asCmd', async (d) => { const p = players[socket.id]; if (!p || !fxRate(p, 'asCmd', 0.5, 3)) return; if (!(await fxOwnerFast(false))) { socket.emit('asFx', { k: 'no', t: 'このコマンドは Owner だけが使えます' }); return; } const op = String((d && d.op) || ''); if (op === 'call') { if (AS.ph === 'away' || AS.ph === 'go') { asBotsOff(); asCome(15000); } else socket.emit('asFx', { k: 'no', t: 'もう来ています' }); } else if (op === 'go') { if (AS.ph === 'stay') asGo(); else if (AS.ph === 'come') asSet('away', 0); } });
+  }
   on('fxBye', () => { const o = OUT.pg.get(socket.id); if (o) o.bye = Date.now(); });   // ★ver.71：ページを閉じた（自分で抜けた）
   on('disconnect', (reason) => {
     if (players[socket.id]) console.log('退出: ' + players[socket.id].name + '（' + String(reason || '') + '）');   // ★ver.71：抜けた理由も残す
     try { trdLeft(socket.id); } catch (e) { console.error('[trade]', e); }   // ★トレード中なら、取りやめにする
-    CK.delete(socket.id); GDQ.delete(socket.id);   // ★ver.72
+    asV.delete(socket.id); CK.delete(socket.id); GDQ.delete(socket.id);   // ★ver.72
     fxPlaneLast.delete(socket.id);   // ★飛行機の記憶も消す
     try { vhGoneOf(socket.id, false); const sa = AFKS.get(socket.id); if (sa) { AFKS.delete(socket.id); afkPay(socket.id, sa); } } catch (e) { console.error('[vh]', e); }   // ★ver.65
     try { if (players[socket.id] && players[socket.id].rod) io.to(GAME_ROOM).emit('fxRod', { op: 'end', sid: socket.id }); TNTS.forEach((t, id) => { if (t.sid === socket.id) { TNTS.delete(id); io.to(GAME_ROOM).emit('fxTnt', { op: 'gone', id: id }); } }); } catch (e) {}   // ★ver.58
@@ -6768,6 +7151,7 @@ setInterval(() => {   // Botの上下の動き（吹き飛ばされたら、重�
   const dt = 0.05;
   for (const bot of bots) {
     if (bot.health <= 0) continue;
+    if (bot.as) continue;   // ★ver.75：飛んでいる
     const rest = bot.dg ? DG.FY[bot.dg.f] + BOT_REST_Y : BOT_REST_Y;   // ★ver.51：ダンジョンの Bot は、その階の床
     if (bot.vy === 0 && bot.y <= rest) continue;
     bot.vy -= BOT_GRAV * dt;
@@ -6924,7 +7308,7 @@ const BOT_ENV = {
   range: (k) => (BOT_GUNS[k] || BOT_GUNS.pistol).range,
   gap: (k) => (BOT_GUNS[k] || BOT_GUNS.pistol).gap,
   move: (b, x, z) => resolveBotMove(b.x, b.z, x, z, b.y),
-  mates: (b) => bots.filter((o) => o !== b && !o.boss && !o.dg && o.health > 0),
+  mates: (b) => bots.filter((o) => o !== b && !o.boss && !o.dg && !o.as && o.health > 0),
   spot: (b) => {   // 次に見回る所（半分くらいは、近くにいる人のほうへ）
     let n = null, nd = 160; if (Math.random() < 0.45) for (const sid in players) { const p = players[sid]; if (!(p.health > 0) || p.invis || p.y > 60 || botTowerSafe(p)) continue; const d = Math.hypot(p.x - b.x, p.z - b.z); if (d < nd) { nd = d; n = p; } }
     const c = n || b, l = FIELD_HALF * 0.92; for (let i = 0; i < 12; i++) { const a = Math.random() * 6.2832, r = n ? 14 + Math.random() * 18 : 16 + Math.random() * 34, x = Math.max(-l, Math.min(l, c.x + Math.cos(a) * r)), z = Math.max(-l, Math.min(l, c.z + Math.sin(a) * r)); if (!BOT_ENV.blocked(x, z, b) && !BOT_ENV.avoid(x, z)) return { x: x, z: z }; }
@@ -6942,7 +7326,7 @@ const BOT_ENV = {
   }
 };
 const BRAIN = botBrain(BOT_ENV);
-const botPlain = (b) => !b.boss && !b.dg && b.health > 0;
+const botPlain = (b) => !b.boss && !b.dg && !b.as && b.health > 0;
 function botHear(d) { const x = Number(d && d.originX), z = Number(d && d.originZ); if (!Number.isFinite(x) || !Number.isFinite(z)) return; const now = Date.now(); for (const b of bots) if (botPlain(b)) BRAIN.hear(b, x, z, now); }
 function botHurt(b, id, p) { if (p && botPlain(b)) BRAIN.hurt(b, id, p.x, p.z, Date.now()); }
 setInterval(() => {
@@ -6961,7 +7345,7 @@ setInterval(() => {
 setInterval(() => {   // ボス・ダンジョンの Bot のAI（0.2秒ごと）
   const now = Date.now(); if (DOMS.length) domTick(now);
   for (const bot of bots) {
-    if (bot.health <= 0 || (!bot.boss && !bot.dg)) continue;   // ★ver.70：ふつうの Bot は、上の新しい頭で動く
+    if (bot.health <= 0 || bot.as || (!bot.boss && !bot.dg)) continue;   // ★ver.70：ふつうの Bot は、上の新しい頭で動く
     if (DOMS.length && !bot.dg && bot.y < 500) { domKeep('b' + bot.id, bot, now, true); const q67 = domIn(bot.x, 0, bot.z, now); if (q67 && q67.k === 'toki' && domClock((now - q67.t1) / 1000).on) continue; }   // ★ver.67：🌀 外に出られない・時が止まる
     if (bot.stunnedUntil && now < bot.stunnedUntil) continue;
     const slowK = (bot.slowUntil && now < bot.slowUntil) ? BOT_SLOW_MUL : 1;   // ★鈍足中は、動きが 0.4 倍
