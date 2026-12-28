@@ -7701,6 +7701,192 @@ KKN.on('connection', (socket) => {
 
 // ★ver.43：偽物プレイヤーの人数（/worlds で使う）。偽物の本体は createWorld の中（メインワールドだけ）
 function fkTotal() { try { return globalThis.__FKM ? globalThis.__FKM.count() : 0; } catch (e) { return 0; } }
+// 銃ゲー↑
+
+
+// ============================================================
+// 🎲 ★ver.74：サイコロ対戦（名前空間 /dice）
+//   貼る場所：server.js のいちばん最後
+//   ・出目・順番・時間切れ・勝ち負けは、ぜんぶサーバーが決める（画面は「ふる」と言うだけ）
+//   ・KP の受けわたしは、銃ゲーのトレードと同じ GAS の fpsTradeKp を使う（GAS は変えなくてよい）
+//       始まる前：2人の KP を「同じ額どうしで交換」して、2人とも足りるかを確かめる（KP は増えも減りもしない）
+//       終わった後：負けた人 → 勝った人へ、かけた額だけわたす（途中でサーバーが止まっても、だれの KP も減らない）
+//   ・DeviceID は、ほかの人には送らない（かわりに、使い捨ての番号を使う）
+// ============================================================
+const DC_ROLLS = 3;               // 1人がふる回数
+const DC_EXTRA = 5;               // 同点の時の延長戦の回数（0 にすると、同点はすぐ引き分け）
+const DC_TURN_MS = 20000;         // 自分の番の持ち時間。すぎると 0点で、相手の番になる
+const DC_TURN2_MS = 8000;         // 前の番も時間切れだった人の持ち時間
+const DC_GONE_MS = 25000;         // 回線が切れてから、負けになるまで（この間にもどれば続きから）
+const DC_BET_MAX = 1000000000;    // かけられる KP の上限（トレードと同じ）
+const DC_ROLL_MS = 1900, DC_SKIP_MS = 1100, DC_READY_MS = 2400, DC_OVER_MS = 60000, DC_BAD_MS = 10 * 60000;
+const DCN = io.of('/dice');
+const DC = { P: new Map(), M: new Map(), bad: new Map(), seq: 0, lobT: null };   // P：人（DeviceID ごと） M：対戦中 bad：KP をわたせなかった人
+const dcGuard = (name, fn) => function () { try { const r = fn.apply(this, arguments); if (r && r.catch) r.catch((e) => console.error('[サイコロ] ' + name + ':', e && e.message)); return r; } catch (e) { console.error('[サイコロ] ' + name + ':', e && e.message); } };
+const dcWait = (ms) => new Promise((r) => setTimeout(r, ms));
+const dcBet = (v) => { v = Number(v); return Number.isInteger(v) && v >= 1 && v <= DC_BET_MAX ? v : 0; };
+const dcSum = (a) => a.reduce((s, v) => s + v, 0);
+const dcSend = (p, ev, d) => { const s = p && p.sid && DCN.sockets.get(p.sid); if (s) s.emit(ev, d); };
+function dcRate(o, name, perSec, burst) { const now = Date.now(), R = o.rate || (o.rate = {}), r = R[name] || (R[name] = { t: burst, at: now }); r.t = Math.min(burst, r.t + (now - r.at) / 1000 * perSec); r.at = now; if (r.t < 1) return false; r.t -= 1; return true; }
+
+// ---------- 待っている人の一覧 ----------
+function dcWaiting() { return Array.from(DC.P.values()).filter((p) => p.waitAt && !p.m && p.sid).sort((a, b) => a.waitAt - b.waitAt); }
+function dcLobby(to) {   // to がある時は、その人だけに
+  const w = dcWaiting(), list = w.slice(0, 40).map((p) => ({ i: p.pid, n: p.name, b: p.bet }));
+  let on = 0; DC.P.forEach((p) => { if (p.sid) on++; });
+  (to ? [to] : Array.from(DC.P.values())).forEach((p) => { if (p.sid && !p.m) dcSend(p, 'lob', { on: on, w: list.filter((r) => r.i !== p.pid), me: p.waitAt ? p.bet : 0 }); });
+}
+function dcDirty() { if (!DC.lobT) DC.lobT = setTimeout(() => { DC.lobT = null; dcGuard('lobby', dcLobby)(); }, 200); }
+
+// ---------- 対戦 ----------
+function dcView(m, i) {   // 画面に送る、今の様子（いつも全部を送るので、つなぎ直しても ずれない）
+  const now = Date.now(), side = (k) => ({ n: m.s[k].name, r: m.r[k], off: m.left[k] ? 2 : m.s[k].sid ? 0 : 1, gone: !m.left[k] && !m.s[k].sid && m.s[k].goneAt ? Math.max(0, m.s[k].goneAt + DC_GONE_MS - now) : 0 });
+  const R = m.res, live = m.ph === 'play' || m.ph === 'roll';
+  return {
+    id: m.id, v: m.v, ph: m.ph, bet: m.bet, left: Math.max(0, m.until - now), lim: m.lim, base: DC_ROLLS,
+    turn: live ? (m.turn === i ? 1 : 2) : 0, first: m.ph === 'ready' ? (i === 0 ? 1 : 2) : 0,
+    me: side(i), op: side(1 - i), last: m.last ? { w: m.last.w === i ? 1 : 2, v: m.last.v, k: m.last.k } : null,
+    res: R ? { win: R.win < 0 ? 0 : R.win === i ? 1 : 2, why: R.why, kp: R.kp, amt: R.amt, msg: R.msg || '', pt: m.pt[i] } : null,
+    ag: [m.again[i] ? 1 : 0, m.again[1 - i] ? 1 : 0]
+  };
+}
+function dcPush(m) { m.v++; m.s.forEach((p, i) => { if (p.m === m) dcSend(p, 'm', dcView(m, i)); }); }
+function dcArm(m, ms, fn) { clearTimeout(m.timer); m.until = Date.now() + ms; m.lim = ms; m.timer = setTimeout(dcGuard('timer', fn), ms); }
+function dcKp(a, b, ga, gb) {   // a → b へ ga、b → a へ gb
+  if (!GAS_URL || !TRADE_SECRET) return Promise.resolve({ status: 'error', msg: 'サーバーの TRADE_SECRET が未設定です' });
+  return fxGasPost({ action: 'fpsTradeKp', secret: TRADE_SECRET, aId: a.id, bId: b.id, aGive: ga, bGive: gb }, 25000);
+}
+const dcOkay = (j) => !!(j && j.status === 'success');
+const dcPt = (v) => { v = Number(v); return Number.isFinite(v) ? v : null; };
+
+function dcStart(a, b, bet) {
+  a.waitAt = b.waitAt = 0; a.bet = b.bet = bet;
+  const m = { id: ++DC.seq, v: 0, s: crypto.randomInt(2) ? [a, b] : [b, a], bet: bet, ph: 'check', until: 0, lim: 0, r: [[], []], turn: 0, slow: [0, 0], last: null, k: 0, res: null, again: [false, false], left: [false, false], pt: [null, null], timer: null };
+  a.m = b.m = m; DC.M.set(m.id, m); dcPush(m); dcDirty(); dcGuard('check', dcCheck)(m);
+}
+async function dcCheck(m) {   // 2人とも、かけた分の KP を持っているか
+  const j = await dcKp(m.s[0], m.s[1], m.bet, m.bet);
+  if (m.ph !== 'check') return;   // 確かめている間に、どちらかがやめた
+  if (!dcOkay(j)) { dcCancel(m, j ? '始められませんでした：' + String(j.msg || j.message || 'KP が足りません').slice(0, 80) : 'KP を確かめられませんでした。少し待ってから、もう一度どうぞ'); return; }
+  m.pt = [dcPt(j.aPoint), dcPt(j.bPoint)]; m.ph = 'ready'; dcArm(m, DC_READY_MS, () => dcTurn(m, 0)); dcPush(m);
+}
+function dcTurn(m, i) { m.ph = 'play'; m.turn = i; dcArm(m, m.slow[i] ? DC_TURN2_MS : DC_TURN_MS, () => dcRoll(m, i, true)); dcPush(m); }
+function dcRoll(m, i, late) {
+  if (m.ph !== 'play' || m.turn !== i) return;
+  const v = late ? 0 : crypto.randomInt(1, 7);
+  m.slow[i] = late ? 1 : 0; m.r[i].push(v); m.last = { w: i, v: v, k: ++m.k }; m.ph = 'roll';
+  dcArm(m, late ? DC_SKIP_MS : DC_ROLL_MS, () => dcNext(m)); dcPush(m);
+}
+function dcNext(m) {
+  const a = m.r[0].length, b = m.r[1].length; if (a > b) return dcTurn(m, 1);
+  if (a < DC_ROLLS) return dcTurn(m, 0);
+  const x = dcSum(m.r[0]), y = dcSum(m.r[1]); if (x !== y) return dcOver(m, x > y ? 0 : 1, '');
+  if (a >= DC_ROLLS + DC_EXTRA || (m.slow[0] && m.slow[1])) return dcOver(m, -1, '');   // 2人とも置きっぱなしの時も、引き分けで終わる
+  dcTurn(m, 0);
+}
+function dcOver(m, win, why) {   // win：-1 引き分け／0・1 勝った人　why：'quit' やめた・'gone' 回線切れ
+  if (m.ph === 'over') return;
+  m.ph = 'over'; m.res = { win: win, why: why, kp: win < 0 ? 'none' : 'pay', amt: win < 0 ? 0 : m.bet, msg: '' };
+  dcArm(m, DC_OVER_MS, () => dcClose(m)); dcPush(m); dcDirty(); if (win >= 0) dcGuard('pay', dcPay)(m);
+}
+async function dcPay(m) {   // 負けた人 → 勝った人
+  const w = m.res.win, W = m.s[w], L = m.s[1 - w], W0 = m.pt[w], L0 = m.pt[1 - w], tag = L.name + ' → ' + W.name + ' ' + m.bet + 'KP';
+  const pay = async (n) => {   // 返事が来なかった時は、もう一度送る前に「もうわたっていないか」を確かめる（二重に取らないため）
+    let j = await dcKp(L, W, n, 0), sent = 1;
+    for (let t = 1; !j && t <= 5; t++) {
+      await dcWait(3000 * t); const q = await dcKp(L, W, 1, 1); if (!q) continue;   // 1KP ずつ交換すると、今の KP が分かる
+      if (dcOkay(q) ? (L0 - dcPt(q.aPoint)) + (dcPt(q.bPoint) - W0) >= n : L0 - n < 1) return dcOkay(q) ? q : { status: 'success' };
+      if (++sent > 3) return q; j = await dcKp(L, W, n, 0);
+    }
+    return j;
+  };
+  let j = await pay(m.bet), amt = m.bet;
+  if (j && !dcOkay(j)) {   // 対戦中に使ってしまって足りない時：残っている分だけわたす
+    const q = await dcKp(L, W, 1, 1), rest = dcOkay(q) ? Math.floor(dcPt(q.aPoint) || 0) : 0;
+    if (rest > 0 && rest < m.bet) { j = await dcKp(L, W, rest, 0); amt = rest; }
+    if (!dcOkay(q) || rest < m.bet) DC.bad.set(L.key, Date.now() + DC_BAD_MS);   // しばらく遊べない（かけるだけかけて、KP を逃がすのを防ぐ）
+  }
+  const R = m.res;
+  if (dcOkay(j)) { R.kp = 'done'; R.amt = amt; m.pt[1 - w] = dcPt(j.aPoint); m.pt[w] = dcPt(j.bPoint); if (amt < m.bet) R.msg = L.name + ' の KP が足りなかったので、残りの ' + amt.toLocaleString('en-US') + ' KP だけ動きました'; console.log('[🎲サイコロ] ' + tag + (amt < m.bet ? '（' + amt + 'KP だけ）' : '')); }
+  else { R.kp = 'fail'; R.amt = 0; R.msg = j ? 'KP をわたせませんでした（' + String(j.msg || j.message || '').slice(0, 60) + '）' : 'KP をわたせたか、確かめられませんでした。運営に知らせてください'; console.error('[🎲サイコロ] KP をわたせませんでした：' + tag + ' ' + JSON.stringify(j || null).slice(0, 160)); }
+  if (DC.M.get(m.id) === m) { dcArm(m, DC_OVER_MS, () => dcClose(m)); dcPush(m); }
+}
+function dcEnd(m, msg, by) {   // by：自分でやめた人（お知らせは相手だけに）
+  clearTimeout(m.timer); m.ph = 'end'; DC.M.delete(m.id); m.s.forEach((p) => { if (p.m === m) { p.m = null; if (msg != null) dcSend(p, 'home', { msg: p === by ? '' : msg }); } }); dcDirty(); }
+function dcCancel(m, msg, by) { dcEnd(m, msg, by); }   // KP は動かさずに終わる
+function dcClose(m) { if (m.res && m.res.kp === 'pay') { dcArm(m, 15000, () => dcClose(m)); return; } dcEnd(m, ''); }
+function dcLeave(p) {   // 結果の画面から出る
+  const m = p.m, i = m ? m.s.indexOf(p) : -1; if (!m || m.ph !== 'over') return;
+  m.left[i] = true; p.m = null; if (m.left[0] && m.left[1]) { clearTimeout(m.timer); DC.M.delete(m.id); } else dcPush(m); dcLobby(p); dcDirty();
+}
+function dcQuit(p) {   // 閉じる・やめる
+  const m = p.m; if (!m) { if (p.waitAt) { p.waitAt = 0; dcDirty(); } return; }
+  if (m.ph === 'over') return dcLeave(p);
+  if (m.ph === 'check' || m.ph === 'ready') return dcCancel(m, p.name + ' がやめたので、始まりませんでした', p);
+  dcLose(p, 'quit');
+}
+function dcLose(p, why) { const m = p.m, i = m.s.indexOf(p); m.left[i] = true; p.m = null; dcOver(m, 1 - i, why); dcLobby(p); }   // 途中でぬけた人は、負けにして入口へもどす
+
+// ---------- つないだ人 ----------
+DCN.on('connection', (socket) => {
+  let p = null, joining = false, tries = 0; const raw = {};
+  const on = (ev, fn) => socket.on(ev, dcGuard(ev, fn)), mine = () => p && p.sid === socket.id;
+  const err = (msg) => socket.emit('err', { msg: msg });
+  on('dj', async (d) => {
+    if (joining || mine() || ++tries > 8) return;
+    const id = String((d && d.deviceId) || '').trim(), key = id.toLowerCase(), deny = (why, msg) => { joining = false; socket.emit('denied', { why: why, msg: msg }); setTimeout(() => socket.disconnect(true), 300); };
+    if (id.length < 8 || id.length > 100) return deny('id', 'アカウントの読み込みが終わっていません。少し待ってから、もう一度どうぞ');
+    if (ipBanned(ipKey(ipOf(socket.request)))) return deny('banned', 'このネットワークからは遊べません');
+    if (DC.P.size > 800) return deny('full', '混み合っています。少し待ってから、もう一度どうぞ');
+    joining = true;
+    const bad = (i) => !i || !i.verified ? null : !i.exists ? 'トップ画面で名前を登録してから遊べます' : i.banned ? 'このアカウントは利用が制限されています' : !i.name ? 'アカウントの名前を確認できません' : null;
+    const old = DC.P.get(key), tk = fxTokCheck(d.tok, id); let name = tk ? tk.n.slice(0, 24) : old ? old.name : '';   // 入場パスがあれば GAS を待たない（確認は裏で）
+    if (!name) {
+      const i = GAS_URL ? await fxIdentity(id, false) : { verified: true, exists: true, name: String((d && d.name) || '').slice(0, 24) }; if (!socket.connected) return;
+      if (!i || !i.verified) return deny('busy', '本人確認のサーバーが混み合っています。少し待ってから、もう一度どうぞ');
+      const b = bad(i); if (b) return deny('banned', b);
+      name = i.name.slice(0, 24); const nt = i.stale ? '' : fxTokMake(id, name); if (nt) socket.emit('tok', { tok: nt });
+    } else if (GAS_URL) fxIdentity(id, false).then((i) => { const b = bad(i); if (!b) return; fxTokRevoked.add(id); const q = DC.P.get(key); if (q && q.sid === socket.id) { if (q.m && q.m.ph !== 'over') dcQuit(q); deny('banned', b); } }).catch(() => {});
+    joining = false; if (!socket.connected) return;
+    p = DC.P.get(key);
+    if (p) { const s = p.sid && p.sid !== socket.id && DCN.sockets.get(p.sid); p.sid = socket.id; p.name = name; p.goneAt = 0; if (s) { s.emit('denied', { why: 'dup', msg: 'ほかの画面でサイコロを開いたので、こちらは止まりました' }); setTimeout(() => s.disconnect(true), 300); } }
+    else { p = { key: key, id: id, name: name, pid: crypto.randomBytes(6).toString('hex'), sid: socket.id, bet: 0, waitAt: 0, m: null, goneAt: 0 }; DC.P.set(key, p); }
+    socket.emit('hello', { n: p.name, in: p.m ? 1 : 0 }); if (p.m) dcPush(p.m); else dcLobby(p); dcDirty();
+  });
+  const okBet = (b) => { const t = DC.bad.get(p.key) || 0; if (t > Date.now()) { err('前の対戦で KP をわたせなかったので、あと ' + Math.ceil((t - Date.now()) / 60000) + '分は遊べません'); return false; } if (!b) { err('かける KP は、1 からの数字で入れてください'); return false; } return true; };
+  on('open', (d) => {   // この額で相手をさがす（同じ額の人がいれば、すぐ始まる）
+    if (!mine() || p.m || !dcRate(p, 'open', 1, 4)) return; const b = dcBet(d && d.b); if (!okBet(b)) return;
+    const q = dcWaiting().find((x) => x !== p && x.bet === b); if (q) return dcStart(q, p, b);
+    p.bet = b; p.waitAt = Date.now(); dcLobby(p); dcDirty();
+  });
+  on('take', (d) => {   // 待っている人に、いどむ
+    if (!mine() || p.m || !d || !dcRate(p, 'open', 1, 4)) return; const b = dcBet(d.b), q = dcWaiting().find((x) => x.pid === String(d.i || '') && x !== p); if (!okBet(b)) return;
+    if (!q || q.bet !== b) { err('もう相手が決まったか、やめたみたいです'); dcLobby(p); return; } dcStart(q, p, b);
+  });
+  on('stop', () => { if (mine() && !p.m && p.waitAt) { p.waitAt = 0; dcLobby(p); dcDirty(); } });
+  on('roll', (d) => { const m = mine() && p.m; if (!m || !d || !dcRate(p, 'roll', 4, 6)) return; const i = m.s.indexOf(p); if (d.id === m.id && d.n === m.r[i].length) dcRoll(m, i, false); });   // n：何回目か（同じ「ふる」が2回届いても、1回だけ）
+  on('again', () => {
+    const m = mine() && p.m; if (!m || m.ph !== 'over' || m.res.kp === 'pay') return; const i = m.s.indexOf(p); if (!okBet(m.bet)) return; m.again[i] = true;
+    if (m.left[1 - i] || !m.s[1 - i].sid) { dcPush(m); return; }
+    if (m.again[1 - i]) { const s = m.s; clearTimeout(m.timer); m.ph = 'end'; DC.M.delete(m.id); dcStart(s[0], s[1], m.bet); } else dcPush(m);
+  });
+  on('quit', () => { if (mine()) dcQuit(p); });
+  on('hi', (d, cb) => { if (typeof cb === 'function' && dcRate(raw, 'hi', 2, 6)) { cb(1); if (mine() && p.m) dcPush(p.m); } });   // 画面にもどった時の、つながりの確認
+  socket.on('disconnect', dcGuard('disconnect', () => { if (!mine()) return; p.sid = null; p.goneAt = Date.now(); if (p.m) dcPush(p.m); dcDirty(); }));
+});
+setInterval(dcGuard('sweep', () => {   // 回線が切れたままの人
+  const now = Date.now(); DC.bad.forEach((t, k) => { if (t < now) DC.bad.delete(k); });
+  DC.P.forEach((p, k) => {
+    if (p.sid || !p.goneAt) return; const t = now - p.goneAt, m = p.m;
+    if (!m) { if (p.waitAt && t > 8000) { p.waitAt = 0; dcDirty(); } if (t > 10000) DC.P.delete(k); return; }
+    if (m.ph === 'over') { if (t > 10000) dcLeave(p); return; }
+    if (t < DC_GONE_MS) return; const i = m.s.indexOf(p);
+    if (m.ph === 'check' || m.ph === 'ready' || !m.s[1 - i].sid) dcCancel(m, '通信が切れたので、引き分けにしました（KP は減っていません）'); else dcLose(p, 'gone');
+  });
+}), 1000);
+app.get('/dice/stat', (req, res) => { let n = 0; DC.M.forEach((m) => { if (m.ph !== 'over') n += 2; }); res.json({ w: dcWaiting().length, p: n }); });   // KP の画面に出す人数
+console.log('★ver.74：🎲 サイコロ対戦を読み込みました');
+// 🎲 サイコロ対戦（/dice）ここまで
 
 
 const PORT = process.env.PORT || 3000;
