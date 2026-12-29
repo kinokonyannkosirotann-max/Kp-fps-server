@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.77：🎒 持ち運びチェスト・🛡️ 防具たて（fx106 が必要） ／ ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -584,6 +584,52 @@ async function afkPump() {   // GAS に「この人に、この時間ぶん」�
 setInterval(() => { if (AFKQ.L.length) afkPump().catch(() => {}); }, 5000);
 
 // ==========================================
+// 🎒 ★ver.77：持ち運びチェストの中身（全ワールド共通）
+//   ・持ち物のほうには「番号」だけが入っていて、中身はサーバーが持つ → 落としても・保存しても・渡しても、中身がそのままついていく。増やすこともできない
+//   ・番号は でたらめな10文字（当てられない）。ほかの人の画面には、いつも「持ち運びチェスト」としか送らない。開けられるのは、いまの持ち主だけ（ほかの人が拾う・チェストから取る・トレードすると、持ち主が変わる）
+//   ・からっぽの物は番号なし（pbox1〜3）。だから重ねて持てる。GAS の「サーバー保存」に bag0〜bag7 として保存（変わってから4秒後・サーバーが止まる時）
+//   ・名前は、形が ぴったり合う物だけ通す：pbox1_ のあとが英数字10文字ちょうど。「pbox1_好きな名前」のような作り物は通らない
+// ==========================================
+const BX_ANY = /^(?:item_)?(?:pbox|astand)/, BX_OK = /^(?:item_)?(?:pbox[123](?:_[a-z0-9]{10})?|astand_[0-5]{4})$/;
+const BG_RE = /^(?:item_)?pbox([123])_([a-z0-9]{10})$/, AS2_RE = /^(?:item_)?astand_([0-5]{4})$/;
+const BG = { m: new Map(), cap: [0, 10, 20, 27], SH: 8, ready: false, loading: false, why: '', dirty: new Set(), t: null, busy: false, KEEP: 400 * 86400000, stand: '', onStand: null, stDirty: false, stDump: null, log: new Map() };   // m：番号 → { lv, it:[中身。うしろほど新しい], t:使った時, o:持ち主の印 }　log：返事の控え（通信が切れた時に、もう一度送る）
+const bgMask = (id) => { const m = BG_RE.exec(String(id || '')); return m ? (String(id).slice(0, 5) === 'item_' ? 'item_' : '') + 'pbox' + m[1] : id; };   // ほかの人に見せる名前
+const bgWho = (k) => crypto.createHash('sha1').update('bag|' + k).digest('hex').slice(0, 10);   // 持ち主の印（もとの ID は残さない）
+function bgShard(id) { let h = 7; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return h % BG.SH; }
+function bgTouch(id) { BG.dirty.add(bgShard(id)); bgSoon(4000); }
+function bgSoon(ms) { if (!BG.t) BG.t = setTimeout(() => { BG.t = null; bgFlush().catch(() => {}); }, ms); }
+function bgNewId(lv) { for (;;) { const r = crypto.randomBytes(10); let s = 'pbox' + lv + '_'; for (let i = 0; i < 10; i++) s += 'abcdefghijklmnopqrstuvwxyz0123456789'[r[i] % 36]; if (!BG.m.has(s)) return s; } }
+function bgMake(lv, it, who) { const id = bgNewId(lv); BG.m.set(id, { lv: lv, it: it || [], t: Date.now(), o: who || '' }); bgTouch(id); return id; }
+function bgDel(id) { if (BG.m.delete(id)) bgTouch(id); }
+function bgLog(who, q, o) { BG.log.delete(who + '|' + q); BG.log.set(who + '|' + q, o); while (BG.log.size > 600) BG.log.delete(BG.log.keys().next().value); return o; }
+const bgRow = (i) => { const a = [i.k, i.id, i.n | 0, i.am | 0, i.at || '', i.wl | 0]; while (a.length > 2 && !a[a.length - 1]) a.pop(); return a; };
+function bgDump(sh) { const o = {}; BG.m.forEach((b, id) => { if (b.it.length && bgShard(id) === sh) o[id] = [Math.round(b.t / 1000), b.o || ''].concat(b.it.map(bgRow)); }); return JSON.stringify({ v: 1, b: o }); }
+function bgRestore(json) {
+  let d = null, n = 0; try { d = JSON.parse(json || '{}'); } catch (e) { return 0; } const o = (d && d.b) || {}, now = Date.now();
+  Object.keys(o).forEach((id) => { const m = BG_RE.exec(id), a = o[id]; if (!m || !Array.isArray(a) || BG.m.has(id)) return; const t = (Number(a[0]) || 0) * 1000; if (now - t > BG.KEEP) return;
+    const it = a.slice(2, 2 + BG.cap[m[1] | 0]).filter((r) => Array.isArray(r) && /^[wia]$/.test(r[0]) && /^[a-z0-9_]{1,32}$/.test(String(r[1]))).map((r) => ({ k: r[0], id: String(r[1]), n: Math.max(1, Math.min(999, r[2] | 0)), am: Math.max(0, r[3] | 0), at: r[4] === 'omni' ? 'omni' : '', wl: Math.max(0, Math.min(5, r[5] | 0)) }));
+    if (it.length) { BG.m.set(id, { lv: m[1] | 0, it: it, t: t, o: /^[a-f0-9]{10}$/.test(a[1]) ? a[1] : '' }); n++; } });
+  return n;
+}
+async function bgLoad() {   // 起動した時：中身を読む（読めるまで20秒ごとに。読めるまでは、だれも開けられない＝空っぽで上書きしない）
+  if (BG.ready || BG.loading) return; if (!GAS_URL) { BG.ready = true; if (BG.onStand) BG.onStand('[]'); return; } BG.loading = true;
+  try {
+    const keys = ['stands']; for (let i = 0; i < BG.SH; i++) keys.push('bag' + i); const j = await fxGasPost({ action: 'fpsSrvGet', secret: TRADE_SECRET, keys: keys }, 25000);
+    if (!j || j.status !== 'success' || !j.data || typeof j.data !== 'object') { BG.why = String((j && j.msg) || 'GAS につながりません').slice(0, 100); console.warn('[🎒] 読めません：' + BG.why); return; }
+    let n = 0; for (let i = 0; i < BG.SH; i++) n += bgRestore(j.data['bag' + i]); BG.ready = true; BG.why = ''; console.log('[🎒] 持ち運びチェスト ' + n + ' 個'); BG.stand = String(j.data.stands || '[]'); if (BG.onStand) BG.onStand(BG.stand);
+  } finally { BG.loading = false; }
+}
+async function bgFlush() {
+  if (!BG.ready || !GAS_URL) return true; if (BG.busy) { bgSoon(3000); return false; } BG.busy = true; let ok = true;
+  try {
+    for (const sh of Array.from(BG.dirty)) { BG.dirty.delete(sh); const j = await fxGasPost({ action: 'fpsSrvSet', secret: TRADE_SECRET, key: 'bag' + sh, data: bgDump(sh) }, 30000).catch(() => null); if (!j || j.status !== 'success') { BG.dirty.add(sh); ok = false; break; } }
+    if (ok && BG.stDirty && BG.stDump) { BG.stDirty = false; const j = await fxGasPost({ action: 'fpsSrvSet', secret: TRADE_SECRET, key: 'stands', data: BG.stDump() }, 30000).catch(() => null); if (!j || j.status !== 'success') { BG.stDirty = true; ok = false; } }
+  } finally { BG.busy = false; }
+  if (!ok || BG.dirty.size || BG.stDirty) bgSoon(ok ? 4000 : 30000); return ok;
+}
+setTimeout(() => { bgLoad().catch(() => {}); }, 3500); setInterval(() => { if (!BG.ready) bgLoad().catch(() => {}); }, 20000);
+
+// ==========================================
 // 🔢 ★ver.68：番号つきアイテムの台帳（南京錠・かぎ・マップアート）
 //   ・番号は、このサーバーだけが決める → 台帳にある番号だけが「本物」。「〇〇.好きな文字」のような作り物は、形がちがう・台帳に無いので通らない
 //   ・前からの南京錠・かぎ（台帳ができる前に買った物）は、正しい形なら 1人12個まで・45日のあいだ登録できる（番号は100万通りあるので、人の番号は当てられない）
@@ -592,7 +638,7 @@ setInterval(() => { if (AFKQ.L.length) afkPump().catch(() => {}); }, 5000);
 const UID = { reg: new Set(), cl: {}, since: 0, ready: false, dirty: false, t: null, set: null, trust: false };   // trust：自分が保存した物をもどしている間（うたがわない）
 const UID_LOCK_RE = /^(?:item_)?fx87_(lk|ky)(\d{6})$/, UID_MAP_RE = /^(?:item_)?mapart_([a-z0-9]{10})$/, UID_ANY = /^(?:item_)?(?:fx87_(?:lk|ky)|mapart_)/;
 function uidOk(id) {   // 番号つきでない物は、いつも true
-  id = String(id == null ? '' : id); if (!UID_ANY.test(id)) return true;
+  id = String(id == null ? '' : id); if (BX_ANY.test(id)) return BX_OK.test(id); if (!UID_ANY.test(id)) return true;   // ★ver.77：持ち運びチェスト・防具たては、ぴったりの形だけ
   let m = UID_LOCK_RE.exec(id); if (m) return UID.reg.has(m[2]) || !UID.ready || UID.trust;
   m = UID_MAP_RE.exec(id); return !!m && (UID.trust || MA.items.has(m[1]) || (!MA.listed && Date.now() < MA.strictAt));
 }
@@ -3020,7 +3066,7 @@ function fxBlockRemoveKey(key) {   // 1個消す（消せたら true）
   if (b.kind === BOX_KIND) boxSpill(key);   // ★ver.49：チェストの中身は、その場に落とし物として出る
   if (FRAME_RE.test(b.kind)) frameSpill(key, b);   // ★ver.58：額縁の中身も、その場に落ちる
   if (SIGN_RE.test(b.kind)) signDrop(key);   // ★ver.59：看板の文字
-  fxBlocks.delete(key);
+  fxBlocks.delete(key); if (STANDS.size) { try { stFall(b.x, b.y + 1, b.z); } catch (e) { console.error('[🛡️]', e && e.message); } }   // ★ver.77
   if (LAND_ON && landAt(b.x + 0.5, b.z + 0.5)) saveDirty();   // ★ver.50
   const n = (fxBlockOwned[b.owner] || 1) - 1;
   if (n > 0) fxBlockOwned[b.owner] = n; else delete fxBlockOwned[b.owner];
@@ -3046,7 +3092,8 @@ function fxBlocksResetAll() {   // 誰もいなくなったら、ブロックも
   for (const k of Object.keys(fxBlockOwned)) delete fxBlockOwned[k];
   keep.forEach((e) => { fxBlocks.set(e[0], e[1]); fxBlockOwned[e[1].owner] = (fxBlockOwned[e[1].owner] || 0) + 1; });
   Array.from(fxBoxes.keys()).forEach((k) => { if (!fxBlocks.has(k)) fxBoxes.delete(k); else fxBoxes.get(k).view.clear(); });
-  fxMapBroken.clear();
+  fxMapBroken.clear(); try { stLost(); } catch (e) {}   // ★ver.77
+
 }
 // ---------- ★ver.28：地面を、1ブロックずつ掘る（草→土→石→深層岩）。掘った所はここで覚えて、20分たったら元に戻す ----------
 // ---- 地面のブロックの種類と、爆発の穴の形（クライアントとサーバーで同じ計算にするための部分） ----
@@ -3220,7 +3267,7 @@ function fxProtDropOk(socket, p, it, src) {   // 守るアイテムを「落と�
 }
 const fxDrops = new Map();                // 番号 → 落とし物
 let fxDropSeq = 0;
-function fxDropPublic(r) { return { did: r.did, k: r.k, id: r.id, n: r.n, am: r.am, at: r.at, x: r.x, y: r.y, z: r.z, s: r.s, src: r.src, rare: r.rare, wl: r.wl | 0 }; }
+function fxDropPublic(r) { return { did: r.did, k: r.k, id: bgMask(r.id), n: r.n, am: r.am, at: r.at, x: r.x, y: r.y, z: r.z, s: r.s, src: r.src, rare: r.rare, wl: r.wl | 0 }; }
 function fxDropClean(d, src, sid) {   // クライアントから来た落とし物を点検して、正しい形にする（変なものは null）
   if (!d || typeof d !== 'object') return null;
   const k = String(d.k || ''), id = String(d.id || '');
@@ -3427,6 +3474,7 @@ if (IS_MAIN) {
     if (SAVE.ready) jobs.push(srvSet('mutes', muteDump()).catch(() => false));
     if (SAVE.ready && TM.dirty) jobs.push(tmFlush().catch(() => false));   // ★ver.64
     if (SAVE.ready && VH.dirty) jobs.push(vhFlush().catch(() => false));   // ★ver.65
+    if (BG.dirty.size || BG.stDirty) jobs.push(bgFlush().catch(() => false));   // ★ver.77
     if (UID.dirty) jobs.push(uidFlush().catch(() => false)); jobs.push(msFlush().catch(() => false));   // ★ver.68
     if (SAVE.ready && MINEP.loaded && MINEP.dirty) jobs.push(srvSet('mine', mineDump()).catch(() => false));   // ★ver.52
     if (SAVE.ready && GDS.loaded && (GDS.dirty || GDS.spDirty)) jobs.push(gdFlush().catch(() => false));   // ★ver.58
@@ -4654,9 +4702,53 @@ function mechAfterBreak(b, sock) {   // 壊した後：ドアのもう半分・�
 }
 function mechLocksOf(fn) { const o = []; MECH.locks.forEach((num, key) => { if (!fn || fn(key)) o.push([key, num]); }); return o; }
 
+// ==========================================
+// 🛡️ ★ver.77：防具たて（ワールドに置いた物）・🎒 持ち運びチェスト（このワールドの分）
+//   ・防具たての中身は、頭・胴・脚・足の等級4けた（0＝なし 1〜4 5＝プリズム）。置いた物は、土地の中でも外でも保存する（メインワールド）。サーバーが止まっても消えない
+//   ・土地の外に置きっぱなしで7日たつと、置いた人の手持ちに返す。下のブロックが無くなったら、その場に落ちる
+// ==========================================
+const STANDS = new Map(), stBack = new Map(), ST_MAX = 600, ST_PER = 40, ST_REACH = 8, ST_KEEP = 7 * 86400000; let stSeq = 0, stChk = false;   // stBack：持ち主 → 返す物
+const stPub = (s) => [s.id, s.x, s.y, s.z, s.r, s.a, s.on];
+function stSave() { if (IS_MAIN) { BG.stDirty = true; bgSoon(4000); } }
+function stSend(s) { s.at = Date.now(); io.to(GAME_ROOM).emit('fxStand', { op: 'set', s: stPub(s) }); stSave(); }
+function stDel(s) { STANDS.delete(s.id); io.to(GAME_ROOM).emit('fxStand', { op: 'del', id: s.id }); stSave(); }
+function stWhyNot(p, x, y, z) {   // 置けない理由（置けるなら ''）
+  if (!IS_MAIN && !WCFG.blocks) return 'このサーバーでは置けません'; if (p.y >= NETHER_Y || y > FX_BLOCK_MAX_Y + 1 || y < -64) return 'ここには置けません'; if (landOnRoad(x, z)) return '道には置けません';
+  if (AFKZ.on && IS_MAIN && Math.abs(x - AFKZ.x) < AFKZ.h + 3 && Math.abs(z - AFKZ.z) < AFKZ.h + 3) return 'AFK ZONE の中と、すぐ外には置けません';
+  if (!landInPlot(x, z) && (Math.abs(x) > FX_BLOCK_HALF || Math.abs(z) > FX_BLOCK_HALF)) return 'マップの端には置けません'; { const L = landAt(x, z); if (L && !landCan(L, p, 'build')) return 'ここは ' + L.on + ' さんの土地です（置けません）'; }
+  if (Math.abs(x - ONLINE_TOWER.x) < 14 && Math.abs(z - ONLINE_TOWER.z) < 14 && y > FX_TOWER_TOP_Y - 6) return '塔のまわりの高い所には置けません'; if (!fxNear(p, x, y + 1, z, ST_REACH)) return '遠すぎます。近づいてください';
+  if (y < -0.06 && !(DIG_ON && digAirAt(Math.floor(x), Math.floor(y + 0.02), Math.floor(z)))) return '地面より下には置けません';
+  for (const s of STANDS.values()) if (Math.hypot(s.x - x, s.z - z) < 0.7 && Math.abs(s.y - y) < 1.8) return 'そこには、もう防具たてがあります'; return '';
+}
+function stFall(x, y, z) {   // 下のブロックが無くなった：その場に落ちる（着ていた防具はそのまま）
+  STANDS.forEach((s) => { if (Math.floor(s.x) !== x || Math.floor(s.z) !== z || Math.abs(s.y - y) > 0.08) return; let g = y - 1; while (!fxBlocks.has(fxKeyOf(x, g, z)) && (g >= 0 || (DIG_ON && digAirAt(x, g, z))) && g > -70) g--; stDel(s); fxDropsAt([{ k: 'i', id: 'astand_' + s.a, n: 1 }], s.x, g + 1, s.z, 'crate', '', false); });
+}
+const stOn = (x, y, z) => fxBlocks.has(fxKeyOf(Math.floor(x), Math.round(y) - 1, Math.floor(z)));   // 下に、置いたブロックがある
+function stGive(s) { const L = stBack.get(s.ok) || []; if (L.length >= 80) return; L.push('astand_' + s.a); stBack.set(s.ok, L); stDel(s); }   // 持ち主の手持ちへ返す（次に入った時・いる人には、すぐ）
+function stLost() { STANDS.forEach((s) => { if ((s.b && !stOn(s.x, s.y, s.z)) || (s.y < -0.06 && !(DIG_ON && digAirAt(Math.floor(s.x), Math.floor(s.y + 0.02), Math.floor(s.z))))) stGive(s); }); }   // 地形が元にもどって、下のブロックや穴が無くなった物
+if (IS_MAIN) {
+  BG.stDump = () => JSON.stringify({ v: 1, s: Array.from(STANDS.values()).map((s) => [s.x, s.y, s.z, s.r, s.a, s.ok, s.on, s.at, s.b ? 1 : 0]), b: Array.from(stBack.entries()) });
+  BG.onStand = (json) => {
+    let d = null; try { d = JSON.parse(json || '{}'); } catch (e) { d = {}; } let n = 0;
+    ((d && d.s) || []).forEach((e) => { if (!Array.isArray(e) || !e.slice(0, 3).every(Number.isFinite) || !/^[0-5]{4}$/.test(String(e[4]))) return; const s = { id: ++stSeq, x: e[0], y: e[1], z: e[2], r: (e[3] | 0) & 7, a: String(e[4]), ok: String(e[5] || ''), on: String(e[6] || '？').slice(0, 24), at: Number(e[7]) || Date.now(), b: e[8] ? 1 : 0 }; STANDS.set(s.id, s); n++; });
+    ((d && d.b) || []).forEach((e) => { if (Array.isArray(e) && Array.isArray(e[1])) stBack.set(String(e[0]), e[1].map(String).filter((x) => AS2_RE.test(x)).slice(0, 80)); });
+    if (n) { console.log('[🛡️] 防具たて ' + n + ' 個をもどしました'); io.to(GAME_ROOM).emit('fxStand', { op: 'list', list: Array.from(STANDS.values()).map(stPub) }); }
+  };
+  if (BG.ready) BG.onStand(BG.stand);
+  setInterval(() => { if (!stChk && BG.ready && SAVE.ready) { stChk = true; stLost(); } STANDS.forEach((s) => { const y = Math.round(s.y); if (s.y < 0.06 && Math.abs(s.y - y) < 0.06 && DIG_ON && digAirAt(Math.floor(s.x), y - 1, Math.floor(s.z)) && !fxBlocks.has(fxKeyOf(Math.floor(s.x), y - 1, Math.floor(s.z)))) stFall(Math.floor(s.x), y, Math.floor(s.z)); }); }, 2500);   // 下の地面を掘られた
+  setInterval(() => { const now = Date.now(); STANDS.forEach((s) => { if (now - s.at < ST_KEEP || landAt(s.x, s.z)) return; stGive(s); }); }, 600000);
+}
+const bgHere = (id) => { for (const r of fxDrops.values()) if (r.id === id) return true; for (const x of fxBoxes.values()) if (x.items.some((it) => it.id === id)) return true; return false; };   // いま、地面かチェストの中にある（だれの手元にも無い）
+const bgMe = (p, sid) => bgWho(fxOwnerKey(p, sid) + (IS_MAIN ? '' : '|' + WCFG.id));   // ワールドがちがえば、べつの人（個人サーバーの物を、メインへ持ち出せない）
+function bgOf(id, p, sid) { const b = BG.m.get(id); return b && (!b.o || b.o === bgMe(p, sid)) ? b : null; }   // その人の物だけ
+function bgFix(id, p, sid) {   // その人が手放す時：本当に持っている物なら、そのまま。ちがえば、からっぽの物にする
+  const m = BG_RE.exec(id); if (!m) return id; const k = id.replace(/^item_/, ''), b = bgOf(k, p, sid); return b && b.it.length && !bgHere(k) ? id : id.slice(0, id.indexOf('pbox')) + 'pbox' + m[1];
+}
+function bgOwn(id, p, sid) { const m = BG_RE.exec(id), b = m && BG.m.get(id.replace(/^item_/, '')); if (b) { b.o = bgMe(p, sid); b.t = Date.now(); bgTouch(id.replace(/^item_/, '')); } }   // 持ち主が変わった
+
 const BOX_DENY_RE = /^(item_)?(craft_table|star_book|gm_(star|seal|holy)_[1-5])$/;   // アカウントごとのアイテムは入れない
 const fxBoxes = new Map();         // ブロックのキー → { items: [{k,id,n,am,at}], view: Set(見ている人) }
-function boxPub(key, x) { return { key: key, items: x.items.map((it) => ({ k: it.k, id: it.id, n: it.n, am: it.am, at: it.at })), max: BOX_SLOTS }; }
+function boxPub(key, x) { return { key: key, items: x.items.map((it) => ({ k: it.k, id: bgMask(it.id), n: it.n, am: it.am, at: it.at })), max: BOX_SLOTS }; }
 function boxTell(key, x) { x.view.forEach((sid) => { if (players[sid]) io.to(sid).emit('fxBoxView', boxPub(key, x)); else x.view.delete(sid); }); const b = fxBlocks.get(key); if (b && LAND_ON && landAt(b.x + 0.5, b.z + 0.5)) saveDirty(); }
 function boxItemClean(it) {
   if (!it || typeof it !== 'object') return null;
@@ -4748,9 +4840,10 @@ function trdCleanOffer(items, kp) {
 }
 function trdOther(tr, sid) { return sid === tr.a ? tr.b : tr.a; }
 function trdName(sid) { return players[sid] ? players[sid].name : '相手'; }
+const bgOffer = (o) => ({ kp: o.kp, items: o.items.map((it) => (BG_RE.test(it.id) ? Object.assign({}, it, { id: bgMask(it.id), bn: (BG.m.get(it.id) || { it: [] }).it.length }) : it)) });   // ★ver.77：相手には、番号を見せない（中身の数だけ）
 function trdView(tr, sid) {
   const o = trdOther(tr, sid);
-  return { tid: tr.id, mine: tr.offer[sid], theirs: tr.offer[o], okMe: !!tr.ok[sid], okPeer: !!tr.ok[o], cdMs: tr.cdAt ? Math.max(0, tr.cdAt - Date.now()) : 0 };
+  return { tid: tr.id, mine: tr.offer[sid], theirs: bgOffer(tr.offer[o]), okMe: !!tr.ok[sid], okPeer: !!tr.ok[o], cdMs: tr.cdAt ? Math.max(0, tr.cdAt - Date.now()) : 0 };
 }
 function trdPush(tr) { [tr.a, tr.b].forEach((sid) => { io.to(sid).emit('trdUpdate', trdView(tr, sid)); }); }
 function trdClear(tr) { clearTimeout(tr.cdTimer); clearTimeout(tr.lockTimer); clearTimeout(tr.inviteTimer); tr.cdTimer = tr.lockTimer = tr.inviteTimer = null; tr.cdAt = 0; }
@@ -4771,7 +4864,7 @@ function trdStartCountdown(tr) {
 }
 function trdStartLock(tr) {
   tr.phase = 'locking'; tr.cdAt = 0; tr.lockedOk = {};
-  [tr.a, tr.b].forEach((sid) => { io.to(sid).emit('trdLock', { tid: tr.id, give: tr.offer[sid].items, get: tr.offer[trdOther(tr, sid)].items }); });
+  [tr.a, tr.b].forEach((sid) => { io.to(sid).emit('trdLock', { tid: tr.id, give: tr.offer[sid].items, get: bgOffer(tr.offer[trdOther(tr, sid)]).items }); });
   tr.lockTimer = setTimeout(() => { tr.lockTimer = null; const m = 'トレードの準備に時間がかかりすぎたので、取りやめました'; trdEnd(tr, { [tr.a]: m, [tr.b]: m }); }, TRD_LOCK_TIMEOUT_MS);
 }
 async function trdFinish(tr) {
@@ -4788,7 +4881,7 @@ async function trdFinish(tr) {
     pa = Number(j.aPoint); pb = Number(j.bPoint);
   }
   if (tr.dead) return;
-  trdDrop(tr);
+  trdDrop(tr); [[a, b, ob.items], [b, a, oa.items]].forEach((q) => (q[2] || []).forEach((it) => { if (!BG_RE.test(it.id)) return; it.n = 1; it.id = bgFix(it.id, players[q[1]], q[1]); if (players[q[0]]) bgOwn(it.id, players[q[0]], q[0]); }));   // ★ver.77：中身ごと、相手の物になる
   [[a, b, ob.items], [b, a, oa.items]].forEach((q) => (q[2] || []).forEach((it) => { if (it.k === 'w') { msLend(players[q[0]], it.id, msStageOf(players[q[1]], it.id)); if (players[q[1]] && players[q[1]].lent) delete players[q[1]].lent[it.id]; } }));   // ★ver.68：⭐
   io.to(a).emit('trdDone', { tid: tr.id, get: ob.items, kpGet: ob.kp, kpGive: oa.kp, point: pa });
   io.to(b).emit('trdDone', { tid: tr.id, get: oa.items, kpGet: oa.kp, kpGive: ob.kp, point: pb });
@@ -4843,7 +4936,7 @@ io.on('connection', (socket) => {
   };
 
   // 「新しいサーバーです」と知らせる（クライアントは、これが届いた時だけ、新しい機能を使います）
-  socket.emit('fxServerInfo', { v: SERVER_VERSION, nChests: FX_NCHEST_COUNT, blocks: true, blockMax: 0, restoreMs: FX_MAP_RESTORE_MS, drops: true, dig: DIG_ON, digV: 2, digHalf: DIG_HALF, digRestoreMs: DIG_RESTORE_MS, x100: 1, xm: IS_MAIN ? 1 : 0 });   // blocks＝ブロック対応／drops＝ドロップアイテム対応
+  socket.emit('fxServerInfo', { v: SERVER_VERSION, nChests: FX_NCHEST_COUNT, blocks: true, blockMax: 0, restoreMs: FX_MAP_RESTORE_MS, drops: true, dig: DIG_ON, digV: 2, digHalf: DIG_HALF, digRestoreMs: DIG_RESTORE_MS, x100: 1, xm: IS_MAIN ? 1 : 0, bag: 1 });   // blocks＝ブロック対応／drops＝ドロップアイテム対応
   socket.emit('fxWorldInfo', pubInfo());
 
     async function fxOwnerRefresh(fresh) {   // いまこの接続の人が Owner かを、GASで確かめて、本人に知らせる（Admin かどうかも一緒に覚える）
@@ -4901,6 +4994,7 @@ io.on('connection', (socket) => {
       fxCheatLog(p, 'ダメージ無効（不正アイテム）', wid + '／' + tag, WCFG.name);
       return true;
     }
+    if (BX_ANY.test(wid)) { if (BX_OK.test(wid)) return false; if (fxRate(p, 'uidFake', 0.02, 2)) fxCheatLog(p, '作り物のアイテム', wid + '／' + tag, WCFG.name); return true; }   // ★ver.77
     if (UID_ANY.test(wid)) {   // ★ver.68：🔢 番号つきの物は、台帳にある番号だけ。「〇〇.好きな文字」は、いつも止めて記録する
       if (uidOk(wid)) return false; if (!UID_LOCK_RE.test(wid) && !UID_MAP_RE.test(wid) && fxRate(p, 'uidFake', 0.02, 2)) fxCheatLog(p, '作り物のアイテム', wid + '／' + tag, WCFG.name); return true;
     }
@@ -5069,6 +5163,7 @@ io.on('connection', (socket) => {
     p.pr = (d.pr && p.crouching) ? 1 : 0;              // ★ver.60：🫳 伏せ（他の人の画面でも伏せた姿）
     p.ad = d.ad ? 1 : 0;                              // ★ver.61：🔭 ズーム中（他の人の画面でも、両手で顔の前にかまえる）
     p.weaponId = String(d.weaponId || 'pistol').slice(0, 30);
+    if (BX_ANY.test(p.weaponId)) p.weaponId = bgMask(p.weaponId);   // ★ver.77：中身の番号は、ほかの人に見せない
     if (fxWeaponBlock(p, p.weaponId, 'updateState')) p.weaponId = 'pistol';   // ★ver.32：台帳にない武器は、ほかの人には見せない
     p.health = num(d.health, -1000, 1000, p.health);
     p.isGliding = !!d.isGliding; p.isParachuting = !!d.isParachuting;
@@ -5222,7 +5317,7 @@ io.on('connection', (socket) => {
     if (!p || !d || !Array.isArray(d.list) || !fxRate(p, 'dropSpawn', 3, 8)) return;
     const src = (d.src === 'death' || d.src === 'crate') ? d.src : 'trash';
     const recs = []; outMinus(p, d.list);   // ★ver.71：落とした物は、預かる一覧からすぐ消す
-    for (let i = 0; i < d.list.length && i < FX_DROP_PER_EVENT; i++) { if (!fxProtDropOk(socket, p, d.list[i], src)) continue; const r = fxDropClean(d.list[i], src, socket.id); if (r) { if (r.k === 'w') { r.wl = msStageOf(p, r.id); if (p.lent) delete p.lent[r.id]; } recs.push(r); } }   // ★ver.68：⭐
+    for (let i = 0; i < d.list.length && i < FX_DROP_PER_EVENT; i++) { if (!fxProtDropOk(socket, p, d.list[i], src)) continue; const r = fxDropClean(d.list[i], src, socket.id); if (r) { if (BG_RE.test(r.id)) { r.id = bgFix(r.id, p, socket.id); r.n = 1; } if (r.k === 'w') { r.wl = msStageOf(p, r.id); if (p.lent) delete p.lent[r.id]; } recs.push(r); } }   // ★ver.68：⭐
     if (!recs.length) return;
     fxDropMakeRoom(recs.length);
     const pub = recs.map((r) => { r.did = ++fxDropSeq; fxDrops.set(r.did, r); return fxDropPublic(r); });
@@ -5272,13 +5367,74 @@ io.on('connection', (socket) => {
     if (!r) return;
     if (Math.hypot(p.x - r.x, p.z - r.z) > FX_DROP_PICK_REACH || Math.abs(p.y - r.y) > FX_DROP_PICK_REACH + 4) return;   // 遠すぎる
     if (FX_PROT_RE.test(String(r.id || ''))) p.gotProt = { id: String(r.id).replace(/^item_/, ''), at: Date.now(), used: false };   // ★守るアイテムを拾った：入りきらなくて足元に戻す時だけ、すぐ落とせるように覚える
-    fxDrops.delete(did);
+    fxDrops.delete(did); if (BG_RE.test(r.id)) bgOwn(r.id, p, socket.id);   // ★ver.77：拾った人の物になる
     io.to(GAME_ROOM).emit('fxDropGone', { ids: [did] });
     if (r.k === 'w' && r.wl) { msLend(p, r.id, r.wl); p.wlAt = 0; }   // ★ver.68：⭐
     socket.emit('fxDropGot', { did: did, k: r.k, id: r.id, n: r.n, am: r.am, at: r.at, wl: r.wl | 0, s: r.s === socket.id ? 1 : 0 });
     if (r.src === 'death' && r.k === 'w' && r.s !== socket.id && players[r.s]) {   // 倒された人が落とした武器を、ほかの人が拾った → 落とした人に知らせる
       io.to(r.s).emit('weaponTaken', { weaponId: r.id, thiefName: p.name, fx21: true });
     }
+  });
+
+  // ==========================================
+  // 🎒 ★ver.77：持ち運びチェスト（中身を見る・入れる・出す・落とす・合体する）
+  // ==========================================
+  on('fxBag', (d) => {
+    const p = players[socket.id]; if (!p || !d || typeof d !== 'object') return; const op = String(d.op || ''), id = String(d.id || '').replace(/^item_/, '').slice(0, 24), q = Math.floor(Number(d.q)) || 0, now = Date.now(), m = BG_RE.exec(id), g = /^pbox([123])$/.exec(id), who = bgMe(p, socket.id);
+    const fail = (why) => socket.emit('fxBag', { op: 'no', of: op, id: id, q: q, why: why }), done = (o) => socket.emit('fxBag', bgLog(who, q, o)), of = (k) => bgOf(k, p, socket.id);
+    if (op === 'see') {   // 持っている物の、中身の数（なくなっていたら 0）
+      if (!BG.ready || !Array.isArray(d.ids) || !fxRate(p, 'bagSee', 1, 5)) return; const L = []; d.ids.slice(0, 90).forEach((x) => { x = String(x || '').replace(/^item_/, ''); if (!BG_RE.test(x)) return; const b = of(x), n = b ? b.it.length : 0; if (b && now - b.t > 86400000) { b.t = now; BG.dirty.add(bgShard(x)); bgSoon(60000); } L.push([x, n, n ? bgRow(b.it[n - 1]) : 0]); }); socket.emit('fxBag', { op: 'see', list: L }); return;
+    }
+    if (op === 'del') { if (fxRate(p, 'bagDel', 2, 10) && of(id) && !bgHere(id)) bgDel(id); return; }
+    if (op === 'chk') { if (!fxRate(p, 'bagChk', 4, 20)) return; const o = BG.log.get(who + '|' + q); socket.emit('fxBag', o || { op: 'no', of: 'chk', q: q, id: id, why: '' }); return; }   // 通信が切れた時：あの操作は、とどいていた？
+    if (!fxRate(p, 'bag', 14, 40)) return fail('少しゆっくり'); if (!BG.ready) return fail('サーバーが記録を読みこんでいます。少し待ってから、もう一度'); if (!(p.health > 0)) return fail('いまは使えません'); if (op !== 'get' && duelActive(socket.id)) return fail('決闘の間は使えません');
+    if (op === 'mix') {   // 4つを1つに：中身が入っている物は、新しいほうへ中身を移す
+      const lv = d.lv === 3 ? 3 : 2, ids = Array.from(new Set((Array.isArray(d.ids) ? d.ids : []).slice(0, 4).map((x) => String(x || '').replace(/^item_/, '')))).filter((x) => { const k = BG_RE.exec(x); return k && (k[1] | 0) === lv - 1; }), it = [];
+      if (ids.some(bgHere)) return fail('いま持っていない物がまざっています'); ids.forEach((x) => { const b = of(x); if (b) b.it.forEach((o) => { const s = o.k === 'i' ? it.find((e) => e.k === 'i' && e.id === o.id && e.n + o.n <= 999) : null; if (s) s.n += o.n; else it.push(Object.assign({}, o)); }); });
+      if (it.length > BG.cap[lv]) return fail('中身が入りきりません（合わせて ' + it.length + ' 個。入るのは ' + BG.cap[lv] + ' 個）'); const nid = it.length ? bgMake(lv, it, who) : 'pbox' + lv; ids.forEach((x) => { if (of(x)) bgDel(x); }); return done({ op: 'mixed', q: q, id: nid, ids: ids, it: it.map(bgRow), cap: BG.cap[lv] });
+    }
+    if (!m && !(g && op === 'put')) return fail('それは持ち運びチェストではありません'); if (m && bgHere(id)) return fail('それは、いま手元にありません');
+    const view = (k, ex) => { const b = of(k), z = BG_RE.exec(k); return Object.assign({ op: 'view', q: q, id: k, cap: BG.cap[z ? z[1] | 0 : 1], it: b ? b.it.map(bgRow) : [] }, ex || {}); };
+    if (op === 'get') { const b = of(id); if (b) b.t = now; socket.emit('fxBag', view(id, { of: 'get' })); return; }
+    if (op === 'put') {
+      const it = boxItemClean(d.it), lv = (m || g)[1] | 0; if (!it || /^(?:item_)?pbox/.test(it.id)) return fail(it ? '持ち運びチェストの中に、持ち運びチェストは入りません' : 'それは入れられません'); let b = m ? of(id) : null, nid = id;
+      const s = b && it.k === 'i' ? b.it.findIndex((o) => o.k === 'i' && o.id === it.id && o.n + it.n <= 999) : -1; if (s < 0 && b && b.it.length >= BG.cap[lv]) return fail('いっぱいです（' + BG.cap[lv] + '個まで）');
+      if (it.k === 'w') { it.wl = msStageOf(p, it.id); if (p.lent) delete p.lent[it.id]; } if (!b) { nid = bgMake(lv, [], who); b = BG.m.get(nid); }
+      if (s >= 0) { const o = b.it.splice(s, 1)[0]; o.n += it.n; b.it.push(o); } else b.it.push(it); b.t = now; bgTouch(nid); outMinus(p, [it]); return done(view(nid, { of: 'put', from: id }));
+    }
+    const b = of(id); if (!b || !b.it.length) return socket.emit('fxBag', view(id, { of: op }));
+    if (op === 'take') {
+      const i = Math.floor(Number(d.i)), it = b.it[i]; if (!it || it.id !== String(d.iid || '')) { fail('もうありません'); socket.emit('fxBag', view(id, { of: 'get', q: 0 })); return; } const n = it.k === 'i' ? Math.max(1, Math.min(it.n, Math.floor(Number(d.n)) || it.n)) : 1, o = Object.assign({}, it, { n: n }); if (n < it.n) it.n -= n; else b.it.splice(i, 1);
+      if (o.k === 'w' && o.wl) { msLend(p, o.id, o.wl); p.wlAt = 0; } b.t = now; const r = view(id, { of: 'take', got: bgRow(o) }); if (!b.it.length) bgDel(id); else bgTouch(id); return done(r);
+    }
+    if (op === 'pop') {   // Q：いちばん新しく入れた物を、足元に落とす
+      const x = Number(d.x), y = Number(d.y), z = Number(d.z); if (![x, y, z].every(Number.isFinite) || Math.hypot(x - p.x, z - p.z) > 5 || Math.abs(y - p.y) > 8) return fail('ここには落とせません'); const it = b.it.pop(), L = [], jit = () => round2((Math.random() - 0.5) * 0.6); let n = it.n;
+      do { const k = Math.min(99, n); n -= k; L.push({ did: 0, k: it.k, id: it.id, n: k, am: it.am | 0, at: it.at || '', x: round2(x + (L.length ? jit() : 0)), y: round2(y), z: round2(z + (L.length ? jit() : 0)), s: socket.id, src: 'trash', rare: 0, born: now, wl: it.wl | 0 }); } while (n > 0);
+      fxDropMakeRoom(L.length); const pub = L.map((r) => { r.did = ++fxDropSeq; fxDrops.set(r.did, r); return fxDropPublic(r); }); io.to(GAME_ROOM).emit('fxDropAdd', { list: pub }); b.t = now; const r = view(id, { of: 'pop', out: bgRow(it) }); if (!b.it.length) bgDel(id); else bgTouch(id); return done(r);
+    }
+  });
+  // ==========================================
+  // 🛡️ ★ver.77：防具たて（置く・部位ごとに取る／着せる・全部入れかえ・向き・こわす）
+  // ==========================================
+  on('fxStand', (d) => {
+    const p = players[socket.id]; if (!p || !d || typeof d !== 'object') return; const op = String(d.op || ''), q = Math.floor(Number(d.q)) || 0, no = (why) => socket.emit('fxStand', { op: 'no', of: op, q: q, why: why }), who = bgMe(p, socket.id), ok = (ex) => socket.emit('fxStand', bgLog(who, q, Object.assign({ op: 'ok', of: op, q: q }, ex || {})));
+    if (op === 'hello') { if (!fxRate(p, 'stHello', 0.3, 4)) return; socket.emit('fxStand', { op: 'list', list: Array.from(STANDS.values()).map(stPub) }); const k = landKey(p), L = IS_MAIN && k ? stBack.get(k) : null; if (L && L.length) { stBack.delete(k); stSave(); socket.emit('fxStand', { op: 'back', list: L }); } return; }
+    if (op === 'chk') { if (!fxRate(p, 'bagChk', 4, 20)) return; const o = BG.log.get(who + '|' + q); socket.emit('fxStand', o || { op: 'no', of: 'chk', q: q, why: '' }); return; }
+    if (!fxRate(p, 'stand', 7, 16)) return no('少しゆっくり'); if (!(p.health > 0) || duelActive(socket.id)) return no('いまは使えません'); if (IS_MAIN && !BG.ready) return no('サーバーが記録を読みこんでいます。少し待ってから、もう一度');
+    const pr = (a) => /5/.test(a) && !p.owner;   // プリズムは Owner だけ
+    if (op === 'put') {
+      const x = round2(Number(d.x)), y = round2(Number(d.y)), z = round2(Number(d.z)), a = String(d.a || ''); if (![x, y, z].every(Number.isFinite) || !/^[0-5]{4}$/.test(a) || pr(a)) return no('置けません'); const why = stWhyNot(p, x, y, z); if (why) return no(why); const k = landKey(p) || socket.id; let n = 0; STANDS.forEach((s) => { if (s.ok === k) n++; });
+      if (n >= ST_PER) return no('防具たては、1人 ' + ST_PER + ' 個まで置けます'); if (STANDS.size >= ST_MAX) return no('防具たてが多すぎて、もう置けません'); const s = { id: ++stSeq, x: x, y: y, z: z, r: (d.r | 0) & 7, a: a, ok: k, on: String(p.name || '？').slice(0, 24), at: Date.now(), b: stOn(x, y, z) ? 1 : 0 }; STANDS.set(s.id, s); stSend(s); return ok();
+    }
+    const s = STANDS.get(Math.floor(Number(d.id))); if (!s) return no('もうありません'); if (p.y >= NETHER_Y || !fxNear(p, s.x, s.y + 1, s.z, ST_REACH)) return no('遠すぎます。近づいてください'); const L = landAt(s.x, s.z), i = Math.floor(Number(d.i));
+    const set = (k, t) => { s.a = s.a.slice(0, k) + t + s.a.slice(k + 1); };
+    if (op === 'take' || op === 'wear' || op === 'swap') { if (L && !landCan(L, p, 'chest')) return no('ここは ' + L.on + ' さんの土地です（さわれません）'); }
+    else if (L && !landCan(L, p, 'build')) return no('ここは ' + L.on + ' さんの土地です（こわせません）');
+    if (op === 'take') { if (!(i >= 0 && i < 4)) return no(''); const t = s.a[i]; if (t === '0') return no('もうありません'); if (pr(t)) return no('この防具は、Owner だけが取れます'); set(i, '0'); stSend(s); return ok({ i: i, t: t | 0 }); }
+    if (op === 'wear') { const t = String(d.t); if (!(i >= 0 && i < 4) || !/^[1-5]$/.test(t) || pr(t) || pr(s.a[i])) return no('着せられません'); const o = s.a[i] | 0; set(i, t); stSend(s); return ok({ i: i, t: o }); }
+    if (op === 'swap') { const a = String(d.a || ''); if (!/^[0-5]{4}$/.test(a) || pr(a) || pr(s.a)) return no('入れかえられません'); const o = s.a; s.a = a; stSend(s); return ok({ a: o }); }
+    if (op === 'rot') { s.r = (s.r + 1) & 7; stSend(s); return ok(); }
+    if (op === 'brk') { if (pr(s.a)) return no('プリズムの防具がのっているので、Owner だけがこわせます'); const a = s.a; stDel(s); return ok({ a: a }); }
   });
 
   // ---- ★ver.49：土地 ----
@@ -5373,6 +5529,7 @@ io.on('connection', (socket) => {
     if (typeof x === 'string') { boxNo(key, x, back); return; }
     const it = boxItemClean(back);
     if (!it) { boxNo(key, 'それはチェストに入れられません', back); return; }
+    if (BG_RE.test(it.id)) { if (bgHere(it.id)) { boxNo(key, 'それは、いま手元にありません', null); return; } it.id = bgFix(it.id, p, socket.id); it.n = 1; }   // ★ver.77
     if (it.k === 'w') { it.wl = msStageOf(p, it.id); if (p.lent) delete p.lent[it.id]; } else { const m68 = UID_MAP_RE.exec(it.id), q68 = m68 && fxParseKey(key); if (q68 && LAND_ON && landAt(q68[0] + 0.5, q68[2] + 0.5)) maKeep(m68[1]); }   // ★ver.68：⭐🖼️
     const same = it.k === 'i' ? x.items.find((o) => o.k === 'i' && o.id === it.id && o.n + it.n <= 999) : null;
     if (same) same.n += it.n;
@@ -5386,8 +5543,8 @@ io.on('connection', (socket) => {
     const x = boxCheck(p, key);
     if (typeof x === 'string') { boxNo(key, x); return; }
     const i = Math.floor(Number(d && d.i)), it = x.items[i];
-    if (!it || (d.id && it.id !== String(d.id))) { boxNo(key, 'もうありません（だれかが先に取りました）'); socket.emit('fxBoxView', boxPub(key, x)); return; }
-    x.items.splice(i, 1); if (it.k === 'w' && it.wl) { msLend(p, it.id, it.wl); p.wlAt = 0; }   // ★ver.68：⭐
+    if (!it || (d.id && bgMask(it.id) !== bgMask(String(d.id)))) { boxNo(key, 'もうありません（だれかが先に取りました）'); socket.emit('fxBoxView', boxPub(key, x)); return; }
+    x.items.splice(i, 1); if (BG_RE.test(it.id)) bgOwn(it.id, p, socket.id); if (it.k === 'w' && it.wl) { msLend(p, it.id, it.wl); p.wlAt = 0; }   // ★ver.68：⭐
     socket.emit('fxBoxGot', { key: key, it: { k: it.k, id: it.id, n: it.n, am: it.am, at: it.at, wl: it.wl | 0 } });
     boxTell(key, x);
   });
@@ -6298,6 +6455,7 @@ on('fxInvis', async (d) => {
       if (k === 'w' && fxWeaponBlock(p, id, 'frame')) return res(false, 'それは飾れません');
       if (/^fx89_/.test(id) && !gdParse(id)) return res(false, 'その宝石は本物ではないみたいです');
       if (!uidOk(id)) return res(false, 'その番号の物は、ありません');   // ★ver.68：🔢
+      if (BG_RE.test(id) || (AS2_RE.test(id) && !/0000$/.test(id))) return res(false, '中身が入っているので飾れません（空にしてから飾ってね）');   // ★ver.77
       const lock = FRAME_LOCK_RE.test(id);
       frameSet(key, { k: k, id: id, am: Math.max(0, Math.min(99999, Number(d.am) | 0)), at: String(d.at || '').slice(0, 60), r: 0, by: fxOwnerKey(p, socket.id), byName: String(p.name || '').slice(0, 24), lock: lock, wl: k === 'w' ? msStageOf(p, id) : 0 }); if (k === 'w' && p.lent) delete p.lent[id]; if (L) { const m68 = UID_MAP_RE.exec(id); if (m68) maKeep(m68[1]); }   // ★ver.68：🖼️ 土地に飾った絵は、ずっと残す
       console.log('[🖼️額縁] ' + p.name + ' が ' + id + ' を飾った（' + key + '）' + (lock ? '・本人だけ取り出せる' : ''));
@@ -6795,7 +6953,7 @@ on('fxInvis', async (d) => {
     const p = players[socket.id];
     if (!p || !d || !Array.isArray(d.list) || !fxRate(p, 'cbInv', 2, 4)) return;
     if (!(p.cbUntil > Date.now())) return;
-    p.cbInv = cbInvClean(d.list);
+    p.cbInv = cbInvClean(d.list); p.cbInv.forEach((it) => { if (BG_RE.test(it.id)) { it.id = bgFix(it.id, p, socket.id); it.n = 1; } });   // ★ver.77
   });
   on('fxNick', async (d) => {   // ★ver.51：Owner だけ：/nick 名前（ほかの人から見える名前を、入り直すまで変える）・/nickoff
     const me = players[socket.id];
@@ -7076,6 +7234,7 @@ setInterval(() => {
   const adds = [];
 
   for (const did of gone) {
+    { const r77 = fxDrops.get(did), b77 = r77 && BG_RE.test(r77.id) && BG.m.get(r77.id); if (b77) { b77.t = now - BG.KEEP + 30 * 86400000; BG.dirty.add(bgShard(r77.id)); bgSoon(60000); } }   // ★ver.77：だれも拾わなかった物の中身は、30日で片づける
     fxDrops.delete(did);
   }
 
