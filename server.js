@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -85,6 +85,7 @@ const io = new Server(server, {
     if (ok && ipBanned(ipKey(ipOf(req)))) { if (IP_DEBUG_LOG) { const t2 = Date.now(); if (t2 - lastIpBlockLogAt > 3000) { lastIpBlockLogAt = t2; console.log('[IPBAN 接続拒否] key=' + ipKey(ipOf(req)).slice(0, 8)); } } cb(null, false); return; }   // ★IP BAN されたネットワークからは、つながらない
     cb(null, ok);
   },
+  pingInterval: 12000, pingTimeout: 20000,   // ★ver.76：切れたことに、早く気づく（前は最長45秒）
   perMessageDeflate: { threshold: 256, zlibDeflateOptions: { level: 3 }, concurrencyLimit: 10 }
 });
 
@@ -885,14 +886,14 @@ const TMWREF = { io: io, players: players, name: IS_MAIN ? 'メインワール�
 // ---------- ★ver.14：通信量を減らす道具 ----------
 const GAME_ROOM = 'fpsGame';            // ゲームに入っている人だけの「部屋」。位置の知らせは、この部屋の人にだけ送る（チャット用の接続には送らない）
 const BCAST_KEEPALIVE_MS = 3500;        // 前回と同じ内容の時は、この間隔(ms)に1回だけ送る（動いている間は、0.1秒ごとのまま）
-const HIDE_KEYS = { asNear: 1, asChAt: 1, asGaAt: 1, velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, farAt: 1, brkFrom: 1, landIn: 1, chatSp: 1, nickReal: 1, cbUntil: 1, cbSent: 1, cbInv: 1, cbJoin: 1, dgS: 1, dgOut: 1, dgNear: 1, dgGot: 1, lookSid: 1, gmUlt: 1, mineK: 1, rod: 1, blasts: 1, nukeShot: 1, uMis: 1, uBlk: 1, uOnce: 1, kits: 1, lent: 1, msS: 1, msH: 1, msP: 1, msAt: 1, wlW: 1, wlAt: 1 };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
+const HIDE_KEYS = { slp: 1, slz: 1, asNear: 1, asChAt: 1, asGaAt: 1, velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, farAt: 1, brkFrom: 1, landIn: 1, chatSp: 1, nickReal: 1, cbUntil: 1, cbSent: 1, cbInv: 1, cbJoin: 1, dgS: 1, dgOut: 1, dgNear: 1, dgGot: 1, lookSid: 1, gmUlt: 1, mineK: 1, rod: 1, blasts: 1, nukeShot: 1, uMis: 1, uBlk: 1, uOnce: 1, kits: 1, lent: 1, msS: 1, msH: 1, msP: 1, msAt: 1, wlW: 1, wlAt: 1 };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
 const round2 = (v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v);      // 1cm 単位
 const round3 = (v) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 : v);    // 向きは 0.001 単位
 function publicPlayers() {   // みんなに送る形（中身は players と同じで、内部用の項目を外し、数字を丸めたもの）
   const out = {};
   for (const sid of Object.keys(players)) {
     const p = players[sid], o = {};
-    if (p.invis) continue;
+    if (p.invis || p.slp) continue;   // ★ver.76：返事がない人は、出さない
     for (const k of Object.keys(p)) { if (!HIDE_KEYS[k]) o[k] = p[k]; }
     o.x = round2(p.x); o.y = round2(p.y); o.z = round2(p.z); o.yaw = round3(p.yaw); o.pitch = round3(p.pitch); o.health = round2(p.health);
     out[sid] = o;
@@ -2795,6 +2796,12 @@ function generateCrateLayout() {
   return list;
 }
 let onlineCrates = generateCrateLayout();
+// ★ver.76：🌺 ハワイの箱（防具が出る水色の箱）。撃つとこわれて、90秒たつと、ちがう場所に出る
+const HW_N = Math.max(4, Math.round(FIELD_HALF * FIELD_HALF / 13000)), HW_MS = 90000;   // 数（半径425なら14個）
+function hwIn(x, z) { try { return !!fxCity && fxCity.boxes.some((q) => x > q[0] - 1.2 && x < q[1] + 1.2 && z > q[4] - 1.2 && z < q[5] + 1.2 && q[3] > 1); } catch (e) { return false; } }   // 建物の中・すぐそば
+function hwFix() { let n = 0; onlineCrates.forEach((c) => { if (!c.hw || !c.alive || !hwIn(c.x, c.z)) return; const q = hwSpot(); c.x = q.x; c.z = q.z; n++; }); if (n) io.emit('crateUpdate', onlineCrates); }   // 街の建物が分かったら、建物の中の箱を外へ
+function hwSpot() { const H = FIELD_HALF; let x = 0, z = 0; for (let i = 0; i < 60; i++) { x = Math.round((Math.random() - 0.5) * H * 17) / 10; z = Math.round((Math.random() - 0.5) * H * 17) / 10; if (Math.hypot(x - ONLINE_TOWER.x, z - ONLINE_TOWER.z) < 22) continue; if (STATIC_OBSTACLES.some((o) => Math.abs(x - o.x) < o.hx + 1.2 && Math.abs(z - o.z) < o.hz + 1.2)) continue; if (hwIn(x, z)) continue; if (onlineCrates.some((c) => c.alive && Math.hypot(c.x - x, c.z - z) < (c.hw ? 50 : 5))) continue; break; } return { x: x, z: z }; }
+for (let i = 0; i < HW_N; i++) { const q = hwSpot(); onlineCrates.push({ id: 'hawaii_crate_' + i, x: q.x, z: q.z, isRare: false, hw: 1, alive: true }); }
 
 // ==========================================
 // 🤖 Bot（上に吹き飛ばされたら、重力で落ちてくる）
@@ -3953,7 +3960,7 @@ function outMinus(p, list) {   // 自分で落とした物は、預かる一覧�
 const CB_MS = 15000, CB_GRACE_MS = 300 * 1000;
 function cbOn() { return IS_MAIN || !!WCFG.pvp; }
 function cbTag(sid) {
-  const p = players[sid]; if (!p || !cbOn()) return;
+  const p = players[sid]; if (!p || !cbOn()) return; { const d76 = duelActive(sid); if (d76 && !d76.o.bet) return; }   // ★ver.76：練習の決闘では「戦闘中」にしない
   const now = Date.now(), was = p.cbUntil > now;
   p.cbUntil = now + CB_MS;
   if (!was || now - (p.cbSent || 0) >= 700) { p.cbSent = now; io.to(sid).emit('fxCombat', { ms: CB_MS, inv: was ? 0 : 1 }); }
@@ -3981,7 +3988,7 @@ function fxDropsAt(items, cx, cy, cz, src, sid, rare) {   // サーバーが落�
 function cbOnLeave(sid) {   // ★ver.71：自分で抜けた時だけ（回線切れ・kick は、上の outKeep が預かる）
   const p = players[sid]; if (!p || !cbOn()) return;
   if (!(p.cbUntil - 1000 > Date.now())) return;   // 画面の数字が 0 になっていたら、もう戦闘中ではない（通信の遅れの分、1秒おまけ）
-  if (duelActive(sid) || (!IS_MAIN && !WCFG.dropOnDeath)) return;
+  { const d76 = duelActive(sid); if ((d76 && !d76.o.bet) || (!IS_MAIN && !WCFG.dropOnDeath)) return; }   // ★ver.76：真剣勝負の途中で抜けたら、落とす
   if (Date.now() - (p.cbJoin || 0) < CB_GRACE_MS) return;   // 入ってすぐの保護（やられた時と同じ）
   const list = Array.isArray(p.cbInv) ? p.cbInv : []; list.forEach((it) => { if (it.k === 'w') it.wl = msStageOf(p, it.id); });   // ★ver.68：⭐
   if (list.length) fxDropsAt(list, p.x, p.y - 0.15, p.z, 'death', sid, false);
@@ -4830,6 +4837,7 @@ io.on('connection', (socket) => {
   const on = function (ev, fn) {
     socket.on(ev, guard(ev, function () {
       if (!FX_PRE_JOIN_OK[ev] && !players[socket.id]) return;   // ★ゲームに入っていない（本人確認が済んでいない）接続は、何もできない
+      if (SL_NO[ev] && players[socket.id] && players[socket.id].slp) return;   // ★ver.76：みんなから見えない間は、攻撃できない
       return fn.apply(this, arguments);
     }));
   };
@@ -4927,7 +4935,7 @@ io.on('connection', (socket) => {
     if (!d || !Array.isArray(d.b) || d.b.length < 1 || d.b.length > 4000 || ++fxCitySent > 4) return;
     const owner = await fxOwnerFast(false).catch(() => false);
     if (!owner && fxCity) return;
-    const n = fxCitySet(d.b, !owner);
+    const n = fxCitySet(d.b, !owner); if (n > 0) hwFix();   // ★ver.76
     console.log('[街] ' + ((me && me.name) || socket.id) + (owner ? '（Owner）' : '') + ' から建物の箱：' + (n < 0 ? '受け取りませんでした（真ん中をふさぐ箱あり）' : n + ' 個'));
   });
 
@@ -5054,7 +5062,7 @@ io.on('connection', (socket) => {
       p.velX = (x - p.x) / dtSec;
       p.velZ = (z - p.z) / dtSec;
     }
-    p.lastUpdateT = now;
+    p.lastUpdateT = now; if (p.slp) slWake(socket.id);   // ★ver.76
     p.x = x; p.y = y; p.z = z; p.yaw = yaw; ckPos(socket.id, x, y, z, now);   // ★ver.72：少し前までの場所
     p.pitch = num(d.pitch, -1.6, 1.6, 0);            // ★上下の向き（頭・武器が上を向く）
     p.crouching = !!d.crouching;                      // ★しゃがみ（他の人の画面でもしゃがむ）
@@ -5102,7 +5110,7 @@ io.on('connection', (socket) => {
     const target = players[tsid] || (FKM ? FKM.target(tsid) : null);   // ★ver.43：偽物プレイヤーにも当たる
     if (tsid === socket.id || (!target && Date.now() - (OUT.gone.get(tsid) || 0) < 15000)) return;   // ★ver.71：自分・抜けたばかりの人への当たりは、数えない（効果もない）
     if (!target) { ckBad(socket.id, attacker, 'ghost', String(d.weaponId || '')); return; }
-    if (duelActive(socket.id) !== duelActive(tsid)) return;   // 決闘場の中と外では、ダメージを出せない
+    { const d76 = duelActive(socket.id); if (d76 !== duelActive(tsid) || (d76 && d76.phase !== 'fight')) return; }   // 決闘場の中と外では、ダメージを出せない。★ver.76：ラウンドの間も
     if (players[tsid] && !duelActive(socket.id) && tmAlly(attacker, target)) { if (fxRate(attacker, 'tmFF', 0.4, 1)) socket.emit('fxTeamFF', { id: tsid }); return; }   // ★ver.64：👥 味方
     if (DOMS.length && (domPeace(attacker) || domPeace(target) || (!d.viaTurret && !PRO61[String(d.weaponId || '')] && domSplit(attacker, target)))) return;   // ★ver.67：🌀
     if (LAND_ON && lands.size) { const La = landAt(attacker.x, attacker.z), Lt = target.y < NETHER_Y ? landAt(target.x, target.z) : null; if ((La && !La.set.pvp) || (Lt && !Lt.set.pvp)) return; }   // ★ver.49：「中での攻撃なし」の土地
@@ -5154,6 +5162,7 @@ io.on('connection', (socket) => {
     if (FKM && FKM.has(tsid)) { FKM.hitBy(tsid, payload, socket.id, attacker.name, String(d.weaponId || '').slice(0, 30)); if (payload.air) FKM.airHit(tsid, payload.air); socket.to(GAME_ROOM).emit('playerHitFlash', { targetId: tsid }); return; }   // ★ver.43：偽物プレイヤー（体力はサーバーが持つ）
     if (dmg > 0 && !fxInSafeTower(target) && target.health > 0) { cbTag(tsid); if (!viaT) cbTag(socket.id); }   // ★ver.51：⚔️ 戦闘中（なぐった人・なぐられた人。台座の弾は、なぐられた人だけ）
     target.lastHitBy = { sid: socket.id, at: now, w: String(d.weaponId || '').slice(0, 30) };   // 「だれに倒されたか」の確認に使う（★どの武器かも覚える：キログ用）
+    if (dmg > 0) dlHit(socket.id, dmg, target);   // ★ver.76
     io.to(tsid).emit('youWereHit', payload);
     const fl72 = () => { socket.to(GAME_ROOM).emit('playerHitFlash', { targetId: tsid }); }; if (target.weaponId === 'shield') gdWait(tsid, socket.id, now, fl72); else fl72();   // ★ver.72：🛡️ 盾を持っている人は、防いだかどうかの返事を待つ
   });
@@ -5427,6 +5436,7 @@ const wb65 = String(d.weaponId || ''); let dmgIn = num(d.damage, 0, 550, 0); con
     crate.alive = false;
     { const bp = players[socket.id]; if (bp) bp.crateAt = Date.now(); if (bp && crate.isRare && Math.hypot(bp.x - crate.x, bp.z - crate.z) < 90) vhDraw(socket.id, 'rare'); }   // ★ver.65：レアな箱 → 戦闘機・戦車の抽選   // ★箱をこわした：すぐあとの「箱の落とし物」に、守るアイテムを出していい（1回だけ）
     io.emit('crateUpdate', onlineCrates);
+    if (crate.hw) { vhDraw(socket.id, 'hawaii'); setTimeout(() => { const q = hwSpot(); crate.x = q.x; crate.z = q.z; crate.alive = true; io.emit('crateUpdate', onlineCrates); }, HW_MS); return; }   // ★ver.76：🌺
     if (crate.dg) { setTimeout(() => { crate.alive = true; io.emit('crateUpdate', onlineCrates); }, DG_CRATE_MS); return; }   // ★ver.51：試練の塔の箱は、同じ場所に戻る
     setTimeout(() => {
       const H = FIELD_HALF;
@@ -6953,62 +6963,9 @@ on('fxInvis', async (d) => {
     io.to(tsid).emit('whisperRecv', { from: me.name, text: text });
   });
 
-  // ---- ⚔️ 決闘 ----
-  on('duelAsk', (d) => {
-    const me = players[socket.id];
-    if (!me || !d || !fxRate(me, 'duelAsk', 0.2, 3)) return;
-    const reply = (t) => socket.emit('duelMsg', { text: t });
-    const tn = String(d.targetName || '').trim().toLowerCase();
-    let tsid = null;
-    for (const s in players) { if (s !== socket.id && String(players[s].name || '').toLowerCase() === tn) { tsid = s; break; } }
-    let T = tsid ? players[tsid] : null;
-    if (!tsid && FKM) { const fk = FKM.byName(tn); if (fk) { tsid = fk.pid; T = fk; } }   // ★ver.45：偽物プレイヤー → 返事をしない人と同じに時間切れになる
-    if (!tsid) { socket.emit('duelEnd', { reason: 'cancel' }); return reply('その人は、いまオンラインにいません'); }
-    if (!(me.health > 0) || !(T.health > 0)) { socket.emit('duelEnd', { reason: 'cancel' }); return reply('やられている人とは決闘できません'); }
-    if (duelOf.has(socket.id)) return reply('いま決闘中（または申し込み中）です');
-    if (duelOf.has(tsid)) { socket.emit('duelEnd', { reason: 'cancel' }); return reply(T.name + ' は、ほかの決闘中（または申し込み中）です'); }
-    const du = { id: ++duelSeq, a: socket.id, b: tsid, bName: T.name, phase: 'invite', backs: {}, winner: null, inviteT: null, lootT: null };
-    duels.set(du.id, du); duelOf.set(du.a, du); duelOf.set(du.b, du);
-    du.inviteT = setTimeout(() => {
-      if (du.phase !== 'invite') return;
-      if (players[du.a]) { io.to(du.a).emit('duelMsg', { text: (players[du.b] ? players[du.b].name : du.bName || '相手') + ' から返事がなかったので、申し込みは取り消されました' }); io.to(du.a).emit('duelEnd', { reason: 'cancel' }); }
-      if (players[du.b]) io.to(du.b).emit('duelEnd', { reason: 'cancel' });
-      duelClear(du);
-    }, DUEL_INVITE_MS);
-    io.to(tsid).emit('duelInvite', { from: me.name, ms: DUEL_INVITE_MS });
-    reply(T.name + ' に決闘を申し込みました（60秒。取り消すなら /back）');
-  });
-  on('duelReply', (d) => {
-    const du = duelOf.get(socket.id);
-    if (!du || du.phase !== 'invite' || du.b !== socket.id) return;
-    clearTimeout(du.inviteT);
-    if (!d || !d.accept || !players[du.a] || !players[du.b]) {
-      if (players[du.a]) { io.to(du.a).emit('duelMsg', { text: (players[du.b] ? players[du.b].name : '相手') + ' に断られました' }); io.to(du.a).emit('duelEnd', { reason: 'cancel' }); }
-      io.to(du.b).emit('duelEnd', { reason: 'cancel' });
-      duelClear(du); return;
-    }
-    du.phase = 'fight';
-    io.to(du.a).emit('duelStart', { side: 0, opp: players[du.b].name });
-    io.to(du.b).emit('duelStart', { side: 1, opp: players[du.a].name });
-  });
-  on('duelBack', () => {
-    const me = players[socket.id], du = duelOf.get(socket.id);
-    if (!me || !du || !fxRate(me, 'duelBack', 1, 5)) return;
-    if (du.phase === 'invite') {       // 申し込んだ人が取り消す
-      if (du.a !== socket.id) return;
-      clearTimeout(du.inviteT);
-      io.to(du.b).emit('duelEnd', { reason: 'cancel' }); socket.emit('duelEnd', { reason: 'cancel' }); socket.emit('duelMsg', { text: '申し込みを取り消しました' });
-      duelClear(du); return;
-    }
-    if (du.phase === 'fight') {        // 戦い中は、2人とも /back で中断
-      du.backs[socket.id] = true;
-      const o = duelOther(du, socket.id);
-      if (du.backs[o]) { duelFinish(du, 'abort'); return; }
-      io.to(o).emit('duelMsg', { text: me.name + ' が中断を希望しています。同意するなら /back' });
-      return;
-    }
-    if (du.phase === 'loot' && du.winner === socket.id) duelFinish(du, 'back');   // 拾うタイム：勝った人は /back で帰れる
-  });
+  // ---- ⚔️ 決闘（★ver.76：作り直し） ----
+  on('dl', (d) => dlOn(socket.id, d));
+  on('duelAsk', () => { const p = players[socket.id]; if (!p || !fxRate(p, 'duelAsk', 0.2, 3)) return; socket.emit('duelEnd', { reason: 'cancel' }); socket.emit('duelMsg', { text: '決闘が新しくなりました。ページを読みなおしてから、もう一度どうぞ' }); });   // 前の画面のままの人
 
   // ---- 懸賞金のおしらせ（お金のやりとりは GAS で行う。ここは「知らせを配る」だけ）----
   on('bountyEvent', (d) => {
@@ -7062,14 +7019,14 @@ on('fxInvis', async (d) => {
     try { if (players[socket.id] && players[socket.id].rod) io.to(GAME_ROOM).emit('fxRod', { op: 'end', sid: socket.id }); TNTS.forEach((t, id) => { if (t.sid === socket.id) { TNTS.delete(id); io.to(GAME_ROOM).emit('fxTnt', { op: 'gone', id: id }); } }); } catch (e) {}   // ★ver.58
     try { crGone(socket.id, 'left'); CRX.delete(socket.id); proHave.delete(socket.id); proShots.delete(socket.id); domEndBy(socket.id); } catch (e) { console.error('[carry]', e); }   // ★ver.61：🧤
     try { hlLeft(socket.id); } catch (e) { console.error('[heli]', e); }   // ★ヘリに乗っていた／持っていたなら、後始末
-        fxrFreeRider(socket.id);   // ★乗っていたトロッコを空きにする
+    try { fxrFreeRider(socket.id); } catch (e) { console.error('[rail]', e); }   // ★乗っていたトロッコを空きにする
     if (fxPlaneSids.delete(socket.id)) io.to(GAME_ROOM).emit('plGone', { sid: socket.id, boom: 0 });
     if (fxPetLast.delete(socket.id)) io.to(GAME_ROOM).emit('petGone', { sid: socket.id });   // ★ver.38：ペットも消す
     if (fxCarLast.delete(socket.id)) io.to(GAME_ROOM).emit('carGone', { sid: socket.id });   // ★ver.36
     { const ps = fxCarSeat.get(socket.id); if (ps) { fxCarSeat.delete(socket.id); io.to(ps).emit('carKick', {}); } for (const [o, p2] of fxCarSeat) if (p2 === socket.id) { fxCarSeat.delete(o); io.to(o).emit('carPs', { ps: '' }); } }   // ★ver.37：助手席の後片付け
     try { if (!outKeep(socket.id, reason)) cbOnLeave(socket.id); } catch (e) { console.error('[combat]', e); }   // ★ver.51：戦闘中に抜けた → 持ち物がその場に落ちる（★ver.71：自分で抜けた時だけ）
     try { duelLeft(socket.id); } catch (e) { console.error('[duel]', e); }
-    const tk64 = players[socket.id] ? tmKeyOf(players[socket.id]) : '';
+    let tk64 = ''; try { tk64 = players[socket.id] ? tmKeyOf(players[socket.id]) : ''; } catch (e) {}   // ★ver.76：どこかで失敗しても、名簿からは必ず消す
     delete players[socket.id];
     if (tk64) { try { tmBye(tk64); } catch (e) { console.error('[team]', e); } }   // ★ver.64
     io.emit('playerLeft', { id: socket.id });
@@ -7107,10 +7064,7 @@ setInterval(() => {
   const redo = [];
 
   for (const [did, r] of fxDrops) {
-    // 高さではなく、決闘場の範囲内かどうかで判定
-    const duel =
-      Math.abs(r.x - DUEL_CX) <= DUEL_HALF &&
-      Math.abs(r.z - DUEL_CZ) <= DUEL_HALF;
+    const duel = r.y > DL_LOW && r.y < DL_TOP;   // ★ver.76：空の上の決闘場
 
     if (now - r.born >= (duel ? DUEL_LOOT_MS : FX_DROP_LIFETIME_MS)) {
       gone.push(did);
@@ -7388,46 +7342,109 @@ setInterval(() => {   // ボス・ダンジョンの Bot のAI（0.2秒ごと）
   }
 }, 200);
 
-// ===== ⚔️ 決闘（/duel） =====
-const DUEL_INVITE_MS = 60 * 1000;      // 申し込みの有効時間
-const DUEL_LOOT_MS = 5 * 60 * 1000;    // 勝ったあと、落とし物を拾える時間
-const DUEL_CX = 60;
-const DUEL_CZ = -60;
-const DUEL_HALF = 21;             // 決闘場の高さ（クライアントの F47_Y=300 より少し下。この高さより上の落とし物は、5分間残す）
-const duels = new Map();               // 番号 → 決闘
-const duelOf = new Map();              // 人(socket.id) → 決闘
+// ===== ⚔️ ★ver.76：決闘（/duel を作り直し） =====
+//   ・会場は、空の上の別の場所に6つ（形は、2人のゲームの画面が作る）。同時に6組まで戦える
+//   ・ラウンド制。時間・得点・勝ち負けは、ここが決める。戦っていない時（準備・ラウンドの間）は、ダメージが通らない
+//   ・ふつうは持ち物が減らない練習試合。「真剣勝負」だけ、負けた人が持ち物を落とす
+const DL_SLOT = [[-240, -240], [0, -240], [240, -240], [-240, 240], [0, 240], [240, 240]], DL_LOW = 560, DL_TOP = 760;   // 会場のまん中（x, z）と、落とし物を「決闘場の物」とみなす高さ
+const DL_MAPS = ['shrine', 'harbor', 'dojo', 'roof', 'snow'], DL_KITS = ['assault', 'shotgun', 'sniper', 'pistol', 'blade'];
+const DL_T = { inv: 45000, load: 30000, count: 3600, round: 110000, gap: 4300, last: 2700, over: 45000, loot: 180000, quiet: 9000 };   // 申し込み・読みこみ・はじまる前・1ラウンド・間・最後・結果・拾う時間・返事がない時間（ms）
+const DUEL_LOOT_MS = DL_T.loot + 20000;
+const duels = new Map(), duelOf = new Map(), dlRec = new Map(), dlNo = new Map();   // 番号 → 決闘 ／ 人 → 決闘 ／ 2人の対戦成績 ／ 断られた後の待ち時間
 let duelSeq = 0;
+const dlSend = (sid, op, o) => { if (players[sid]) io.to(sid).emit('dl', Object.assign({ op: op }, o || {})); }, dlBoth = (d, op, f) => [d.a, d.b].forEach((s, i) => dlSend(s, op, typeof f === 'function' ? f(i) : f));
+const dlName = (d, i) => { const p = players[i ? d.b : d.a]; return p ? p.name : i ? d.bn : d.an; }, dlMy = (L, i) => (i ? [L[1], L[0]] : L.slice());
 function duelOther(d, sid) { return d.a === sid ? d.b : d.a; }
-function duelActive(sid) { const x = duelOf.get(sid); return x && x.phase !== 'invite' ? x : null; }   // 決闘場にいる（戦い中・拾うタイム）ならその決闘
-function duelClear(d) {
-  clearTimeout(d.inviteT); clearTimeout(d.lootT); duels.delete(d.id);
-  if (duelOf.get(d.a) === d) duelOf.delete(d.a);
-  if (duelOf.get(d.b) === d) duelOf.delete(d.b);
+function duelActive(sid) { const x = duelOf.get(sid); return x && x.phase !== 'inv' ? x : null; }   // 決闘場にいるなら、その決闘
+function duelFree(d, sid) { if (duelOf.get(sid) === d) { duelOf.delete(sid); io.to(sid).emit('duelEnd', { reason: 'cancel' }); if (players[sid]) cbClear(sid); } }   // duelEnd：チームの画面（味方に当たるか）用の合図
+function duelClear(d) { clearTimeout(d.tm); duels.delete(d.id); duelFree(d, d.a); duelFree(d, d.b); d.phase = 'done'; }
+function dlWhy(sid, me) {   // いま決闘できない理由（なければ ''）
+  const p = players[sid]; if (!p || !(p.health > 0)) return me ? 'やられている間は、決闘できません' : 'その人は、やられています'; const w = cbTime(p) > 0 ? '戦闘中' : p.y >= NETHER_Y ? '煉獄にいる間' : DG && dgInB(p.x, p.z, 0) ? '試練の塔にいる間' : vhRide(sid) || CRA.has(sid) || CRB.has(sid) ? '乗り物に乗っている間' : ''; return !w ? '' : me ? w + 'は、決闘できません' : 'その人は、いま決闘できません';
 }
-function duelFinish(d, reason) {       // reason: back／abort／time／left
-  const sids = d.phase === 'loot' ? [d.winner] : [d.a, d.b];
-  sids.forEach((s) => { if (players[s]) io.to(s).emit('duelEnd', { reason: reason }); });
-  duelClear(d);
+function dlAsk(sid, d) {
+  const me = players[sid], no = (t) => { dlSend(sid, 'off', { t: t }); }; if (!IS_MAIN && !WCFG.pvp) return no('このサーバーは、PvP がオフです'); if (duelOf.has(sid)) return no('いま、決闘中（または申し込み中）です');
+  const to = String(d.to || ''), nm = to.trim().toLowerCase(); let t = players[to] && to !== sid ? to : ''; if (!t) for (const s in players) if (s !== sid && String(players[s].name || '').toLowerCase() === nm) { t = s; break; }
+  let T = t ? players[t] : null; if (!t && FKM) { const f = FKM.has(to) ? FKM.target(to) : FKM.byName(nm); if (f) { t = FKM.has(to) ? to : f.pid; T = f; } } if (!t || !T) return no('その人は、いまオンラインにいません');   // 偽物プレイヤーは、返事をしない人と同じ
+  let w = dlWhy(sid, true); if (w) return no(w); if (players[t]) { w = dlWhy(t, false); if (w) return no(w); } if (duelOf.has(t)) return no(T.name + ' は、ほかの決闘中（または申し込み中）です');
+  const nk = sid + '|' + t; if ((dlNo.get(nk) || 0) > Date.now()) return no('断られたばかりです。少し待ってから、もう一度どうぞ');
+  const n = Math.floor(Number(d.n)), o = { map: DL_MAPS.includes(d.map) ? d.map : 'auto', kit: DL_KITS.includes(d.kit) || d.kit === 'own' ? d.kit : 'random', n: n >= 1 && n <= 3 ? n : 2, bet: d.bet && (IS_MAIN || WCFG.dropOnDeath) ? 1 : 0 }; if (o.bet) o.kit = 'own';   // 真剣勝負は、自分の持ち物で戦う
+ 
+  const du = { id: ++duelSeq, a: sid, b: t, an: me.name, bn: T.name, o: o, phase: 'inv', slot: -1, tm: null }; duels.set(du.id, du); duelOf.set(sid, du); duelOf.set(t, du);
+  du.tm = setTimeout(() => { dlSend(du.a, 'off', { t: du.bn + ' から返事がなかったので、申し込みは取り消されました' }); dlSend(du.b, 'off', {}); duelClear(du); }, DL_T.inv);
+  dlSend(t, 'inv', { from: me.name, o: o, ms: DL_T.inv }); dlSend(sid, 'asked', { to: T.name, o: o, ms: DL_T.inv });
 }
-function duelOnDeath(sid) {            // やられた人が出た（playerDied から呼ぶ）
-  const du = duelOf.get(sid);
-  if (!du || du.phase !== 'fight') return;
-  const w = duelOther(du, sid);
-  if (!players[w]) { duelClear(du); return; }
-  du.phase = 'loot'; du.winner = w; duelOf.delete(sid);
-  io.to(sid).emit('duelEnd', { reason: 'lose' });
-  io.to(w).emit('duelWin', { ms: DUEL_LOOT_MS });
-  du.lootT = setTimeout(() => duelFinish(du, 'time'), DUEL_LOOT_MS);
+function dlYes(d) {
+  const w = dlWhy(d.a, true) || dlWhy(d.b, true); if (w) { dlBoth(d, 'off', { t: '始められませんでした（どちらかが、' + w + '）' }); duelClear(d); return; }
+  const used = new Set(); duels.forEach((x) => { if (x !== d && x.slot >= 0) used.add(x.slot); }); d.slot = DL_SLOT.findIndex((q, i) => !used.has(i)); if (d.slot < 0) { dlBoth(d, 'off', { t: 'いま、決闘場がいっぱいです。少し待ってから、もう一度どうぞ' }); duelClear(d); return; }
+  clearTimeout(d.tm); d.mp = d.o.map === 'auto' ? DL_MAPS[Math.floor(Math.random() * DL_MAPS.length)] : d.o.map; d.phase = 'load'; dlZero(d); [d.a, d.b].forEach((s) => { cbClear(s); io.to(s).emit('duelStart', { v: 2 }); });
+  dlBoth(d, 'start', (i) => ({ side: i, opp: [i ? d.a : d.b, dlName(d, 1 - i)], map: d.mp, o: d.o, slot: d.slot, x: DL_SLOT[d.slot][0], z: DL_SLOT[d.slot][1] })); d.tm = setTimeout(() => { if (d.phase === 'load') dlBye(d, '会場の準備ができませんでした'); }, DL_T.load);
 }
-function duelLeft(sid) {               // 退出した（disconnect から呼ぶ）
-  const du = duelOf.get(sid);
-  if (!du) return;
-  if (du.phase === 'fight' || du.phase === 'invite') {
-    const o = duelOther(du, sid);
-    if (players[o]) { io.to(o).emit('duelMsg', { text: '相手が退出したので、決闘は終わりました' }); io.to(o).emit('duelEnd', { reason: du.phase === 'fight' ? 'left' : 'cancel' }); }
+function dlZero(d) { d.r = 0; d.w = [0, 0]; d.rs = []; d.dmg = [0, 0]; d.hit = [0, 0]; d.rdy = [0, 0]; d.again = [0, 0]; d.dn = ['', '']; d.k = ''; }
+function dlRound(d) {
+  clearTimeout(d.tm); d.phase = 'count'; d.r++; d.dn = ['', '']; if (d.o.kit === 'random') { const L = DL_KITS.filter((x) => x !== d.k); d.k = L[Math.floor(Math.random() * L.length)]; } else d.k = d.o.kit;
+  dlBoth(d, 'round', (i) => ({ r: d.r, ms: DL_T.count, kit: d.k, w: dlMy(d.w, i) }));
+  d.tm = setTimeout(() => { d.phase = 'fight'; d.at = Date.now(); dlBoth(d, 'go', { ms: DL_T.round }); d.tm = setTimeout(() => { const a = players[d.a], b = players[d.b], x = ((a && a.health) || 0) - ((b && b.health) || 0); dlEnd(d, Math.abs(x) < 1 ? -1 : x > 0 ? 0 : 1, 'time'); }, DL_T.round); }, DL_T.count);
+}
+function dlDown(sid, why) {   // たおれた・場外に出た。ほとんど同時なら、引き分け
+  const d = duelOf.get(sid); if (!d || d.phase !== 'fight') return; const i = d.a === sid ? 0 : 1; if (d.dn[i]) return; d.dn[i] = why; if (!d.dn[1 - i]) setTimeout(() => { if (d.phase === 'fight') dlEnd(d, d.dn[0] && d.dn[1] ? -1 : d.dn[0] ? 1 : 0, d.dn[0] || d.dn[1]); }, 280);
+}
+function dlEnd(d, win, why) {
+  clearTimeout(d.tm); d.phase = 'gap'; if (win >= 0) d.w[win]++; d.rs.push([win, Date.now() - d.at, why]); dlBoth(d, 'end', (i) => ({ r: d.r, win: win < 0 ? 0 : win === i ? 1 : -1, why: why, w: dlMy(d.w, i) }));
+  const fin = Math.max(d.w[0], d.w[1]) >= d.o.n || d.r >= d.o.n * 2 + 2; d.tm = setTimeout(() => { if (fin) dlOver(d, d.w[0] === d.w[1] ? -1 : d.w[0] > d.w[1] ? 0 : 1, ''); else dlRound(d); }, fin ? DL_T.last : DL_T.gap);
+}
+function dlOver(d, win, why) {   // 試合の終わり。why：quit 降参 ／ left 抜けた ／ quiet 返事がない
+  if (d.phase === 'over' || d.phase === 'loot' || d.phase === 'done') return; clearTimeout(d.tm); d.phase = 'over'; d.again = [0, 0]; const a = players[d.a], b = players[d.b], L = win < 0 ? -1 : 1 - win;
+  let R = [0, 0]; if (a && b) { const k = [String(a.id), String(b.id)].sort(), key = k.join('|'), q = dlRec.get(key) || [0, 0], f = k[0] === String(a.id) ? 0 : 1; if (win >= 0) q[win === 0 ? f : 1 - f]++; dlRec.delete(key); dlRec.set(key, q); while (dlRec.size > 2000) dlRec.delete(dlRec.keys().next().value); R = f ? [q[1], q[0]] : q.slice(); }
+  const bet = d.o.bet && win >= 0 && why !== 'quiet'; dlBoth(d, 'over', (i) => ({ win: win < 0 ? 0 : win === i ? 1 : -1, why: why, w: dlMy(d.w, i), rs: d.rs.map((q) => [q[0] < 0 ? 0 : q[0] === i ? 1 : -1, q[1], q[2]]), dmg: dlMy(d.dmg, i).map(Math.round), hit: dlMy(d.hit, i), rec: dlMy(R, i), bet: bet ? 1 : 0, ms: bet ? DL_T.loot : DL_T.over }));
+  if (win >= 0) io.to(GAME_ROOM).emit('dlNews', { a: dlName(d, win), b: dlName(d, L), w: [d.w[win], d.w[L]], m: d.mp, q: why });
+  if (bet) { d.phase = 'loot'; const s = L ? d.b : d.a; dlSend(s, 'die', { by: L ? d.a : d.b, n: dlName(d, win) }); setTimeout(() => duelFree(d, s), 4000); d.tm = setTimeout(() => dlBye(d, ''), DL_T.loot); } else d.tm = setTimeout(() => dlBye(d, ''), DL_T.over);
+  if (why === 'quiet') { const s = L ? d.b : d.a; dlSend(s, 'bye', { t: '返事がとぎれたので、決闘は終わりました' }); duelFree(d, s); }
+}
+function dlBye(d, t) { [d.a, d.b].forEach((s) => { if (duelOf.get(s) === d) dlSend(s, 'bye', { t: t || '' }); }); duelClear(d); }
+function dlLeave(sid) {   // 結果を見たあと、もどる
+  const d = duelOf.get(sid); if (!d) return; const o = duelOther(d, sid); dlSend(sid, 'bye', {}); duelFree(d, sid); if (duelOf.get(o) === d) dlSend(o, 'gone', { t: '相手は、元の場所にもどりました' }); else duelClear(d);
+}
+function dlHit(sid, dmg, tg) { const d = duelOf.get(sid); if (!d || d.phase !== 'fight') return; const i = d.a === sid ? 0 : 1; d.hit[i]++; d.dmg[i] += Math.min(dmg, Math.max(0, tg.health || 0)); }
+function duelOnDeath(sid) { const d = duelOf.get(sid); if (!d || d.phase === 'inv') return; if (d.phase === 'loot') duelFree(d, sid); else dlDown(sid, 'down'); }   // 本当にたおれた（真剣勝負の負け）
+function duelLeft(sid) {   // 退出した（disconnect から呼ぶ）
+  const d = duelOf.get(sid); if (!d) return; const o = duelOther(d, sid), i = d.a === sid ? 0 : 1;
+  if (d.phase === 'inv') { dlSend(o, 'off', { t: i ? '相手が退出したので、申し込みは取り消されました' : '' }); duelClear(d); return; }
+  if (d.phase === 'load') { duelOf.delete(sid); dlBye(d, '相手が退出したので、元の場所にもどりました'); return; }
+  if (d.phase !== 'over' && d.phase !== 'loot') { const w = d.w.slice(); dlOver(d, 1 - i, 'left'); void w; } duelOf.delete(sid); if (duelOf.get(o) === d) dlSend(o, 'gone', { t: '相手は、退出しました' }); else duelClear(d);
+}
+function dlOn(sid, d) {   // 画面からの知らせ
+  const me = players[sid]; if (!me || !d || typeof d !== 'object' || !fxRate(me, 'dl', 4, 14)) return; const op = String(d.op || ''), du = duelOf.get(sid), i = du && du.a === sid ? 0 : 1; if (op === 'ask') { if (fxRate(me, 'dlAsk', 0.25, 4)) dlAsk(sid, d); else dlSend(sid, 'off', { t: '少し待ってから、もう一度どうぞ' }); return; } if (!du) return;
+  if (op === 'yes') { if (du.phase === 'inv' && i === 1) dlYes(du); } else if (op === 'no') { if (du.phase !== 'inv') return; if (i === 1) { dlNo.set(du.a + '|' + du.b, Date.now() + 20000); while (dlNo.size > 500) dlNo.delete(dlNo.keys().next().value); } dlSend(duelOther(du, sid), 'off', { t: i === 1 ? me.name + ' に断られました' : '申し込みは取り消されました' }); dlSend(sid, 'off', { t: i === 1 ? '' : '申し込みを取り消しました' }); duelClear(du); }
+  else if (op === 'ready') { if (du.phase !== 'load') return; du.rdy[i] = 1; if (du.rdy[0] && du.rdy[1]) dlRound(du); } else if (op === 'down') dlDown(sid, d.w === 'out' ? 'out' : 'down');
+  else if (op === 'again') { if (du.phase !== 'over' || duelOf.get(duelOther(du, sid)) !== du) return; du.again[i] = 1; if (du.again[0] && du.again[1]) { clearTimeout(du.tm); const mp = du.mp; dlZero(du); if (du.o.map === 'auto') { const L = DL_MAPS.filter((x) => x !== mp); du.mp = L[Math.floor(Math.random() * L.length)]; } du.phase = 'load'; dlBoth(du, 're', { map: du.mp }); du.tm = setTimeout(() => { if (du.phase === 'load') dlBye(du, '会場の準備ができませんでした'); }, DL_T.load); } else dlSend(duelOther(du, sid), 'again', {}); }
+  else if (op === 'quit') { if (du.phase === 'inv') { dlOn(sid, { op: 'no' }); return; } if (du.phase === 'over' || du.phase === 'loot') { dlLeave(sid); return; } if (du.phase === 'load') { dlBye(du, '取りやめになりました'); return; } dlOver(du, 1 - i, 'quit'); }
+}
+if (IS_MAIN || WCFG.pvp) setInterval(() => {   // 急に画面が止まった人・体力が 0 のままの人
+  if (!duels.size) return; const now = Date.now(); duels.forEach((d) => { if (d.phase !== 'count' && d.phase !== 'fight' && d.phase !== 'gap') return; [d.a, d.b].forEach((s, i) => { const p = players[s]; if (!p || d.phase === 'over') return; if (now - (p.lastUpdateT || 0) > DL_T.quiet) dlOver(d, 1 - i, 'quiet'); else if (d.phase === 'fight' && now - d.at > 1500 && !(p.health > 0)) dlDown(s, 'down'); }); });
+}, 1000);
+
+// ===== 👻 ★ver.76：残像をなくす =====
+//   アプリごと消す・電源を切る・電波が切れる と、つながったままに見える時間があり（長いと45秒）、その間、体や乗り物が残っていた
+//   ・位置の知らせが SL_HIDE とだえたら、みんなの画面から消す（戦闘中は、戦闘が終わってから）。知らせがもどったら、また出す
+//   ・見えない間は、攻撃もできない ・つながりが無いのに名簿に残っている人は、すぐ片づける
+const SL_HIDE = 7000, SL_NO = { hitPlayer: 1, hitBot: 1, shotFired: 1, vhFx: 1, vhState: 1, breakCrate: 1, fxDropPick: 1, fxDropSpawn: 1, asUse: 1 };
+const slTo = (sid, ev, o) => { for (const s in players) if (s !== sid) io.to(s).emit(ev, o); };
+function slSleep(sid, now) {
+  const p = players[sid]; p.slp = now; lastPlayersJson = ''; if (vhLast.has(sid)) slTo(sid, 'vhGone', { sid: sid, boom: 0 }); if (fxPlaneSids.has(sid)) slTo(sid, 'plGone', { sid: sid, boom: 0 }); if (fxPetLast.has(sid)) slTo(sid, 'petGone', { sid: sid }); if (fxCarLast.has(sid)) slTo(sid, 'carGone', { sid: sid }); slTo(sid, 'playerLeft', { id: sid });
+}
+function slWake(sid) {
+  const p = players[sid]; if (!p || !p.slp) return; p.slp = 0; lastPlayersJson = ''; const v = vhLast.get(sid), a = fxPlaneLast.get(sid), b = fxPetLast.get(sid), c = fxCarLast.get(sid); setTimeout(() => { if (!players[sid] || players[sid].slp) return; if (p.skin) slTo(sid, 'fxSkinOf', { id: sid, png: p.skin, slim: !!p.skinSlim }); if (v && vhLast.has(sid)) slTo(sid, 'vhRemote', v.pay); if (a && fxPlaneLast.has(sid)) slTo(sid, 'plRemote', a); if (b && fxPetLast.has(sid)) slTo(sid, 'petRemote', b); if (c && fxCarLast.has(sid)) slTo(sid, 'carRemote', c); }, 250);
+}
+function slDrop(sid) {   // つながりが無いのに残っている人
+  console.log('[残像] ' + players[sid].name + ' を片づけました'); [() => vhGoneOf(sid, false), () => crGone(sid, 'left'), () => domEndBy(sid), () => hlLeft(sid), () => fxrFreeRider(sid), () => duelLeft(sid), () => trdLeft(sid), () => { const k = tmKeyOf(players[sid]); delete players[sid]; if (k) tmBye(k); }].forEach((f) => { try { f(); } catch (e) { console.error('[残像]', e && e.message); } });
+  delete players[sid]; [fxPlaneLast, fxPlaneSids, fxPetLast, fxCarLast, asV, CK, GDQ, CRX, proHave, proShots].forEach((m) => { try { m.delete(sid); } catch (e) {} }); ['plGone', 'petGone', 'carGone', 'vhGone'].forEach((ev) => io.to(GAME_ROOM).emit(ev, { sid: sid, boom: 0 })); io.emit('playerLeft', { id: sid });
+}
+setInterval(() => {
+  const now = Date.now(); for (const sid of Object.keys(players)) {
+    const p = players[sid], s = io.sockets.sockets.get(sid); if (!s || s.connected === false) { if (!p.slz) p.slz = now; else if (now - p.slz > 2500) slDrop(sid); continue; } p.slz = 0;
+    if (!p.slp && now - (p.lastUpdateT || p.cbJoin || now) > (p.lastUpdateT ? SL_HIDE : 25000) && !(p.cbUntil > now) && !duelActive(sid)) slSleep(sid, now);
   }
-  duelClear(du);
-}
+}, 1000);
 
 // ==========================================
 //  ★ver.34 の追加①：🎨 スプレー（銃ゲー）※ワールドの中（createWorld の最後）に入れる
