@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.77：🎒 持ち運びチェスト・🛡️ 防具たて（fx106 が必要） ／ ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.78：🪪 /nick 中に回線が切れても、本当の名前が Tab の一覧などに出ないように ／ ver.77：🎒 持ち運びチェスト・🛡️ 防具たて（fx106 が必要） ／ ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -351,6 +351,14 @@ function fxfSaveKey(mutes) { const m = mutes.get('x:file'); if (m && /^(admin|of
 //   ・偽物プレイヤーへのさそいは、返事をしない人と同じ（1分で時間切れ）
 // ==========================================
 const TM_MAX = 8, TM_TEAMS = 500, TM_INV_MS = 60000, TM_REQ_MS = 10 * 60000, TM_FLAG_MS = 10 * 60000;
+// 🪪 ★ver.78：/nick の名前を覚えておく（アカウント → 名前と時刻）。前は、回線が一瞬切れて つなぎ直しただけで、だまって本当の名前にもどっていた
+const NICKS = new Map(), NICK_MS = 12 * 3600000;
+function nickPut(id, n) { NICKS.delete(String(id)); if (n) NICKS.set(String(id), { n: n, at: Date.now() }); while (NICKS.size > 50) NICKS.delete(NICKS.keys().next().value); }
+function nickBack(p, id, players, sid) {   // 入った時：前の /nick の続きにする（同じ名前の人がいたら、うしろに数字をつける）
+  const q = NICKS.get(String(id)); if (!q) return; if (Date.now() - q.at > NICK_MS) { NICKS.delete(String(id)); return; }
+  const used = (n) => Object.keys(players).some((s) => s !== sid && players[s].id !== id && String(players[s].name || '').toLowerCase() === n.toLowerCase()); if (q.n.toLowerCase() === String(p.name).toLowerCase()) return;
+  let n = q.n; for (let i = 2; used(n) && i < 30; i++) n = q.n.slice(0, 14) + i; p.nickReal = p.name; p.name = n; q.at = Date.now();
+}
 const TM = { T: new Map(), of: new Map(), imp: new Set(), inv: [], req: [], W: new Set(), loaded: false, dirty: false, saving: false, set: null, t: null, tagT: null, seq: 0 };
 const tmLow = (s) => String(s == null ? '' : s).trim().toLowerCase();
 const tmKeyOf = (p) => tmLow(p && p.id);
@@ -368,7 +376,7 @@ function tmView(t, key, on) {   // その人に見せる形（deviceid は入れ
   return {
     id: t.id, name: t.name, tag: t.tag, c: t.c, e: t.e, rule: t.rule, ff: t.ff ? 1 : 0, note: t.note, kills: t.kills, made: t.made,
     me: (tmMem(t, key) || {}).i || '', boss: t.lead === key ? 1 : 0, can: tmCan(t, key) ? 1 : 0, max: TM_MAX,
-    mem: t.mem.map((m) => { const o = on.get(m.k), v = !!(o && !o.p.invis), here = v && me && o.w === me.w; return { i: m.i, n: v ? String(o.p.name || m.n).slice(0, 24) : m.n, k: m.kills, lead: t.lead === m.k ? 1 : 0, sub: m.sub ? 1 : 0, on: v ? 1 : 0, sid: here ? o.sid : '', w: v && !here ? o.w.name : '' }; }),
+    mem: t.mem.map((m) => { const o = on.get(m.k), v = !!(o && !o.p.invis && (!o.p.nickReal || m.k === key)), here = v && me && o.w === me.w; return { i: m.i, n: v ? String(o.p.name || m.n).slice(0, 24) : m.n, k: m.kills, lead: t.lead === m.k ? 1 : 0, sub: m.sub ? 1 : 0, on: v ? 1 : 0, sid: here ? o.sid : '', w: v && !here ? o.w.name : '' }; }),
     req: tmCan(t, key) ? tmReqs(t).map((r) => ({ i: r.i, n: r.n })) : [],
     flag: f ? { x: f.x, y: f.y, z: f.z, n: f.n, ms: f.until - now } : null
   };
@@ -382,7 +390,7 @@ function tmTags(w) { const o = {}; for (const sid in w.players) { const p = w.pl
 function tmTagsSoon() { if (TM.tagT) return; TM.tagT = setTimeout(() => { TM.tagT = null; TM.W.forEach((w) => { const d = tmTags(w), s = JSON.stringify(d); if (s === w.tagS) return; w.tagS = s; try { w.io.emit('fxTeamTags', { m: d }); } catch (e) {} }); }, 400); }
 function tmList() {
   const on = tmOnline(), L = [];
-  TM.T.forEach((t) => { let n = 0; t.mem.forEach((m) => { const o = on.get(m.k); if (o && !o.p.invis) n++; }); L.push({ id: t.id, name: t.name, tag: t.tag, c: t.c, e: t.e, n: t.mem.length, on: n, rule: t.rule, k: t.kills, note: t.note }); });
+  TM.T.forEach((t) => { let n = 0; t.mem.forEach((m) => { const o = on.get(m.k); if (o && !o.p.invis && !o.p.nickReal) n++; }); L.push({ id: t.id, name: t.name, tag: t.tag, c: t.c, e: t.e, n: t.mem.length, on: n, rule: t.rule, k: t.kills, note: t.note }); });
   L.sort((a, b) => (b.on > 0) - (a.on > 0) || b.k - a.k || b.n - a.n); return L.slice(0, 80);
 }
 function tmDirty(slow) { TM.dirty = true; if (TM.t && !slow) { clearTimeout(TM.t); TM.t = null; } if (!TM.t) TM.t = setTimeout(() => { TM.t = null; tmFlush().catch(() => {}); }, slow ? 180000 : 6000); }
@@ -437,7 +445,7 @@ function tmAlly(a, b) { const t = tmTeam(tmKeyOf(a)); return t && !t.ff && tmMem
 function tmHello(w, sid, quiet) {   // ゲームに入った時（quiet＝画面から聞かれただけ）
   const p = w.players[sid]; if (!p) return; const key = tmKeyOf(p), t = tmTeam(key);
   try { w.io.to(sid).emit('fxTeamTags', { m: tmTags(w) }); } catch (e) {}
-  if (t) { const m = tmMem(t, key), n = tmName(p); if (m.n !== n) { m.n = n; tmDirty(true); } tmPush(t); if (!p.invis && !quiet) tmNote(t, p.name + ' が来ました', key, 'on'); }
+  if (t) { const m = tmMem(t, key), n = tmName(p); if (m.n !== n) { m.n = n; tmDirty(true); } tmPush(t); if (!p.invis && !p.nickReal && !quiet) tmNote(t, p.name + ' が来ました', key, 'on'); }
   else { try { w.io.to(sid).emit('fxTeamMe', { t: null }); } catch (e) {} if (!quiet) tmImport(w, sid, p, key).catch(() => {}); }
   tmTagsSoon();
 }
@@ -495,7 +503,7 @@ function tmAct(w, sid, p, d) {   // ボタンを押した時の本体。返り�
     if (tmTeam(r.k)) { tmPush(t); return no(r.n + ' は、ほかのチームに入りました'); } if (!tmAdd(t, r.k, r.n)) { tmPush(t); return no('満員です（' + TM_MAX + '人）'); }
     TM.imp.add(r.k); tmJoined(t, r.k, r.n); tmTell(r.k, '「' + t.name + '」に入りました', 'in'); return ok(r.n + ' が入りました');
   }
-  if (a === 'leave') { const n = t.name; tmNote(t, String(p.name || nm) + ' がチームを抜けました', key); tmOut(t, key); return ok('「' + n + '」を抜けました', { gone: 1 }); }
+  if (a === 'leave') { const n = t.name; tmNote(t, nm + ' がチームを抜けました', key); tmOut(t, key); return ok('「' + n + '」を抜けました', { gone: 1 }); }
   if (a === 'kick') { if (!who || who === me) return no('その人は、チームにいません'); if (!can || who.k === t.lead || (who.sub && !boss)) return no('その人は、外せません'); const k = who.k, n = who.n; tmOut(t, k); tmGoneMe(k); tmTell(k, '「' + t.name + '」から外れました'); tmNote(t, n + ' がチームから外れました', key); return ok(n + ' を外しました'); }
   if (a === 'lead') { if (!boss) return no('リーダーだけができます'); if (!who || who === me) return no('その人は、チームにいません'); t.lead = who.k; who.sub = false; me.sub = true; tmDirty(); tmPush(t); tmNote(t, who.n + ' が新しいリーダーになりました', key); return ok(who.n + ' をリーダーにしました'); }
   if (a === 'sub') { if (!boss) return no('リーダーだけができます'); if (!who || who === me) return no('その人は、チームにいません'); who.sub = !who.sub; tmDirty(); tmPush(t); tmTell(who.k, who.sub ? '副リーダーになりました' : '副リーダーではなくなりました'); return ok(who.n + (who.sub ? ' を副リーダーにしました' : ' の副リーダーを外しました')); }
@@ -3967,7 +3975,7 @@ const outCap = (m, n) => { while (m.size > n) m.delete(m.keys().next().value); }
 function outPg(d) { const s = String((d && d.pg) || ''); return /^[a-f0-9]{24}$/.test(s) ? s : ''; }
 function outSame(k, pg) {   // 同じ画面からのつなぎ直しなら、その時の名前
   if (!pg) return null; const b = OUT.back.get(k); if (b && b.pg === pg && Date.now() - b.at < OUT_MS) return { n: b.name };
-  for (const s in players) { const o = OUT.pg.get(s); if (players[s].id === k && o && o.pg === pg) return { n: players[s].name }; } return null;
+  for (const s in players) { const o = OUT.pg.get(s); if (players[s].id === k && o && o.pg === pg) return { n: players[s].nickReal || players[s].name }; } return null;
 }
 function outBusy(k, pg) { for (const s in players) { const p = players[s], o = OUT.pg.get(s); if (p.id === k && o && o.pg !== pg && Date.now() - (p.lastUpdateT || p.cbJoin || 0) < 6000) return true; } return false; }   // ほかの画面で、いま遊んでいる
 function outDup(sid) {   // ほかの端末から入ったので、この接続を切る。戦闘中に何回もくり返す人は、抜けたのと同じ（1 を返す）
@@ -3978,11 +3986,11 @@ function outKeep(sid, reason) {   // 落ちた人を預かったら true（false
   const p = players[sid], o = OUT.pg.get(sid), now = Date.now(); OUT.pg.delete(sid); if (!p) return true; OUT.gone.set(sid, now); outCap(OUT.gone, 400);
   const r = String(reason || ''); if (r === 'client namespace disconnect' || (o && o.bye && now - o.bye < 15000)) return false;
   const k = String(p.id), left = p.cbUntil - 1000 > now && cbOn() && !duelActive(sid) ? p.cbUntil - now : 0;
-  const b = { at: now, pg: o ? o.pg : '', name: p.nickReal || p.name, join: p.cbJoin || now, x: p.x, y: p.y, z: p.z, hp: p.health, left: left, inv: left && Array.isArray(p.cbInv) ? p.cbInv.slice() : null };
+  const b = { at: now, pg: o ? o.pg : '', name: p.nickReal || p.name, pub: p.name, join: p.cbJoin || now, x: p.x, y: p.y, z: p.z, hp: p.health, left: left, inv: left && Array.isArray(p.cbInv) ? p.cbInv.slice() : null };
   if (left && !/^(server|forced)/.test(r)) {
     const c = (OUT.cuts.get(k) || []).filter((t) => now - t < 3600000); c.push(now); OUT.cuts.delete(k); OUT.cuts.set(k, c); outCap(OUT.cuts, 300);
     if (c.length > OUT_MAX && now - b.join >= CB_GRACE_MS && (IS_MAIN || WCFG.dropOnDeath)) setTimeout(() => {   // 何回もくり返す人：もどらなければ、抜けたのと同じ
-      if (OUT.back.get(k) !== b || !b.inv) return; const L = b.inv; b.inv = null; b.left = 0; if (L.length) fxDropsAt(L, b.x, b.y - 0.15, b.z, 'death', sid, false); io.to(GAME_ROOM).emit('fxCbLog', { name: b.name, n: L.length });
+      if (OUT.back.get(k) !== b || !b.inv) return; const L = b.inv; b.inv = null; b.left = 0; if (L.length) fxDropsAt(L, b.x, b.y - 0.15, b.z, 'death', sid, false); io.to(GAME_ROOM).emit('fxCbLog', { name: b.pub, n: L.length });
     }, OUT_WAIT);
   }
   OUT.back.delete(k); OUT.back.set(k, b); outCap(OUT.back, 300);
@@ -5099,6 +5107,8 @@ io.on('connection', (socket) => {
         weaponId: 'pistol', health: 100, armor: '0,0,0,0', costume: '', bcol: '', crouching: false,
         velX: 0, velZ: 0, lastUpdateT: 0, lastGodHitAt: 0, cbJoin: Date.now()
       };
+      nickBack(players[socket.id], rawId, players, socket.id);   // ★ver.78
+      if (players[socket.id].nickReal) setTimeout(() => { const q = players[socket.id]; if (q && q.nickReal) socket.emit('fxNickRes', { ok: true, msg: '🪪 いまも、ほかの人からは「' + q.name + '」に見えています（/nickoff で元にもどる）', name: q.name, nick: true, back: 1 }); }, 900);
       invSeen(rawId, ipKey(ipOf(socket.request)));   // ★ver.73：🎟️ 招待コード用の回線の印
       console.log('参加:', name);
             OUT.pg.set(socket.id, { pg: pg71, bye: 0 });   // ★ver.71
@@ -5115,7 +5125,7 @@ io.on('connection', (socket) => {
             return;
           }
           if (inf.name && !q.nickReal && inf.name.slice(0, 24) !== q.name) q.name = inf.name.slice(0, 24);   // ★ver.51：/nick 中は変えない
-          const nt = fxTokMake(rawId, q.name); if (nt) socket.emit('fxIdTok', { tok: nt });   // パスを新しくする（3日）
+          const nt = fxTokMake(rawId, q.nickReal || q.name); if (nt) socket.emit('fxIdTok', { tok: nt });   // パスを新しくする（3日）
         }).catch(() => {});
       } else if (info && info.verified && info.exists && !info.banned && !info.stale) { const nt = fxTokMake(rawId, name); if (nt) socket.emit('fxIdTok', { tok: nt }); }
       for (const s2 in players) { const o2 = players[s2]; if (s2 !== socket.id && o2 && o2.skin) socket.emit('fxSkinOf', { id: s2, png: o2.skin, slim: !!o2.skinSlim }); }   // ★ver.47：入っている人のスキン
@@ -6935,13 +6945,13 @@ on('fxInvis', async (d) => {
     const a = String(d.a || '').slice(0, 12), q = Math.floor(Number(d.q)) || 0, res = (r) => socket.emit('fxTeamRes', Object.assign({ q: q, a: a }, r));
     if (a === 'ping') {   // 目印（仲間だけに見える）
       const t = tmTeam(tmKeyOf(p)), x = Number(d.x), y = Number(d.y), z = Number(d.z), k = tmInt(d.k, 5, 0); if (!t || !Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z) || Math.hypot(x - p.x, y - p.y, z - p.z) > 500 || !fxRate(p, 'tmPing', 0.8, 4)) return;
-      const m = tmMem(t, tmKeyOf(p)); for (const s in players) if (tmMem(t, tmKeyOf(players[s]))) io.to(s).emit('fxTeamPing', { i: m.i, n: String(p.name || '').slice(0, 24), k: k, x: round2(x), y: round2(y), z: round2(z) });
+      const m = tmMem(t, tmKeyOf(p)); for (const s in players) if (tmMem(t, tmKeyOf(players[s]))) io.to(s).emit('fxTeamPing', { i: m.i, n: tmName(p), k: k, x: round2(x), y: round2(y), z: round2(z) });
       return;
     }
     if (a === 'chat') {   // チームだけのチャット（ほかのワールドの仲間にも届く）
       const t = tmTeam(tmKeyOf(p)), tx = tmText(d.t, 200); if (!t) return res({ ok: 0, msg: 'チームに入っていません' }); if (!tx) return;
       const m = muteOf(p); if (m) return res({ ok: 0, msg: 'ミュート中です（あと ' + muteLeft(m.until - Date.now()) + '）' }); if (!fxRate(p, 'tmChat', 1, 6)) return res({ ok: 0, msg: '少しゆっくり送ってください' });
-      const on = tmOnline(), me = tmMem(t, tmKeyOf(p)); t.mem.forEach((x) => { const o = on.get(x.k); if (o) tmSend(o, 'fxTeamMsg', { n: String(p.name || '').slice(0, 24), t: tx, i: me.i, c: t.c, tag: t.tag }); });
+      const on = tmOnline(), me = tmMem(t, tmKeyOf(p)); t.mem.forEach((x) => { const o = on.get(x.k); if (o) tmSend(o, 'fxTeamMsg', { n: tmName(p), t: tx, i: me.i, c: t.c, tag: t.tag }); });
       return;
     }
     if (!fxRate(p, 'team', 2, 12)) return res({ ok: 0, msg: '少し待ってから、もう一度押してください' });
@@ -6955,14 +6965,14 @@ on('fxInvis', async (d) => {
     if (!(p.cbUntil > Date.now())) return;
     p.cbInv = cbInvClean(d.list); p.cbInv.forEach((it) => { if (BG_RE.test(it.id)) { it.id = bgFix(it.id, p, socket.id); it.n = 1; } });   // ★ver.77
   });
-  on('fxNick', async (d) => {   // ★ver.51：Owner だけ：/nick 名前（ほかの人から見える名前を、入り直すまで変える）・/nickoff
+  on('fxNick', async (d) => {   // ★ver.51：Owner だけ：/nick 名前（ほかの人から見える名前を変える。/nickoff まで・長くて12時間）・/nickoff
     const me = players[socket.id];
     if (!me || !d || !fxRate(me, 'nick', 1, 5)) return;
     const reply = (ok, msg) => { tmBye(tmKeyOf(me)); return socket.emit('fxNickRes', { ok: !!ok, msg: String(msg).slice(0, 200), name: me.name, nick: !!me.nickReal }); };
     if (!(await fxOwnerFast(false))) { reply(false, 'Owner だけが使えます'); return; }
     if (d.off) {
       if (!me.nickReal) { reply(false, 'いまは /nick していません'); return; }
-      me.name = me.nickReal; me.nickReal = '';
+      me.name = me.nickReal; me.nickReal = ''; nickPut(me.id, '');
       reply(true, '🪪 名前を元にもどしました（' + me.name + '）'); return;
     }
     const nm = String(d.name || '').trim(), low = nm.toLowerCase();
@@ -6971,10 +6981,10 @@ on('fxInvis', async (d) => {
     for (const sid in players) { if (sid !== socket.id && String(players[sid].name || '').toLowerCase() === low) { reply(false, 'その名前の人がいます'); return; } }
     if (FKM && FKM.byName(low)) { reply(false, 'その名前の人がいます'); return; }
     if (!me.nickReal) me.nickReal = me.name;
-    if (low === String(me.nickReal).toLowerCase()) { me.name = me.nickReal; me.nickReal = ''; reply(true, '🪪 名前を元にもどしました（' + me.name + '）'); return; }
-    me.name = nm;
+    if (low === String(me.nickReal).toLowerCase()) { me.name = me.nickReal; me.nickReal = ''; nickPut(me.id, ''); reply(true, '🪪 名前を元にもどしました（' + me.name + '）'); return; }
+    me.name = nm; nickPut(me.id, nm);   // ★ver.78：つなぎ直しても、この名前のまま
     console.log('[nick] ' + me.nickReal + ' → ' + nm);
-    reply(true, '🪪 ほかの人から見える名前を「' + nm + '」にしました（/nickoff・入り直し・再読み込みで元にもどる）');
+    reply(true, '🪪 ほかの人から見える名前を「' + nm + '」にしました（回線が切れても、入り直しても このまま。/nickoff で元にもどる）');
   });
   on('fxLook', async (d) => {   // ★ver.51：Owner だけ：/lookplayer 名前（その人の視点を見る。位置は、ふつうに配っているものを使う）
     const me = players[socket.id];
