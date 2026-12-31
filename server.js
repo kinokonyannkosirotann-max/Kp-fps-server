@@ -1,5 +1,6 @@
+
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.79：🌙 月・🏷️ ショップチェスト・🔒 チェストの南京錠（fx110・gas_shop.gs と組み合わせる）／ ver.78：🪪 /nick 中に回線が切れても、本当の名前が Tab の一覧などに出ないように ／ ver.77：🎒 持ち運びチェスト・🛡️ 防具たて（fx106 が必要） ／ ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.80：🔑 土地の中の部屋（場所ごとに管理する人を決める。fx111 が必要）・🌙 月の基地の通路が ふさがっていたのを直した ／ ver.79：🌙 月・🏷️ ショップチェスト・🔒 チェストの南京錠（fx110・gas_shop.gs と組み合わせる）／ ver.78：🪪 /nick 中に回線が切れても、本当の名前が Tab の一覧などに出ないように ／ ver.77：🎒 持ち運びチェスト・🛡️ 防具たて（fx106 が必要） ／ ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -91,7 +92,7 @@ const io = new Server(server, {
 
 app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼働中です（ver.28・地面1ブロック掘り・BAN杖が個人サーバーにも・地面掘り・IP BAN強化・ヘリ／/hp／ボス／/tell／/duel／トレード／Bot BAN／飛行機つき）'));
 
-const SERVER_VERSION = 21;
+const SERVER_VERSION = 79;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbyAGINFl-lfHEv2tDy7PdkbLCWmoKUBvfAb_663rHXGOEe9EY5d8jmfdPGzndv_pVM/exec';
@@ -3053,7 +3054,7 @@ function fxPlaceWhyNot(p, sid, x, y, z, kind) {   // 置けない理由の文（
   if (landOnRoad(x + 0.5, z + 0.5)) return '道には置けません';
   if (AFKZ.on && IS_MAIN && Math.abs(x + 0.5 - AFKZ.x) < AFKZ.h + 3 && Math.abs(z + 0.5 - AFKZ.z) < AFKZ.h + 3) return 'AFK ZONE の中と、すぐ外には置けません';   // ★ver.65
   if (!inPlot && (x < -FX_BLOCK_HALF || x + 1 > FX_BLOCK_HALF || z < -FX_BLOCK_HALF || z + 1 > FX_BLOCK_HALF)) return 'マップの端には置けません';
-  { const L = landAt(x + 0.5, z + 0.5); if (L && !landCan(L, p, 'build')) return 'ここは ' + L.on + ' さんの土地です（置けません）'; }
+  { const L = landAt(x + 0.5, z + 0.5); if (L && !landMay(L, p, 'build', x, y, z)) return landWho(L, x, y, z) + '（置けません）'; }
   if (y < 0 && !(DIG_ON && digAirAt(x, y, z))) return '地面より下には置けません';   // 掘った穴の中（空気の升目）にだけ置ける
   if (y > FX_BLOCK_MAX_Y) return 'これより高くは置けません';
   if (!fxNear(p, x + 0.5, y + 0.5, z + 0.5, FX_BLOCK_REACH)) return '遠すぎます。近づいてください';
@@ -3156,7 +3157,7 @@ const DIG_BLAST_R = 14, DIG_BLAST_D = 10, DIG_BLAST_COLS = 700, DIG_BLAST_MIN_R 
 const digCols = new Map();                      // 掘れている升目：番号 → { lo: 層0〜31のビット, hi: 層32〜63のビット, t: 最後に変わった時刻 }（ビット1＝掘って空気）
 function digIdx(ix, iz) { return (iz + DIG_HALF) * DIG_N + (ix + DIG_HALF); }
 function digInGrid(ix, iz) { return ix >= -DIG_HALF && ix < DIG_HALF && iz >= -DIG_HALF && iz < DIG_ZMAX; }
-function digLandOk(p, ix, iz) { if (!digInGrid(ix, iz) || !landInPlot(ix + 0.5, iz + 0.5)) return false; const l = landAt(ix + 0.5, iz + 0.5); return !!l && landCan(l, p, 'build'); }   // ★ver.55：自分の土地（建築OK）なら掘れる
+function digLandOk(p, ix, iz) { if (!digInGrid(ix, iz) || !landInPlot(ix + 0.5, iz + 0.5)) return false; const l = landAt(ix + 0.5, iz + 0.5); return !!l && landMay(l, p, 'build', ix, 0, iz); }   // ★ver.55：自分の土地（建築OK）なら掘れる
 function digBitOf(c, L) { return !!c && (L < 32 ? ((c.lo >>> L) & 1) === 1 : ((c.hi >>> (L - 32)) & 1) === 1); }
 function digAirAt(x, y, z) {   // ブロックの升目 (x,y,z) が、掘って空気になっているか（y は floor(高さ)。y=-1 が上から1層目）
   if (y >= 0 || !digInGrid(x, z)) return false;
@@ -3349,6 +3350,7 @@ function landPubFor(p) {   // その人に見せる形（持ち主の ID は送�
   lands.forEach((l) => {
     const role = landRole(l, p), o = { id: l.id, x0: l.x0, z0: l.z0, x1: l.x1, z1: l.z1, on: l.on, nm: l.nm, mine: role === 2, fr: role === 1, en: role > 0 || l.set.enter, bu: role > 0 || l.set.build, ch: role > 0 || l.set.chest, pvp: l.set.pvp };
     if (role === 2) { o.until = l.until; o.set = l.set; o.frs = l.fr; }
+    const rm = roomPub(l, p); if (rm) { o.rm = rm; if (!o.en && rm.some((r) => r.me)) o.en = true; }   // ★ver.80
     out.push(o);
   });
   return out;
@@ -3374,16 +3376,78 @@ async function landLoad() {   // GAS から、いま有効な土地を読みこ�
 }
 function landSweep() {   // 期限が切れた土地を消す ／ 入れない土地の中にいる人を外に出す
   const now = Date.now(); let ch = false;
-  lands.forEach((l, id) => { if (l.until <= now) { lands.delete(id); ch = true; } });
+  lands.forEach((l, id) => { if (l.until <= now) { lands.delete(id); if (ROOMS.delete(id)) rmDirty(); ch = true; } });
   if (ch) landBroadcast();
   for (const sid of Object.keys(players)) {
     const p = players[sid]; if (!p || p.y >= NETHER_Y) continue;
     const L = landAt(p.x, p.z);
-    if (L && !landCan(L, p, 'enter')) { p.landIn = (p.landIn || 0) + 1; if (p.landIn >= 2) { p.landIn = 0; io.to(sid).emit('fxLandOut', { id: L.id, on: L.on }); } }
+    if (L && !landMay(L, p, 'enter', p.x, p.y - 1.2, p.z)) { p.landIn = (p.landIn || 0) + 1; if (p.landIn >= 2) { p.landIn = 0; const r = roomAt(L, p.x, p.y - 1.2, p.z); io.to(sid).emit(r && !r.set.enter && landMay(L, p, 'enter', L.x0 - 9, 0, 0) ? 'fxRoomOut' : 'fxLandOut', { id: L.id, on: L.on, r: r ? r.id : '' }); } }   // ★ver.80：部屋
     else p.landIn = 0;
   }
 }
 if (LAND_ON) { setTimeout(() => { landLoad().catch(() => {}); }, 2500); setInterval(() => { if (!landReady) landLoad().catch(() => {}); }, 30000); setInterval(landSweep, 2000); }
+
+// ==========================================
+// 🔑 ★ver.80：土地の中の「部屋」（マンションなど。土地の中なら、いくつでも。main.js の fx111 が必要）
+//   ・土地の持ち主が、箱の形（x・y・z）で えらんで、管理する人を決める。その人は その部屋の中だけ、自由にいじれる
+//   ・土地の持ち主と「許可する人」は、どの部屋でもいじれる ／ 部屋の人は、廊下など ほかの所はいじれない（通るのは いつでもOK）
+//   ・記録は「サーバー保存」の rooms（GAS の変更はいらない）。人は、名前と ID（ID はサーバーの中だけ。画面には送らない）
+// ==========================================
+const ROOM_MAX = 500, ROOM_FR = 12;   // 1つの土地に作れる部屋の数・いっしょに使う人の数
+const ROOMS = new Map(), RMS = { dirty: false, t: null, seq: 0 };   // 土地ID → [{ id, nm, b:[x0,y0,z0,x1,y1,z1], o:{n,k}|null, f:[{n,k}], set:{enter,build,chest} }]
+const rmLow = (s) => String(s == null ? '' : s).trim().toLowerCase();
+function rmWho(name) {   // 名前 → { n, k }。今つないでいる人なら、ID もいっしょに覚える（名前を変えても そのまま使える）
+  const n = String(name == null ? '' : name).replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, 24); if (!n) return null;
+  for (const s of Object.keys(players)) { const q = players[s]; if (q && rmLow(q.name) === rmLow(n)) return { n: String(q.name).slice(0, 24), k: landKey(q) }; } return { n: n, k: '' };
+}
+function rmIs(w, p) {   // この人か（はじめて来た時に、ID を覚える）
+  if (!w || !p) return false; const k = landKey(p); if (!k) return false; if (w.k) return w.k === k; if (rmLow(w.n) !== rmLow(p.name)) return false; w.k = k; rmDirty(); return true;
+}
+function roomRole(r, p) { return !r || !p ? 0 : rmIs(r.o, p) ? 2 : r.f.some((w) => rmIs(w, p)) ? 1 : 0; }   // 2＝部屋の管理者 1＝いっしょに使う人
+function roomAt(l, x, y, z) { const L = l && ROOMS.get(l.id); if (!L) return null; x = Math.floor(x); y = Math.floor(y); z = Math.floor(z); for (let i = 0; i < L.length; i++) { const b = L[i].b; if (x >= b[0] && x < b[3] && y >= b[1] && y < b[4] && z >= b[2] && z < b[5]) return L[i]; } return null; }
+function pzAt(x, y, z) { const l = landAt(x + 0.5, z + 0.5); return (l && roomAt(l, x, y, z)) || l; }   // ピストン用：部屋の外へは押し出さない
+function landMay(l, p, what, x, y, z) {   // この場所で、してもいいか
+  if (!l || landRole(l, p) > 0) return true; const r = roomAt(l, x, y, z), L = ROOMS.get(l.id);
+  if (what === 'enter') { const any = !!L && L.some((q) => roomRole(q, p) > 0); if (!any && !l.set.enter) return false; return !r || r.set.enter || roomRole(r, p) > 0; }
+  if (!r) return !!l.set[what]; return roomRole(r, p) > 0 || !!r.set[what];
+}
+function landMayLock(l, p, x, y, z) {   // 南京錠：部屋のドアは、かべの中（部屋のすぐ外）にあるので、となりが自分の部屋なら付けられる
+  return landMay(l, p, 'build', x, y, z) || [[1, 0], [-1, 0], [0, 1], [0, -1]].some((d) => { const r = roomAt(l, x + d[0], y, z + d[1]) || roomAt(l, x + d[0], y + 1, z + d[1]); return !!r && roomRole(r, p) > 0; });
+}
+function landWho(l, x, y, z) { const r = roomAt(l, x, y, z); return r ? 'ここは「' + r.nm + '」' + (r.o ? '（' + r.o.n + ' さんの部屋）' : '（' + l.on + ' さんの土地）') + 'です' : 'ここは ' + l.on + ' さんの土地です'; }
+function roomPub(l, p) {
+  const L = ROOMS.get(l.id); if (!L || !L.length) return undefined; const own = landRole(l, p);
+  return L.map((r) => { const q = roomRole(r, p), o = { id: r.id, nm: r.nm, b: r.b, o: r.o ? r.o.n : '', me: q, en: own > 0 || q > 0 || r.set.enter, bu: own > 0 || q > 0 || r.set.build, ch: own > 0 || q > 0 || r.set.chest }; if (own === 2 || q === 2) { o.set = r.set; o.f = r.f.map((w) => w.n); } return o; });
+}
+function rmDirty() { RMS.dirty = true; if (!RMS.t) RMS.t = setTimeout(() => { RMS.t = null; rmFlush().catch(() => {}); }, 8000); }
+function rmDump() { const o = {}; ROOMS.forEach((L, id) => { if (L.length && lands.has(id)) o[id] = L.map((r) => [r.id, r.nm, r.b, r.o, r.f, [r.set.enter ? 1 : 0, r.set.build ? 1 : 0, r.set.chest ? 1 : 0]]); }); return JSON.stringify({ v: 1, r: o }); }
+async function rmFlush() { if (!RMS.dirty) return true; if (!SAVE.ready) { if (!RMS.t) RMS.t = setTimeout(() => { RMS.t = null; rmFlush().catch(() => {}); }, 30000); return false; } RMS.dirty = false; const ok = await srvSet('rooms', rmDump()).catch(() => false); if (!ok) { RMS.dirty = true; if (!RMS.t) RMS.t = setTimeout(() => { RMS.t = null; rmFlush().catch(() => {}); }, 60000); } return ok; }
+function rmRestore(s) {
+  let d = null; try { d = JSON.parse(s || 'null'); } catch (e) { return 0; } if (!d || !d.r || typeof d.r !== 'object') return 0; let n = 0; const w = (q) => q && typeof q === 'object' && q.n ? { n: String(q.n).slice(0, 24), k: rmLow(q.k) } : null;
+  Object.keys(d.r).forEach((id) => { const l = lands.get(id); if (!l || !Array.isArray(d.r[id])) return; const L = []; d.r[id].forEach((e) => { if (!Array.isArray(e) || !Array.isArray(e[2]) || L.length >= ROOM_MAX) return; const b = rmBox(l, e[2]); if (typeof b === 'string') return; const t = e[5] || [1, 0, 0]; L.push({ id: String(e[0]).slice(0, 12), nm: landName(e[1], '部屋'), b: b, o: w(e[3]), f: (Array.isArray(e[4]) ? e[4] : []).map(w).filter(Boolean).slice(0, ROOM_FR), set: { enter: !!t[0], build: !!t[1], chest: !!t[2] } }); n++; }); if (L.length) ROOMS.set(id, L); }); return n;
+}
+function rmBox(l, a) {   // 箱を点検（だめなら理由の文字）
+  const v = (Array.isArray(a) ? a : []).slice(0, 6).map((q) => Math.floor(Number(q))); if (v.length < 6 || !v.every(Number.isFinite)) return '範囲がおかしいです'; const b = [Math.min(v[0], v[3]), Math.min(v[1], v[4]), Math.min(v[2], v[5]), Math.max(v[0], v[3]), Math.max(v[1], v[4]), Math.max(v[2], v[5])];
+  if (b[3] <= b[0] || b[4] <= b[1] || b[5] <= b[2]) return '範囲がおかしいです'; if (b[0] < l.x0 || b[3] > l.x1 || b[2] < l.z0 || b[5] > l.z1) return '土地の外にはみ出しています'; if (b[1] < -64 || b[4] > FX_BLOCK_MAX_Y + 1) return '高すぎるか、低すぎます'; return b;
+}
+function rmHit(l, b, skip) { const L = ROOMS.get(l.id) || []; return L.find((r) => r.id !== skip && b[0] < r.b[3] && b[3] > r.b[0] && b[1] < r.b[4] && b[4] > r.b[1] && b[2] < r.b[5] && b[5] > r.b[2]) || null; }
+function rmPeople(a) { const out = []; (Array.isArray(a) ? a : []).slice(0, ROOM_FR).forEach((n) => { const w = rmWho(n); if (w && !out.some((q) => rmLow(q.n) === rmLow(w.n))) out.push(w); }); return out; }
+function rmKeep(old, w) { return w && old && !w.k && old.k && rmLow(old.n) === rmLow(w.n) ? old : w; }   // いない人の ID は、前に覚えた物を使う
+function rmOn(socket, d) {   // op: put（作る・直す。土地の持ち主）/ mine（部屋の管理者が、名前・設定・いっしょに使う人を変える）/ del
+  const p = players[socket.id], l = d && lands.get(String(d.land || '')), op = String((d && d.op) || ''), res = (ok, msg, ex) => socket.emit('fxRoomRes', Object.assign({ op: op, ok: ok, msg: msg }, ex || {}));
+  if (!p || !LAND_ON) return; if (!l) return res(false, 'その土地は、もうありません'); if (!SAVE.ready) return res(false, 'サーバーの記録を読みこみ中です。少しまってから、もう一度'); if (!fxRate(p, 'room', 2, 8)) return res(false, '少しまってから、もう一度');
+  const own = landRole(l, p) === 2, L = ROOMS.get(l.id) || [], id = String(d.id || ''), r = L.find((q) => q.id === id) || null, st = (o) => ({ enter: !o || o.enter !== false, build: !!(o && o.build), chest: !!(o && o.chest) });
+  if (op === 'del') { if (!own) return res(false, '消せるのは、土地の持ち主だけです'); if (!r) return res(false, 'その部屋は、もうありません'); L.splice(L.indexOf(r), 1); if (!L.length) ROOMS.delete(l.id); rmDirty(); landBroadcast(); return res(true, '「' + r.nm + '」を消しました（ブロックは残ります）'); }
+  if (op === 'mine') {
+    if (!r || (!own && roomRole(r, p) !== 2)) return res(false, 'この部屋の管理者ではありません'); r.nm = landName(d.nm, r.nm); r.set = st(d.set); const f = rmPeople(d.f); r.f = f.map((w) => rmKeep(r.f.find((q) => rmLow(q.n) === rmLow(w.n)), w)); rmDirty(); landBroadcast(); return res(true, '「' + r.nm + '」の設定を保存しました', { id: r.id });
+  }
+  if (op === 'put') {
+    if (!own) return res(false, '部屋を決められるのは、土地の持ち主だけです'); if (id && !r) return res(false, 'その部屋は、もうありません'); if (!r && L.length >= ROOM_MAX) return res(false, '部屋は、1つの土地に ' + ROOM_MAX + ' こまでです');
+    const b = rmBox(l, d.b); if (typeof b === 'string') return res(false, b); const h = rmHit(l, b, id); if (h) return res(false, '「' + h.nm + '」と重なっています'); const o = rmWho(d.o), was = r && r.o, q = r || { id: 'r' + Date.now().toString(36) + (RMS.seq = (RMS.seq + 1) % 1296).toString(36), f: [] };
+    q.nm = landName(d.nm, q.nm || '部屋 ' + (L.length + 1)); q.b = b; q.o = rmKeep(was, o); q.set = st(d.set); const f = rmPeople(d.f); q.f = f.map((w) => rmKeep(q.f.find((e) => rmLow(e.n) === rmLow(w.n)), w)); if (!r) { L.push(q); ROOMS.set(l.id, L); } rmDirty(); landBroadcast();
+    res(true, r ? '「' + q.nm + '」を直しました' : '「' + q.nm + '」を作りました', { id: q.id }); if (q.o && (!was || rmLow(was.n) !== rmLow(q.o.n))) { for (const s of Object.keys(players)) if (s !== socket.id && rmIs(q.o, players[s])) io.to(s).emit('fxRoomGive', { land: l.id, id: q.id, nm: q.nm, on: l.on, ln: l.nm, b: b }); }
+  }
+}
 
 // ==========================================
 // 💾 ★ver.50：サーバーの保存（GAS の「サーバー保存」シート。gas_save.gs が必要）
@@ -3451,7 +3515,7 @@ async function saveLoad() {   // 起動した時：保存してある物を読�
   if (!IS_MAIN || SAVE.ready || SAVE.loading || !GAS_URL) return;
   SAVE.loading = true;
   try {
-    const data = await srvGet(['landBlocks', 'mutes', 'mine', 'gdig', 'gdsp', 'teams', 'garage', 'uids', 'mastery', 'shops', 'moon']);
+    const data = await srvGet(['landBlocks', 'mutes', 'mine', 'gdig', 'gdsp', 'teams', 'garage', 'uids', 'mastery', 'shops', 'moon', 'rooms']);
     try { const ms = JSON.parse(data.mutes || '[]'); if (Array.isArray(ms)) ms.forEach((e) => { if (Array.isArray(e) && e[1] && e[1].until > Date.now()) mutes.set(String(e[0]), e[1]); }); fxfSaveKey(mutes); } catch (e) {}   // ★ver.63：/media の設定も
     UID.set = srvSet; const nu68 = uidRestore(data.uids); UID.trust = true;   // ★ver.68：🔢
     let n = 0; try { n = landBlocksRestore(data.landBlocks); } finally { UID.trust = false; }
@@ -3462,7 +3526,8 @@ async function saveLoad() {   // 起動した時：保存してある物を読�
     VH.set = srvSet; const nv65 = vhRestore(data.garage); console.log('[保存] 格納庫 ' + nv65 + ' 人');   // ★ver.65
     try { UID.trust = true; const ns79 = shRestore(data.shops); console.log('[保存] ショップチェスト ' + ns79 + ' こ'); } catch (e) { console.warn('[保存] ショップ', e && e.message); } finally { UID.trust = false; }   // ★ver.79：🏷️
     if (MN_ON) { try { mnRestore(data.moon); } catch (e) { console.warn('[保存] 月', e && e.message); } }   // ★ver.79：🌙
-    SAVE.ready = true; SAVE.why = '';
+    try { const nr80 = rmRestore(data.rooms); console.log('[保存] 部屋 ' + nr80 + ' こ'); } catch (e) { console.warn('[保存] 部屋', e && e.message); }   // ★ver.80：🔑
+    SAVE.ready = true; SAVE.why = ''; if (ROOMS.size) landBroadcast();
     if (MINEP.dirty) mineSaveSoon();
     console.log('[保存] 読みこみ：土地のブロック ' + n + ' 個・ミュート ' + mutes.size + ' 件・つるはし ' + nm + ' 人');
   } catch (e) { SAVE.why = String((e && e.message) || e).slice(0, 120); console.warn('[保存] 読めません：' + SAVE.why); }
@@ -3492,6 +3557,7 @@ if (IS_MAIN) {
     if (SAVE.ready && VH.dirty) jobs.push(vhFlush().catch(() => false));   // ★ver.65
     if (BG.dirty.size || BG.stDirty) jobs.push(bgFlush().catch(() => false));   // ★ver.77
     if (SAVE.ready && SHS.dirty) jobs.push(shFlush().catch(() => false));   // ★ver.79
+    if (SAVE.ready && RMS.dirty) jobs.push(rmFlush().catch(() => false));   // ★ver.80
     if (SAVE.ready && MN.flDirty) jobs.push(mnFlush().catch(() => false));   // ★ver.79：🌙
     if (UID.dirty) jobs.push(uidFlush().catch(() => false)); jobs.push(msFlush().catch(() => false));   // ★ver.68
     if (SAVE.ready && MINEP.loaded && MINEP.dirty) jobs.push(srvSet('mine', mineDump()).catch(() => false));   // ★ver.52
@@ -4348,7 +4414,7 @@ function mechCellOk(x, y, z, land, any) {   // ピストン・フィルでブロ
   const inPlot = landInPlot(x + 0.5, z + 0.5);
   if (landOnRoad(x + 0.5, z + 0.5)) return false;
   if (!inPlot && (x < -FX_BLOCK_HALF || x + 1 > FX_BLOCK_HALF || z < -FX_BLOCK_HALF || z + 1 > FX_BLOCK_HALF)) return false;
-  if (!any && landAt(x + 0.5, z + 0.5) !== land) return false;   // ちがう土地には押し出さない
+  if (!any && pzAt(x, y, z) !== land) return false;   // ちがう土地・部屋には押し出さない
   if (y < 0 && !(DIG_ON && digAirAt(x, y, z))) return false;
   if (Math.abs(x + 0.5 - ONLINE_TOWER.x) < 14 && Math.abs(z + 0.5 - ONLINE_TOWER.z) < 14 && y > FX_TOWER_TOP_Y - 6) return false;
   return true;
@@ -4531,7 +4597,7 @@ function crMoved(sid, x0, y0, z0) {   // 運んでいる人が動いた → 乗�
 }
 setInterval(() => {
   const now = Date.now();
-  CRB.forEach((c, b) => { if (c.st !== 'up') { if (now >= c.lk) CRB.delete(b); return; } const p = players[c.a], q = crPos(b); if (!p || !q || !(p.health > 0) || !(q.health > 0)) crEnd(c, 'dead'); else if (LAND_ON && lands.size && players[b]) { const L = landAt(p.x, p.z); if (L && !landCan(L, players[b], 'enter')) crEnd(c, 'land'); } });
+  CRB.forEach((c, b) => { if (c.st !== 'up') { if (now >= c.lk) CRB.delete(b); return; } const p = players[c.a], q = crPos(b); if (!p || !q || !(p.health > 0) || !(q.health > 0)) crEnd(c, 'dead'); else if (LAND_ON && lands.size && players[b]) { const L = landAt(p.x, p.z); if (L && !landMay(L, players[b], 'enter', p.x, p.y - 1.2, p.z)) crEnd(c, 'land'); } });
 }, 400);
 
 // ==========================================
@@ -4674,7 +4740,7 @@ function mechMove(b, nx, ny, nz, out) {   // ブロック1個を動かす（持�
 }
 function pisUpdate(x, y, z, out) {
   const b = fxBlocks.get(fxKeyOf(x, y, z)), P = b && mkPis(b.kind); if (!P || P.t === 'h') return;
-  const want = pisPowered(x, y, z), ext = P.t === 'sx', v = P.v, land = landAt(x + 0.5, z + 0.5);
+  const want = pisPowered(x, y, z), ext = P.t === 'sx', v = P.v, land = pzAt(x, y, z);
   const hx = x + v[0], hy = y + v[1], hz = z + v[2], hk = fxKeyOf(hx, hy, hz);
   if (want && !ext) {   // のびる
     const chain = []; let cx = hx, cy = hy, cz = hz;
@@ -4689,7 +4755,7 @@ function pisUpdate(x, y, z, out) {
     if (hb && hb.kind === 'b_ph_' + P.d) { fxBlocks.delete(hk); out.rm.push(hk); const n = (fxBlockOwned[hb.owner] || 1) - 1; if (n > 0) fxBlockOwned[hb.owner] = n; else delete fxBlockOwned[hb.owner]; }
     b.kind = 'b_ps_' + P.d; out.add.push(b); mechTouch(out, x, z);
     const sb = fxBlocks.get(fxKeyOf(hx + v[0], hy + v[1], hz + v[2]));
-    if (sb && pisMovable(sb) && !fxBlocks.has(hk) && mechCellOk(hx, hy, hz, land, false) && landAt(sb.x + 0.5, sb.z + 0.5) === land) mechMove(sb, hx, hy, hz, out);
+    if (sb && pisMovable(sb) && !fxBlocks.has(hk) && mechCellOk(hx, hy, hz, land, false) && pzAt(sb.x, sb.y, sb.z) === land) mechMove(sb, hx, hy, hz, out);
   }
 }
 function pisAround(x, y, z, out) {   // レバーのまわりのピストンを動かす
@@ -4733,7 +4799,7 @@ function stDel(s) { STANDS.delete(s.id); io.to(GAME_ROOM).emit('fxStand', { op: 
 function stWhyNot(p, x, y, z) {   // 置けない理由（置けるなら ''）
   if (!IS_MAIN && !WCFG.blocks) return 'このサーバーでは置けません'; if (p.y >= NETHER_Y || y > FX_BLOCK_MAX_Y + 1 || y < -64) return 'ここには置けません'; if (landOnRoad(x, z)) return '道には置けません';
   if (AFKZ.on && IS_MAIN && Math.abs(x - AFKZ.x) < AFKZ.h + 3 && Math.abs(z - AFKZ.z) < AFKZ.h + 3) return 'AFK ZONE の中と、すぐ外には置けません';
-  if (!landInPlot(x, z) && (Math.abs(x) > FX_BLOCK_HALF || Math.abs(z) > FX_BLOCK_HALF)) return 'マップの端には置けません'; { const L = landAt(x, z); if (L && !landCan(L, p, 'build')) return 'ここは ' + L.on + ' さんの土地です（置けません）'; }
+  if (!landInPlot(x, z) && (Math.abs(x) > FX_BLOCK_HALF || Math.abs(z) > FX_BLOCK_HALF)) return 'マップの端には置けません'; { const L = landAt(x, z); if (L && !landMay(L, p, 'build', x, y + 0.1, z)) return landWho(L, x, y + 0.1, z) + '（置けません）'; }
   if (Math.abs(x - ONLINE_TOWER.x) < 14 && Math.abs(z - ONLINE_TOWER.z) < 14 && y > FX_TOWER_TOP_Y - 6) return '塔のまわりの高い所には置けません'; if (!fxNear(p, x, y + 1, z, ST_REACH)) return '遠すぎます。近づいてください';
   if (y < -0.06 && !(DIG_ON && digAirAt(Math.floor(x), Math.floor(y + 0.02), Math.floor(z)))) return '地面より下には置けません';
   for (const s of STANDS.values()) if (Math.hypot(s.x - x, s.z - z) < 0.7 && Math.abs(s.y - y) < 1.8) return 'そこには、もう防具たてがあります'; return '';
@@ -4830,8 +4896,8 @@ function mnPlan() {
   const room = (u0, u1, v0, v1, h, holes) => {   // 四角い部屋（かべの厚さ .4）
     [[u0 - .4, u1 + .4, v0 - .4, v0], [u0 - .4, u1 + .4, v1, v1 + .4], [u0 - .4, u0, v0, v1], [u1, u1 + .4, v0, v1]].forEach((q) => { let L = [q]; (holes || []).forEach((g) => { const n = []; L.forEach((e) => { if (e[1] <= g[0] || e[0] >= g[1] || e[3] <= g[2] || e[2] >= g[3]) { n.push(e); return; } if (e[1] - e[0] > e[3] - e[2]) { if (e[0] < g[0]) n.push([e[0], g[0], e[2], e[3]]); if (e[1] > g[1]) n.push([g[1], e[1], e[2], e[3]]); } else { if (e[2] < g[2]) n.push([e[0], e[1], e[2], g[2]]); if (e[3] > g[3]) n.push([e[0], e[1], g[3], e[3]]); } bx(Math.max(e[0], g[0]), Math.min(e[1], g[1]), 3.4, h, Math.max(e[2], g[2]), Math.min(e[3], g[3]), 0); }); L = n; }); L.forEach((e) => bx(e[0], e[1], -1, h, e[2], e[3], 0)); }); bx(u0 - .4, u1 + .4, h, h + .4, v0 - .4, v1 + .4, 0);
   };
-  const cor = (u0, u1, v0, v1) => { if (u1 - u0 > v1 - v0) { bx(u0, u1, -1, 3.4, v0 - .4, v0, 0); bx(u0, u1, -1, 3.4, v1, v1 + .4, 0); bx(u0, u1, 3.4, 3.8, v0 - .4, v1 + .4, 0); } else { bx(u0 - .4, u0, -1, 3.4, v0, v1, 0); bx(u1, u1 + .4, -1, 3.4, v0, v1, 0); bx(u0 - .4, u1 + .4, 3.4, 3.8, v0, v1, 0); } };
-  cor(-1.6, 1.6, 11.8, 18); cor(-15, -11.8, -1.6, 1.6); cor(11.8, 15, -1.6, 1.6); room(-26, -15.4, -5, 5, 4.6, [[-15.5, -14.9, -1.6, 1.6]]); room(15.4, 26, -5, 5, 4.6, [[14.9, 15.5, -1.6, 1.6]]);
+  const cor = (u0, u1, v0, v1, w) => { if (w) { bx(u0, u1, -1, 3.4, v0 - .4, v0, 0); bx(u0, u1, -1, 3.4, v1, v1 + .4, 0); bx(u0, u1, 3.4, 3.8, v0 - .4, v1 + .4, 0); } else { bx(u0 - .4, u0, -1, 3.4, v0, v1, 0); bx(u1, u1 + .4, -1, 3.4, v0, v1, 0); bx(u0 - .4, u1 + .4, 3.4, 3.8, v0, v1, 0); } };
+  cor(-1.6, 1.6, 11.8, 18, 0); cor(-15, -11.8, -1.6, 1.6, 1); cor(11.8, 15, -1.6, 1.6, 1); room(-26, -15.4, -5, 5, 4.6, [[-15.5, -14.9, -1.6, 1.6]]); room(15.4, 26, -5, 5, 4.6, [[14.9, 15.5, -1.6, 1.6]]);
   M.air = [[-11.4, 11.4, -1, 9.4, -11.4, 11.4], [-1.6, 1.6, -1, 3.4, 11, 17.4], [-26, -11, -1, 4.6, -5, 5], [11, 26, -1, 4.6, -5, 5]].map((q) => [X + q[0], X + q[1], Y + q[2], Y + q[3], Z + q[4], Z + q[5]]);
   M.inAir = (x, y, z) => { for (let i = 0; i < 4; i++) { const a = M.air[i]; if (x > a[0] && x < a[1] && y > a[2] && y < a[3] && z > a[4] && z < a[5]) return i || Math.hypot(x - X, z - Z) < 11.5; } return false; };
   // 基地の中の物
@@ -5063,7 +5129,7 @@ function shKind(key) {   // チェストの中身が1種類だけか → { k, id
 function shTell(key) { const s = SHOPS.get(key); if (s) io.to(GAME_ROOM).emit('fxShop', { op: 'set', s: shPub(key, s) }); }
 const shSoonT = new Map(); function shSoon(key) { if (shSoonT.has(key)) return; shSoonT.set(key, setTimeout(() => { shSoonT.delete(key); shTell(key); }, 250)); }   // 在庫の数の知らせ（まとめて）
 function shGone(key) { if (!SHOPS.delete(key)) return; io.to(GAME_ROOM).emit('fxShop', { op: 'del', key: key }); shSave(); }
-function shMay(p, sid, b) { const L = landAt(b.x + 0.5, b.z + 0.5), me = shMe(p, sid); if (L && !landCan(L, p, 'build')) return false; return String(b.owner || '').trim().toLowerCase() === me || (!!L && landRole(L, p) === 2); }   // ショップにできる人：置いた人・土地の持ち主
+function shMay(p, sid, b) { const L = landAt(b.x + 0.5, b.z + 0.5), me = shMe(p, sid); if (L && !landMay(L, p, 'build', b.x, b.y, b.z)) return false; return String(b.owner || '').trim().toLowerCase() === me || (!!L && (landRole(L, p) === 2 || roomRole(roomAt(L, b.x, b.y, b.z), p) === 2)); }   // ショップにできる人：置いた人・土地の持ち主・部屋の管理者（★ver.80）
 function shSave() { if (!IS_MAIN) return; SHS.dirty = true; if (!SHS.t) SHS.t = setTimeout(() => { SHS.t = null; shFlush().catch(() => {}); }, 8000); }
 function shDump() {
   const s = []; SHOPS.forEach((v, key) => { const q = fxParseKey(key); if (q && (landAt(q[0] + 0.5, q[2] + 0.5) || (typeof mnCell === 'function' && mnCell(q[0], q[1], q[2])))) s.push([key, v.ok, v.on, v.k, v.id, v.price, v.cur, v.at, v.n | 0]); });
@@ -5299,7 +5365,7 @@ io.on('connection', (socket) => {
   };
 
   // 「新しいサーバーです」と知らせる（クライアントは、これが届いた時だけ、新しい機能を使います）
-  socket.emit('fxServerInfo', { v: SERVER_VERSION, nChests: FX_NCHEST_COUNT, blocks: true, blockMax: 0, restoreMs: FX_MAP_RESTORE_MS, drops: true, dig: DIG_ON, digV: 2, digHalf: DIG_HALF, digRestoreMs: DIG_RESTORE_MS, x100: 1, xm: IS_MAIN ? 1 : 0, bag: 1, sv79: 1 });   // blocks＝ブロック対応／drops＝ドロップアイテム対応
+  socket.emit('fxServerInfo', { v: SERVER_VERSION, nChests: FX_NCHEST_COUNT, blocks: true, blockMax: 0, restoreMs: FX_MAP_RESTORE_MS, drops: true, dig: DIG_ON, digV: 2, digHalf: DIG_HALF, digRestoreMs: DIG_RESTORE_MS, x100: 1, xm: IS_MAIN ? 1 : 0, bag: 1, sv79: 1, room: 1 });   // blocks＝ブロック対応／drops＝ドロップアイテム対応
   socket.emit('fxWorldInfo', pubInfo());
 
     async function fxOwnerRefresh(fresh) {   // いまこの接続の人が Owner かを、GASで確かめて、本人に知らせる（Admin かどうかも一緒に覚える）
@@ -5793,8 +5859,8 @@ io.on('connection', (socket) => {
     }
     const s = STANDS.get(Math.floor(Number(d.id))); if (!s) return no('もうありません'); if (p.y >= NETHER_Y || !fxNear(p, s.x, s.y + 1, s.z, ST_REACH)) return no('遠すぎます。近づいてください'); const L = landAt(s.x, s.z), i = Math.floor(Number(d.i));
     const set = (k, t) => { s.a = s.a.slice(0, k) + t + s.a.slice(k + 1); };
-    if (op === 'take' || op === 'wear' || op === 'swap') { if (L && !landCan(L, p, 'chest')) return no('ここは ' + L.on + ' さんの土地です（さわれません）'); }
-    else if (L && !landCan(L, p, 'build')) return no('ここは ' + L.on + ' さんの土地です（こわせません）');
+    if (op === 'take' || op === 'wear' || op === 'swap') { if (L && !landMay(L, p, 'chest', s.x, s.y + 0.1, s.z)) return no(landWho(L, s.x, s.y + 0.1, s.z) + '（さわれません）'); }
+    else if (L && !landMay(L, p, 'build', s.x, s.y + 0.1, s.z)) return no(landWho(L, s.x, s.y + 0.1, s.z) + '（こわせません）');
     if (op === 'take') { if (!(i >= 0 && i < 4)) return no(''); const t = s.a[i]; if (t === '0') return no('もうありません'); if (pr(t)) return no('この防具は、Owner だけが取れます'); set(i, '0'); stSend(s); return ok({ i: i, t: t | 0 }); }
     if (op === 'wear') { const t = String(d.t); if (!(i >= 0 && i < 4) || !/^[1-5]$/.test(t) || pr(t) || pr(s.a[i])) return no('着せられません'); const o = s.a[i] | 0; set(i, t); stSend(s); return ok({ i: i, t: o }); }
     if (op === 'swap') { const a = String(d.a || ''); if (!/^[0-5]{4}$/.test(a) || pr(a) || pr(s.a)) return no('入れかえられません'); const o = s.a; s.a = a; stSend(s); return ok({ a: o }); }
@@ -5834,6 +5900,7 @@ io.on('connection', (socket) => {
       res(true, '🏠 「' + land.nm + '」を買いました！（' + price + ' KP・' + days + '日）', { kp: typeof j.kp === 'number' ? j.kp : undefined, id: land.id });
     }).catch(() => { unhold(); res(false, 'GAS につながりませんでした'); });
   });
+  on('fxRoom', (d) => rmOn(socket, d));   // ★ver.80：🔑 土地の中の部屋
   on('fxLandExtend', (d) => {
     const p = players[socket.id], l = d && lands.get(String(d.id || ''));
     const res = (ok, msg, ex) => socket.emit('fxLandRes', Object.assign({ act: 'extend', ok: ok, msg: msg }, ex || {}));
@@ -5856,7 +5923,7 @@ io.on('connection', (socket) => {
     const p = players[socket.id], l = d && lands.get(String(d.id || ''));
     if (!p || !l || landRole(l, p) !== 2 || !fxRate(p, 'landset', 1, 4)) { socket.emit('fxLandRes', { act: 'set', ok: false, msg: 'あなたの土地ではありません' }); return; }
     if (d.del) {
-      lands.delete(l.id); landBroadcast();
+      lands.delete(l.id); if (ROOMS.delete(l.id)) rmDirty(); landBroadcast();
       fxGasPost({ action: 'fpsLandSet', secret: TRADE_SECRET, uid: p.id, landId: l.id, del: true }, 15000).catch(() => {});
       socket.emit('fxLandRes', { act: 'del', ok: true, msg: '「' + l.nm + '」を手放しました' });
       return;
@@ -5875,7 +5942,7 @@ io.on('connection', (socket) => {
     if (!b || b.kind !== BOX_KIND) return 'チェストがありません';
     if (p.y >= NETHER_Y || !fxNear(p, c[0] + 0.5, c[1] + 0.5, c[2] + 0.5, BOX_REACH)) return '遠すぎます。近づいてください';
     const L = landAt(c[0] + 0.5, c[2] + 0.5);
-    if (L && !landCan(L, p, 'chest')) return 'ここは ' + L.on + ' さんの土地のチェストです（開けられません）';
+    if (L && !landMay(L, p, 'chest', c[0], c[1], c[2])) return landWho(L, c[0], c[1], c[2]) + '（チェストを開けられません）';
     { const s = SHOPS.get(key); if (s && s.ok !== shMe(p, socket.id) && !(L && landRole(L, p) === 2)) return s.on + ' さんのお店です（中身は取れません）'; }   // ★ver.79：🏷️
     let x = fxBoxes.get(key); if (!x) { x = { items: [], view: new Set() }; fxBoxes.set(key, x); }
     return x;
@@ -6699,7 +6766,7 @@ on('fxInvis', async (d) => {
     if (!p || !c || !fxRate(p, 'break', 12, 16)) return;
     const key = fxKeyOf(c[0], c[1], c[2]), b = fxBlocks.get(key);
     if (!b) return;   // もう無い（誰かが先に壊した）
-    { const L = landAt(c[0] + 0.5, c[2] + 0.5); if (L && !landCan(L, p, 'build')) { socket.emit('fxBlockDenied', { act: 'break', x: c[0], y: c[1], z: c[2], kind: b.kind, reason: 'ここは ' + L.on + ' さんの土地です（こわせません）' }); return; } }   // ★ver.49
+    { const L = landAt(c[0] + 0.5, c[2] + 0.5); if (L && !landMay(L, p, 'build', c[0], c[1], c[2])) { socket.emit('fxBlockDenied', { act: 'break', x: c[0], y: c[1], z: c[2], kind: b.kind, reason: landWho(L, c[0], c[1], c[2]) + '（こわせません）' }); return; } }   // ★ver.49
     if (p.y >= NETHER_Y || !fxNear(p, c[0] + 0.5, c[1] + 0.5, c[2] + 0.5, FX_BLOCK_REACH)) {
       socket.emit('fxBlockDenied', { act: 'break', x: c[0], y: c[1], z: c[2], kind: b.kind, reason: '遠すぎます。近づいてください' });
       return;
@@ -6757,7 +6824,7 @@ on('fxInvis', async (d) => {
     if (op === 'set') {
       if (cur) { res(false, what + 'には、もう南京錠が付いています'); return; }
       if (box) { const s = SHOPS.get(lk), x = fxBoxes.get(lk); if (s && s.ok !== shMe(p, socket.id)) { res(false, s.on + ' さんのお店です'); return; } if (x) x.view.forEach((v) => { if (v !== socket.id) { x.view.delete(v); io.to(v).emit('fxBoxNo', { key: lk, why: 'チェストに南京錠が付きました', back: null }); } }); }
-      if (L && !landCan(L, p, 'build')) { res(false, 'ここは ' + L.on + ' さんの土地です（付けられません）'); return; }
+      if (L && !landMayLock(L, p, b.x, b.y, b.z)) { res(false, landWho(L, b.x, b.y, b.z) + '（付けられません）'); return; }
       MECH.locks.set(lk, num); io.emit('fxLockSet', { key: lk, on: true }); if (LAND_ON && keepAt(b.x, b.y, b.z)) saveDirty(); res(true, ''); return;
     }
     if (!cur) { res(false, what + 'には南京錠が付いていません'); return; }
@@ -6810,7 +6877,7 @@ on('fxInvis', async (d) => {
     if (p.y >= NETHER_Y || !fxNear(p, c[0] + 0.5, c[1] + 0.5, c[2] + 0.5, FX_BLOCK_REACH + 2)) return res(false, '遠すぎます。近づいてください');
     if (muteOf(p)) return res(false, '🔇 ミュート中は、看板に書けません');
     const me = fxOwnerKey(p, socket.id), L = landAt(c[0] + 0.5, c[2] + 0.5);
-    if (!(p.owner || b.owner === me || (L && landCan(L, p, 'build')))) return res(false, L ? 'ここは ' + L.on + ' さんの土地です' : 'これは ' + (b.ownerName || 'ほかの人') + ' さんの看板です');
+    if (!(p.owner || b.owner === me || (L && landMay(L, p, 'build', c[0], c[1], c[2])))) return res(false, L ? landWho(L, c[0], c[1], c[2]) : 'これは ' + (b.ownerName || 'ほかの人') + ' さんの看板です');
     const g = { t: signClean(d.t), c: /^#[0-9a-f]{6}$/i.test(String(d.c || '')) ? String(d.c).toLowerCase() : '#111111', r: (Number(d.r) | 0) & 7, b: Math.max(0, Math.min(2, Number(d.b) | 0)), by: me, byName: String(p.name || '').slice(0, 24), at: Date.now() };
     SIGNS.set(key, g);
     io.to(GAME_ROOM).emit('fxSignSet', { key: key, t: g.t, c: g.c, r: g.r, b: g.b });
@@ -6825,7 +6892,7 @@ on('fxInvis', async (d) => {
     const res = (ok, why, ex) => socket.emit('fxFrameRes', Object.assign({ ok: ok, why: why || '', op: op, key: key, x: c[0], y: c[1], z: c[2] }, ex || {}));
     if (!b || !FRAME_RE.test(b.kind)) return res(false, '額縁がありません');
     if (p.y >= NETHER_Y || !fxNear(p, c[0] + 0.5, c[1] + 0.5, c[2] + 0.5, FX_BLOCK_REACH + 1)) return res(false, '遠すぎます。近づいてください');
-    const L = landAt(c[0] + 0.5, c[2] + 0.5); if (L && !landCan(L, p, 'build')) return res(false, 'ここは ' + L.on + ' さんの土地です');
+    const L = landAt(c[0] + 0.5, c[2] + 0.5); if (L && !landMay(L, p, 'build', c[0], c[1], c[2])) return res(false, landWho(L, c[0], c[1], c[2]));
     const f = FRAMES.get(key);
     if (op === 'put') {
       const k = d.k === 'w' ? 'w' : (d.k === 'i' ? 'i' : ''), id = String(d.id || '');
