@@ -1,6 +1,5 @@
-
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.80：🔑 土地の中の部屋（場所ごとに管理する人を決める。fx111 が必要）・🌙 月の基地の通路が ふさがっていたのを直した ／ ver.79：🌙 月・🏷️ ショップチェスト・🔒 チェストの南京錠（fx110・gas_shop.gs と組み合わせる）／ ver.78：🪪 /nick 中に回線が切れても、本当の名前が Tab の一覧などに出ないように ／ ver.77：🎒 持ち運びチェスト・🛡️ 防具たて（fx106 が必要） ／ ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.81：💬 KP Chat で ほかの人のアカウントIDが見えていたのを直した・送信者のなりすましを防止 ／ ver.80：🔑 土地の中の部屋（場所ごとに管理する人を決める。fx111 が必要）・🌙 月の基地の通路が ふさがっていたのを直した ／ ver.79：🌙 月・🏷️ ショップチェスト・🔒 チェストの南京錠（fx110・gas_shop.gs と組み合わせる）／ ver.78：🪪 /nick 中に回線が切れても、本当の名前が Tab の一覧などに出ないように ／ ver.77：🎒 持ち運びチェスト・🛡️ 防具たて（fx106 が必要） ／ ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -92,10 +91,10 @@ const io = new Server(server, {
 
 app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼働中です（ver.28・地面1ブロック掘り・BAN杖が個人サーバーにも・地面掘り・IP BAN強化・ヘリ／/hp／ボス／/tell／/duel／トレード／Bot BAN／飛行機つき）'));
 
-const SERVER_VERSION = 79;
+const SERVER_VERSION = 81;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbyAGINFl-lfHEv2tDy7PdkbLCWmoKUBvfAb_663rHXGOEe9EY5d8jmfdPGzndv_pVM/exec';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbz2Txws0fyrHpx1CiGf0jN_s_yuwmMAFxSPjIi1YAGAqY3s2z1KQP_-iWYzTrzWu78/exec';
 const FX_BAN_SHOW_MS = 3500;          // BANの演出：相手の上にテレポートしてから、落ちてくるまで待つ時間(ms)
 const fxOwnerCache = new Map();   // 'ID' → { owner, at }（同じ人を何度もGASに聞かないための記憶。30秒）
 const fxPlaneSids = new Set();         // 飛行機を出している人（ほかの人に、飛行機の形を見せるため）
@@ -199,7 +198,7 @@ function fxTokCheck(tok, id) {
 async function fxIsOwnerId(deviceId, fresh) { const i = await fxIdentity(deviceId, fresh); return !!(i && i.owner); }
 
 
-const TRADE_SECRET = 'Kinoko2013D';   // ★★GAS の「FX38_SECRET」と同じ文字列を入れてください（KP を含むトレードに必要。空のままだと、KP のトレードだけ断ります）
+const TRADE_SECRET = 'Kinoko2013D';
 
 
 
@@ -2931,7 +2930,6 @@ function clampBotToWorld(bot) {
   bot.z = Math.max(-lim, Math.min(lim, bot.z));
 }
 
-const chatOnlineUsers = {};
 
 // ==========================================
 // 🌺 ハワイの宝箱（取り合いの管理）／防具の共有
@@ -3370,7 +3368,7 @@ async function landLoad() {   // GAS から、いま有効な土地を読みこ�
       if (first) console.log('[土地] 読みこみ：' + lands.size + ' 件');
       if (first) saveLoad().catch(() => {});   // ★ver.50
       landBroadcast();
-    } else landWhy = (j && j.msg) ? 'GAS：' + String(j.msg).slice(0, 80) : 'GAS に「土地」の機能がまだありません（gas_land.gs を GAS に貼ってください）';
+    } else landWhy = (j && j.msg) ? 'GAS：' + String(j.msg).slice(0, 80) : 'GAS が古いので、土地を保存できません（KP_GAS.gs を新しい物にしてください）';
   } catch (e) { landWhy = 'GAS につながりません'; }
   finally { landLoading = false; }
 }
@@ -5323,6 +5321,18 @@ function trdLeft(sid) {   // 誰かが抜けた
   const o = trdOther(tr, sid), nm = trdName(sid);
   trdEnd(tr, { [o]: nm + ' が退出したので、トレードは取りやめになりました' });
 }
+
+// 🔑 公開ID：KP_GAS.gs と同じ計算（鍵は、起動した時に GAS からもらう）
+const PIDK = { k: '', at: 0, p: null };
+function chatKey() {
+  if (PIDK.k) return Promise.resolve(); if (PIDK.p && Date.now() - PIDK.at < 20000) return PIDK.p; PIDK.at = Date.now();
+  return (PIDK.p = fetch(GAS_URL, { method: 'POST', body: JSON.stringify({ action: 'srvPidKey', secret: TRADE_SECRET }) }).then((r) => r.json()).then((j) => { if (j && j.key) PIDK.k = String(j.key); else console.warn('[KP Chat] 鍵をもらえません：GAS が古いか、合言葉がちがいます'); }).catch(() => {}));
+}
+const pidMac = (t) => require('crypto').createHmac('sha256', PIDK.k).update(String(t), 'utf8').digest(), pidXor = (b, iv) => { const o = Buffer.alloc(b.length); for (let n = 0; n * 32 < b.length; n++) { const m = pidMac('k|' + iv + '|' + n); for (let i = n * 32; i < Math.min(b.length, n * 32 + 32); i++) o[i] = b[i] ^ m[i % 32]; } return o; };
+function pidEnc(id) { const t = String(id).trim().toLowerCase(), u = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(t), b = u ? Buffer.from(t.replace(/-/g, ''), 'hex') : Buffer.from(t, 'utf8'), iv = pidMac('v|' + t).subarray(0, 8).toString('hex'); return '~' + (u ? 'a' : 'b') + iv + pidXor(b, iv).toString('hex'); }
+function pidDec(p) { const m = /^~([ab])([0-9a-f]{16})((?:[0-9a-f]{2}){1,200})$/.exec(String(p || '')); if (!m || !PIDK.k) return ''; const b = pidXor(Buffer.from(m[3], 'hex'), m[2]), h = b.toString('hex'), t = m[1] === 'a' ? [h.slice(0, 8), h.slice(8, 12), h.slice(12, 16), h.slice(16, 20), h.slice(20)].join('-') : b.toString('utf8'); return pidMac('v|' + t).subarray(0, 8).toString('hex') === m[2] ? t : ''; }
+function chatId(v) { v = String(v || '').trim(); return v[0] === '~' ? pidDec(v) : ''; }
+function chatOk(a, rc) { return !!PIDK.k && Math.abs(Date.now() - Number(rc.at)) < 120000 && pidMac(a.join('|')).toString('hex').slice(0, 32) === String(rc.s); }
 
 const FX_PRE_JOIN_OK = { join: 1, disconnect: 1, fxOwnerAsk: 1, chatJoin: 1, dmMessage: 1, groupMessage: 1, fxChestSync: 1, fxNChestSync: 1, fxPlacedSync: 1, fxBlockSync: 1, fxrSync: 1, };   // 本人確認の前でも使えるもの（チャット専用の接続・読むだけの同期）
 
@@ -7581,32 +7591,18 @@ on('fxInvis', async (d) => {
     socket.broadcast.emit('bountyEvent', { type: type, from: p.name, target: target, amount: amount, total: Math.max(0, Math.min(100000, total)) });
   });
 
+  // 💬 KP Chat：相手へ送るIDは、かならず公開ID（~…）。送信者の名前・本文は、GAS が出した「送った証明（rc）」と合う時だけ配る
   on('chatJoin', (d) => {
-    const permId = String((d && d.id) || '').trim().toLowerCase();
-    if (!permId) return;
-    chatOnlineUsers[permId] = socket.id;
+    const pid = String((d && d.id) || '').trim().toLowerCase(); if (!pid || pid.length > 100 || pid[0] === '~') return;
+    socket.data.chatId = pid; socket.join('chat:' + pid); chatKey();
   });
-
-  on('dmMessage', (d) => {
-    if (!d || !d.targetId) return;
-    const targetPermId = String(d.targetId).trim().toLowerCase();
-    const targetSocketId = chatOnlineUsers[targetPermId];
-    if (targetSocketId) {
-      io.to(targetSocketId).emit('dmMessage', { senderId: d.senderId, senderName: d.senderName, text: d.text });
-    }
+  on('dmMessage', async (d) => {
+    const me = socket.data.chatId; if (!me || !d || !d.rc) return; await chatKey(); const to = chatId(d.targetId), text = String(d.text || '').trim().slice(0, 1000); if (!to || !chatOk(['dm', me, to, d.rc.nm, d.rc.at, text], d.rc)) return;
+    io.to('chat:' + to).emit('dmMessage', { senderId: pidEnc(me), senderName: String(d.rc.nm), text: text });
   });
-
-  on('groupMessage', (d) => {
-    if (!d || !d.groupId || !Array.isArray(d.memberIds)) return;
-    const senderIdLower = String(d.senderId).trim().toLowerCase();
-    d.memberIds.forEach(function (memberPermId) {
-      const memberIdLower = String(memberPermId).trim().toLowerCase();
-      if (memberIdLower === senderIdLower) return;
-      const targetSocketId = chatOnlineUsers[memberIdLower];
-      if (targetSocketId) {
-        io.to(targetSocketId).emit('groupMessage', { groupId: d.groupId, groupName: d.groupName, senderId: d.senderId, senderName: d.senderName, text: d.text });
-      }
-    });
+  on('groupMessage', async (d) => {
+    const me = socket.data.chatId; if (!me || !d || !d.rc || !Array.isArray(d.memberIds)) return; await chatKey(); const text = String(d.text || '').trim().slice(0, 1000), gid = String(d.groupId || ''); if (!chatOk(['gm', me, gid, d.rc.nm, d.rc.at, text], d.rc)) return;
+    const o = { groupId: gid, groupName: String(d.groupName || '').slice(0, 40), senderId: pidEnc(me), senderName: String(d.rc.nm), text: text }; Array.from(new Set(d.memberIds.slice(0, 60).map(chatId))).forEach((m) => { if (m && m !== me) io.to('chat:' + m).emit('groupMessage', o); });
   });
 
   if (AS_ON) {   // ★ver.75：🐋 大飛行船
@@ -7638,9 +7634,6 @@ on('fxInvis', async (d) => {
     if (Object.keys(players).length === 0) { fxBlocksResetAll(); fxDrops.clear(); fxPlaneLast.clear(); fxPlaneSids.clear(); vhLast.clear(); vhBuck.clear(); fxHeli.clear(); fxHeliOf.clear(); fxrResetAll();}   // ★誰もいなくなったら、ブロックも壊れた建物も、飛行機の記憶も、はじめに戻す
     for (const id of Object.keys(fxPlaced)) {
       if (fxPlaced[id].ownerSid === socket.id) { delete fxPlaced[id]; io.emit('fxPlacedRemove', { id: id, reason: 'left' }); }
-    }
-    for (const permId in chatOnlineUsers) {
-      if (chatOnlineUsers[permId] === socket.id) { delete chatOnlineUsers[permId]; break; }
     }
   });
 });
@@ -8220,7 +8213,6 @@ app.post('/world/boot', async function (req, res) {   // 作った／設定を�
 });
 // ============================================================
 // 🎟️ ★ver.73：招待コード（KP の画面 → ここ → GAS の invMy／invUse／invPlay。gas_invite.gs が必要）
-//   ・IP を見られるのはサーバーだけなので、必ずここを通す。生の IP は、どこにも残さない（塩つきの「印」だけを GAS へ）
 //   ・招待した人の回線：招待の画面を開いた時と、銃ゲーに入った時の印を GAS に覚えてもらう → 同じ印の人は、そのコードを使えない
 //   ・招待された人が遊んだ分は、ここで数える（1分に1回だけ。5分たまったら GAS へ）
 // ============================================================
@@ -8713,7 +8705,6 @@ function fkTotal() { try { return globalThis.__FKM ? globalThis.__FKM.count() : 
 
 // ============================================================
 // 🎲 ★ver.74：サイコロ対戦（名前空間 /dice）
-//   貼る場所：server.js のいちばん最後
 //   ・出目・順番・時間切れ・勝ち負けは、ぜんぶサーバーが決める（画面は「ふる」と言うだけ）
 //   ・KP の受けわたしは、銃ゲーのトレードと同じ GAS の fpsTradeKp を使う（GAS は変えなくてよい）
 //       始まる前：2人の KP を「同じ額どうしで交換」して、2人とも足りるかを確かめる（KP は増えも減りもしない）
