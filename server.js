@@ -94,7 +94,7 @@ app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼
 const SERVER_VERSION = 81;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbz2Txws0fyrHpx1CiGf0jN_s_yuwmMAFxSPjIi1YAGAqY3s2z1KQP_-iWYzTrzWu78/exec';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbz2eBk9Y7Qll7ND3YK600Mr087ZzY7R_rFRRKtgDkJTaPbco4rAv5uK-lyleVDJNoE/exec';
 const FX_BAN_SHOW_MS = 3500;          // BANの演出：相手の上にテレポートしてから、落ちてくるまで待つ時間(ms)
 const fxOwnerCache = new Map();   // 'ID' → { owner, at }（同じ人を何度もGASに聞かないための記憶。30秒）
 const fxPlaneSids = new Set();         // 飛行機を出している人（ほかの人に、飛行機の形を見せるため）
