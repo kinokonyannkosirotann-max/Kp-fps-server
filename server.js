@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.82：近接のノックバック（空中は斜め下）・ウィングの花火の音・新しい武器5つ ／ ver.81：💬 KP Chat で ほかの人のアカウントIDが見えていたのを直した・送信者のなりすましを防止 ／ ver.80：🔑 土地の中の部屋（場所ごとに管理する人を決める。fx111 が必要）・🌙 月の基地の通路が ふさがっていたのを直した ／ ver.79：🌙 月・🏷️ ショップチェスト・🔒 チェストの南京錠（fx110・gas_shop.gs と組み合わせる）／ ver.78：🪪 /nick 中に回線が切れても、本当の名前が Tab の一覧などに出ないように ／ ver.77：🎒 持ち運びチェスト・🛡️ 防具たて（fx106 が必要） ／ ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.84：📡 位置を送る回数を、距離で変える（近くは1秒に20回） ／ ver.83：斜め下のノックバックは、なぐる人がジャンプしている時だけ ／ ver.82：近接のノックバック（空中は斜め下）・ウィングの花火の音・新しい武器5つ ／ ver.81：💬 KP Chat で ほかの人のアカウントIDが見えていたのを直した・送信者のなりすましを防止 ／ ver.80：🔑 土地の中の部屋（場所ごとに管理する人を決める。fx111 が必要）・🌙 月の基地の通路が ふさがっていたのを直した ／ ver.79：🌙 月・🏷️ ショップチェスト・🔒 チェストの南京錠（fx110・gas_shop.gs と組み合わせる）／ ver.78：🪪 /nick 中に回線が切れても、本当の名前が Tab の一覧などに出ないように ／ ver.77：🎒 持ち運びチェスト・🛡️ 防具たて（fx106 が必要） ／ ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -86,15 +86,15 @@ const io = new Server(server, {
     cb(null, ok);
   },
   pingInterval: 12000, pingTimeout: 20000,   // ★ver.76：切れたことに、早く気づく（前は最長45秒）
-  perMessageDeflate: { threshold: 256, zlibDeflateOptions: { level: 3 }, concurrencyLimit: 10 }
+  perMessageDeflate: { threshold: 128, zlibDeflateOptions: { level: 3 }, concurrencyLimit: 10 }
 });
 
 app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼働中です（ver.28・地面1ブロック掘り・BAN杖が個人サーバーにも・地面掘り・IP BAN強化・ヘリ／/hp／ボス／/tell／/duel／トレード／Bot BAN／飛行機つき）'));
 
-const SERVER_VERSION = 82;
+const SERVER_VERSION = 84;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbz2eBk9Y7Qll7ND3YK600Mr087ZzY7R_rFRRKtgDkJTaPbco4rAv5uK-lyleVDJNoE/exec';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbyWewfibUTHnCwI19NjVwlASVsyY25Sf5az3L_Hfw_DztICGHC2hL3IBjTHEqQSY7o/exec';
 const FX_BAN_SHOW_MS = 3500;          // BANの演出：相手の上にテレポートしてから、落ちてくるまで待つ時間(ms)
 const fxOwnerCache = new Map();   // 'ID' → { owner, at }（同じ人を何度もGASに聞かないための記憶。30秒）
 const fxPlaneSids = new Set();         // 飛行機を出している人（ほかの人に、飛行機の形を見せるため）
@@ -1569,7 +1569,7 @@ const FKM = IS_MAIN ? (function () {
       io.to(GAME_ROOM).emit('playerHitFlash', { targetId: e.id });
       return;
     }
-    const tp = players[e.id]; if (!tp || tp.invis || !(tp.health > 0) || duelActive(e.id)) return;
+    const tp = players[e.id]; if (!tp || tp.invis || !(tp.health > 0) || duelActive(e.id)) return; nvHot(e.id, f.pid);   // ★ver.84
     tp.lastHitBy = { sid: f.pid, at: now, w: wid };
     if (payload.shieldMul) tp.brkFrom = { sid: f.pid, at: now };   // ★ver.48
     LH.set(e.id, { pid: f.pid, name: f.name, w: wid, at: now });
@@ -1895,7 +1895,7 @@ const FKM = IS_MAIN ? (function () {
         if (f.isGliding || f.isParachuting || kf > 12 || kl < 0.02) kick(f, o.kbX * kf, o.kbZ * kf, 4.2 + kf * 0.5);
         else {
           const ux = o.kbX / kl, uz = o.kbZ / kl, h = kf * 1.5 * Math.max(1, kl), up = 3 + kf * 0.4, fly = !f.onGround && (f.y - 1.7) - groundAt(f.x, f.y + 0.5, f.z) > 0.7;
-          const dn = o.mk && (o.mk === 2 || (!f.onGround && (f.y - 1.7) - groundAt(f.x, f.y + 0.5, f.z) > 0.12));   // ★ver.82
+          const dn = o.mk === 2;   // ★ver.82
           if (dn) { const g8 = f.onGround, s8 = kf * 1.1 * Math.max(1, kl); f.vx *= 0.15; f.vz *= 0.15; f.mx2 = f.mx2 * 0.3 + ux * s8; f.mz2 = f.mz2 * 0.3 + uz * s8; f.vy = g8 ? 0 : -kf * 1.05; f.hoverUntil = 0; f.kbU = now + 200; f.kbD = now + 320; }
           else { f.vx *= 0.15; f.vz *= 0.15; f.mx2 = f.mx2 * 0.35 + ux * h; f.mz2 = f.mz2 * 0.35 + uz * h; f.vy = fly ? clamp(f.vy * 0.35 + up * 0.72, up * 0.45, up * 0.9) : up; f.onGround = false; f.hoverUntil = 0; f.kbU = now + 360; f.kbD = now + 520; }
         }
@@ -2453,7 +2453,7 @@ const FKM = IS_MAIN ? (function () {
       for (const f of F.values()) out[f.pid] = { name: f.name, x: round2(f.x), y: round2(originOf(f)), z: round2(f.z), yaw: round3(f.yaw), pitch: round3(f.pitch), weaponId: held(f), health: round2(Math.max(0, f.health)), armor: f.armor, costume: '', bcol: fkBcol(f), crouching: f.crouching, pr: 0, ad: fkAd(f), isGliding: f.isGliding, isParachuting: !!f.isParachuting, roll: f.isGliding && f.gl && Math.abs(f.gl.bank) > 0.002 ? round2(clamp(f.gl.bank * G39.BODY, -1.5708, 1.5708)) : 0, hs: 0, ac: fkAc(f), wl: fkWl(f) };
     },
     count: () => F.size,
-    has: (pid) => F.has(String(pid || '')),
+    at: () => lastTick, has: (pid) => F.has(String(pid || '')),
     isPro: (pid) => { const f = F.get(String(pid || '')); return !!(f && f.pro); },   // ★ver.51
     target: (pid) => { const f = F.get(String(pid || '')); return f ? proxy(f) : null; },
     proxy: (pid) => { const f = F.get(String(pid || '')); return f && f.health > 0 ? proxy(f) : null; },
@@ -5586,6 +5586,7 @@ io.on('connection', (socket) => {
 
         socket.emit('fxrList', fxrSnapshot());
 
+  let vq84 = { t: 0, x: 0, z: 0 }, ct84 = null;
   on('updateState', (d) => {
     const p = players[socket.id];
     if (!p || !d) return;
@@ -5596,10 +5597,9 @@ io.on('connection', (socket) => {
     if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z) || !Number.isFinite(yaw)) return;   // おかしな数字は無視
     const now = Date.now(), x61 = p.x, y61 = p.y, z61 = p.z;
     if (p.lastUpdateT) {
-      const dtSec = Math.max(0.02, (now - p.lastUpdateT) / 1000);
-      p.velX = (x - p.x) / dtSec;
-      p.velZ = (z - p.z) / dtSec;
-    }
+      const e84 = now - vq84.t; if (e84 >= 80) { if (e84 < 1500) { p.velX = (x - vq84.x) / e84 * 1000; p.velZ = (z - vq84.z) / e84 * 1000; } vq84 = { t: now, x: x, z: z }; }   // ★ver.84：届く間隔が短くても、速さがぶれないように
+    } else vq84 = { t: now, x: x, z: z };
+    { const c = Number(d.ct); let ts = now; if (c > 0 && c < 1e12) { const o = now - c; ct84 = ct84 === null || Math.abs(o - ct84) > 1500 ? o : Math.min(o, ct84 + 0.5); ts = Math.max(now - 150, Math.min(now, c + ct84)); } NVT.set(socket.id, Math.round(ts)); }   // ★ver.84：送った時刻。回線のぶれで、動きがガタつかないように
     p.lastUpdateT = now; if (p.slp) slWake(socket.id);   // ★ver.76
     p.x = x; p.y = y; p.z = z; p.yaw = yaw; ckPos(socket.id, x, y, z, now);   // ★ver.72：少し前までの場所
     p.pitch = num(d.pitch, -1.6, 1.6, 0);            // ★上下の向き（頭・武器が上を向く）
@@ -5617,6 +5617,10 @@ io.on('connection', (socket) => {
     if (CRA.has(socket.id)) crMoved(socket.id, x61, y61, z61);   // ★ver.61：🧤
   });
 
+  on('netv', (d) => {   // ★ver.84：📡 新しい受け取り方ができる画面（d＝描画範囲(m)・sc＝のぞいている）
+    if (!d || typeof d !== 'object' || !players[socket.id]) return; let V = NV.get(socket.id); if (!V) NV.set(socket.id, V = { d: 544, sc: 0, p: new Map(), b: new Map(), hot: new Map(), hz: 10, hzAt: 0 });
+    V.d = num(d.d, 60, 6000, 544); V.sc = d.sc ? 1 : 0;
+  });
   let shotWinAt = 0, shotWinN = 0;
   on('shotFired', (d) => {
     if (!d || typeof d !== 'object') return;
@@ -5683,7 +5687,7 @@ io.on('connection', (socket) => {
       payload.kbX = num(d.kbX, -1.5, 1.5, 0); payload.kbZ = num(d.kbZ, -1.5, 1.5, 0);
       payload.kbForce = num(d.kbForce, 0, pro61 > 0 ? 80 : 30, 6); payload.kbVertical = !!d.kbVertical;   // ★ver.62：軌道兵器は、高く打ち上げられる
     }
-    if ((d.mk === 1 || d.mk === 2) && payload.kbForce <= 12 && !viaT && (FX_MELEE_RE.test(wid58) || wid58 in CK_MELEE) && Math.hypot(attacker.x - target.x, attacker.z - target.z) < 9) payload.mk = d.mk;   // ★ver.82：近接（1＝地面から・2＝空中から）。どちらかが空中なら、斜め下へ飛ぶ
+    if ((d.mk === 1 || d.mk === 2) && payload.kbForce <= 12 && !viaT && (FX_MELEE_RE.test(wid58) || wid58 in CK_MELEE) && Math.hypot(attacker.x - target.x, attacker.z - target.z) < 9) payload.mk = d.mk;   // ★ver.82：近接（1＝地面から・2＝空中から）。なぐる人が空中（2）の時だけ、斜め下へ飛ぶ
     if (d.stunMs) payload.stunMs = num(d.stunMs, 0, 6000, 0);
     if (d.air && pro61 > 0 && PRO61[wid58].set === 'air') { const a66 = airClean(d.air); if (a66) payload.air = a66; }   // ★ver.66：翼をこわす・地面へ引く・押しつける・吹き飛ばす
     if (d.weaponId === 'godrifle') {   // ★ゴッドライフル：防具無視（pierce）と鈍足（slowMs）
@@ -5699,6 +5703,7 @@ io.on('connection', (socket) => {
     if (FX_GUARD_BREAK[d.weaponId]) payload.guardBreak = 1;
     if (FKM && FKM.has(tsid) && dmg > 0 && FKM.isPro(tsid) && !viaT) cbTag(socket.id);   // ★ver.51：pro の偽物をなぐった → 戦闘中
     const yk66 = d.yk && pmRe.test(wid58) && fxRate(attacker, 'pmyk', 5, 14); if (yk66) payload.air = [5, attacker.x, attacker.y, attacker.z, 0];   // ★ver.66：引きよせる（目の前で止まる）
+    nvHot(socket.id, tsid);   // ★ver.84
     if (FKM && FKM.has(tsid)) { FKM.hitBy(tsid, payload, socket.id, attacker.name, String(d.weaponId || '').slice(0, 30)); if (payload.air) FKM.airHit(tsid, payload.air); socket.to(GAME_ROOM).emit('playerHitFlash', { targetId: tsid }); return; }   // ★ver.43：偽物プレイヤー（体力はサーバーが持つ）
     if (dmg > 0 && !fxInSafeTower(target) && target.health > 0) { cbTag(tsid); if (!viaT) cbTag(socket.id); }   // ★ver.51：⚔️ 戦闘中（なぐった人・なぐられた人。台座の弾は、なぐられた人だけ）
     target.lastHitBy = { sid: socket.id, at: now, w: String(d.weaponId || '').slice(0, 30) };   // 「だれに倒されたか」の確認に使う（★どの武器かも覚える：キログ用）
@@ -6018,7 +6023,7 @@ io.on('connection', (socket) => {
     const bot = bots.find(b => b.id === d.botId);
     if (!bot || bot.health <= 0) return;
     if (DOMS.length) { const b67 = { x: bot.x, y: bot.y > 500 ? bot.y + 0.85 : bot.y + 0.85 + ((FKM && FKM.hill(bot.x, bot.z)) || 0), z: bot.z }; if (domPeace(me) || domPeace(b67) || (!PRO61[String(d.weaponId || '')] && domSplit(me, b67))) return; }   // ★ver.67：🌀
-    if (!ckBot(socket.id, me, bot, String(d.weaponId || '').slice(0, 30), Date.now())) return;   // ★ver.72
+    if (!ckBot(socket.id, me, bot, String(d.weaponId || '').slice(0, 30), Date.now())) return; nvHot(socket.id, bot.id, true);   // ★ver.72
 const wb65 = String(d.weaponId || ''); let dmgIn = num(d.damage, 0, 550, 0); const hpBefore = bot.health;
     if (VHW[wb65]) { const v65 = vhLast.get(socket.id); if (!v65 || Date.now() - v65.rideAt > 12000) return; dmgIn = Math.min(dmgIn, VHW[wb65].one); }   // ★ver.65
     { const s68 = msStageOf(me, wb65); if (s68) dmgIn *= 1 + MS_DMG * s68; msHit(socket.id, wb65, Math.min(dmgIn, hpBefore)); }   // ★ver.68：⭐
@@ -7622,7 +7627,7 @@ on('fxInvis', async (d) => {
   on('disconnect', (reason) => {
     if (players[socket.id]) console.log('退出: ' + players[socket.id].name + '（' + String(reason || '') + '）');   // ★ver.71：抜けた理由も残す
     try { trdLeft(socket.id); } catch (e) { console.error('[trade]', e); }   // ★トレード中なら、取りやめにする
-    asV.delete(socket.id); CK.delete(socket.id); GDQ.delete(socket.id);   // ★ver.72
+    NV.delete(socket.id); NVT.delete(socket.id); asV.delete(socket.id); CK.delete(socket.id); GDQ.delete(socket.id);   // ★ver.72
     fxPlaneLast.delete(socket.id);   // ★飛行機の記憶も消す
     try { vhGoneOf(socket.id, false); const sa = AFKS.get(socket.id); if (sa) { AFKS.delete(socket.id); afkPay(socket.id, sa); } } catch (e) { console.error('[vh]', e); }   // ★ver.65
     try { if (players[socket.id] && players[socket.id].rod) io.to(GAME_ROOM).emit('fxRod', { op: 'end', sid: socket.id }); TNTS.forEach((t, id) => { if (t.sid === socket.id) { TNTS.delete(id); io.to(GAME_ROOM).emit('fxTnt', { op: 'gone', id: id }); } }); } catch (e) {}   // ★ver.58
@@ -7650,16 +7655,53 @@ on('fxInvis', async (d) => {
 // ⏱️ 定期的な処理
 // ==========================================
 let lastPlayersJson = '', lastPlayersAt = 0, lastBotsJson = '', lastBotsAt = 0;
-setInterval(() => {   // ゲームに入っている人にだけ、全員の位置・Botの位置を配る（0.1秒ごと）。前回と同じ内容なら、3秒に1回だけ
-  const room = io.sockets.adapter.rooms.get(GAME_ROOM);
+// ★ver.84：📡 距離で、送る回数を変える（1秒に何回か）。数字はここだけ変えればよい
+//   人 ：250m まで 20 ／ そこから 10 ／ その人の描画範囲のはじ（設定で変わる）から 5 ／ ワールドの 2/3 より遠いと 2
+//   Bot：400m まで 10（計算が1秒に10回なので、これが最高）／ そこから 5 ／ 描画範囲の外は 2
+//   攻撃が届いた2人は、12秒の間、距離によらず 10 以上。のぞいている人には、のぞいた先の人も 10 以上
+const NVS = { near: 250, edge: 0.85, far: WORLD_HALF * 2 * 2 / 3, bot: 400, hot: 12000, P: [20, 10, 5, 2], B: [10, 5, 2], min: 10 };
+const NV = new Map(), NVT = new Map(), NVC = { p: { m: new Map(), n: 0 }, b: { m: new Map(), n: 0 } }, NV_POS = { x: 1, y: 1, z: 1, yaw: 1, pitch: 1 };
+function nvHot(a, b, bot) { const t = Date.now() + NVS.hot, A = NV.get(a), B = bot ? null : NV.get(b); if (A) A.hot.set((bot ? 'b' : 'p') + b, t); if (B) B.hot.set('p' + a, t); }
+function nvHz(k, d, V) { return k === 'p' ? (d < Math.min(NVS.near, V.d * NVS.edge) ? NVS.P[0] : d >= NVS.far ? NVS.P[3] : d < V.d * NVS.edge ? NVS.P[1] : NVS.P[2]) : (d < Math.min(NVS.bot, V.d) ? NVS.B[0] : d < V.d ? NVS.B[1] : NVS.B[2]); }
+function nvState(C, id, o, age) {   // 位置いがいの項目は、変わった物だけを覚える
+  let T = C.m.get(id); if (!T) C.m.set(id, T = { n: ++C.n, v: 1, r: null, df: null, row: null, q: '' });
+  let df = null; const r = {}; for (const k in o) { if (NV_POS[k]) continue; const v = o[k] && typeof o[k] === 'object' ? JSON.parse(JSON.stringify(o[k])) : o[k]; r[k] = v; if (T.r && (v && typeof v === 'object' ? JSON.stringify(v) !== JSON.stringify(T.r[k]) : v !== T.r[k])) (df = df || {})[k] = v === undefined ? null : v; }
+  if (T.r) for (const k in T.r) if (!(k in r)) (df = df || {})[k] = null; if (df) { T.v++; T.df = df; } T.r = r;
+  T.row = o.yaw === undefined ? [T.n, o.x, o.y, o.z] : [T.n, o.x, o.y, o.z, o.yaw, o.pitch]; T.q = T.row.join(); if (age !== undefined) T.row.push(age); return T;   // 最後の数字＝何ミリ秒前の場所か
+}
+function nvOne(k, V, L, me, now, need, out) {   // 1人分：今送る番の物だけを、out に入れる
+  const S = V[k], ay = me.yaw || 0, ap = me.pitch || 0, c = Math.cos(ap), ax = -Math.sin(ay) * c, az = -Math.cos(ay) * c, as = Math.sin(ap); let R = null, N = null, G = null;
+  for (const e of L) {
+    const dx = e.o.x - me.x, dy = e.o.y - me.y, dz = e.o.z - me.z, d = Math.hypot(dx, dy, dz), s = S.get(e.id); let hz = e.id === me.sid ? 2 : nvHz(k, d, V);
+    if (hz < NVS.min) { const h = V.hot.get(k + e.id); if (h > now || (V.sc && e.id !== me.sid && d < V.d * 1.1 && (dx * ax + dy * as + dz * az) / (d || 1) > 0.94)) hz = NVS.min; }
+    if (need && e.id !== me.sid && !(need.get(e.id) >= hz)) need.set(e.id, hz);
+    if (!s) { S.set(e.id, { at: now, q: e.T.q, v: e.T.v }); (N = N || {})[e.id] = [e.T.r, 1, e.T.n]; (R = R || []).push(e.T.row); continue; }
+    if (now - s.at < 1000 / hz - 20) continue; const mv = s.q !== e.T.q; if (!mv && s.v === e.T.v) continue;
+    if (s.v !== e.T.v) { const one = s.v === e.T.v - 1 && e.T.df; (N = N || {})[e.id] = one ? [e.T.df] : [e.T.r, 1, e.T.n]; (R = R || []).push(e.T.row); } else R = (R = R || [], R.push(e.T.row), R); s.at = now; s.q = e.T.q; s.v = e.T.v;
+  }
+  if (S.size > L.length || (S.size === L.length && L.some((e) => !S.has(e.id)))) S.forEach((s, id) => { if (!L.ids.has(id)) { S.delete(id); (G = G || []).push(id); } });
+  if (R) out[k] = R; if (N) out[k + 'n'] = N; if (G) out[k + 'g'] = G;
+}
+function nvList(k, src) { const C = NVC[k], L = []; L.ids = new Set(); for (const e of src) { L.ids.add(e[0]); L.push({ id: e[0], o: e[1], T: nvState(C, e[0], e[1], e[2]) }); } if (C.m.size > L.length) C.m.forEach((T, id) => { if (!L.ids.has(id)) C.m.delete(id); }); return L; }
+function nvTick(now, pl) {
+  const P = nvList('p', Object.keys(pl).map((k) => [k, pl[k], Math.max(0, Math.min(999, now - (players[k] ? NVT.get(k) || now : FKM && FKM.at ? FKM.at() : now)))])), B = nvList('b', publicBots().map((b) => [String(b.id), b])), need = new Map();
+  NV.forEach((V, sid) => {
+    const p = players[sid]; if (!p) { NV.delete(sid); return; } const w = p.lookSid && pl[p.lookSid], me = { sid: sid, x: w ? w.x : p.x, y: w ? w.y : p.y, z: w ? w.z : p.z, yaw: p.yaw, pitch: p.pitch }, out = {};   // 見ている相手がいる時は、その人の場所から数える
+    nvOne('p', V, P, me, now, need, out); nvOne('b', V, B, me, now, null, out); for (const k in out) { out.t = now % 1e7; io.to(sid).emit('nv', out); break; } if (V.hot.size > 40) V.hot.forEach((t, k) => { if (t < now) V.hot.delete(k); });
+  });
+  NV.forEach((V, sid) => { const h = need.get(sid) >= 20 ? 20 : 10; if (h >= V.hz) V.hzAt = now; if (h !== V.hz && (h > V.hz || now - V.hzAt > 3000)) { V.hz = h; V.hzAt = now; io.to(sid).emit('netHz', { hz: h }); } });   // 近くにだれもいない時は、送る方も 10回でよい
+}
+let nvN = 0;
+setInterval(() => {   // 0.05秒ごと。前の main.js の人には、今まで通り 0.1秒ごとに全員分（前回と同じ内容なら、3.5秒に1回だけ）
+  const room = io.sockets.adapter.rooms.get(GAME_ROOM); nvN++;
   if (!room || room.size === 0) return;   // 誰もゲームに入っていなければ、何も送らない
-  const now = Date.now();
-  const pl = publicPlayers(), ps = JSON.stringify(pl);
-  if (ps !== lastPlayersJson || now - lastPlayersAt >= BCAST_KEEPALIVE_MS) { lastPlayersJson = ps; lastPlayersAt = now; io.to(GAME_ROOM).emit('playersUpdate', pl); }
-  const bl = publicBots(), bs = JSON.stringify(bl);
-  if (bs !== lastBotsJson || now - lastBotsAt >= BCAST_KEEPALIVE_MS) { lastBotsJson = bs; lastBotsAt = now; io.to(GAME_ROOM).emit('botsUpdate', bl); }
-  if (DG) dgSendBots(now);   // ★ver.51
-}, 100);
+  const now = Date.now(), pl = publicPlayers();
+  if (NV.size) try { nvTick(now, pl); } catch (e) { console.error('[📡]', e); }
+  if (nvN % 2) return; if (DG) dgSendBots(now);   // ★ver.51
+  const old = NV.size ? Array.from(room).filter((s) => !NV.has(s)) : null; if (old && !old.length) return; const tell = (ev, v) => { if (old) old.forEach((s) => io.to(s).emit(ev, v)); else io.to(GAME_ROOM).emit(ev, v); };
+  const ps = JSON.stringify(pl); if (ps !== lastPlayersJson || now - lastPlayersAt >= BCAST_KEEPALIVE_MS) { lastPlayersJson = ps; lastPlayersAt = now; tell('playersUpdate', pl); }
+  const bl = publicBots(), bs = JSON.stringify(bl); if (bs !== lastBotsJson || now - lastBotsAt >= BCAST_KEEPALIVE_MS) { lastBotsJson = bs; lastBotsAt = now; tell('botsUpdate', bl); }
+}, 50);
 
 setInterval(() => {
   // ★落とし物の時間切れ（決闘場の落とし物は5分）
