@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.85：🛡️ 運営のランク（Helper・Mod・Admin）・🎁 ランクの補給 ／ ver.84：📡 位置を送る回数を、距離で変える（近くは1秒に20回） ／ ver.83：斜め下のノックバックは、なぐる人がジャンプしている時だけ ／ ver.82：近接のノックバック（空中は斜め下）・ウィングの花火の音・新しい武器5つ ／ ver.81：💬 KP Chat で ほかの人のアカウントIDが見えていたのを直した・送信者のなりすましを防止 ／ ver.80：🔑 土地の中の部屋（場所ごとに管理する人を決める。fx111 が必要）・🌙 月の基地の通路が ふさがっていたのを直した ／ ver.79：🌙 月・🏷️ ショップチェスト・🔒 チェストの南京錠（fx110・gas_shop.gs と組み合わせる）／ ver.78：🪪 /nick 中に回線が切れても、本当の名前が Tab の一覧などに出ないように ／ ver.77：🎒 持ち運びチェスト・🛡️ 防具たて（fx106 が必要） ／ ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.86：🛡️ 運営だと見せないスイッチ ／ ver.85：🛡️ 運営のランク（Helper・Mod・Admin）・🎁 ランクの補給 ／ ver.84：📡 位置を送る回数を、距離で変える（近くは1秒に20回） ／ ver.83：斜め下のノックバックは、なぐる人がジャンプしている時だけ ／ ver.82：近接のノックバック（空中は斜め下）・ウィングの花火の音・新しい武器5つ ／ ver.81：💬 KP Chat で ほかの人のアカウントIDが見えていたのを直した・送信者のなりすましを防止 ／ ver.80：🔑 土地の中の部屋（場所ごとに管理する人を決める。fx111 が必要）・🌙 月の基地の通路が ふさがっていたのを直した ／ ver.79：🌙 月・🏷️ ショップチェスト・🔒 チェストの南京錠（fx110・gas_shop.gs と組み合わせる）／ ver.78：🪪 /nick 中に回線が切れても、本当の名前が Tab の一覧などに出ないように ／ ver.77：🎒 持ち運びチェスト・🛡️ 防具たて（fx106 が必要） ／ ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -91,7 +91,7 @@ const io = new Server(server, {
 
 app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼働中です（ver.28・地面1ブロック掘り・BAN杖が個人サーバーにも・地面掘り・IP BAN強化・ヘリ／/hp／ボス／/tell／/duel／トレード／Bot BAN／飛行機つき）'));
 
-const SERVER_VERSION = 85;
+const SERVER_VERSION = 86;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbyWewfibUTHnCwI19NjVwlASVsyY25Sf5az3L_Hfw_DztICGHC2hL3IBjTHEqQSY7o/exec';
@@ -160,7 +160,7 @@ async function fxIdentityAsk(id, fresh) {
     verified: typeof j.exists === 'boolean',
     owner: j.owner === true,
     admin: j.admin === true || String(j.rank || '') === 'Admin',
-    stf: j.owner === true ? 4 : Math.max(0, Math.min(3, Math.floor(Number(j.stf)) || (String(j.rank || '') === 'Admin' ? 3 : 0))), pk: Math.max(0, Math.min(4, Math.floor(Number(j.pk)) || 0)),   // ★ver.85：運営のランク（1 Helper ／ 2 Mod ／ 3 Admin ／ 4 Owner）・買ったランク（1〜4）
+    stf: j.owner === true ? 4 : Math.max(0, Math.min(3, Math.floor(Number(j.stf)) || (String(j.rank || '') === 'Admin' ? 3 : 0))), pk: Math.max(0, Math.min(4, Math.floor(Number(j.pk)) || 0)), hid: j.hid === true, mark: /^[HMAO]$/.test(String(j.mark)) ? j.mark : j.mark === undefined ? -1 : Math.max(0, Math.min(4, Math.floor(Number(j.mark)) || 0)),   // ★ver.86：hid＝運営だと見せない、mark＝名前の横の印（-1 は古い GAS） ★ver.85：運営のランク（1 Helper ／ 2 Mod ／ 3 Admin ／ 4 Owner）・買ったランク（1〜4）
     exists: j.exists === true,
     name: String(j.name || ''),
     banned: j.banned === true,
@@ -946,7 +946,7 @@ const TMWREF = { io: io, players: players, name: IS_MAIN ? 'メインワール�
 // ---------- ★ver.14：通信量を減らす道具 ----------
 const GAME_ROOM = 'fpsGame';            // ゲームに入っている人だけの「部屋」。位置の知らせは、この部屋の人にだけ送る（チャット用の接続には送らない）
 const BCAST_KEEPALIVE_MS = 3500;        // 前回と同じ内容の時は、この間隔(ms)に1回だけ送る（動いている間は、0.1秒ごとのまま）
-const HIDE_KEYS = { stf: 1, pk: 1, slp: 1, slz: 1, asNear: 1, asChAt: 1, asGaAt: 1, velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, farAt: 1, brkFrom: 1, landIn: 1, chatSp: 1, nickReal: 1, cbUntil: 1, cbSent: 1, cbInv: 1, cbJoin: 1, dgS: 1, dgOut: 1, dgNear: 1, dgGot: 1, lookSid: 1, gmUlt: 1, mineK: 1, rod: 1, blasts: 1, nukeShot: 1, uMis: 1, uBlk: 1, uOnce: 1, kits: 1, lent: 1, msS: 1, msH: 1, msP: 1, msAt: 1, wlW: 1, wlAt: 1 };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
+const HIDE_KEYS = { hid: 1, mark: 1, stf: 1, pk: 1, slp: 1, slz: 1, asNear: 1, asChAt: 1, asGaAt: 1, velX: 1, velZ: 1, lastUpdateT: 1, lastGodHitAt: 1, lastDeath: 1, rate: 1, id: 1, owner: 1, admin: 1, banLock: 1, vio: 1, lastAct: 1, lastHitBy: 1, ipk: 1, hits: 1, shd: 1, crateAt: 1, gotProt: 1, invis: 1, fxBgAt: 1, fxWBad: 1, fxItemFlagUntil: 1, skin: 1, skinSlim: 1, farAt: 1, brkFrom: 1, landIn: 1, chatSp: 1, nickReal: 1, cbUntil: 1, cbSent: 1, cbInv: 1, cbJoin: 1, dgS: 1, dgOut: 1, dgNear: 1, dgGot: 1, lookSid: 1, gmUlt: 1, mineK: 1, rod: 1, blasts: 1, nukeShot: 1, uMis: 1, uBlk: 1, uOnce: 1, kits: 1, lent: 1, msS: 1, msH: 1, msP: 1, msAt: 1, wlW: 1, wlAt: 1 };   // ★ver.47：invis・fxBgAt（Owner・Admin だけに付く印）、fxWBad・fxItemFlagUntil（中の記録）、スキン（別に配る）も送らない  // ★id（アカウントのID）を、みんなに配らないように（IDが見えると、なりすまされるため）   // サーバーの中だけで使う項目（みんなには送らない）
 const round2 = (v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v);      // 1cm 単位
 const round3 = (v) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 : v);    // 向きは 0.001 単位
 function publicPlayers() {   // みんなに送る形（中身は players と同じで、内部用の項目を外し、数字を丸めたもの）
@@ -955,7 +955,7 @@ function publicPlayers() {   // みんなに送る形（中身は players と同
     const p = players[sid], o = {};
     if (p.invis || p.slp) continue;   // ★ver.76：返事がない人は、出さない
     for (const k of Object.keys(p)) { if (!HIDE_KEYS[k]) o[k] = p[k]; }
-    if (!p.nickReal) { const k = p.stf ? 'HMAO'[p.stf - 1] : p.pk; if (k) o.rk = k; }   // ★ver.85：名前の横のランクの印（/nick の間は出さない）
+    if (!p.nickReal) { const k = p.hid || (p.mark !== undefined && p.mark !== -1) ? p.mark : p.stf ? 'HMAO'[p.stf - 1] : p.pk; if (k && k !== -1) o.rk = k; } if (p.hid && o.currentWeaponId === 'banrod') o.currentWeaponId = 'knife'; if (p.hid && o.weaponId === 'banrod') o.weaponId = 'knife';   // ★ver.85：名前の横のランクの印（/nick の間は出さない）
     o.x = round2(p.x); o.y = round2(p.y); o.z = round2(p.z); o.yaw = round3(p.yaw); o.pitch = round3(p.pitch); o.health = round2(p.health);
     out[sid] = o;
   }
@@ -5397,7 +5397,7 @@ io.on('connection', (socket) => {
     const q = players[socket.id];
     if (!q) return false;
     const owner = !!(info && info.owner), admin = !!(info && info.admin);
-    q.owner = owner; q.admin = admin; q.stf = info ? info.stf | 0 : 0; q.pk = info ? info.pk | 0 : q.pk | 0;
+    q.owner = owner; q.admin = admin; q.stf = info ? info.stf | 0 : 0; q.pk = info ? info.pk | 0 : q.pk | 0; if (info) { q.hid = !!info.hid; q.mark = info.mark; }
     if (!owner && q.invis) { q.invis = false; socket.emit('fxInvis', { ok: true, on: false }); }   // ★ver.32：Owner でなければ、透明化は強制的に解除
     socket.emit('fxOwner', { owner: owner, admin: admin, stf: q.stf, pk: q.pk });
     return owner;
@@ -5409,7 +5409,7 @@ io.on('connection', (socket) => {
     const q = players[socket.id];
     if (!q) return false;
     const owner = !!(info && info.owner), admin = !!(info && info.admin);
-    q.owner = owner; q.admin = admin; q.stf = info ? info.stf | 0 : 0; q.pk = info ? info.pk | 0 : q.pk | 0;
+    q.owner = owner; q.admin = admin; q.stf = info ? info.stf | 0 : 0; q.pk = info ? info.pk | 0 : q.pk | 0; if (info) { q.hid = !!info.hid; q.mark = info.mark; }
     if (!owner && q.invis) { q.invis = false; socket.emit('fxInvis', { ok: true, on: false }); }   // ★ver.32：Owner でなければ、透明化は強制的に解除
     socket.emit('fxOwner', { owner: owner, admin: admin, stf: q.stf, pk: q.pk });
     return owner || admin;
@@ -5430,7 +5430,7 @@ io.on('connection', (socket) => {
         if (!info) return;
         const q = players[socket.id]; if (!q) return;
         const owner = !!info.owner, admin = !!info.admin;
-        q.owner = owner; q.admin = admin; q.stf = info ? info.stf | 0 : 0; q.pk = info ? info.pk | 0 : q.pk | 0;
+        q.owner = owner; q.admin = admin; q.stf = info ? info.stf | 0 : 0; q.pk = info ? info.pk | 0 : q.pk | 0; if (info) { q.hid = !!info.hid; q.mark = info.mark; }
         socket.emit('fxOwner', { owner: owner, admin: admin, stf: q.stf, pk: q.pk });
         if (!owner && q.invis) { q.invis = false; socket.emit('fxInvis', { ok: true, on: false }); }
       }).catch(() => {});
@@ -6336,6 +6336,8 @@ on('fxInvis', async (d) => {
 });  
   // ---- ★BAN杖：Owner／Admin が相手をBAN（GAS に書きこんでから、演出を全員に配る） ----
   // ★ver.27：ほかのワールド（メイン⇄個人サーバー）にいる人も BAN できる。その人の世界の中で、いつもの演出をして、上にBANする人の残像（ghost）を出す
+  // ★ver.86：運営だと見せない人が BAN する時は、ほかの人には「運営」とだけ出す
+  const banSay = (W, same, ev, o) => { const me = players[socket.id]; if (!me || !me.hid) { W.room(ev, o); return; } const m = Object.assign({}, o); if (m.ownerSid !== undefined) m.ownerSid = ''; if (m.ownerName !== undefined) m.ownerName = '運営'; if (!same) { W.room(ev, m); socket.emit(ev, o); return; } socket.emit(ev, o); socket.to(GAME_ROOM).emit(ev, m); }, BSELF = { room: (ev, o) => io.to(GAME_ROOM).emit(ev, o) };
   on('fxBanRequest', (d) => {
     if (!d || !players[socket.id]) return;
     const reply = (ok, msg) => socket.emit('fxBanResult', { ok: ok, msg: msg });
@@ -6377,7 +6379,7 @@ on('fxInvis', async (d) => {
 
     if (!tsid && FKM) {   // ★ver.85：/fakeplayer の人も、ふつうの人と同じ演出で いなくなる
       const fp = (FKM.person(rawT) && { pid: rawT }) || FKM.byName(String(d.targetName || '')), o = fp && publicPlayers()[fp.pid];
-      if (o) { const mm = Math.max(0, Math.min(2628000, Math.floor(Number(d.minutes) || 0))); fxBanBusyUntil = now + FX_BAN_SHOW_MS + 5000; io.to(GAME_ROOM).emit('fxBanStart', { ownerSid: socket.id, ownerName: me.name, targetSid: fp.pid, targetName: o.name, x: o.x, y: o.y, z: o.z, ms: FX_BAN_SHOW_MS, perm: mm === 0, ghost: 0 }); reply(true, '執行します：' + o.name); setTimeout(() => { io.to(GAME_ROOM).emit('fxBanSlam', { ownerSid: socket.id, targetSid: fp.pid, x: o.x, y: o.y, z: o.z, ghost: 0 }); reply(true, 'BANしました：' + o.name + '（' + (mm ? mm + '分）' : '無期限）')); setTimeout(() => FKM.kick(fp.pid), 3600); }, FX_BAN_SHOW_MS); return; }
+      if (o) { const mm = Math.max(0, Math.min(2628000, Math.floor(Number(d.minutes) || 0))); fxBanBusyUntil = now + FX_BAN_SHOW_MS + 5000; banSay(BSELF, true, 'fxBanStart', { ownerSid: socket.id, ownerName: me.name, targetSid: fp.pid, targetName: o.name, x: o.x, y: o.y, z: o.z, ms: FX_BAN_SHOW_MS, perm: mm === 0, ghost: 0 }); reply(true, '執行します：' + o.name); setTimeout(() => { banSay(BSELF, true, 'fxBanSlam', { ownerSid: socket.id, targetSid: fp.pid, x: o.x, y: o.y, z: o.z, ghost: 0 }); reply(true, 'BANしました：' + o.name + '（' + (mm ? mm + '分）' : '無期限）')); setTimeout(() => FKM.kick(fp.pid), 3600); }, FX_BAN_SHOW_MS); return; }
     }
     if (!tsid) {
       reply(false, 'その人は、もうオンラインにいません');
@@ -6390,7 +6392,7 @@ on('fxInvis', async (d) => {
     }
 
     const t = W.players[tsid];
-    if (lv < 4 && (t.stf | 0) >= lv) { reply(false, t.nickReal ? 'うまくできませんでした。少し待ってから、もう一度どうぞ' : '自分と同じか、上のランクの人はBANできません'); return; }
+    if (lv < 4 && (t.stf | 0) >= lv) { reply(false, t.nickReal || t.hid ? 'うまくできませんでした。少し待ってから、もう一度どうぞ' : '自分と同じか、上のランクの人はBANできません'); return; }
     const where = ghost ? '〔' + W.name + '〕' : '';
 
     // ★BAN演出開始時点で、相手の透明化を解除（元の機能を維持）
@@ -6482,7 +6484,7 @@ on('fxInvis', async (d) => {
     });
 
     // ghost＝1 の時は、BANする人はこの世界にいない：受け取った側が、上に「残像」を出す
-    W.room('fxBanStart', {
+    banSay(W, !ghost, 'fxBanStart', {
       ownerSid: socket.id,
       ownerName: me.name,
       targetSid: tsid,
@@ -6520,7 +6522,7 @@ on('fxInvis', async (d) => {
         ipBanAdd(tIpk, minutes, reason, me, tName);
       }
 
-      W.room('fxBanSlam', {
+      banSay(W, !ghost, 'fxBanSlam', {
         ownerSid: socket.id,
         targetSid: tsid,
         x: pos.x,
@@ -6636,7 +6638,7 @@ on('fxInvis', async (d) => {
     const orbitalType = String((d && d.orbitalType) || '').trim();
     if (!isOrbitalType(orbitalType)) return;
     const targetSid = Object.keys(players).find(sid => players[sid].name.toLowerCase() === targetName);
-    if (targetSid) io.to(targetSid).emit('orbitalGranted', { orbitalType: orbitalType, granterName: me.name });
+    if (targetSid) io.to(targetSid).emit('orbitalGranted', { orbitalType: orbitalType, granterName: me.hid ? '運営' : me.name });
   });
 
   on('wingFw', () => {   // ★ver.82：🎆 ウィングで花火を使った音（鳴らすかどうかは、受け取った人の設定しだい）
@@ -7007,8 +7009,8 @@ on('fxInvis', async (d) => {
     const t61 = String(d.t || '').slice(0, 20), dom67 = t61 === 'domain', all = t61 === 'all' || dom67, w = all ? 'all' : t61 === 'remote' ? 'proremote' : PRO_ORB.includes('pro' + t61) ? 'pro' + t61 : '', to = String(d.to || '').trim(); if (!w || !to) return;   // ★ver.62：15種類・リモコン・全部
     const say = (t) => socket.emit('fxProOrb', { op: 'msg', text: t }), lo = to.toLowerCase(), sid = to === '@s' ? socket.id : Object.keys(players).find((s) => String(players[s].name).toLowerCase() === lo);
     if (!sid) { if (FKM && FKM.byName(to)) return say('☄️ ' + to + ' に渡しました'); return say('「' + to.slice(0, 24) + '」という人は、いま このワールドにいません'); }
-    if (all) { const L = dom67 ? PRO_ORB.filter((k) => k.startsWith('prod_')) : PRO_ORB; L.forEach((k) => proGive(sid, k)); io.to(sid).emit('fxProOrb', { op: 'all', L: L, by: me.name, sid: socket.id }); }
-    else { const own = !!players[sid].owner; if (w === 'proremote') { if (!own) { const hv = proHave.get(sid) || {}; hv.proremote = PRO_REMOTE_USES; proHave.set(sid, hv); } } else proGive(sid, w); io.to(sid).emit('fxProOrb', Object.assign({ op: 'got', w: w, by: me.name, sid: socket.id }, w === 'proremote' ? { uses: own ? 0 : PRO_REMOTE_USES } : {})); }
+    if (all) { const L = dom67 ? PRO_ORB.filter((k) => k.startsWith('prod_')) : PRO_ORB; L.forEach((k) => proGive(sid, k)); io.to(sid).emit('fxProOrb', { op: 'all', L: L, by: me.hid ? '運営' : me.name, sid: socket.id }); }
+    else { const own = !!players[sid].owner; if (w === 'proremote') { if (!own) { const hv = proHave.get(sid) || {}; hv.proremote = PRO_REMOTE_USES; proHave.set(sid, hv); } } else proGive(sid, w); io.to(sid).emit('fxProOrb', Object.assign({ op: 'got', w: w, by: me.hid ? '運営' : me.name, sid: socket.id }, w === 'proremote' ? { uses: own ? 0 : PRO_REMOTE_USES } : {})); }
     say(sid === socket.id ? '☄️ 手に入れました（攻撃ボタンで発動）' : '☄️ ' + players[sid].name + ' に渡しました');
     console.log('[proorbital] ' + me.name + ' → ' + players[sid].name + ' : ' + w);
   });
@@ -7020,7 +7022,7 @@ on('fxInvis', async (d) => {
     const q = players[sid], own = !!q.owner; let uses = 0;
     if (air) { if (t === 'remote') { if (!own) { uses = PRO_REMOTE_USES; const hv = proHave.get(sid) || {}; hv.aa_remote = uses; proHave.set(sid, hv); } } else L.forEach((w) => proGive(sid, w)); }
     else if (!own) { const k = String(q.id || q.name || ''), S = pmOwn.get(k) || new Set(); L.forEach((w) => S.add(w.slice(8))); pmOwn.set(k, S); }
-    io.to(sid).emit('fxProSet', { op: 'got', L: L, by: sid === socket.id ? '' : me.name, uses: uses }); if (sid !== socket.id) say(q.name + ' に渡しました');
+    io.to(sid).emit('fxProSet', { op: 'got', L: L, by: sid === socket.id ? '' : me.hid ? '運営' : me.name, uses: uses }); if (sid !== socket.id) say(q.name + ' に渡しました');
     console.log('[' + (air ? 'proair' : 'promelee') + '] ' + me.name + ' → ' + q.name + ' : ' + L.join(','));
   });
   on('fxRod', (d) => {
@@ -7353,7 +7355,7 @@ on('fxInvis', async (d) => {
     const q = players[socket.id]; if (!q) return;
     const tid = String((d && d.pid) || ''), t = players[tid];
     if (!t || tid === socket.id || !t.name) { reply(false, 'その人は、いま見つかりません（別のワールドにいる人は呼べません）'); return; }
-    io.to(tid).emit('fxTpaGo', { from: socket.id, name: String(q.name || 'Owner').slice(0, 24), x: q.x, y: q.y, z: q.z });
+    io.to(tid).emit('fxTpaGo', { from: socket.id, name: q.hid ? '運営' : String(q.name || 'Owner').slice(0, 24), x: q.x, y: q.y, z: q.z });
     console.log('[tpa] ' + q.name + ' が ' + t.name + ' を呼んだ');
     reply(true, '🌀 ' + t.name + ' を呼んでいます…');
   });
@@ -7557,17 +7559,17 @@ on('fxInvis', async (d) => {
   }
   on('stf', async (d) => {   // ★ver.85：運営の道具（/staff）
     const me0 = players[socket.id]; if (!me0 || !d || typeof d !== 'object' || !fxRate(me0, 'stf', 1, 6)) return;
-    const op = String(d.op || ''), say = (ok, msg, more) => socket.emit('stf', Object.assign({ op: op, ok: !!ok, msg: String(msg || '').slice(0, 200) }, more || {})), need = { list: 1, warn: 1, kick: 2, go: 2 }[op]; if (!need) return;
+    const op = String(d.op || ''), say = (ok, msg, more) => socket.emit('stf', Object.assign({ op: op, ok: !!ok, msg: String(msg || '').slice(0, 200) }, more || {})), need = { list: 1, warn: 1, kick: 2, go: 2, mark: 1 }[op]; if (!need) return; if (op === 'mark') { fxOwnerCache.delete(String(me0.id)); await fxBanAuthorityRefresh(true); return; }   // サイトのスイッチを変えた時：すぐ確かめ直す
     const lv = await stfNeed(need), me = players[socket.id]; if (!me) return; if (!lv) { say(false, STF_NAME[need] + ' から使えます'); return; }
     if (op === 'list') {
-      const now = Date.now(), P = publicPlayers(), L = Object.keys(P).filter((s) => s !== socket.id).map((s) => { const o = P[s], q = players[s], m = q ? muteOf(q) : muteByName(o.name); return { i: s, n: String(o.name || '').slice(0, 24), k: o.rk || 0, m: m ? m.until - now : 0, w: m ? m.reason || '' : '', x: q && !q.nickReal && (q.stf | 0) >= lv ? 1 : 0, d: Math.round(Math.hypot(o.x - me.x, o.z - me.z)) }; });
+      const now = Date.now(), P = publicPlayers(), L = Object.keys(P).filter((s) => s !== socket.id).map((s) => { const o = P[s], q = players[s], m = q ? muteOf(q) : muteByName(o.name); return { i: s, n: String(o.name || '').slice(0, 24), k: o.rk || 0, m: m ? m.until - now : 0, w: m ? m.reason || '' : '', x: q && !q.nickReal && !q.hid && (q.stf | 0) >= lv ? 1 : 0, d: Math.round(Math.hypot(o.x - me.x, o.z - me.z)) }; });
       say(true, '', { lv: lv, list: L.slice(0, 80) }); return;
     }
     const sid = String(d.id || ''), t = players[sid], f = !t && FKM ? FKM.person(sid) : null, name = t ? t.name : f ? f.name : ''; if (!name || sid === socket.id) { say(false, 'その人は、もういません'); return; }
-    const why = String(d.text || '').replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, 120); if (op !== 'go' && t && !t.nickReal && (t.stf | 0) >= lv) { say(false, '自分と同じか、上のランクの人にはできません'); return; }
+    const why = String(d.text || '').replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, 120); if (op !== 'go' && t && !t.nickReal && (t.stf | 0) >= lv) { say(false, t.hid ? 'うまくできませんでした。少し待ってから、もう一度どうぞ' : '自分と同じか、上のランクの人にはできません'); return; }
     if (op === 'go') { const o = publicPlayers()[sid]; if (!o) { say(false, 'その人は、もういません'); return; } socket.emit('stfGo', { name: name, x: o.x, y: o.y, z: o.z }); stfLog(me.nickReal || me.name, lv, 'その人の所へ行った', name); return; }
     if (!why) { say(false, '理由を書いてください'); return; }
-    if (op === 'warn') { if (t) io.to(sid).emit('stfWarn', { text: why, by: STF_NAME[lv] }); stfLog(me.nickReal || me.name, lv, '注意', name, why); say(true, name + ' に注意を出しました'); return; }
+    if (op === 'warn') { if (t) io.to(sid).emit('stfWarn', { text: why, by: me.hid ? '運営' : STF_NAME[lv] }); stfLog(me.nickReal || me.name, lv, '注意', name, why); say(true, name + ' に注意を出しました'); return; }
     if (t) { if (lv < 4 && t.nickReal) { say(false, 'うまくできませんでした。少し待ってから、もう一度どうぞ'); return; } KICKED.set(String(t.id), Date.now() + 60000); if (KICKED.size > 200) KICKED.delete(KICKED.keys().next().value); io.to(sid).emit('youWereKicked', { why: 'owner', msg: '運営に退出させられました（' + why + '）' }); const s = io.sockets.sockets.get(sid); setTimeout(() => { if (s) s.disconnect(true); }, 150); } else FKM.kick(sid);
     stfLog(me.nickReal || me.name, lv, '退出', name, why); say(true, name + ' を退出させました');
   });
@@ -7590,7 +7592,7 @@ on('fxInvis', async (d) => {
     if (!name) { reply(false, '名前を入れてください'); return; }
     let tsid = null; for (const sid in players) { if (String(players[sid].name || '').toLowerCase() === low) { tsid = sid; break; } }
     const t = tsid ? players[tsid] : null;
-    if (t && tsid !== socket.id && !t.nickReal && (t.stf | 0) >= lv && lv < 4) { reply(false, '自分と同じか、上のランクの人にはできません'); return; }
+    if (t && tsid !== socket.id && !t.nickReal && (t.stf | 0) >= lv && lv < 4) { reply(false, t.hid ? 'うまくできませんでした。少し待ってから、もう一度どうぞ' : '自分と同じか、上のランクの人にはできません'); return; }
     if (d.off) { const m0 = (t && muteOf(t)) || muteByName(low); if (m0 && (m0.lv | 0) > lv) { reply(false, '上のランクの人がつけたミュートは、解除できません'); return; }
       let n = 0; const drop = (k) => { if (mutes.delete(k)) n++; };
       drop('n:' + low); if (t) muteKeys(t).forEach(drop);
