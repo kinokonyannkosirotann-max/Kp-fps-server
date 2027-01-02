@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.88：/kick 名前 だけで静かに弾く・相手に出る名前 ／ ver.87：退出の時間（/kick 名前 理由 時間）・運営の印の確かめ直し ／ ver.86：🛡️ 運営だと見せないスイッチ ／ ver.85：🛡️ 運営のランク（Helper・Mod・Admin）・🎁 ランクの補給 ／ ver.84：📡 位置を送る回数を、距離で変える（近くは1秒に20回） ／ ver.83：斜め下のノックバックは、なぐる人がジャンプしている時だけ ／ ver.82：近接のノックバック（空中は斜め下）・ウィングの花火の音・新しい武器5つ ／ ver.81：💬 KP Chat で ほかの人のアカウントIDが見えていたのを直した・送信者のなりすましを防止 ／ ver.80：🔑 土地の中の部屋（場所ごとに管理する人を決める。fx111 が必要）・🌙 月の基地の通路が ふさがっていたのを直した ／ ver.79：🌙 月・🏷️ ショップチェスト・🔒 チェストの南京錠（fx110・gas_shop.gs と組み合わせる）／ ver.78：🪪 /nick 中に回線が切れても、本当の名前が Tab の一覧などに出ないように ／ ver.77：🎒 持ち運びチェスト・🛡️ 防具たて（fx106 が必要） ／ ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.89：近接のノックバック・後ろ向きのダッシュ ／ ver.88：/kick 名前 だけで静かに弾く・相手に出る名前 ／ ver.87：退出の時間（/kick 名前 理由 時間）・運営の印の確かめ直し ／ ver.86：🛡️ 運営だと見せないスイッチ ／ ver.85：🛡️ 運営のランク（Helper・Mod・Admin）・🎁 ランクの補給 ／ ver.84：📡 位置を送る回数を、距離で変える（近くは1秒に20回） ／ ver.83：斜め下のノックバックは、なぐる人がジャンプしている時だけ ／ ver.82：近接のノックバック（空中は斜め下）・ウィングの花火の音・新しい武器5つ ／ ver.81：💬 KP Chat で ほかの人のアカウントIDが見えていたのを直した・送信者のなりすましを防止 ／ ver.80：🔑 土地の中の部屋（場所ごとに管理する人を決める。fx111 が必要）・🌙 月の基地の通路が ふさがっていたのを直した ／ ver.79：🌙 月・🏷️ ショップチェスト・🔒 チェストの南京錠（fx110・gas_shop.gs と組み合わせる）／ ver.78：🪪 /nick 中に回線が切れても、本当の名前が Tab の一覧などに出ないように ／ ver.77：🎒 持ち運びチェスト・🛡️ 防具たて（fx106 が必要） ／ ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -91,7 +91,7 @@ const io = new Server(server, {
 
 app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼働中です（ver.28・地面1ブロック掘り・BAN杖が個人サーバーにも・地面掘り・IP BAN強化・ヘリ／/hp／ボス／/tell／/duel／トレード／Bot BAN／飛行機つき）'));
 
-const SERVER_VERSION = 88;
+const SERVER_VERSION = 89;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbyWewfibUTHnCwI19NjVwlASVsyY25Sf5az3L_Hfw_DztICGHC2hL3IBjTHEqQSY7o/exec';
@@ -998,6 +998,8 @@ const FKM = IS_MAIN ? (function () {
   const N = (v, d) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
   const isItemId = (id) => !!id && id.indexOf('item_') === 0;
   const K = { grav: 22, aa: 66, ad: 4.4, cs: 0.6, hv: 200, fs: 5, fp: 2.3, kb: 6 };   // ゲームの数字（Owner の画面から上書き）
+  const KN = { side: [0, 1.9, 1.8], fall: 1.05, hold: [0, 450, 420], back: 350, leg: 2.5, chain: 1200, weak: 0.25 };   // ★ver.89：近接のノックバック。main.js の fx112（KB_SIDE など）と同じ数字に
+  const dashMul = (z) => 1.8 + 0.8 * Math.max(0, Math.min(1, (0.9 - z) / 1.1));   // ★ver.89：ダッシュは、後ろ向きの時だけ遅い（z：-1＝前 +1＝後ろ）。main.js の fpsDashMul と同じ
   const GOD_SLOW = 3000, GOD_SPEED = 1100;
   const FAR_BOT = 90;   // いちばん近い人がこれより遠い時は、Bot もねらう
   const RED = [0, 0.29, 0.51, 0.8, 0.8, 0.91];   // 防具 Lv.0〜5 をフルで着た時のダメージカット（Lv.5＝プリズム）
@@ -1444,7 +1446,8 @@ const FKM = IS_MAIN ? (function () {
     let speed = f.crouching ? 3.5 : 7; if (f.dk) speed *= f.dk;   // ★ver.67：星海・深海の領域では、ゆっくり
     const cw = WW(f, f.cur); if (cw && cw.slowWhileFiring && t - f.lastShot < 300) speed *= 0.55;
     if (t < f.boostUntil) speed *= f.boostMul;
-    if (f.mv.dash && !stunned && !f.crouching) speed *= 2.6;
+    if (f.mv.dash && !stunned && !f.crouching) speed *= f.isParachuting || len < 0.001 ? 2.6 : dashMul((mx * Math.sin(f.yaw) + mz * Math.cos(f.yaw)) / Math.min(1, len));
+    { const a = t - (f.knAt || 0); if (a < (f.knH || 0) + (f.knB || 0)) speed = Math.min(speed, a < f.knH ? KN.leg : KN.leg + (18.2 - KN.leg) * (a - f.knH) / f.knB); }   // ★ver.89：近接で飛ばされた直後は、足が止まる
     let gv = null;
     const air = !wasGround && !f.isGliding && !f.isParachuting, tvx = mx * speed, tvz = mz * speed;   // パラシュート中は、地面と同じように横へ動ける（ゲームと同じ）
     if (f.isGliding) {   // ウィングスーツ（fx39）：進む向き・速さは、滑空の計算で決まる
@@ -1903,8 +1906,11 @@ const FKM = IS_MAIN ? (function () {
         if (f.isGliding || f.isParachuting || kf > 12 || kl < 0.02) kick(f, o.kbX * kf, o.kbZ * kf, 4.2 + kf * 0.5);
         else {
           const ux = o.kbX / kl, uz = o.kbZ / kl, h = kf * 1.5 * Math.max(1, kl), up = 3 + kf * 0.4, fly = !f.onGround && (f.y - 1.7) - groundAt(f.x, f.y + 0.5, f.z) > 0.7;
-          const dn = o.mk === 2;   // ★ver.82
-          if (dn) { const g8 = f.onGround, s8 = kf * 1.1 * Math.max(1, kl); f.vx *= 0.15; f.vz *= 0.15; f.mx2 = f.mx2 * 0.3 + ux * s8; f.mz2 = f.mz2 * 0.3 + uz * s8; f.vy = g8 ? 0 : -kf * 1.05; f.hoverUntil = 0; f.kbU = now + 200; f.kbD = now + 320; }
+          if (o.mk === 1 || o.mk === 2) {   // ★ver.89：人の近接。なぐる人がジャンプ中（2）なら、斜め下へ（地面にいたら、真横へ）
+            const g8 = f.onGround, s8 = kf * KN.side[o.mk] * Math.max(1, kl), k8 = clamp(kf / 6, 0.4, 1) * (now - (f.knAt || 0) > 1000 ? 1 : now - (f.knFrom || 0) > KN.chain ? KN.weak : 1); if (now - (f.knAt || 0) > 1000) f.knFrom = now;
+            f.vx *= 0.1; f.vz *= 0.1; f.mx2 = f.mx2 * 0.35 + ux * s8; f.mz2 = f.mz2 * 0.35 + uz * s8; if (o.mk === 2) f.vy = g8 ? 0 : -kf * KN.fall; else { f.vy = fly ? clamp(f.vy * 0.35 + up * 0.72, up * 0.45, up * 0.9) : up; f.onGround = false; }
+            f.hoverUntil = 0; f.kbU = 0; f.kbD = now + 520; f.knAt = now; f.knH = KN.hold[o.mk] * k8; f.knB = KN.back * k8;
+          }
           else { f.vx *= 0.15; f.vz *= 0.15; f.mx2 = f.mx2 * 0.35 + ux * h; f.mz2 = f.mz2 * 0.35 + uz * h; f.vy = fly ? clamp(f.vy * 0.35 + up * 0.72, up * 0.45, up * 0.9) : up; f.onGround = false; f.hoverUntil = 0; f.kbU = now + 360; f.kbD = now + 520; }
         }
       }
