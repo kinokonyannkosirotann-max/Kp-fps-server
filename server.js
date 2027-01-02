@@ -1,5 +1,5 @@
 // ==========================================
-//  KP銃ゲー オンライン対戦サーバー（ver.89：近接のノックバック・後ろ向きのダッシュ ／ ver.88：/kick 名前 だけで静かに弾く・相手に出る名前 ／ ver.87：退出の時間（/kick 名前 理由 時間）・運営の印の確かめ直し ／ ver.86：🛡️ 運営だと見せないスイッチ ／ ver.85：🛡️ 運営のランク（Helper・Mod・Admin）・🎁 ランクの補給 ／ ver.84：📡 位置を送る回数を、距離で変える（近くは1秒に20回） ／ ver.83：斜め下のノックバックは、なぐる人がジャンプしている時だけ ／ ver.82：近接のノックバック（空中は斜め下）・ウィングの花火の音・新しい武器5つ ／ ver.81：💬 KP Chat で ほかの人のアカウントIDが見えていたのを直した・送信者のなりすましを防止 ／ ver.80：🔑 土地の中の部屋（場所ごとに管理する人を決める。fx111 が必要）・🌙 月の基地の通路が ふさがっていたのを直した ／ ver.79：🌙 月・🏷️ ショップチェスト・🔒 チェストの南京錠（fx110・gas_shop.gs と組み合わせる）／ ver.78：🪪 /nick 中に回線が切れても、本当の名前が Tab の一覧などに出ないように ／ ver.77：🎒 持ち運びチェスト・🛡️ 防具たて（fx106 が必要） ／ ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
+//  KP銃ゲー オンライン対戦サーバー（ver.90：🎁 /ownergive ／ ver.89：近接のノックバック・後ろ向きのダッシュ ／ ver.88：/kick 名前 だけで静かに弾く・相手に出る名前 ／ ver.87：退出の時間（/kick 名前 理由 時間）・運営の印の確かめ直し ／ ver.86：🛡️ 運営だと見せないスイッチ ／ ver.85：🛡️ 運営のランク（Helper・Mod・Admin）・🎁 ランクの補給 ／ ver.84：📡 位置を送る回数を、距離で変える（近くは1秒に20回） ／ ver.83：斜め下のノックバックは、なぐる人がジャンプしている時だけ ／ ver.82：近接のノックバック（空中は斜め下）・ウィングの花火の音・新しい武器5つ ／ ver.81：💬 KP Chat で ほかの人のアカウントIDが見えていたのを直した・送信者のなりすましを防止 ／ ver.80：🔑 土地の中の部屋（場所ごとに管理する人を決める。fx111 が必要）・🌙 月の基地の通路が ふさがっていたのを直した ／ ver.79：🌙 月・🏷️ ショップチェスト・🔒 チェストの南京錠（fx110・gas_shop.gs と組み合わせる）／ ver.78：🪪 /nick 中に回線が切れても、本当の名前が Tab の一覧などに出ないように ／ ver.77：🎒 持ち運びチェスト・🛡️ 防具たて（fx106 が必要） ／ ver.76：👻 急に落ちた人の残像をなくした・⚔️ /duel を作り直した・🌺 ハワイの箱（fx105 が必要） ／ ver.75：🐋 大飛行船「空くじら号」（空賊Bot・宝箱・宝物庫・歯車の店）・珍しい飛行機10種・記号V6 のまちがいを直した（fx104 が必要）・ver.74：🎲 サイコロ対戦・ver.73：🎟️ 招待コード（/invite。gas_invite.gs が必要）・ver.72：🛡️ 不正の疑いを作り直し（距離ではうたがわない。撃った・振った記録と合わない当たりだけ数える）・盾で防いだ／割れた知らせ・ver.71：🔌 回線切れ・kick で落ちた人は combat 死にしない（つなぎ直すと続きから）・出された理由を知らせる・まちがい kick を減らす。ver.70：🤖 ふつうの Bot の動きを作り直し（武器3つまで・近接への持ちかえ）。ver.69：🎄 クリスマス限定の武器6つ（台帳・爆発・近接の届く距離）。ver.68：🖼️ マップアート（チャットの画像を額縁に）・🔢 南京錠とかぎの番号はサーバーが決めて台帳に記録・⭐ 武器の使い込み度・🤸 アクロバットの動き・🛩️ 機体をしまう／ver.67：🌀/proorbital に領域10種類＋新しい軌道兵器6種類（中にいる人は出られない・中と外では撃ち合えない）。ver.66：🎯/proair（対空セット）・⚔️/promelee（近接セット）・ノックバックの式の直し（偽物も本物と同じ）・墜落は30秒で呼べる。ver.65：🛩️戦闘機と戦車（格納庫・レアな箱から出る）・⏳AFK ZONE。ver.64：👥チームの作り直し（味方には当たらない・チームのチャットと目印・集合の旗）。ver.63：📎チャットの画像・ファイル（10分で消える・クールダウンつき・/media）。ver.62：🛰️軌道兵器を12種類＋軌道リモコン（/proorbital）・🔫新しい基本武器8つ・💬URLつきのチャットは300文字まで。ver.61：🧤キャリーグローブ（人を運ぶ・投げる）・☄️/proorbital・🔭ズーム中のかまえ・いらない情報を配らない。ver.60：🫳伏せ（匍匐前進）を他の人にも見せる。ver.59：🪧看板・🎨体の色。ver.58：🖼️額縁・🎣釣り竿・🧨TNT・💥nuke と飛行機の爆弾の確認・⛏️💎地面採掘ゾーン（東の壁・北より）。ver.57：ドア・カーテン・レバー・ピストン・南京錠・Owner のフィル。ver.56：土地で掘った穴を保存（サーバーが落ちても残る）。ver.55：自分の土地の地面も掘れる（穴は元に戻らない）。ver.54：Owner の /reload 名前（その人のサイトを再読み込み）。ver.53：建築ブロックを武器の台帳チェックで止めない。ver.52：⛏️ 鉱山（西の壁の外・PvPなし）・つるはしの強化をアカウントごとに保存・📖 魔導書（魔法の見た目を送る・Owner の /grimoire）・土地の中のブロックは爆発で壊れない・ブロックの上限なし）
 //   ★ver.51：⚔️ 戦闘中（Combat）・出現の塔の安全地帯を「塔の上だけ」に・Owner の /nick と /lookplayer・🏯 ダンジョン「試練の塔」（東の壁の外。1F→2F→3F→屋上・Bot・物資の箱・番人と宝箱））
 //   ★ver.50：買った土地のブロック・チェストを GAS に保存（サーバーが落ちても消えない）・チャットの連投ブロックとミュート（/mute）。gas_save.gs が必要）
 //   ★ver.49：南の道の先の「土地エリア」（土地を KP で買う・期限・設定）・置けるチェスト（中身はサーバー。壊すと落とし物）・WORLD_HALF を 610 に）
@@ -91,7 +91,7 @@ const io = new Server(server, {
 
 app.get('/', (req, res) => res.send('KP銃ゲー オンラインサーバー 稼働中です（ver.28・地面1ブロック掘り・BAN杖が個人サーバーにも・地面掘り・IP BAN強化・ヘリ／/hp／ボス／/tell／/duel／トレード／Bot BAN／飛行機つき）'));
 
-const SERVER_VERSION = 89;
+const SERVER_VERSION = 90;
 
 // ---------- ★ver.16：Owner だけが使える /kick と BAN杖（ほんとうの確認は、サーバー＋GAS がします） ----------
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbyWewfibUTHnCwI19NjVwlASVsyY25Sf5az3L_Hfw_DztICGHC2hL3IBjTHEqQSY7o/exec';
@@ -4636,7 +4636,7 @@ const PRO61 = Object.assign(Object.create(null), {   // one＝1回の上限・al
 const FX_QUIET = Object.assign(Object.create(null), { usp: 1, vss: 1 });   // 消音の銃
 const PRO_KEEP_MS = 26000, PRO_REMOTE_USES = 5, PRO_AIR = Object.keys(PRO61).filter((k) => PRO61[k].set === 'air'), PRO_ORB = Object.keys(PRO61).filter((k) => !PRO61[k].set);   // 爆撃を覚えておく時間／軌道リモコンを人にあげた時に使える回数
 const proHave = new Map(), proShots = new Map();   // sid → { 武器: 数 }／sid → [{ w, x, z, at, hit: Map }]
-function proGive(sid, w) { const h = proHave.get(sid) || {}; h[w] = Math.min(20, (h[w] | 0) + 1); proHave.set(sid, h); }
+function proGive(sid, w) { const h = proHave.get(sid) || {}; h[w] = Math.max(h[w] | 0, Math.min(20, (h[w] | 0) + 1)); proHave.set(sid, h); }
 function proTake(sid, p, w, d) {   // 撃ってよいか（持っている数を減らす）。よければ、その爆撃を覚える
   const x = Number(d.aimX), z = Number(d.aimZ), y = Number(d.aimY); if (![x, y, z].every(Number.isFinite) || Math.hypot(x - p.x, z - p.z) > 900) return false;
   const h = proHave.get(sid), L = (proShots.get(sid) || []).filter((q) => Date.now() - q.at < PRO_KEEP_MS); if (L.length >= 32) return false;
@@ -4704,6 +4704,28 @@ if (IS_MAIN) setInterval(() => { for (const sid in players) { const k = landKey(
 const cbTime = (p) => Math.max(0, ((p && p.cbUntil) || 0) - Date.now());   // 戦闘中の残り(ms)
 // ---- ★ver.66：⚔️ /promelee の武器（もらった人と Owner だけ。サーバーが動いている間、入り直しても使える） ----
 const PM66 = ['jigen', 'gouka', 'void', 'claw', 'twin', 'reaper', 'raijin', 'giga'], pmOwn = new Map(), pmRe = /^kami_pm_([a-z]+)$/;
+// ---- ★ver.90：🎁 /ownergive（Owner だけ）。渡してよい物は「Owner の画面から教わった台帳（fxWeaponIds）に、その名前ぴったりである物」だけ。台帳に何も足さない ----
+const OG_NO = /^(?:plane_gun|jet_(?:gun|laser|rocket|bomb)|tank_(?:gun|mg)|vh_ram|pet_(?:peck|shot|skill|arms)|trap_[a-z]+|item_fx19_b_(?:pane_z|pane_lb_z|drt?_[xz]|drot?_[xz]|cto?_[a-z]_[xz]|psx?_[np][xyz]|ph_[np][xyz]|lever1|dr[fs]_[np][xyz]))$/;   // 手に持つ物ではない物（攻撃だけの名前・ドアやピストンの途中の形）
+const OG_SELF = new Set(['banrod', 'item_fx87_fill']);   // Owner しか使えない道具：Owner にだけ渡せる
+const OGQ = new Map(), OG_WHY = new Set(['full', 'have', 'max', 'dead', 'off', 'none', 'err']), ogHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k);   // 返事を待っている物：合言葉 → { job, sid, id, n, k }
+function ogKind(id) {   // → { k 渡し方, max 1回の数の上限, t 種類 }。渡せない物は null
+  let m; if (!/^[a-z0-9_]{1,40}$/.test(id) || OG_NO.test(id)) return null;
+  if (id === 'amu_keep') return { k: 'm', max: 3 }; if (id === 'omni_core') return { k: 'w', max: 1 }; if (id === 'lock') return { k: 'l', max: 10 };   // 南京錠：番号は、いつもサーバーが新しく作る
+  if ((m = /^gem_([a-z0-9]{2})$/.exec(id))) return ogHas(GD_TY, m[1]) ? { k: 'g', max: 20, t: m[1] } : null;   // 宝石：しるし（署名）つきの物を、サーバーが新しく作る
+  if ((m = /^vh_([a-z0-9]{2,8})$/.exec(id))) return ogHas(VH_KIND, m[1]) ? { k: 'v', max: 5, t: m[1] } : null;
+  if (BX_ANY.test(id)) return /^item_(?:pbox[123]|astand_[0-5]{4})$/.test(id) ? { k: 'i', max: 20 } : null;   // 中身の入ったチェストは渡せない（増えてしまうため）
+  if (UID_ANY.test(id)) return id.startsWith('item_') && UID_MAP_RE.test(id) && uidOk(id) ? { k: 'i', max: 64 } : null; if (/^(?:item_)?fx89_/.test(id)) return null;
+  if (!fxWeaponIds || !fxWeaponIds.has(id) || fxWeaponIds.has('item_' + id)) return null;
+  if (id.startsWith('item_')) return { k: 'i', max: 999 }; if (/^armor_[1-9]_(?:helmet|chest|legs|boots)$/.test(id)) return { k: 'a', max: 20 }; if (id === 'proremote' || id === 'aa_remote') return { k: 'r', max: 99 };
+  return PRO61[id] ? { k: 'p', max: 99 } : { k: 'w', max: 999 };
+}
+function ogGem(t) { const T = GD_TY[t], lo = T[8], hi = T[9], C = Object.keys(GD_CRY); return gdMakeId({ t: t, r: lo + (hi - lo) * (0.55 + crypto.randomInt(0, 36) / 100), q: 75 + crypto.randomInt(0, 25), p: 0, c: T[0] === 'k' ? C[crypto.randomInt(0, C.length)] : '', d: 0 }); }
+function ogEnd(job) { if (job.end) return; job.end = true; clearTimeout(job.tm); job.tk.forEach((tk) => { const q = OGQ.get(tk); if (!q) return; OGQ.delete(tk); ogBack(q, q.n); job.bad.push([q.nm, 'wait', 0]); }); io.to(job.from).emit('fxOwnGive', { op: 'res', id: job.id, n: job.n, to: job.to, all: job.all ? 1 : 0, me: job.me ? 1 : 0, ok: job.ok, bad: job.bad.slice(0, 60) }); }
+function ogBack(q, n) { if (q.k !== 'p' || !(n > 0)) return; const h = proHave.get(q.sid); if (h) h[q.id] = Math.max(0, (h[q.id] | 0) - n); }   // 手に入らなかった兵器の回数は、もどす
+function ogAck(sid, d) {   // もらった人の画面から。自分あての合言葉だけ・1回だけ
+  const tk = String(d.tk || ''), q = OGQ.get(tk); if (!q || q.sid !== sid) return; OGQ.delete(tk); const job = q.job, g = Math.max(0, Math.min(q.n, Math.floor(Number(d.g)) || 0)), w = OG_WHY.has(d.why) ? d.why : 'err'; job.tk.delete(tk);
+  if (g > 0) job.ok++; if (g < q.n && !(g > 0 && !d.why)) job.bad.push([q.nm, w, g]); ogBack(q, q.n - g); if (!job.tk.size && job.sent) ogEnd(job);
+}
 function pmOk(p, wid) { const m = pmRe.exec(wid); if (!m) return true; if (!p) return false; if (p.owner) return true; const S = pmOwn.get(String(p.id || p.name || '')); return !!(S && S.has(m[1])); }
 function airClean(a) { if (!Array.isArray(a) || a.length !== 5 || !a.every((n) => Number.isFinite(n))) return null; const c = (v, l, h) => Math.max(l, Math.min(h, v)), k = a[0] | 0; if (k < 1 || k > 4) return null; return k === 2 ? [2, c(a[1], -700, 700), c(a[2], -60, 400), c(a[3], -700, 700), c(a[4], 0, 4000)] : [k, c(a[1], -40, 40), c(a[2], -40, 12), c(a[3], -40, 40), c(a[4], 0, 4000)]; }
 function rodYank(from, to, pull, kd) {   // マイクラと同じ考え：遠いほど強い（だいたい 1.1 倍の距離まで飛ぶ。走り・ジャンプ中は 1.35 倍）
@@ -7031,6 +7053,29 @@ on('fxInvis', async (d) => {
     else if (!own) { const k = String(q.id || q.name || ''), S = pmOwn.get(k) || new Set(); L.forEach((w) => S.add(w.slice(8))); pmOwn.set(k, S); }
     io.to(sid).emit('fxProSet', { op: 'got', L: L, by: sid === socket.id ? '' : asOf(me, me.name), uses: uses }); if (sid !== socket.id) say(q.name + ' に渡しました');
     console.log('[' + (air ? 'proair' : 'promelee') + '] ' + me.name + ' → ' + q.name + ' : ' + L.join(','));
+  });
+  on('fxOwnGive', async (d) => {   // ★ver.90：🎁 /ownergive（Owner だけ）
+    const me0 = players[socket.id]; if (!me0 || !d || typeof d !== 'object') return; if (d.op === 'ack') { if (fxRate(me0, 'ogack', 20, 60)) ogAck(socket.id, d); return; }
+    if (d.op !== 'give' || !fxRate(me0, 'og', 4, 12)) return; const was = !!me0.owner; if (!was && !fxRate(me0, 'ogx', 0.05, 2)) return;   // Owner ではない人の連打で、GAS に何度も聞かない
+    if (!(await fxOwnerFast(false))) { if (!was && players[socket.id]) fxCheatLog(players[socket.id], 'Owner専用の操作', 'ownergive', WCFG.name); return; }   // ほかの人には、何も返さない
+    const me = players[socket.id]; if (!me) return; const say = (t) => socket.emit('fxOwnGive', { op: 'msg', text: t, ok: 0 }), id = String(d.id || ''), K = ogKind(id), n = d.n;
+    if (!K) return say(fxWeaponIds ? 'それは渡せない物です（' + id.slice(0, 40) + '）' : 'アイテムの台帳を読みこみ中です。5秒くらい待ってから、もう1回やってください');
+    if (typeof n !== 'number' || !Number.isInteger(n) || n < 1 || n > K.max) return say('数は 1〜' + K.max + ' で決めてください');
+    const to = String(d.to || '').trim().slice(0, 40), lo = to.toLowerCase(), sid0 = String(d.sid || ''), all = !sid0 && to === '@a'; let T = [];
+    if (sid0) { if (ogHas(players, sid0)) T = [sid0]; } else if (to === '@s') T = [socket.id]; else if (all) T = Object.keys(players); else if (to) { T = Object.keys(players).filter((s) => String(players[s].name || '').toLowerCase() === lo); if (T.length > 1) return say('同じ名前の人が2人以上います。画面から選んでください'); }
+    const job = { from: socket.id, id: id, n: n, to: T.length === 1 && !all ? players[T[0]].name : to, all: all, me: !all && T[0] === socket.id, ok: 0, bad: [], tk: new Set(), sent: false, end: false, tm: null }, by = asOf(me, me.name);
+    if (!T.length) { if (FKM && (sid0 ? FKM.person(sid0) : FKM.byName(to))) { job.ok = 1; if (sid0) job.to = FKM.person(sid0).name; return ogEnd(job); } return say(to && !sid0 ? '「' + to.slice(0, 24) + '」という人は、いま このワールドにいません' : 'その人は、もういません'); }
+    T.forEach((sid) => {
+      const q = players[sid], bad = (w) => job.bad.push([q.name, w, 0]); if (OG_SELF.has(id) && !q.owner) return bad('self');
+      if (K.k === 'v') { let g = 0; for (let i = 0; i < n; i++) { if (!vhGive(sid, K.t, 'owner', by).length) break; g++; } if (g) job.ok++; if (g < n) job.bad.push([q.name, 'lv', g]); return; }   // 格納庫に残る物なので、いつでも渡せる
+      if (!(q.health > 0)) return bad('dead'); if (duelActive(sid)) return bad('duel');
+      if (K.k === 'r') { const h = proHave.get(sid) || {}; if (!q.owner) { h[id] = Math.min(99, (h[id] | 0) + n); proHave.set(sid, h); } io.to(sid).emit(id === 'proremote' ? 'fxProOrb' : 'fxProSet', { op: 'got', w: id, L: [id], by: sid === socket.id ? '' : by, sid: socket.id, uses: q.owner ? 0 : h[id] }); job.ok++; return; }
+      const pm = pmRe.exec(id); if (pm && !q.owner) { const k = String(q.id || q.name || ''), S = pmOwn.get(k) || new Set(); S.add(pm[1]); pmOwn.set(k, S); }
+      let m = n; if (K.k === 'p') { const h = proHave.get(sid) || {}; m = Math.max(0, Math.min(n, 99 - (h[id] | 0))); if (!m) return bad('max'); h[id] = (h[id] | 0) + m; proHave.set(sid, h); }
+      const L = K.k === 'l' ? Array.from({ length: n }, uidNew).filter(Boolean) : K.k === 'g' ? Array.from({ length: n }, () => ogGem(K.t)) : undefined, tk = crypto.randomBytes(9).toString('hex');
+      OGQ.set(tk, { job: job, sid: sid, id: id, n: m, k: K.k, nm: q.name }); job.tk.add(tk); io.to(sid).emit('fxOwnGive', { op: 'got', tk: tk, k: K.k, id: id, n: m, L: L, by: sid === socket.id ? '' : by });
+    });
+    console.log('[ownergive] ' + me.name + ' → ' + (all ? '全員（' + T.length + '）' : job.to) + ' : ' + id + ' ×' + n); job.sent = true; if (!job.tk.size) ogEnd(job); else job.tm = setTimeout(() => ogEnd(job), 5000);
   });
   on('fxRod', (d) => {
     const p = players[socket.id]; if (!p || !d || typeof d !== 'object' || !fxRate(p, 'rod', 6, 8)) return;
